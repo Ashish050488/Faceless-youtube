@@ -1107,5 +1107,27 @@
    "hook": "price + monthly fee",
    "meme": true
   }
+ },
+ {
+  "date": "2026-11-29",
+  "slot": "13:43 IST",
+  "type": "single",
+  "category": "security & privacy",
+  "topic": "Uber breach: 149,346 people's driver's license data stolen via AI vendor Fireworks AI (compromised credentials, 7 Oct 2026)",
+  "status": "published",
+  "postId": "e4aa99c2-ed70-4da4-9ce9-9d0a3f17dbe4",
+  "permalink": "https://www.instagram.com/p/DgUYEzBkZ8Q/",
+  "sources": [
+   "https://bleepingcomputer.com/news/security/uber-notifies-drivers-of-data-breach-affecting-nearly-150-000-people",
+   "https://securityweek.com/uber-data-breach-impacts-150000-people",
+   "https://techcrunch.com/2026/11/16/uber-confirms-hackers-stole-thousands-of-drivers-license-information-in-data-breach/"
+  ],
+  "images": [
+   "Uber logo (Wikimedia Commons)"
+  ],
+  "test_vars": {
+   "hook": "twist (vendor, not Uber)",
+   "image": "logo"
+  }
  }
 ]
