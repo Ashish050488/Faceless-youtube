@@ -1,5 +1,24 @@
 # Learnings (newest first; only what still changes decisions — older notes are in git history)
 
+## 2026-11-29 — weekly analytics (state/analytics/2026-11-29.json; Analytics 17–26 Nov, data ≥ 72 h old)
+- MEASURED: 145 subs (+10 / −3 in window). 7,785 views, 1,539 watch min. Shorts lifetime views (Data API) 9,415.
+  Traffic: Shorts feed 64 %, YouTube search 31 % (up from 25 %), subscribers 2 %. Countries: US 1,225, India 892,
+  Germany 378, UK 322, Italy 145, Canada 137.
+- MEASURED: 45–60 s Shorts (n=8) hold 44 % avg viewed vs 40 % for 61–68 s (n=10) and 30 % for 82–99 s (n=2), but avg
+  seconds watched drops (22 s vs 25 s vs 27 s). Views spread is huge inside each length group (22 → 1,051).
+  INFERRED: shorter lifts % viewed a little; it does not by itself lift views. Keep the 58 s cap.
+- MEASURED: CAPS+emoji titles (n=13) 40 % viewed / median 449 views vs plain (n=3) 30 % / 163 — but 2 of the 3 plain are
+  the first 82–99 s videos, so still confounded; every Short now uses CAPS+emoji, no further test possible without A/B.
+- MEASURED: GPU/PC-chip Shorts lead: "NVIDIA Just Put 50,000 Cores in ONE GPU" 1,224 views, 3 subs; "Microsoft…$6,000 Box
+  With NVIDIA INSIDE" 1,015, 2 subs (55 % viewed); "AMD…$300 GPU to 4.8 GHz" 1,015 lifetime in ~2 days. Others' median ~270 (lifetime).
+  Weakest: Motorola Neo 22, Samsung 1,100 Hz monitor 58. Best % viewed: Kodak tracker keychain 64 %.
+- MEASURED: long video 1 (Apple touchscreen Mac, 568 s) 41 views, 16 % viewed, 89 s avg. Long video 2 not yet measurable.
+- Competitors (last 20, 3× median): Neural Stack NVIDIA server/supercomputer clips 16–17 s (218K, 122K); Venom "Jensen
+  Huang QUITS NVIDIA" 475K; Techno Ruhez GTA 6 India 2.17M, "Samsung DELAYED iPhone 18" 996K; Techy or Not (median
+  7.8K, now ~101 s) odd-design products: Huawei MateBook Fold 72K, Xiaomi 3-drum washer 35K.
+- CHANGED: WORKFLOW.md step 1 — Short 1 prefers a fresh GPU/PC-chip story (max 1/day) until 12 Dec. TEST: GPU Shorts
+  ≥ 2× other Shorts' median views over 6 GPU Shorts, else remove.
+
 ## 2026-11-22 — weekly analytics (state/analytics/2026-11-22.json; Analytics 17–21 Nov, videos ≥ 72 h old)
 - MEASURED: 139 subs; ~3,980 Shorts views (Data API, all 12 Shorts). Traffic: Shorts feed 72 %, YouTube search 25 %
   (search is real for us → keep product names in titles). Views: India 293 = US 293, then UK 77, Indonesia 74, Germany 71.

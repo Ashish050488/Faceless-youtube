@@ -1,0 +1,369 @@
+{
+ "checked_at": "2026-11-29",
+ "window": "2026-11-17..2026-11-26 (Analytics; <72 h excluded)",
+ "channel": {
+  "subs": 145,
+  "analytics_views": 7785,
+  "watch_min": 1539,
+  "subs_gained": 10,
+  "subs_lost": 3,
+  "shorts_views_lifetime_data_api": 9415
+ },
+ "traffic": {
+  "SHORTS": 4968,
+  "YT_SEARCH": 2448,
+  "YT_OTHER_PAGE": 214,
+  "SUBSCRIBER": 129,
+  "YT_CHANNEL": 13,
+  "RELATED_VIDEO": 4,
+  "EXT_URL": 4,
+  "HASHTAGS": 2,
+  "PLAYLIST": 1,
+  "NOTIFICATION": 1,
+  "NO_LINK_OTHER": 0
+ },
+ "country_top": {
+  "US": 1225,
+  "IN": 892,
+  "DE": 378,
+  "GB": 322,
+  "IT": 145,
+  "CA": 137,
+  "ID": 130,
+  "NL": 96
+ },
+ "videos": {
+  "0bJQLXpgeA8": {
+   "t": "NVIDIA Just Put Its AI SUPERCHIP in a Windows PC 😳",
+   "s": 465,
+   "pub": "2026-11-29",
+   "views_life": 7,
+   "views": null,
+   "avd_s": null,
+   "avp": null,
+   "subs": null
+  },
+  "Nyv_Z6-ICXU": {
+   "t": "Samsung Just Gave Last Year's Watch 6 NEW Health Features 😳",
+   "s": 50,
+   "pub": "2026-11-27",
+   "views_life": 192,
+   "views": null,
+   "avd_s": null,
+   "avp": null,
+   "subs": null
+  },
+  "Wv9A2-fmPQA": {
+   "t": "AMD Just Pushed a $300 GPU to 4.8 GHz?! 🤯",
+   "s": 49,
+   "pub": "2026-11-27",
+   "views_life": 1015,
+   "views": 0,
+   "avd_s": 0,
+   "avp": 0,
+   "subs": 0
+  },
+  "FErSflIZbvE": {
+   "t": "Fossil Just Made a Watch for Doctor DOOM 😈",
+   "s": 46,
+   "pub": "2026-11-26",
+   "views_life": 282,
+   "views": 152,
+   "avd_s": 18,
+   "avp": 40.5,
+   "subs": 0
+  },
+  "JHKZhK-UlvM": {
+   "t": "Motorola Just Made a $1,600 Phone. Wait, MOTOROLA? 😳",
+   "s": 49,
+   "pub": "2026-11-26",
+   "views_life": 120,
+   "views": 85,
+   "avd_s": 21,
+   "avp": 44,
+   "subs": 0
+  },
+  "vSlljbBhURU": {
+   "t": "Microsoft Just Made a $6,000 Box With NVIDIA INSIDE 😳",
+   "s": 50,
+   "pub": "2026-11-25",
+   "views_life": 1051,
+   "views": 1015,
+   "avd_s": 27,
+   "avp": 55.1,
+   "subs": 2
+  },
+  "ZMOgRSxODpE": {
+   "t": "COROS Just Put a FLASHLIGHT in a $799 Watch 🔦",
+   "s": 49,
+   "pub": "2026-11-25",
+   "views_life": 249,
+   "views": 185,
+   "avd_s": 26,
+   "avp": 54.7,
+   "subs": 0
+  },
+  "CLJz7lvXSuU": {
+   "t": "Motorola Just Made the Neo HUGE… So Why Pay More? 😬",
+   "s": 55,
+   "pub": "2026-11-24",
+   "views_life": 22,
+   "views": 22,
+   "avd_s": 17,
+   "avp": 31.6,
+   "subs": 0
+  },
+  "S-LxHWtfdVU": {
+   "t": "Samsung Just Made a 1,100Hz Monitor… at 720p?! 😬",
+   "s": 57,
+   "pub": "2026-11-24",
+   "views_life": 60,
+   "views": 58,
+   "avd_s": 18,
+   "avp": 32.0,
+   "subs": 0
+  },
+  "6mRvSikAR7M": {
+   "t": "Kodak Just Made a Photo Keychain That's a TRACKER 🤯",
+   "s": 51,
+   "pub": "2026-11-23",
+   "views_life": 549,
+   "views": 475,
+   "avd_s": 32,
+   "avp": 64.3,
+   "subs": 0
+  },
+  "P-lI6dJUx68": {
+   "t": "Lenovo's \"30-Hour\" Laptop Has ONLY 8GB RAM 😬",
+   "s": 51,
+   "pub": "2026-11-23",
+   "views_life": 225,
+   "views": 222,
+   "avd_s": 16,
+   "avp": 31.9,
+   "subs": 0
+  },
+  "erp3FnYy8aQ": {
+   "t": "Apple Made Its FIRST Touchscreen Mac. Worth $2,899? 🤔",
+   "s": 568,
+   "pub": "2026-11-22",
+   "views_life": 41,
+   "views": 41,
+   "avd_s": 89,
+   "avp": 15.8,
+   "subs": 0
+  },
+  "-DvxWCtWjTw": {
+   "t": "NVIDIA Just Put 50,000 Cores in ONE GPU 🤯",
+   "s": 68,
+   "pub": "2026-11-22",
+   "views_life": 1228,
+   "views": 1224,
+   "avd_s": 25,
+   "avp": 37.1,
+   "subs": 3
+  },
+  "NEDjNq_JPVc": {
+   "t": "Casio's $43 Watch Costs 70% MORE in the US 😳",
+   "s": 61,
+   "pub": "2026-11-22",
+   "views_life": 560,
+   "views": 508,
+   "avd_s": 25,
+   "avp": 41.5,
+   "subs": 1
+  },
+  "sSWTIJhSTXM": {
+   "t": "Google Just Set an END Date for Assistant on Nest 😳",
+   "s": 67,
+   "pub": "2026-11-21",
+   "views_life": 261,
+   "views": 252,
+   "avd_s": 22,
+   "avp": 34.2,
+   "subs": 0
+  },
+  "wKX8fpAYt-o": {
+   "t": "Honor Just Made a 5,500-Nit Watch… With NO ECG 😳",
+   "s": 62,
+   "pub": "2026-11-20",
+   "views_life": 315,
+   "views": 302,
+   "avd_s": 19,
+   "avp": 32.0,
+   "subs": 0
+  },
+  "5LGZJk7EOck": {
+   "t": "Valve Just Ran OUT of Its $1,349 Steam Machine 😳",
+   "s": 61,
+   "pub": "2026-11-20",
+   "views_life": 285,
+   "views": 285,
+   "avd_s": 25,
+   "avp": 41.3,
+   "subs": 1
+  },
+  "MWwcVnpGqyM": {
+   "t": "Razer Wants $90 MORE to Save 2 Grams 😳",
+   "s": 62,
+   "pub": "2026-11-19",
+   "views_life": 624,
+   "views": 619,
+   "avd_s": 21,
+   "avp": 35.0,
+   "subs": 0
+  },
+  "YTg5MWCRWcM": {
+   "t": "GTA 6 Is OUT: $80, 212 GB and NO Disc 😳",
+   "s": 63,
+   "pub": "2026-11-19",
+   "views_life": 465,
+   "views": 459,
+   "avd_s": 28,
+   "avp": 44.7,
+   "subs": 0
+  },
+  "oOFLfMecACE": {
+   "t": "Asus Put NVIDIA's RTX Spark in a $4,499 Box This TINY 😳",
+   "s": 65,
+   "pub": "2026-11-19",
+   "views_life": 458,
+   "views": 449,
+   "avd_s": 26,
+   "avp": 40.5,
+   "subs": 0
+  },
+  "UPfysee7JJw": {
+   "t": "Apple Made a $299 HomeView iFixit Could BARELY Open 😬",
+   "s": 61,
+   "pub": "2026-11-18",
+   "views_life": 212,
+   "views": 211,
+   "avd_s": 24,
+   "avp": 40.9,
+   "subs": 0
+  },
+  "UTvRnFY_jks": {
+   "t": "Apple Wants $999 for a NEW iPhone Duo Screen 😳",
+   "s": 62,
+   "pub": "2026-11-18",
+   "views_life": 707,
+   "views": 707,
+   "avd_s": 31,
+   "avp": 50.2,
+   "subs": 2
+  },
+  "_9_Eh4H2ruQ": {
+   "t": "Lenovo Made a 990 g Laptop That Claims 27 Hours",
+   "s": 82,
+   "pub": "2026-11-17",
+   "views_life": 355,
+   "views": 351,
+   "avd_s": 21,
+   "avp": 26.5,
+   "subs": 1
+  },
+  "yNzzZfLxt30": {
+   "t": "Oppo Made a $135 Watch With a 3,000-Nit Screen",
+   "s": 99,
+   "pub": "2026-11-17",
+   "views_life": 180,
+   "views": 163,
+   "avd_s": 32,
+   "avp": 32.8,
+   "subs": 0
+  }
+ },
+ "compare": {
+  "45-60s": {
+   "n": 4,
+   "avp_mean": 40.0,
+   "avd_mean_s": 20.8,
+   "views_median": 140.0
+  },
+  "caps+emoji": {
+   "n": 13,
+   "avp_mean": 40.4,
+   "avd_mean_s": 23.9,
+   "views_median": 449
+  },
+  "plain": {
+   "n": 3,
+   "avp_mean": 30.4,
+   "avd_mean_s": 23.7,
+   "views_median": 163
+  },
+  "61-68s": {
+   "n": 10,
+   "avp_mean": 39.7,
+   "avd_mean_s": 24.6,
+   "views_median": 454.0
+  },
+  "82-99s": {
+   "n": 2,
+   "avp_mean": 29.6,
+   "avd_mean_s": 26.5,
+   "views_median": 257.0
+  },
+  "45-60s_all_with_data(avp only)": {
+   "n": 8,
+   "avp_mean": 44.3,
+   "avd_mean_s": 21.9
+  },
+  "note": "views/medians only for Shorts published <=24 Nov (>=3 full days in window). Plain titles = first 2 videos (82-99 s) only, so title style and length are still confounded; CAPS+emoji is now on every Short."
+ },
+ "competitors": {
+  "Techy or Not": {
+   "subs": 23800,
+   "median_views": 7814.5,
+   "median_len_s": 101.0,
+   "outliers_3x": [
+    "71927 | 105s | Folds Like a Book and Has an Extra Screen? - Meet Huawei's MateBook Fold S",
+    "35397 | 102s | Xiaomi Built a Washing Machine With Three Drums",
+    "29938 | 96s | Teenage Engineering Made Its First CD Player, and It's Anything but Ordinary",
+    "27823 | 92s | Why Does This Slim Keyboard Sound So Good?",
+    "23687 | 107s | Why Does Panasonic's New Camera Cost $4,700?"
+   ]
+  },
+  "Neural Stack": {
+   "subs": 75200,
+   "median_views": 21193.0,
+   "median_len_s": 20.0,
+   "outliers_3x": [
+    "218420 | 16s | Inside Elon Musk’s 100,000 Nvidia GPU Supercomputer 🔥",
+    "122313 | 17s | Building an 8x NVIDIA RTX PRO 6000 Blackwell AI Server!",
+    "76161 | 21s | Apple’s iPhone 20 Design Changes EVERYTHING! 🤯"
+   ]
+  },
+  "Venom's Tech Shorts": {
+   "subs": 230000,
+   "median_views": 35359.0,
+   "median_len_s": 80.5,
+   "outliers_3x": [
+    "474559 | 171s | Jensen Huang QUITS NVIDIA… Is This the End of an AI Empire?",
+    "169603 | 165s | Samsung S26 Ultra vs iPhone 18 Pro: The Truth!",
+    "127365 | 41s | Your Internet Is MUCH Faster Than You Think!",
+    "119094 | 31s | Lenovo LOQ vs HP Victus: Which One Should You Buy?"
+   ]
+  },
+  "Techno Ruhez": {
+   "subs": 4330000,
+   "median_views": 213381.0,
+   "median_len_s": 147.5,
+   "outliers_3x": [
+    "2168965 | 103s | GTA 6 Gameplay : First Time In India 😭🔥",
+    "995911 | 85s | Samsung DELAYED iPhone 18 🤯 #shorts"
+   ]
+  },
+  "MSquare Tech": {
+   "subs": 72900,
+   "median_views": 87229.5,
+   "median_len_s": 43.0,
+   "outliers_3x": [
+    "1225432 | 50s | Top 10 Best Selling Phones in India #tech #technology #shorts",
+    "297064 | 56s | 3 Best Pranks to Play with Friends #tech #technology #shorts",
+    "280029 | 29s | Best Chatgpt Tricks #tech #technology #shorts"
+   ]
+  }
+ }
+}
