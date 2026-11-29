@@ -1,0 +1,5681 @@
+{
+"slug": "sow027-nvidia-rtx-spark-superchip",
+"format": "long",
+"plan": "plan.json",
+"thumb": {
+"img": "cut_black",
+"bg": "mari",
+"tilt": -8,
+"a": {
+"words": "ONE CHIP?",
+"num": "$4,499",
+"emotion": "arrow"
+},
+"b": {
+"words": "SUPER CHIP",
+"num": "128 GB",
+"emotion": "q",
+"img": "cut_dev"
+}
+},
+"scenes": [
+{
+"line": 0,
+"bg": "mari",
+"real": true,
+"layers": [
+{
+"type": "product",
+"img": "cut_black",
+"x": 560,
+"y": 600,
+"w": 860,
+"id": "a"
+},
+{
+"type": "priceTag",
+"x": 1450,
+"y": 420,
+"s": 1.5,
+"text": "$4,499",
+"at": [
+"forty",
+0,
+-0.1
+]
+},
+{
+"type": "headline",
+"text": "$4,499",
+"at": 1.52,
+"y": 64,
+"until": 3.19
+},
+{
+"type": "headline",
+"text": "ONE CHIP",
+"at": 3.19,
+"y": 64,
+"until": 5.72
+}
+]
+},
+{
+"line": 1,
+"bg": "lav",
+"real": true,
+"layers": [
+{
+"type": "product",
+"img": "ph_f",
+"x": 560,
+"y": 600,
+"w": 760,
+"card": true,
+"radius": 28,
+"move": {
+"at": 0.69,
+"dur": 0.5,
+"w": 806
+}
+},
+{
+"type": "chipDie",
+"x": 1380,
+"y": 600,
+"s": 1.25,
+"at": 0.05,
+"fillAt": 0.3,
+"mode": "gpu"
+},
+{
+"type": "label",
+"text": "RTX SPARK",
+"x": 1380,
+"y": 930,
+"px": 72,
+"at": 0.3
+},
+{
+"type": "headline",
+"text": "RTX SPARK",
+"at": 0.05,
+"y": 64,
+"until": 1.54,
+"acc": [
+"SPARK"
+]
+}
+],
+"xfade": true
+},
+{
+"line": 2,
+"bg": "paper",
+"real": true,
+"layers": [
+{
+"type": "product",
+"img": "ph_nv1",
+"x": 560,
+"y": 590,
+"w": 860,
+"card": true,
+"radius": 28,
+"move": {
+"at": 2.74,
+"dur": 0.5,
+"w": 912
+}
+},
+{
+"type": "stamp",
+"text": "SUPERCHIP",
+"x": 1380,
+"y": 520,
+"at": [
+"superchip",
+0,
+0
+],
+"px": 96,
+"col": "ember",
+"flash": false
+},
+{
+"type": "monitorOutline",
+"x": 1380,
+"y": 800,
+"s": 0.9,
+"w": 420,
+"at": [
+"brain",
+0,
+-0.2
+],
+"label": "WINDOWS PC"
+},
+{
+"type": "headline",
+"text": "SUPERCHIP",
+"at": 0.05,
+"y": 64,
+"until": 2.46,
+"acc": [
+"SUPERCHIP"
+]
+},
+{
+"type": "headline",
+"text": "NEW KIND OF PC",
+"at": 2.46,
+"y": 64,
+"until": 6.08,
+"acc": [
+"PC"
+]
+}
+]
+},
+{
+"line": 3,
+"bg": "paper",
+"real": true,
+"layers": [
+{
+"type": "product",
+"img": "ph_nv2",
+"x": 560,
+"y": 600,
+"w": 700,
+"card": true,
+"radius": 28,
+"move": {
+"at": 2.74,
+"dur": 0.5,
+"w": 742
+}
+},
+{
+"type": "calendar",
+"x": 1380,
+"y": 600,
+"s": 1.45,
+"at": [
+"november",
+0,
+-0.2
+],
+"month": "NOV 18",
+"year": "2026",
+"from": [
+"OCT 16",
+"2026"
+]
+},
+{
+"type": "headline",
+"text": "LAPTOPS: OCT 16",
+"at": 0.05,
+"y": 64,
+"until": 2.46,
+"acc": [
+"OCT"
+]
+},
+{
+"type": "headline",
+"text": "DESKTOPS: NOV 18",
+"at": 2.46,
+"y": 64,
+"until": 6.08,
+"acc": [
+"NOV"
+]
+}
+]
+},
+{
+"line": 4,
+"bg": "blush",
+"real": true,
+"layers": [
+{
+"type": "product",
+"img": "cut_dev",
+"x": 960,
+"y": 720,
+"w": 1100,
+"move": {
+"at": 2.14,
+"dur": 0.5,
+"w": 1166
+}
+},
+{
+"type": "pill",
+"x": 480,
+"y": 330,
+"w": 330,
+"h": 100,
+"text": "ASUS",
+"px": 58,
+"fill": "ink",
+"col": "mari",
+"at": [
+"asus",
+0,
+0
+]
+},
+{
+"type": "pill",
+"x": 840,
+"y": 330,
+"w": 280,
+"h": 100,
+"text": "MSI",
+"px": 58,
+"fill": "ink",
+"col": "mari",
+"at": [
+"msi",
+0,
+0
+]
+},
+{
+"type": "pill",
+"x": 1180,
+"y": 330,
+"w": 300,
+"h": 100,
+"text": "DELL",
+"px": 58,
+"fill": "ink",
+"col": "mari",
+"at": [
+"dell",
+0,
+0
+]
+},
+{
+"type": "pill",
+"x": 1570,
+"y": 330,
+"w": 430,
+"h": 100,
+"text": "MICROSOFT",
+"px": 58,
+"fill": "mari",
+"col": "ink",
+"at": [
+"microsoft",
+0,
+0
+]
+},
+{
+"type": "headline",
+"text": "4 BRANDS",
+"at": 0.05,
+"y": 64,
+"until": 3.95,
+"acc": [
+"4"
+]
+}
+]
+},
+{
+"line": 5,
+"bg": "paper",
+"real": true,
+"layers": [
+{
+"type": "product",
+"img": "ph_c",
+"x": 560,
+"y": 600,
+"w": 720,
+"id": "c",
+"card": true,
+"radius": 28,
+"move": {
+"at": 2.14,
+"dur": 0.5,
+"w": 763
+}
+},
+{
+"type": "dualTileChip",
+"x": 1380,
+"y": 600,
+"s": 0.85,
+"at": [
+"open",
+0,
+-0.2
+],
+"joinAt": [
+"open",
+0,
+0.2
+],
+"fillAt": [
+"how",
+0,
+0
+]
+},
+{
+"type": "headline",
+"text": "OPEN IT UP",
+"at": 0.05,
+"y": 64,
+"until": 2.13,
+"acc": [
+"OPEN"
+]
+},
+{
+"type": "headline",
+"text": "HOW?",
+"at": 2.13,
+"y": 64,
+"until": 4.76,
+"acc": [
+"HOW?"
+]
+}
+],
+"xfade": true
+},
+{
+"line": 6,
+"bg": "paper",
+"real": true,
+"layers": [
+{
+"type": "product",
+"img": "ph_c",
+"x": 560,
+"y": 600,
+"w": 720,
+"card": true,
+"radius": 28,
+"move": {
+"at": 1.44,
+"dur": 0.5,
+"w": 763
+}
+},
+{
+"type": "number",
+"value": 1,
+"x": 1380,
+"y": 560,
+"px": 150,
+"unit": " PFLOP",
+"at": 0.05,
+"comma": false
+},
+{
+"type": "questionStamp",
+"x": 1380,
+"y": 800,
+"s": 1.0,
+"at": [
+"numbers",
+0,
+0
+]
+},
+{
+"type": "headline",
+"text": "BIG NUMBERS",
+"at": 0.05,
+"y": 64,
+"until": 3.19,
+"acc": [
+"BIG"
+]
+}
+],
+"xfade": true
+},
+{
+"line": 7,
+"bg": "mari",
+"real": true,
+"layers": [
+{
+"type": "product",
+"img": "cut_black",
+"x": 560,
+"y": 620,
+"w": 760,
+"move": {
+"at": 1.7,
+"dur": 0.5,
+"w": 806
+}
+},
+{
+"type": "questionStamp",
+"x": 1380,
+"y": 470,
+"s": 1.3,
+"at": [
+"worth",
+0,
+-0.1
+]
+},
+{
+"type": "label",
+"text": "SPEC OR WRECK?",
+"x": 1380,
+"y": 800,
+"px": 84,
+"col": "ink",
+"at": [
+"spec",
+0,
+-0.1
+]
+},
+{
+"type": "headline",
+"text": "WORTH $4,499?",
+"at": 0.05,
+"y": 64,
+"until": 3.77
+}
+]
+},
+{
+"line": 8,
+"bg": "mari",
+"real": true,
+"layers": [
+{
+"type": "product",
+"img": "cut_black",
+"x": 560,
+"y": 620,
+"w": 760,
+"move": {
+"at": 0.6,
+"dur": 0.5,
+"w": 806
+}
+},
+{
+"type": "arrowPointer",
+"x": 1380,
+"y": 600,
+"s": 1.2,
+"at": 0.05,
+"angle": 3.14
+},
+{
+"type": "headline",
+"text": "LET'S GO",
+"at": 0.05,
+"y": 64,
+"until": 1.21
+}
+],
+"xfade": true
+},
+{
+"line": 9,
+"bg": "paper",
+"real": false,
+"layers": [
+{
+"type": "chapterCard",
+"n": 2,
+"title": "TWO CHIPS IN ONE",
+"x": 960,
+"y": 560,
+"at": 0.05,
+"hold": 1.6
+},
+{
+"type": "chipDie",
+"x": 560,
+"y": 560,
+"s": 1.0,
+"at": [
+"processor",
+0,
+-0.2
+],
+"fillAt": [
+"processor",
+0,
+0
+],
+"show": 1.95
+},
+{
+"type": "gpuCard",
+"x": 1380,
+"y": 560,
+"s": 1.05,
+"at": [
+"graphics",
+0,
+-0.2
+],
+"label": "",
+"show": 1.95
+},
+{
+"type": "headline",
+"text": "CPU + GPU",
+"at": 1.95,
+"y": 64,
+"until": 5.42,
+"acc": [
+"GPU"
+],
+"show": 1.95
+}
+]
+},
+{
+"line": 10,
+"bg": "paper",
+"real": false,
+"layers": [
+{
+"type": "chipDie",
+"x": 560,
+"y": 480,
+"s": 0.8,
+"at": 0.05,
+"fillAt": 0.1
+},
+{
+"type": "gpuCard",
+"x": 1380,
+"y": 480,
+"s": 0.85,
+"at": 0.05
+},
+{
+"type": "ramStick",
+"x": 560,
+"y": 870,
+"s": 0.8,
+"n": 2,
+"at": [
+"boxes",
+0,
+-0.2
+]
+},
+{
+"type": "ramStick",
+"x": 1380,
+"y": 870,
+"s": 0.8,
+"n": 2,
+"at": [
+"boxes",
+0,
+0
+]
+},
+{
+"type": "label",
+"text": "long road",
+"x": 960,
+"y": 640,
+"px": 64,
+"col": "ink",
+"at": [
+"long",
+0,
+-0.1
+]
+},
+{
+"type": "headline",
+"text": "TWO PARTS",
+"at": 0.05,
+"y": 64,
+"until": 0.84,
+"acc": [
+"TWO"
+]
+},
+{
+"type": "headline",
+"text": "2 MEMORIES",
+"at": 0.84,
+"y": 64,
+"until": 4.68,
+"acc": [
+"2"
+]
+}
+],
+"xfade": true
+},
+{
+"line": 11,
+"bg": "lav",
+"real": true,
+"layers": [
+{
+"type": "product",
+"img": "ph_f",
+"x": 480,
+"y": 600,
+"w": 560,
+"card": true,
+"radius": 28,
+"move": {
+"at": 1.29,
+"dur": 0.5,
+"w": 594
+}
+},
+{
+"type": "dualTileChip",
+"x": 1300,
+"y": 600,
+"s": 0.78,
+"at": 0.05,
+"joinAt": [
+"one",
+0,
+-0.1
+]
+},
+{
+"type": "headline",
+"text": "ONE PACKAGE",
+"at": 0.05,
+"y": 64,
+"until": 2.86,
+"acc": [
+"ONE"
+]
+}
+]
+},
+{
+"line": 12,
+"bg": "paper",
+"real": true,
+"layers": [
+{
+"type": "dualTileChip",
+"x": 700,
+"y": 600,
+"s": 1.1,
+"at": 0.05,
+"fillAt": [
+"cpu",
+0,
+0
+]
+},
+{
+"type": "product",
+"img": "cut_silver",
+"x": 1540,
+"y": 760,
+"w": 520,
+"move": {
+"at": 1.85,
+"dur": 0.5,
+"w": 551
+}
+},
+{
+"type": "label",
+"text": "GRACE",
+"x": 1540,
+"y": 470,
+"px": 110,
+"col": "ember",
+"at": [
+"grace",
+0,
+-0.1
+]
+},
+{
+"type": "headline",
+"text": "THE CPU: GRACE",
+"at": 0.05,
+"y": 64,
+"until": 3.95,
+"acc": [
+"GRACE"
+]
+}
+],
+"xfade": true
+},
+{
+"line": 13,
+"bg": "paper",
+"real": true,
+"layers": [
+{
+"type": "coreGrid",
+"x": 560,
+"y": 560,
+"s": 1.0,
+"cols": 5,
+"rows": 4,
+"w": 520,
+"h": 360,
+"at": 0.05,
+"fillAt": [
+"twenty",
+0,
+0
+]
+},
+{
+"type": "number",
+"value": 20,
+"x": 560,
+"y": 900,
+"px": 110,
+"unit": " cores",
+"at": [
+"twenty",
+0,
+-0.1
+],
+"comma": false
+},
+{
+"type": "product",
+"img": "cut_silver",
+"x": 1420,
+"y": 760,
+"w": 560,
+"move": {
+"at": 2.29,
+"dur": 0.5,
+"w": 594
+}
+},
+{
+"type": "label",
+"text": "10 BIG + 10 SMALL",
+"x": 1420,
+"y": 470,
+"px": 80,
+"col": "ember",
+"at": [
+"ten",
+0,
+0
+]
+},
+{
+"type": "headline",
+"text": "20 CORES",
+"at": 0.05,
+"y": 64,
+"until": 1.47,
+"acc": [
+"20"
+]
+},
+{
+"type": "headline",
+"text": "10 + 10",
+"at": 1.47,
+"y": 64,
+"until": 5.09,
+"acc": [
+"10"
+]
+}
+]
+},
+{
+"line": 14,
+"bg": "paper",
+"real": true,
+"layers": [
+{
+"type": "gauge",
+"x": 560,
+"y": 560,
+"s": 1.5,
+"at": [
+"big",
+0,
+-0.1
+],
+"value": 4.1,
+"max": 5,
+"col": "ember"
+},
+{
+"type": "number",
+"value": 4.1,
+"dec": 1,
+"x": 560,
+"y": 700,
+"px": 100,
+"unit": " GHz",
+"at": [
+"four",
+0,
+-0.1
+],
+"comma": false,
+"overlap": true
+},
+{
+"type": "product",
+"img": "cut_pair",
+"x": 1380,
+"y": 620,
+"w": 760,
+"move": {
+"at": 1.73,
+"dur": 0.5,
+"w": 806
+}
+},
+{
+"type": "headline",
+"text": "UP TO 4.1 GHz",
+"at": 0.05,
+"y": 64,
+"until": 3.85,
+"acc": [
+"4.1"
+]
+}
+],
+"xfade": true
+},
+{
+"line": 15,
+"bg": "paper",
+"real": true,
+"layers": [
+{
+"type": "gauge",
+"x": 560,
+"y": 560,
+"s": 1.5,
+"at": 0.05,
+"value": 2.8,
+"max": 5,
+"col": "mari"
+},
+{
+"type": "number",
+"value": 2.8,
+"dec": 1,
+"x": 560,
+"y": 700,
+"px": 100,
+"unit": " GHz",
+"at": [
+"two",
+0,
+-0.1
+],
+"comma": false,
+"overlap": true
+},
+{
+"type": "product",
+"img": "cut_pair",
+"x": 1380,
+"y": 620,
+"w": 760,
+"move": {
+"at": 2.44,
+"dur": 0.5,
+"w": 806
+}
+},
+{
+"type": "headline",
+"text": "2.8 GHz",
+"at": 0.05,
+"y": 64,
+"until": 3.45,
+"acc": [
+"2.8"
+]
+},
+{
+"type": "headline",
+"text": "EASY STUFF",
+"at": 3.45,
+"y": 64,
+"until": 5.42,
+"acc": [
+"EASY"
+]
+}
+],
+"xfade": true
+},
+{
+"line": 16,
+"bg": "blush",
+"real": true,
+"layers": [
+{
+"type": "product",
+"img": "ph_nv1",
+"x": 560,
+"y": 600,
+"w": 860,
+"card": true,
+"radius": 28,
+"move": {
+"at": 1.84,
+"dur": 0.5,
+"w": 912
+}
+},
+{
+"type": "questionStamp",
+"x": 1440,
+"y": 600,
+"s": 1.3,
+"at": [
+"surprise",
+0,
+0
+]
+},
+{
+"type": "headline",
+"text": "A SURPRISE",
+"at": 0.05,
+"y": 64,
+"until": 1.47,
+"acc": [
+"SURPRISE"
+]
+},
+{
+"type": "headline",
+"text": "NOT ALONE",
+"at": 1.47,
+"y": 64,
+"until": 4.1,
+"acc": [
+"ALONE"
+]
+}
+]
+},
+{
+"line": 17,
+"bg": "blush",
+"real": false,
+"layers": [
+{
+"type": "pill",
+"x": 560,
+"y": 440,
+"w": 520,
+"h": 130,
+"text": "NVIDIA",
+"px": 72,
+"fill": "ink",
+"col": "paper",
+"at": 0.05
+},
+{
+"type": "label",
+"text": "+",
+"x": 560,
+"y": 600,
+"px": 120,
+"col": "ember",
+"at": 0.3
+},
+{
+"type": "pill",
+"x": 560,
+"y": 740,
+"w": 600,
+"h": 130,
+"text": "MEDIATEK",
+"px": 72,
+"fill": "mari",
+"col": "ink",
+"at": [
+"mediatek",
+0,
+0
+]
+},
+{
+"type": "phoneOutline",
+"x": 1380,
+"y": 590,
+"s": 1.0,
+"h": 600,
+"label": "PHONE CHIPS",
+"at": [
+"phone",
+0,
+-0.2
+]
+},
+{
+"type": "headline",
+"text": "CO-DESIGNED",
+"at": 0.05,
+"y": 64,
+"until": 1.55,
+"acc": [
+"CO-DESIGNED"
+]
+},
+{
+"type": "headline",
+"text": "+ MEDIATEK",
+"at": 1.55,
+"y": 64,
+"until": 4.43,
+"acc": [
+"MEDIATEK"
+]
+}
+],
+"xfade": true
+},
+{
+"line": 18,
+"bg": "paper",
+"real": false,
+"layers": [
+{
+"type": "chipDie",
+"x": 560,
+"y": 560,
+"s": 1.0,
+"at": 0.05,
+"fillAt": 0.2
+},
+{
+"type": "label",
+"text": "ARM",
+"x": 560,
+"y": 900,
+"px": 96,
+"col": "ember",
+"at": [
+"arm",
+0,
+0
+]
+},
+{
+"type": "pill",
+"x": 1380,
+"y": 560,
+"w": 420,
+"h": 150,
+"text": "x86",
+"px": 96,
+"fill": "paper",
+"col": "ink",
+"at": [
+"intel",
+0,
+-0.2
+]
+},
+{
+"type": "crossMark",
+"x": 1380,
+"y": 560,
+"s": 0.9,
+"at": [
+"amd",
+0,
+0
+],
+"overlap": true
+},
+{
+"type": "headline",
+"text": "ARM CORES",
+"at": 0.05,
+"y": 64,
+"until": 3.12,
+"acc": [
+"ARM"
+]
+},
+{
+"type": "headline",
+"text": "NOT x86",
+"at": 3.12,
+"y": 64,
+"until": 5.09,
+"acc": [
+"x86"
+]
+}
+]
+},
+{
+"line": 19,
+"bg": "lav",
+"real": true,
+"layers": [
+{
+"type": "dualTileChip",
+"x": 620,
+"y": 600,
+"s": 1.05,
+"at": 0.05,
+"fillAt": [
+"graphics",
+0,
+0
+]
+},
+{
+"type": "product",
+"img": "cut_dev",
+"x": 1480,
+"y": 760,
+"w": 640,
+"move": {
+"at": 2.14,
+"dur": 0.5,
+"w": 678
+}
+},
+{
+"type": "label",
+"text": "BLACKWELL",
+"x": 1480,
+"y": 480,
+"px": 96,
+"col": "ember",
+"at": [
+"blackwell",
+0,
+-0.1
+]
+},
+{
+"type": "headline",
+"text": "THE GPU",
+"at": 0.05,
+"y": 64,
+"until": 2.79,
+"acc": [
+"GPU"
+]
+},
+{
+"type": "headline",
+"text": "BLACKWELL",
+"at": 2.79,
+"y": 64,
+"until": 4.76,
+"acc": [
+"BLACKWELL"
+]
+}
+]
+},
+{
+"line": 20,
+"bg": "paper",
+"real": true,
+"layers": [
+{
+"type": "coreGrid",
+"x": 560,
+"y": 560,
+"s": 1.0,
+"cols": 64,
+"rows": 48,
+"w": 640,
+"h": 480,
+"at": 0.05,
+"fillAt": 0.2
+},
+{
+"type": "number",
+"value": 6144,
+"x": 1380,
+"y": 560,
+"px": 150,
+"at": [
+"six",
+0,
+-0.1
+]
+},
+{
+"type": "label",
+"text": "CUDA cores",
+"x": 1380,
+"y": 700,
+"px": 72,
+"col": "ink",
+"at": [
+"cuda",
+0,
+-0.2
+]
+},
+{
+"type": "product",
+"img": "cut_dev",
+"x": 1380,
+"y": 900,
+"w": 560,
+"move": {
+"at": 1.44,
+"dur": 0.5,
+"w": 594
+}
+},
+{
+"type": "headline",
+"text": "6,144 CUDA CORES",
+"at": 0.05,
+"y": 64,
+"until": 3.19,
+"acc": [
+"6,144"
+]
+}
+],
+"xfade": true
+},
+{
+"line": 21,
+"bg": "paper",
+"real": true,
+"layers": [
+{
+"type": "coreGrid",
+"x": 560,
+"y": 560,
+"s": 1.0,
+"cols": 64,
+"rows": 48,
+"w": 640,
+"h": 480,
+"at": -1,
+"fillAt": -1
+},
+{
+"type": "pill",
+"x": 1380,
+"y": 480,
+"w": 480,
+"h": 120,
+"text": "GRAPHICS",
+"px": 64,
+"fill": "ink",
+"col": "mari",
+"at": [
+"graphics",
+0,
+-0.1
+]
+},
+{
+"type": "pill",
+"x": 1380,
+"y": 680,
+"w": 480,
+"h": 120,
+"text": "AI",
+"px": 64,
+"fill": "mari",
+"col": "ink",
+"at": [
+"ai",
+0,
+-0.1
+]
+},
+{
+"type": "product",
+"img": "cut_dev",
+"x": 1380,
+"y": 900,
+"w": 520,
+"move": {
+"at": 1.88,
+"dur": 0.5,
+"w": 551
+}
+},
+{
+"type": "headline",
+"text": "TINY WORKERS",
+"at": 0.05,
+"y": 64,
+"until": 3.95,
+"acc": [
+"WORKERS"
+]
+}
+],
+"xfade": true
+},
+{
+"line": 22,
+"bg": "paper",
+"real": false,
+"layers": [
+{
+"type": "chapterCard",
+"n": 3,
+"title": "THE BRIDGE + MEMORY",
+"x": 960,
+"y": 560,
+"at": 0.05,
+"hold": 1.6
+},
+{
+"type": "dualTileChip",
+"x": 960,
+"y": 620,
+"s": 1.2,
+"at": 1.95,
+"fillAt": 1.95,
+"show": 1.95
+},
+{
+"type": "headline",
+"text": "HOW DO THEY TALK?",
+"at": 1.95,
+"y": 64,
+"until": 2.86,
+"acc": [
+"TALK?"
+],
+"show": 1.95
+}
+]
+},
+{
+"line": 23,
+"bg": "lav",
+"real": true,
+"layers": [
+{
+"type": "dualTileChip",
+"x": 620,
+"y": 600,
+"s": 1.1,
+"at": -1,
+"fillAt": -1,
+"linkAt": [
+"bridge",
+0,
+0
+]
+},
+{
+"type": "product",
+"img": "ph_f",
+"x": 1480,
+"y": 600,
+"w": 600,
+"card": true,
+"radius": 28,
+"move": {
+"at": 2.29,
+"dur": 0.5,
+"w": 636
+}
+},
+{
+"type": "label",
+"text": "NVLINK-C2C",
+"x": 620,
+"y": 960,
+"px": 80,
+"col": "ember",
+"at": [
+"link",
+0,
+-0.2
+]
+},
+{
+"type": "headline",
+"text": "THE BRIDGE",
+"at": 0.05,
+"y": 64,
+"until": 3.45,
+"acc": [
+"BRIDGE"
+]
+},
+{
+"type": "headline",
+"text": "CHIP TO CHIP",
+"at": 3.45,
+"y": 64,
+"until": 5.09,
+"acc": [
+"CHIP"
+]
+}
+]
+},
+{
+"line": 24,
+"bg": "lav",
+"real": false,
+"layers": [
+{
+"type": "dualTileChip",
+"x": 620,
+"y": 560,
+"s": 1.1,
+"at": -1,
+"fillAt": -1,
+"linkAt": -1
+},
+{
+"type": "number",
+"value": 600,
+"x": 1480,
+"y": 560,
+"px": 150,
+"unit": " GB/s",
+"at": [
+"six",
+0,
+-0.1
+],
+"comma": false
+},
+{
+"type": "label",
+"text": "both ways, added",
+"x": 1480,
+"y": 720,
+"px": 64,
+"col": "ink",
+"at": [
+"both",
+0,
+-0.1
+]
+},
+{
+"type": "headline",
+"text": "600 GB/s",
+"at": 0.05,
+"y": 64,
+"until": 3.95,
+"acc": [
+"600"
+]
+}
+],
+"xfade": true
+},
+{
+"line": 25,
+"bg": "blush",
+"real": true,
+"layers": [
+{
+"type": "ramStick",
+"x": 560,
+"y": 600,
+"s": 1.3,
+"n": 4,
+"at": [
+"memory",
+0,
+-0.2
+]
+},
+{
+"type": "product",
+"img": "cut_black",
+"x": 1380,
+"y": 640,
+"w": 720,
+"move": {
+"at": 1.4,
+"dur": 0.5,
+"w": 763
+}
+},
+{
+"type": "headline",
+"text": "THE CLEVER PART",
+"at": 0.05,
+"y": 64,
+"until": 2.13,
+"acc": [
+"CLEVER"
+]
+},
+{
+"type": "headline",
+"text": "THE MEMORY",
+"at": 2.13,
+"y": 64,
+"until": 3.11,
+"acc": [
+"MEMORY"
+]
+}
+]
+},
+{
+"line": 26,
+"bg": "blush",
+"real": false,
+"layers": [
+{
+"type": "gpuCard",
+"x": 560,
+"y": 520,
+"s": 1.0,
+"at": 0.05
+},
+{
+"type": "ramStick",
+"x": 560,
+"y": 850,
+"s": 0.8,
+"n": 1,
+"at": [
+"own",
+0,
+-0.1
+]
+},
+{
+"type": "pill",
+"x": 1380,
+"y": 560,
+"w": 520,
+"h": 130,
+"text": "SEPARATE",
+"px": 70,
+"fill": "ink",
+"col": "mari",
+"at": [
+"separate",
+0,
+-0.1
+]
+},
+{
+"type": "pill",
+"x": 1380,
+"y": 760,
+"w": 520,
+"h": 130,
+"text": "LIMITED",
+"px": 70,
+"fill": "wreck",
+"col": "paper",
+"at": [
+"limited",
+0,
+-0.1
+]
+},
+{
+"type": "headline",
+"text": "ITS OWN MEMORY",
+"at": 0.05,
+"y": 64,
+"until": 3.95,
+"acc": [
+"OWN"
+]
+}
+]
+},
+{
+"line": 27,
+"bg": "blush",
+"real": false,
+"layers": [
+{
+"type": "paramCloud",
+"x": 560,
+"y": 560,
+"s": 1.0,
+"n": 60,
+"r": 260,
+"at": 0.05,
+"label": "AI MODEL"
+},
+{
+"type": "hourglass",
+"x": 1380,
+"y": 500,
+"s": 1,
+"at": [
+"slows",
+0,
+-0.2
+],
+"flipAt": [
+"slows",
+0,
+0
+]
+},
+{
+"type": "label",
+"text": "WON'T RUN",
+"x": 1380,
+"y": 960,
+"px": 72,
+"col": "wreck",
+"at": [
+"won",
+0,
+0
+]
+},
+{
+"type": "headline",
+"text": "DOESN'T FIT",
+"at": 0.05,
+"y": 64,
+"until": 2.87,
+"acc": [
+"FIT"
+]
+},
+{
+"type": "headline",
+"text": "SLOW\u2026 OR NOTHING",
+"at": 2.87,
+"y": 64,
+"until": 6.08,
+"acc": [
+"SLOW\u2026"
+]
+}
+]
+},
+{
+"line": 28,
+"bg": "mint",
+"real": true,
+"layers": [
+{
+"type": "sharedPool",
+"x": 560,
+"y": 560,
+"s": 1.05,
+"at": 0.05,
+"fillAt": [
+"hundred",
+0,
+-0.3
+],
+"level": 1,
+"label": ""
+},
+{
+"type": "product",
+"img": "cut_black",
+"x": 1380,
+"y": 760,
+"w": 640,
+"move": {
+"at": 2.85,
+"dur": 0.5,
+"w": 678
+}
+},
+{
+"type": "number",
+"value": 128,
+"x": 1380,
+"y": 430,
+"px": 150,
+"unit": " GB",
+"at": [
+"hundred",
+0,
+-0.1
+],
+"comma": false
+},
+{
+"type": "headline",
+"text": "ONE BIG POOL",
+"at": 2.13,
+"y": 64,
+"until": 4.36,
+"acc": [
+"ONE"
+]
+},
+{
+"type": "headline",
+"text": "UP TO 128 GB",
+"at": 4.36,
+"y": 64,
+"until": 6.33,
+"acc": [
+"128"
+]
+}
+]
+},
+{
+"line": 29,
+"bg": "mint",
+"real": true,
+"layers": [
+{
+"type": "sharedPool",
+"x": 560,
+"y": 560,
+"s": 1.05,
+"at": -1,
+"fillAt": -1,
+"level": 1
+},
+{
+"type": "product",
+"img": "cut_black",
+"x": 1380,
+"y": 760,
+"w": 640,
+"move": {
+"at": 1.58,
+"dur": 0.5,
+"w": 678
+}
+},
+{
+"type": "label",
+"text": "SHARED",
+"x": 1380,
+"y": 430,
+"px": 120,
+"col": "ember",
+"at": [
+"share",
+0,
+-0.1
+]
+},
+{
+"type": "headline",
+"text": "SHARED BY BOTH",
+"at": 0.05,
+"y": 64,
+"until": 3.52,
+"acc": [
+"SHARED"
+]
+}
+],
+"xfade": true
+},
+{
+"line": 30,
+"bg": "mint",
+"real": false,
+"layers": [
+{
+"type": "sharedPool",
+"x": 960,
+"y": 560,
+"s": 1.05,
+"at": 0.05,
+"split": true,
+"mergeAt": [
+"instead",
+0,
+-0.3
+],
+"level": 1,
+"fillAt": 0.1
+},
+{
+"type": "headline",
+"text": "ONE GIANT DESK",
+"at": 0.05,
+"y": 64,
+"until": 3.52,
+"acc": [
+"ONE"
+]
+}
+]
+},
+{
+"line": 31,
+"bg": "paper",
+"real": true,
+"layers": [
+{
+"type": "product",
+"img": "ph_d",
+"x": 560,
+"y": 600,
+"w": 720,
+"card": true,
+"radius": 28,
+"move": {
+"at": 1.29,
+"dur": 0.5,
+"w": 763
+}
+},
+{
+"type": "questionStamp",
+"x": 1380,
+"y": 600,
+"s": 1.3,
+"at": [
+"matter",
+0,
+-0.1
+]
+},
+{
+"type": "headline",
+"text": "WHY IT MATTERS",
+"at": 0.05,
+"y": 64,
+"until": 2.86,
+"acc": [
+"MATTERS"
+]
+}
+]
+},
+{
+"line": 32,
+"bg": "paper",
+"real": false,
+"layers": [
+{
+"type": "paramCloud",
+"x": 560,
+"y": 520,
+"s": 1.0,
+"n": 80,
+"r": 300,
+"at": 0.05,
+"label": "AI MODEL"
+},
+{
+"type": "sharedPool",
+"x": 1380,
+"y": 560,
+"s": 0.9,
+"at": [
+"memory",
+0,
+-0.2
+],
+"fillAt": [
+"all",
+0,
+-0.2
+],
+"level": 0.8
+},
+{
+"type": "headline",
+"text": "AI MODELS ARE HUGE",
+"at": 0.05,
+"y": 64,
+"until": 2.13,
+"acc": [
+"HUGE"
+]
+},
+{
+"type": "headline",
+"text": "ALL IN MEMORY",
+"at": 2.13,
+"y": 64,
+"until": 5.42,
+"acc": [
+"MEMORY"
+]
+}
+],
+"xfade": true
+},
+{
+"line": 33,
+"bg": "paper",
+"real": true,
+"layers": [
+{
+"type": "product",
+"img": "ph_nv1",
+"x": 560,
+"y": 560,
+"w": 820,
+"card": true,
+"radius": 28,
+"move": {
+"at": 2.33,
+"dur": 0.5,
+"w": 869
+}
+},
+{
+"type": "number",
+"value": 120,
+"x": 1380,
+"y": 500,
+"px": 150,
+"unit": "B",
+"at": [
+"hundred",
+0,
+-0.1
+],
+"comma": false
+},
+{
+"type": "label",
+"text": "parameters",
+"x": 1380,
+"y": 640,
+"px": 72,
+"col": "ink",
+"at": [
+"parameters",
+0,
+-0.2
+]
+},
+{
+"type": "pill",
+"x": 1380,
+"y": 820,
+"w": 520,
+"h": 110,
+"text": "NVIDIA CLAIM",
+"px": 58,
+"fill": "ink",
+"col": "mari",
+"at": 0.1
+},
+{
+"type": "headline",
+"text": "120B PARAMETERS",
+"at": 2.77,
+"y": 64,
+"until": 5.17,
+"acc": [
+"120B"
+]
+}
+]
+},
+{
+"line": 34,
+"bg": "lav",
+"real": true,
+"layers": [
+{
+"type": "product",
+"img": "ph_d",
+"x": 560,
+"y": 600,
+"w": 720,
+"card": true,
+"radius": 28,
+"move": {
+"at": 1.66,
+"dur": 0.5,
+"w": 763
+}
+},
+{
+"type": "pill",
+"x": 1380,
+"y": 470,
+"w": 540,
+"h": 130,
+"text": "NO INTERNET",
+"px": 66,
+"fill": "ink",
+"col": "paper",
+"at": [
+"no",
+0,
+-0.1
+]
+},
+{
+"type": "pill",
+"x": 1380,
+"y": 680,
+"w": 540,
+"h": 130,
+"text": "NO CLOUD",
+"px": 66,
+"fill": "ink",
+"col": "paper",
+"at": [
+"cloud",
+0,
+-0.2
+]
+},
+{
+"type": "crossMark",
+"x": 1380,
+"y": 900,
+"s": 0.6,
+"at": [
+"cloud",
+0,
+0
+]
+},
+{
+"type": "headline",
+"text": "ON YOUR DESK",
+"at": 0.05,
+"y": 64,
+"until": 3.69,
+"acc": [
+"DESK"
+]
+}
+]
+},
+{
+"line": 35,
+"bg": "lav",
+"real": true,
+"layers": [
+{
+"type": "product",
+"img": "ph_d",
+"x": 560,
+"y": 600,
+"w": 720,
+"card": true,
+"radius": 28,
+"move": {
+"at": 1.58,
+"dur": 0.5,
+"w": 763
+}
+},
+{
+"type": "sharedPool",
+"x": 1380,
+"y": 580,
+"s": 0.8,
+"at": 0.05,
+"fillAt": 0.1,
+"level": 0.6,
+"label": "YOUR DATA"
+},
+{
+"type": "headline",
+"text": "STAYS IN THE BOX",
+"at": 0.05,
+"y": 64,
+"until": 3.52,
+"acc": [
+"BOX"
+]
+}
+],
+"xfade": true
+},
+{
+"line": 36,
+"bg": "paper",
+"real": true,
+"layers": [
+{
+"type": "chapterCard",
+"n": 4,
+"title": "I'VE SEEN THIS CHIP",
+"x": 960,
+"y": 560,
+"at": 0.05,
+"hold": 1.6
+},
+{
+"type": "chipDie",
+"x": 560,
+"y": 600,
+"s": 1.1,
+"at": 1.95,
+"fillAt": 2.1,
+"show": 1.95
+},
+{
+"type": "product",
+"img": "cut_black",
+"x": 1380,
+"y": 640,
+"w": 700,
+"show": 1.95,
+"move": {
+"at": 1.99,
+"dur": 0.5,
+"w": 742
+}
+},
+{
+"type": "headline",
+"text": "SEEN IT BEFORE?",
+"at": 1.95,
+"y": 64,
+"until": 4.43,
+"acc": [
+"BEFORE?"
+],
+"show": 1.95
+}
+]
+},
+{
+"line": 37,
+"bg": "paper",
+"real": false,
+"layers": [
+{
+"type": "miniPc",
+"x": 560,
+"y": 600,
+"s": 1.3,
+"at": 0.05
+},
+{
+"type": "label",
+"text": "DGX SPARK",
+"x": 560,
+"y": 860,
+"px": 84,
+"col": "ember",
+"at": 0.2
+},
+{
+"type": "pill",
+"x": 1380,
+"y": 600,
+"w": 520,
+"h": 130,
+"text": "AI LAB BOX",
+"px": 66,
+"fill": "ink",
+"col": "mari",
+"at": [
+"supercomputer",
+0,
+-0.1
+]
+},
+{
+"type": "headline",
+"text": "DGX SPARK",
+"at": 0.05,
+"y": 64,
+"until": 3.77,
+"acc": [
+"DGX"
+]
+}
+]
+},
+{
+"line": 38,
+"bg": "paper",
+"real": false,
+"layers": [
+{
+"type": "miniPc",
+"x": 560,
+"y": 560,
+"s": 1.0,
+"at": 0.05
+},
+{
+"type": "label",
+"text": "DGX SPARK",
+"x": 560,
+"y": 760,
+"px": 64,
+"col": "ink",
+"at": 0.05
+},
+{
+"type": "chipDie",
+"x": 1380,
+"y": 520,
+"s": 0.95,
+"at": [
+"superchip",
+0,
+-0.2
+],
+"fillAt": [
+"ten",
+0,
+-0.2
+],
+"mode": "gpu"
+},
+{
+"type": "label",
+"text": "GB10",
+"x": 1380,
+"y": 860,
+"px": 110,
+"col": "ember",
+"at": [
+"g",
+0,
+0
+]
+},
+{
+"type": "headline",
+"text": "SAME CHIP FAMILY",
+"at": 0.05,
+"y": 64,
+"until": 2.79,
+"acc": [
+"SAME"
+]
+},
+{
+"type": "headline",
+"text": "GB10",
+"at": 2.79,
+"y": 64,
+"until": 4.76,
+"acc": [
+"GB10"
+]
+}
+],
+"xfade": true
+},
+{
+"line": 39,
+"bg": "paper",
+"real": true,
+"layers": [
+{
+"type": "miniPc",
+"x": 560,
+"y": 520,
+"s": 1.0,
+"at": 0.05
+},
+{
+"type": "pill",
+"x": 560,
+"y": 820,
+"w": 440,
+"h": 120,
+"text": "LINUX",
+"px": 70,
+"fill": "ink",
+"col": "paper",
+"at": [
+"linux",
+0,
+-0.1
+]
+},
+{
+"type": "product",
+"img": "cut_dev",
+"x": 1380,
+"y": 560,
+"w": 700,
+"move": {
+"at": 1.4,
+"dur": 0.5,
+"w": 742
+}
+},
+{
+"type": "headline",
+"text": "THE DIFFERENCE",
+"at": 0.05,
+"y": 64,
+"until": 3.11,
+"acc": [
+"DIFFERENCE"
+]
+}
+]
+},
+{
+"line": 40,
+"bg": "paper",
+"real": true,
+"layers": [
+{
+"type": "miniPc",
+"x": 560,
+"y": 520,
+"s": 1.0,
+"at": -1
+},
+{
+"type": "pill",
+"x": 560,
+"y": 820,
+"w": 440,
+"h": 120,
+"text": "LINUX",
+"px": 70,
+"fill": "ink",
+"col": "paper",
+"at": -1
+},
+{
+"type": "product",
+"img": "cut_dev",
+"x": 1380,
+"y": 560,
+"w": 700,
+"move": {
+"at": 1.7,
+"dur": 0.5,
+"w": 742
+}
+},
+{
+"type": "pill",
+"x": 1380,
+"y": 820,
+"w": 620,
+"h": 120,
+"text": "WINDOWS 11 ARM",
+"px": 60,
+"fill": "mari",
+"col": "ink",
+"at": [
+"windows",
+0,
+-0.1
+]
+},
+{
+"type": "headline",
+"text": "RTX SPARK: WINDOWS",
+"at": 0.05,
+"y": 64,
+"until": 3.77,
+"acc": [
+"WINDOWS"
+]
+}
+],
+"xfade": true
+},
+{
+"line": 41,
+"bg": "mari",
+"real": true,
+"layers": [
+{
+"type": "product",
+"img": "cut_float",
+"x": 560,
+"y": 600,
+"w": 760,
+"move": {
+"at": 2.88,
+"dur": 0.5,
+"w": 806
+}
+},
+{
+"type": "gameCase",
+"x": 1380,
+"y": 600,
+"s": 1.1,
+"at": [
+"game",
+0,
+-0.3
+]
+},
+{
+"type": "headline",
+"text": "LAB BOX \u2192 PC",
+"at": 0.05,
+"y": 64,
+"until": 2.79
+},
+{
+"type": "headline",
+"text": "YOU CAN GAME ON",
+"at": 2.79,
+"y": 64,
+"until": 6.41
+}
+]
+},
+{
+"line": 42,
+"bg": "mari",
+"real": true,
+"layers": [
+{
+"type": "product",
+"img": "cut_float",
+"x": 560,
+"y": 600,
+"w": 760,
+"move": {
+"at": 0.99,
+"dur": 0.5,
+"w": 806
+}
+},
+{
+"type": "questionStamp",
+"x": 1380,
+"y": 600,
+"s": 1.3,
+"at": [
+"idea",
+0,
+-0.2
+]
+},
+{
+"type": "headline",
+"text": "THE IDEA",
+"at": 0.05,
+"y": 64,
+"until": 2.2
+}
+],
+"xfade": true
+},
+{
+"line": 43,
+"bg": "paper",
+"real": true,
+"layers": [
+{
+"type": "chapterCard",
+"n": 5,
+"title": "ONE PETAFLOP?",
+"x": 960,
+"y": 560,
+"at": 0.05,
+"hold": 1.6
+},
+{
+"type": "product",
+"img": "ph_b",
+"x": 960,
+"y": 640,
+"w": 1000,
+"show": 1.95,
+"card": true,
+"radius": 28,
+"move": {
+"at": 1.14,
+"dur": 0.5,
+"w": 1060
+}
+}
+]
+},
+{
+"line": 44,
+"bg": "mari",
+"real": true,
+"layers": [
+{
+"type": "product",
+"img": "ph_b",
+"x": 560,
+"y": 600,
+"w": 800,
+"card": true,
+"radius": 28,
+"move": {
+"at": 1.58,
+"dur": 0.5,
+"w": 848
+}
+},
+{
+"type": "number",
+"value": 1,
+"x": 1380,
+"y": 560,
+"px": 170,
+"unit": " PFLOP",
+"at": 0.05,
+"comma": false,
+"col": "ink"
+},
+{
+"type": "pill",
+"x": 1380,
+"y": 760,
+"w": 300,
+"h": 110,
+"text": "UP TO",
+"px": 60,
+"fill": "ink",
+"col": "paper",
+"at": [
+"up",
+0,
+-0.1
+]
+},
+{
+"type": "headline",
+"text": "1 PETAFLOP",
+"at": 1.12,
+"y": 64,
+"until": 3.52
+}
+]
+},
+{
+"line": 45,
+"bg": "paper",
+"real": true,
+"layers": [
+{
+"type": "clock",
+"x": 560,
+"y": 600,
+"r": 200,
+"at": [
+"every",
+0,
+-0.2
+],
+"hours": 1
+},
+{
+"type": "label",
+"text": "1 second",
+"x": 560,
+"y": 900,
+"px": 64,
+"col": "ink",
+"at": [
+"second",
+0,
+-0.2
+]
+},
+{
+"type": "label",
+"text": "10\u00b9\u2075",
+"x": 1380,
+"y": 560,
+"px": 170,
+"col": "ember",
+"at": [
+"million",
+0,
+-0.1
+]
+},
+{
+"type": "label",
+"text": "calculations",
+"x": 1380,
+"y": 700,
+"px": 64,
+"col": "ink",
+"at": [
+"calculations",
+0,
+-0.2
+]
+},
+{
+"type": "product",
+"img": "ph_b",
+"x": 1380,
+"y": 900,
+"w": 440,
+"card": true,
+"radius": 28,
+"move": {
+"at": 1.58,
+"dur": 0.5,
+"w": 466
+}
+},
+{
+"type": "headline",
+"text": "A MILLION BILLION",
+"at": 0.05,
+"y": 64,
+"until": 3.52,
+"acc": [
+"BILLION"
+]
+}
+]
+},
+{
+"line": 46,
+"bg": "blush",
+"real": true,
+"layers": [
+{
+"type": "product",
+"img": "ph_b",
+"x": 560,
+"y": 600,
+"w": 800,
+"id": "b",
+"card": true,
+"radius": 28,
+"move": {
+"at": 1.96,
+"dur": 0.5,
+"w": 848
+}
+},
+{
+"type": "reviewCard",
+"x": 1380,
+"y": 600,
+"s": 1.2,
+"at": [
+"fine",
+0,
+-0.2
+],
+"tickAt": [
+"print",
+0,
+0
+]
+},
+{
+"type": "headline",
+"text": "SOUNDS HUGE",
+"at": 0.05,
+"y": 64,
+"until": 2.38,
+"acc": [
+"HUGE"
+]
+},
+{
+"type": "headline",
+"text": "THE FINE PRINT",
+"at": 2.38,
+"y": 64,
+"until": 4.35,
+"acc": [
+"FINE"
+]
+}
+]
+},
+{
+"line": 47,
+"bg": "blush",
+"real": true,
+"layers": [
+{
+"type": "product",
+"img": "ph_b",
+"x": 560,
+"y": 600,
+"w": 800,
+"card": true,
+"radius": 28,
+"move": {
+"at": 1.44,
+"dur": 0.5,
+"w": 848
+}
+},
+{
+"type": "label",
+"text": "FP4",
+"x": 1380,
+"y": 600,
+"px": 220,
+"col": "ember",
+"at": [
+"f",
+0,
+-0.1
+]
+},
+{
+"type": "headline",
+"text": "MEASURED IN FP4",
+"at": 0.05,
+"y": 64,
+"until": 3.19,
+"acc": [
+"FP4"
+]
+}
+],
+"xfade": true
+},
+{
+"line": 48,
+"bg": "blush",
+"real": true,
+"layers": [
+{
+"type": "label",
+"text": "PRECISE",
+"x": 560,
+"y": 480,
+"px": 110,
+"col": "ink",
+"at": 0.05
+},
+{
+"type": "label",
+"text": "\u2193",
+"x": 560,
+"y": 640,
+"px": 110,
+"col": "ink",
+"at": [
+"small",
+0,
+-0.3
+]
+},
+{
+"type": "pill",
+"x": 560,
+"y": 800,
+"w": 420,
+"h": 150,
+"text": "\u25a0 \u25a0 \u25a0 \u25a0",
+"px": 80,
+"fill": "ink",
+"col": "mari",
+"at": [
+"small",
+0,
+-0.1
+]
+},
+{
+"type": "number",
+"value": 4,
+"x": 1380,
+"y": 560,
+"px": 170,
+"unit": " bits",
+"at": [
+"rough",
+0,
+-0.1
+],
+"comma": false
+},
+{
+"type": "product",
+"img": "ph_b",
+"x": 1380,
+"y": 850,
+"w": 520,
+"card": true,
+"radius": 28,
+"move": {
+"at": 2.44,
+"dur": 0.5,
+"w": 551
+}
+},
+{
+"type": "headline",
+"text": "LOW PRECISION",
+"at": 0.05,
+"y": 64,
+"until": 2.13,
+"acc": [
+"LOW"
+]
+},
+{
+"type": "headline",
+"text": "SMALL + ROUGH",
+"at": 2.13,
+"y": 64,
+"until": 5.42,
+"acc": [
+"ROUGH"
+]
+}
+]
+},
+{
+"line": 49,
+"bg": "paper",
+"real": true,
+"layers": [
+{
+"type": "gauge",
+"x": 560,
+"y": 600,
+"s": 1.6,
+"at": 0.05,
+"value": 1,
+"max": 1,
+"mark": 1,
+"col": "ember"
+},
+{
+"type": "product",
+"img": "ph_b",
+"x": 1380,
+"y": 620,
+"w": 760,
+"card": true,
+"radius": 28,
+"move": {
+"at": 1.29,
+"dur": 0.5,
+"w": 806
+}
+},
+{
+"type": "headline",
+"text": "IT'S A PEAK",
+"at": 0.05,
+"y": 64,
+"until": 2.86,
+"acc": [
+"PEAK"
+]
+}
+]
+},
+{
+"line": 50,
+"bg": "paper",
+"real": false,
+"layers": [
+{
+"type": "reviewCard",
+"x": 560,
+"y": 600,
+"s": 1.3,
+"at": 0.05,
+"tickAt": [
+"warns",
+0,
+0
+]
+},
+{
+"type": "label",
+"text": "DIGIT",
+"x": 560,
+"y": 900,
+"px": 72,
+"col": "ink",
+"at": 0.1
+},
+{
+"type": "pill",
+"x": 1380,
+"y": 480,
+"w": 420,
+"h": 130,
+"text": "PFLOP",
+"px": 66,
+"fill": "ink",
+"col": "mari",
+"at": [
+"compare",
+0,
+-0.2
+]
+},
+{
+"type": "label",
+"text": "\u2260",
+"x": 1380,
+"y": 640,
+"px": 120,
+"col": "wreck",
+"at": [
+"compare",
+0,
+0
+]
+},
+{
+"type": "pill",
+"x": 1380,
+"y": 780,
+"w": 420,
+"h": 130,
+"text": "NPU TOPS",
+"px": 66,
+"fill": "ink",
+"col": "paper",
+"at": [
+"npu",
+0,
+-0.2
+]
+},
+{
+"type": "headline",
+"text": "DON'T COMPARE",
+"at": 0.05,
+"y": 64,
+"until": 3.95,
+"acc": [
+"COMPARE"
+]
+}
+],
+"xfade": true
+},
+{
+"line": 51,
+"bg": "paper",
+"real": false,
+"layers": [
+{
+"type": "speechBubble",
+"x": 560,
+"y": 560,
+"s": 1.2,
+"wavy": true,
+"w": 560,
+"h": 240,
+"at": 0.05
+},
+{
+"type": "hourglass",
+"x": 1380,
+"y": 600,
+"s": 1,
+"at": [
+"fast",
+0,
+-0.2
+],
+"flipAt": [
+"answer",
+0,
+0
+]
+},
+{
+"type": "headline",
+"text": "NOT CHAT SPEED",
+"at": 0.05,
+"y": 64,
+"until": 3.95,
+"acc": [
+"SPEED"
+]
+}
+]
+},
+{
+"line": 52,
+"bg": "paper",
+"real": true,
+"layers": [
+{
+"type": "product",
+"img": "ph_b",
+"x": 560,
+"y": 600,
+"w": 800,
+"card": true,
+"radius": 28,
+"move": {
+"at": 1.96,
+"dur": 0.5,
+"w": 848
+}
+},
+{
+"type": "pill",
+"x": 1380,
+"y": 480,
+"w": 480,
+"h": 130,
+"text": "REAL",
+"px": 72,
+"fill": "mint",
+"col": "ink",
+"at": [
+"real",
+0,
+-0.1
+]
+},
+{
+"type": "pill",
+"x": 1380,
+"y": 700,
+"w": 560,
+"h": 130,
+"text": "NOT EVERYDAY",
+"px": 64,
+"fill": "ink",
+"col": "paper",
+"at": [
+"everyday",
+0,
+-0.2
+]
+},
+{
+"type": "headline",
+"text": "FAIR?",
+"at": 0.05,
+"y": 64,
+"until": 3.95,
+"acc": [
+"FAIR?"
+]
+}
+]
+},
+{
+"line": 53,
+"bg": "paper",
+"real": true,
+"layers": [
+{
+"type": "product",
+"img": "ph_b",
+"x": 560,
+"y": 600,
+"w": 800,
+"card": true,
+"radius": 28,
+"move": {
+"at": 1.84,
+"dur": 0.5,
+"w": 848
+}
+},
+{
+"type": "stamp",
+"text": "CLAIMED",
+"x": 1380,
+"y": 560,
+"at": [
+"claimed",
+0,
+-0.1
+],
+"px": 110,
+"col": "ember",
+"flash": false
+},
+{
+"type": "label",
+"text": "not tested",
+"x": 1380,
+"y": 760,
+"px": 72,
+"col": "ink",
+"at": [
+"tested",
+0,
+-0.2
+]
+},
+{
+"type": "headline",
+"text": "OUR SCORE",
+"at": 0.05,
+"y": 64,
+"until": 3.95,
+"acc": [
+"SCORE"
+]
+}
+],
+"xfade": true
+},
+{
+"line": 54,
+"bg": "paper",
+"real": true,
+"layers": [
+{
+"type": "chapterCard",
+"n": 6,
+"title": "CAN IT GAME?",
+"x": 960,
+"y": 560,
+"at": 0.05,
+"hold": 1.6
+},
+{
+"type": "gameCase",
+"x": 560,
+"y": 620,
+"s": 1.2,
+"at": 1.95,
+"show": 1.95
+},
+{
+"type": "product",
+"img": "cut_black",
+"x": 1380,
+"y": 640,
+"w": 720,
+"show": 1.95,
+"move": {
+"at": 1.29,
+"dur": 0.5,
+"w": 763
+}
+},
+{
+"type": "headline",
+"text": "CAN YOU GAME?",
+"at": 1.95,
+"y": 64,
+"until": 2.86,
+"acc": [
+"GAME?"
+],
+"show": 1.95
+}
+]
+},
+{
+"line": 55,
+"bg": "lav",
+"real": true,
+"layers": [
+{
+"type": "product",
+"img": "ph_nv1",
+"x": 560,
+"y": 600,
+"w": 820,
+"card": true,
+"radius": 28,
+"move": {
+"at": 0.84,
+"dur": 0.5,
+"w": 869
+}
+},
+{
+"type": "reviewCard",
+"x": 1380,
+"y": 600,
+"s": 1.3,
+"at": 0.05,
+"tickAt": [
+"benchmarks",
+0,
+0
+]
+},
+{
+"type": "headline",
+"text": "BENCHMARKS",
+"at": 0.05,
+"y": 64,
+"until": 1.87,
+"acc": [
+"BENCHMARKS"
+]
+}
+]
+},
+{
+"line": 56,
+"bg": "paper",
+"real": true,
+"layers": [
+{
+"type": "bars",
+"x": 1380,
+"base": 940,
+"h": 560,
+"items": [
+{
+"value": 2991,
+"label": "2,991",
+"sub": "RTX Spark",
+"at": [
+"two",
+0,
+0
+],
+"col": "ember"
+},
+{
+"value": 2944,
+"label": "2,944",
+"sub": "RTX 5070 Laptop",
+"at": 99,
+"col": "paper"
+}
+]
+},
+{
+"type": "product",
+"img": "cut_black",
+"x": 560,
+"y": 640,
+"w": 720,
+"move": {
+"at": 2.03,
+"dur": 0.5,
+"w": 763
+}
+},
+{
+"type": "headline",
+"text": "STEEL NOMAD",
+"at": 0.05,
+"y": 64,
+"until": 1.88,
+"acc": [
+"NOMAD"
+]
+},
+{
+"type": "headline",
+"text": "2,991",
+"at": 1.88,
+"y": 64,
+"until": 4.51,
+"acc": [
+"2,991"
+]
+}
+]
+},
+{
+"line": 57,
+"bg": "paper",
+"real": true,
+"layers": [
+{
+"type": "bars",
+"x": 1380,
+"base": 940,
+"h": 560,
+"items": [
+{
+"value": 2991,
+"label": "2,991",
+"sub": "RTX Spark",
+"at": -1,
+"col": "ember"
+},
+{
+"value": 2944,
+"label": "2,944",
+"sub": "RTX 5070 Laptop",
+"at": [
+"two",
+0,
+0
+],
+"col": "paper"
+}
+]
+},
+{
+"type": "product",
+"img": "cut_black",
+"x": 560,
+"y": 640,
+"w": 720,
+"move": {
+"at": 2.18,
+"dur": 0.5,
+"w": 763
+}
+},
+{
+"type": "headline",
+"text": "RTX 5070 LAPTOP: 2,944",
+"at": 0.05,
+"y": 64,
+"until": 3.95,
+"acc": [
+"2,944"
+]
+}
+],
+"xfade": true
+},
+{
+"line": 58,
+"bg": "paper",
+"real": true,
+"layers": [
+{
+"type": "scale",
+"x": 600,
+"y": 620,
+"s": 1.0,
+"at": 0.05,
+"levelAt": [
+"tie",
+0,
+-0.3
+],
+"weight": ""
+},
+{
+"type": "product",
+"img": "cut_black",
+"x": 1440,
+"y": 640,
+"w": 640,
+"move": {
+"at": 0.84,
+"dur": 0.5,
+"w": 678
+}
+},
+{
+"type": "headline",
+"text": "BASICALLY A TIE!",
+"at": 0.05,
+"y": 64,
+"until": 1.87,
+"acc": [
+"TIE!"
+]
+}
+]
+},
+{
+"line": 59,
+"bg": "paper",
+"real": false,
+"layers": [
+{
+"type": "reviewCard",
+"x": 560,
+"y": 600,
+"s": 1.3,
+"at": 0.05,
+"tickAt": [
+"close",
+0,
+0
+]
+},
+{
+"type": "gpuCard",
+"x": 1380,
+"y": 560,
+"s": 1.0,
+"at": [
+"rtx",
+0,
+-0.2
+],
+"label": "\u2248 RTX 4070"
+},
+{
+"type": "headline",
+"text": "\u2248 RTX 4070",
+"at": 2.11,
+"y": 64,
+"until": 3.52,
+"acc": [
+"4070"
+]
+}
+]
+},
+{
+"line": 60,
+"bg": "paper",
+"real": true,
+"layers": [
+{
+"type": "gpuCard",
+"x": 560,
+"y": 560,
+"s": 1.0,
+"at": 0.05,
+"label": ""
+},
+{
+"type": "crossMark",
+"x": 560,
+"y": 560,
+"s": 0.9,
+"at": [
+"no",
+0,
+-0.1
+],
+"overlap": true
+},
+{
+"type": "product",
+"img": "cut_black",
+"x": 1380,
+"y": 640,
+"w": 720,
+"move": {
+"at": 2.03,
+"dur": 0.5,
+"w": 763
+}
+},
+{
+"type": "headline",
+"text": "MID-RANGE POWER",
+"at": 0.05,
+"y": 64,
+"until": 2.87,
+"acc": [
+"MID-RANGE"
+]
+},
+{
+"type": "headline",
+"text": "NO GRAPHICS CARD",
+"at": 2.87,
+"y": 64,
+"until": 4.51,
+"acc": [
+"NO"
+]
+}
+]
+},
+{
+"line": 61,
+"bg": "blush",
+"real": true,
+"layers": [
+{
+"type": "product",
+"img": "cut_black",
+"x": 960,
+"y": 640,
+"w": 1000,
+"dim": {
+"at": 0.1,
+"to": 0.65
+}
+},
+{
+"type": "stamp",
+"text": "THE CATCH",
+"x": 960,
+"y": 600,
+"at": [
+"catch",
+0,
+-0.1
+],
+"px": 130,
+"overlap": true
+}
+],
+"shake": [
+"catch",
+0,
+0.12
+]
+},
+{
+"line": 62,
+"bg": "blush",
+"real": false,
+"layers": [
+{
+"type": "gameCase",
+"x": 560,
+"y": 600,
+"s": 1.1,
+"at": 0.05
+},
+{
+"type": "pill",
+"x": 560,
+"y": 900,
+"w": 300,
+"h": 110,
+"text": "x86",
+"px": 66,
+"fill": "ink",
+"col": "paper",
+"at": [
+"intel",
+0,
+-0.1
+]
+},
+{
+"type": "chipDie",
+"x": 1380,
+"y": 560,
+"s": 0.9,
+"at": [
+"arm",
+0,
+-0.3
+],
+"fillAt": [
+"arm",
+0,
+-0.1
+]
+},
+{
+"type": "label",
+"text": "ARM",
+"x": 1380,
+"y": 880,
+"px": 80,
+"col": "ember",
+"at": [
+"arm",
+0,
+-0.1
+]
+},
+{
+"type": "headline",
+"text": "GAMES ARE x86",
+"at": 0.05,
+"y": 64,
+"until": 3.45,
+"acc": [
+"x86"
+]
+},
+{
+"type": "headline",
+"text": "NOT ARM",
+"at": 3.45,
+"y": 64,
+"until": 5.09,
+"acc": [
+"ARM"
+]
+}
+]
+},
+{
+"line": 63,
+"bg": "blush",
+"real": false,
+"layers": [
+{
+"type": "frameStrip",
+"x": 960,
+"y": 560,
+"s": 1.3,
+"w": 1100,
+"hz": 60,
+"label": "x86 \u2192 ARM",
+"n": 4,
+"at": 0.05
+},
+{
+"type": "pill",
+"x": 960,
+"y": 860,
+"w": 420,
+"h": 120,
+"text": "PRISM",
+"px": 72,
+"fill": "ink",
+"col": "mari",
+"at": [
+"prism",
+0,
+-0.2
+]
+},
+{
+"type": "headline",
+"text": "LIVE TRANSLATION",
+"at": 0.05,
+"y": 64,
+"until": 3.95,
+"acc": [
+"TRANSLATION"
+]
+}
+]
+},
+{
+"line": 64,
+"bg": "blush",
+"real": false,
+"layers": [
+{
+"type": "reviewCard",
+"x": 560,
+"y": 600,
+"s": 1.3,
+"at": 0.05,
+"tickAt": [
+"found",
+0,
+0
+]
+},
+{
+"type": "hourglass",
+"x": 1380,
+"y": 600,
+"s": 1,
+"at": [
+"slows",
+0,
+-0.2
+],
+"flipAt": [
+"slows",
+0,
+0
+]
+},
+{
+"type": "headline",
+"text": "SLOWER CPU GAMES",
+"at": 0.05,
+"y": 64,
+"until": 3.95,
+"acc": [
+"SLOWER"
+]
+}
+]
+},
+{
+"line": 65,
+"bg": "paper",
+"real": false,
+"layers": [
+{
+"type": "sharedPool",
+"x": 960,
+"y": 560,
+"s": 1.0,
+"at": 0.05,
+"fillAt": 0.1,
+"level": 1,
+"pipe": "",
+"label": "SHARED MEMORY"
+},
+{
+"type": "headline",
+"text": "A SPEED LIMIT",
+"at": 2.59,
+"y": 64,
+"until": 4.1,
+"acc": [
+"LIMIT"
+]
+}
+]
+},
+{
+"line": 66,
+"bg": "paper",
+"real": false,
+"layers": [
+{
+"type": "sharedPool",
+"x": 560,
+"y": 560,
+"s": 1.0,
+"at": -1,
+"fillAt": -1,
+"level": 1,
+"pipe": "LIMIT",
+"pipeAt": 0.1
+},
+{
+"type": "gauge",
+"x": 1380,
+"y": 560,
+"s": 1.5,
+"at": 0.05,
+"value": 300,
+"max": 600,
+"col": "wreck"
+},
+{
+"type": "number",
+"value": 300,
+"x": 1380,
+"y": 700,
+"px": 100,
+"unit": " GB/s",
+"at": [
+"three",
+0,
+-0.1
+],
+"comma": false,
+"overlap": true
+},
+{
+"type": "headline",
+"text": "300 GB/s, SHARED",
+"at": 0.05,
+"y": 64,
+"until": 3.19,
+"acc": [
+"300"
+]
+}
+],
+"xfade": true
+},
+{
+"line": 67,
+"bg": "paper",
+"real": false,
+"layers": [
+{
+"type": "frameStrip",
+"x": 960,
+"y": 480,
+"s": 1.2,
+"w": 1100,
+"hz": 60,
+"label": "AI",
+"n": 4,
+"at": 0.05
+},
+{
+"type": "number",
+"value": 60,
+"x": 960,
+"y": 860,
+"px": 150,
+"unit": " fps",
+"at": [
+"sixty",
+0,
+-0.1
+],
+"comma": false
+},
+{
+"type": "headline",
+"text": "DLSS + FRAME GEN",
+"at": 0.05,
+"y": 64,
+"until": 3.95,
+"acc": [
+"DLSS"
+]
+},
+{
+"type": "headline",
+"text": "60 FPS",
+"at": 4.67,
+"y": 64,
+"until": 6.74,
+"acc": [
+"60"
+]
+}
+]
+},
+{
+"line": 68,
+"bg": "mari",
+"real": true,
+"layers": [
+{
+"type": "product",
+"img": "cut_ports",
+"x": 960,
+"y": 600,
+"w": 1300,
+"move": {
+"at": 1.7,
+"dur": 0.5,
+"w": 1378
+}
+},
+{
+"type": "pill",
+"x": 960,
+"y": 900,
+"w": 480,
+"h": 120,
+"text": "GAMING: OK",
+"px": 64,
+"fill": "ink",
+"col": "paper",
+"at": [
+"games",
+0,
+-0.1
+]
+},
+{
+"type": "headline",
+"text": "IT GAMES\u2026",
+"at": 0.05,
+"y": 64,
+"until": 0.81
+},
+{
+"type": "headline",
+"text": "NOT ITS BEST",
+"at": 0.81,
+"y": 64,
+"until": 3.77
+}
+]
+},
+{
+"line": 69,
+"bg": "mint",
+"real": true,
+"layers": [
+{
+"type": "chapterCard",
+"n": 7,
+"title": "WHAT IT'S GREAT AT",
+"x": 960,
+"y": 560,
+"at": 0.05,
+"hold": 1.6
+},
+{
+"type": "paramCloud",
+"x": 560,
+"y": 600,
+"s": 1.0,
+"n": 70,
+"r": 280,
+"at": 1.95,
+"label": "AI",
+"show": 1.95
+},
+{
+"type": "product",
+"img": "ph_d",
+"x": 1380,
+"y": 620,
+"w": 720,
+"show": 1.95,
+"card": true,
+"radius": 28,
+"move": {
+"at": 1.4,
+"dur": 0.5,
+"w": 763
+}
+},
+{
+"type": "headline",
+"text": "BEST AT: AI",
+"at": 1.95,
+"y": 64,
+"until": 3.11,
+"acc": [
+"AI"
+],
+"show": 1.95
+}
+]
+},
+{
+"line": 70,
+"bg": "mint",
+"real": true,
+"layers": [
+{
+"type": "product",
+"img": "ph_d",
+"x": 560,
+"y": 600,
+"w": 720,
+"card": true,
+"radius": 28,
+"move": {
+"at": 1.58,
+"dur": 0.5,
+"w": 763
+}
+},
+{
+"type": "reviewCard",
+"x": 1380,
+"y": 560,
+"s": 1.3,
+"at": 0.05,
+"tickAt": [
+"strongest",
+0,
+0
+]
+},
+{
+"type": "label",
+"text": "WINDOWS CENTRAL",
+"x": 1380,
+"y": 880,
+"px": 60,
+"col": "ink",
+"at": 0.1
+},
+{
+"type": "headline",
+"text": "STRONGEST, BY FAR",
+"at": 0.05,
+"y": 64,
+"until": 3.52,
+"acc": [
+"STRONGEST"
+]
+}
+]
+},
+{
+"line": 71,
+"bg": "mint",
+"real": true,
+"layers": [
+{
+"type": "product",
+"img": "ph_d",
+"x": 560,
+"y": 600,
+"w": 720,
+"card": true,
+"radius": 28,
+"move": {
+"at": 1.55,
+"dur": 0.5,
+"w": 763
+}
+},
+{
+"type": "reviewCard",
+"x": 1380,
+"y": 560,
+"s": 1.3,
+"at": 0.05,
+"tickAt": [
+"impresses",
+0,
+0
+]
+},
+{
+"type": "label",
+"text": "TOM'S HARDWARE",
+"x": 1380,
+"y": 880,
+"px": 60,
+"col": "ink",
+"at": 0.1
+},
+{
+"type": "headline",
+"text": "IMPRESSES IN AI",
+"at": 0.05,
+"y": 64,
+"until": 3.44,
+"acc": [
+"AI"
+]
+}
+],
+"xfade": true
+},
+{
+"line": 72,
+"bg": "mint",
+"real": false,
+"layers": [
+{
+"type": "appTile",
+"x": 420,
+"y": 580,
+"s": 1.1,
+"at": [
+"models",
+0,
+-0.2
+],
+"label": "MODELS"
+},
+{
+"type": "appTile",
+"x": 960,
+"y": 580,
+"s": 1.1,
+"at": [
+"agents",
+0,
+-0.2
+],
+"label": "AGENTS"
+},
+{
+"type": "appTile",
+"x": 1500,
+"y": 580,
+"s": 1.1,
+"at": [
+"apps",
+0,
+-0.2
+],
+"label": "APPS"
+},
+{
+"type": "headline",
+"text": "HOME TURF",
+"at": 2.49,
+"y": 64,
+"until": 4.1,
+"acc": [
+"HOME"
+]
+}
+]
+},
+{
+"line": 73,
+"bg": "paper",
+"real": true,
+"layers": [
+{
+"type": "product",
+"img": "cut_silver",
+"x": 560,
+"y": 640,
+"w": 720,
+"move": {
+"at": 1.73,
+"dur": 0.5,
+"w": 763
+}
+},
+{
+"type": "questionStamp",
+"x": 1380,
+"y": 600,
+"s": 1.2,
+"at": [
+"one",
+0,
+-0.1
+]
+},
+{
+"type": "headline",
+"text": "ONE MORE THING",
+"at": 0.05,
+"y": 64,
+"until": 3.85,
+"acc": [
+"MORE"
+]
+}
+]
+},
+{
+"line": 74,
+"bg": "paper",
+"real": true,
+"layers": [
+{
+"type": "pill",
+"x": 560,
+"y": 600,
+"w": 560,
+"h": 150,
+"text": "FULL CUDA",
+"px": 84,
+"fill": "ink",
+"col": "mari",
+"at": 0.05
+},
+{
+"type": "product",
+"img": "cut_silver",
+"x": 1380,
+"y": 660,
+"w": 640,
+"move": {
+"at": 2.29,
+"dur": 0.5,
+"w": 678
+}
+},
+{
+"type": "headline",
+"text": "THE CUDA STACK",
+"at": 0.05,
+"y": 64,
+"until": 2.46,
+"acc": [
+"CUDA"
+]
+},
+{
+"type": "headline",
+"text": "DATA-CENTER TOOLS",
+"at": 2.46,
+"y": 64,
+"until": 5.09,
+"acc": [
+"DATA-CENTER"
+]
+}
+],
+"xfade": true
+},
+{
+"line": 75,
+"bg": "paper",
+"real": true,
+"layers": [
+{
+"type": "product",
+"img": "cut_silver",
+"x": 420,
+"y": 660,
+"w": 500,
+"move": {
+"at": 1.99,
+"dur": 0.5,
+"w": 530
+}
+},
+{
+"type": "arrowPointer",
+"x": 960,
+"y": 620,
+"s": 1.0,
+"at": [
+"runs",
+0,
+-0.2
+],
+"angle": 0
+},
+{
+"type": "consoleTower",
+"x": 1480,
+"y": 560,
+"s": 1.0,
+"at": [
+"big",
+0,
+-0.2
+],
+"dark": true
+},
+{
+"type": "label",
+"text": "BIG GPUs",
+"x": 1480,
+"y": 960,
+"px": 66,
+"col": "ink",
+"at": [
+"big",
+0,
+0
+]
+},
+{
+"type": "headline",
+"text": "WRITE HERE\u2026",
+"at": 0.05,
+"y": 64,
+"until": 1.8,
+"acc": [
+"HERE\u2026"
+]
+},
+{
+"type": "headline",
+"text": "RUN IT BIG",
+"at": 1.8,
+"y": 64,
+"until": 4.43,
+"acc": [
+"BIG"
+]
+}
+],
+"xfade": true
+},
+{
+"line": 76,
+"bg": "paper",
+"real": true,
+"layers": [
+{
+"type": "chapterCard",
+"n": 8,
+"title": "THE BOXES + PRICES",
+"x": 960,
+"y": 560,
+"at": 0.05,
+"hold": 1.6
+},
+{
+"type": "product",
+"img": "cut_pair",
+"x": 960,
+"y": 640,
+"w": 1000,
+"show": 1.95,
+"move": {
+"at": 1.7,
+"dur": 0.5,
+"w": 1060
+}
+},
+{
+"type": "headline",
+"text": "THE PRICE",
+"at": 2.69,
+"y": 64,
+"until": 3.77,
+"acc": [
+"PRICE"
+],
+"show": 1.95
+}
+]
+},
+{
+"line": 77,
+"bg": "paper",
+"real": true,
+"layers": [
+{
+"type": "product",
+"img": "cut_black",
+"x": 560,
+"y": 640,
+"w": 820,
+"move": {
+"at": 1.44,
+"dur": 0.5,
+"w": 869
+}
+},
+{
+"type": "priceTag",
+"x": 1380,
+"y": 420,
+"s": 1.5,
+"text": "$4,499",
+"at": [
+"forty",
+0,
+-0.1
+]
+},
+{
+"type": "headline",
+"text": "ASUS PROART GR1X",
+"at": 0.05,
+"y": 64,
+"until": 1.88,
+"acc": [
+"GR1X"
+]
+},
+{
+"type": "headline",
+"text": "FROM $4,499",
+"at": 1.88,
+"y": 64,
+"until": 3.19,
+"acc": [
+"$4,499"
+]
+}
+]
+},
+{
+"line": 78,
+"bg": "paper",
+"real": true,
+"layers": [
+{
+"type": "product",
+"img": "cut_black",
+"x": 560,
+"y": 640,
+"w": 820,
+"move": {
+"at": 1.88,
+"dur": 0.5,
+"w": 869
+}
+},
+{
+"type": "ramStick",
+"x": 1380,
+"y": 420,
+"s": 0.9,
+"n": 2,
+"at": [
+"sixty",
+0,
+-0.2
+]
+},
+{
+"type": "label",
+"text": "64 GB",
+"x": 1380,
+"y": 620,
+"px": 96,
+"col": "ember",
+"at": [
+"sixty",
+0,
+0
+]
+},
+{
+"type": "ssd",
+"x": 1380,
+"y": 800,
+"s": 0.8,
+"at": [
+"one",
+0,
+-0.2
+]
+},
+{
+"type": "label",
+"text": "1 TB",
+"x": 1380,
+"y": 960,
+"px": 80,
+"col": "ember",
+"at": [
+"terabyte",
+0,
+-0.2
+]
+},
+{
+"type": "headline",
+"text": "64 GB + 1 TB",
+"at": 0.05,
+"y": 64,
+"until": 3.95,
+"acc": [
+"64"
+]
+}
+],
+"xfade": true
+},
+{
+"line": 79,
+"bg": "paper",
+"real": true,
+"layers": [
+{
+"type": "product",
+"img": "cut_black",
+"x": 960,
+"y": 520,
+"w": 760,
+"id": "g",
+"move": {
+"at": 2.4,
+"dur": 0.5,
+"w": 806
+}
+},
+{
+"type": "ruler",
+"x": 960,
+"y": 820,
+"s": 1.27,
+"at": [
+"fifteen",
+0,
+-0.2
+],
+"w": 600,
+"n": 15
+},
+{
+"type": "label",
+"text": "15 cm",
+"x": 960,
+"y": 980,
+"px": 72,
+"col": "ember",
+"at": [
+"fifteen",
+0,
+0
+]
+},
+{
+"type": "label",
+"text": "~5 cm",
+"x": 1560,
+"y": 520,
+"px": 72,
+"col": "ember",
+"at": [
+"five",
+0,
+-0.1
+]
+},
+{
+"type": "label",
+"text": "< 1.5 kg",
+"x": 360,
+"y": 520,
+"px": 72,
+"col": "ember",
+"at": [
+"kilos",
+0,
+-0.3
+]
+},
+{
+"type": "headline",
+"text": "15 \u00d7 15 \u00d7 5 cm",
+"at": 0.05,
+"y": 64,
+"until": 2.71,
+"acc": [
+"15"
+]
+},
+{
+"type": "headline",
+"text": "1.48 kg",
+"at": 2.71,
+"y": 64,
+"until": 5.34,
+"acc": [
+"1.48"
+]
+}
+]
+},
+{
+"line": 80,
+"bg": "lav",
+"real": true,
+"layers": [
+{
+"type": "product",
+"img": "cut_pair",
+"x": 480,
+"y": 620,
+"w": 640,
+"move": {
+"at": 2.18,
+"dur": 0.5,
+"w": 678
+}
+},
+{
+"type": "fan",
+"x": 1040,
+"y": 600,
+"s": 0.8,
+"at": 0.05
+},
+{
+"type": "gauge",
+"x": 1500,
+"y": 560,
+"s": 1.0,
+"at": [
+"hundred",
+0,
+-0.4
+],
+"value": 140,
+"max": 200,
+"col": "ember"
+},
+{
+"type": "number",
+"value": 140,
+"x": 1500,
+"y": 700,
+"px": 100,
+"col": "ink",
+"unit": " W",
+"at": [
+"hundred",
+0,
+-0.1
+],
+"comma": false,
+"overlap": true
+},
+{
+"type": "headline",
+"text": "UP TO 140 W",
+"at": 0.05,
+"y": 64,
+"until": 3.95,
+"acc": [
+"140"
+]
+}
+]
+},
+{
+"line": 81,
+"bg": "paper",
+"real": false,
+"layers": [
+{
+"type": "miniPc",
+"x": 560,
+"y": 560,
+"s": 1.3,
+"at": 0.05
+},
+{
+"type": "label",
+"text": "MSI EDGEMESA",
+"x": 560,
+"y": 820,
+"px": 72,
+"col": "ink",
+"at": 0.1
+},
+{
+"type": "label",
+"text": "$4,699",
+"x": 1380,
+"y": 420,
+"px": 96,
+"col": "stone",
+"at": 0.2
+},
+{
+"type": "slash",
+"x": 1380,
+"y": 400,
+"s": 1,
+"at": [
+"cut",
+0,
+-0.2
+],
+"len": 340,
+"overlap": true
+},
+{
+"type": "number",
+"value": 4399,
+"x": 1380,
+"y": 640,
+"px": 130,
+"prefix": "$",
+"at": [
+"now",
+0,
+-0.1
+]
+},
+{
+"type": "pill",
+"x": 1380,
+"y": 820,
+"w": 300,
+"h": 110,
+"text": "\u2212$300",
+"px": 64,
+"fill": "wreck",
+"col": "paper",
+"at": [
+"three",
+0,
+-0.1
+]
+},
+{
+"type": "headline",
+"text": "\u2212$300",
+"at": 1.12,
+"y": 64,
+"until": 3.12,
+"acc": [
+"\u2212$300"
+]
+},
+{
+"type": "headline",
+"text": "NOW $4,399",
+"at": 3.12,
+"y": 64,
+"until": 5.09,
+"acc": [
+"$4,399"
+]
+}
+]
+},
+{
+"line": 82,
+"bg": "blush",
+"real": true,
+"layers": [
+{
+"type": "product",
+"img": "cut_dev",
+"x": 590,
+"y": 620,
+"w": 820,
+"move": {
+"at": 1.25,
+"dur": 0.5,
+"w": 869
+}
+},
+{
+"type": "priceTag",
+"x": 1440,
+"y": 420,
+"s": 1.45,
+"text": "$5,999.99",
+"at": [
+"fifty",
+0,
+-0.1
+]
+},
+{
+"type": "headline",
+"text": "SURFACE DEV BOX",
+"at": 0.05,
+"y": 64,
+"until": 1.47,
+"acc": [
+"SURFACE"
+]
+},
+{
+"type": "headline",
+"text": "$5,999.99",
+"at": 1.47,
+"y": 64,
+"until": 2.78,
+"acc": [
+"$5,999.99"
+]
+}
+]
+},
+{
+"line": 83,
+"bg": "blush",
+"real": true,
+"layers": [
+{
+"type": "product",
+"img": "cut_dev",
+"x": 590,
+"y": 620,
+"w": 820,
+"move": {
+"at": 2.29,
+"dur": 0.5,
+"w": 869
+}
+},
+{
+"type": "ramStick",
+"x": 1380,
+"y": 420,
+"s": 0.9,
+"n": 4,
+"at": [
+"hundred",
+0,
+-0.2
+]
+},
+{
+"type": "label",
+"text": "128 GB",
+"x": 1380,
+"y": 690,
+"px": 96,
+"col": "ember",
+"at": [
+"hundred",
+0,
+0
+]
+},
+{
+"type": "ssd",
+"x": 1380,
+"y": 850,
+"s": 0.8,
+"at": [
+"two",
+0,
+-0.2
+]
+},
+{
+"type": "label",
+"text": "2 TB",
+"x": 1380,
+"y": 990,
+"px": 72,
+"col": "ember",
+"at": [
+"terabytes",
+0,
+-0.2
+]
+},
+{
+"type": "headline",
+"text": "ONE CONFIG ONLY",
+"at": 0.05,
+"y": 64,
+"until": 3.95,
+"acc": [
+"ONE"
+]
+}
+],
+"xfade": true
+},
+{
+"line": 84,
+"bg": "paper",
+"real": true,
+"layers": [
+{
+"type": "bars",
+"x": 560,
+"base": 960,
+"h": 600,
+"items": [
+{
+"value": 4499,
+"label": "$4,499",
+"sub": "Asus",
+"at": 0.1,
+"col": "paper"
+},
+{
+"value": 5999.99,
+"label": "$5,999.99",
+"sub": "Surface",
+"at": [
+"fifteen",
+0,
+-0.2
+],
+"col": "ember"
+}
+]
+},
+{
+"type": "label",
+"text": "+$1,500",
+"x": 1380,
+"y": 480,
+"px": 150,
+"col": "ember",
+"at": [
+"fifteen",
+0,
+0
+]
+},
+{
+"type": "product",
+"img": "cut_dev",
+"x": 1380,
+"y": 780,
+"w": 640,
+"move": {
+"at": 2.14,
+"dur": 0.5,
+"w": 678
+}
+},
+{
+"type": "headline",
+"text": "2\u00d7 MEMORY",
+"at": 0.05,
+"y": 64,
+"until": 1.47,
+"acc": [
+"2\u00d7"
+]
+},
+{
+"type": "headline",
+"text": "+$1,500",
+"at": 1.47,
+"y": 64,
+"until": 4.76,
+"acc": [
+"+$1,500"
+]
+}
+]
+},
+{
+"line": 85,
+"bg": "mari",
+"real": true,
+"layers": [
+{
+"type": "product",
+"img": "cut_black",
+"x": 560,
+"y": 620,
+"w": 760,
+"move": {
+"at": 2.14,
+"dur": 0.5,
+"w": 806
+}
+},
+{
+"type": "questionStamp",
+"x": 1380,
+"y": 600,
+"s": 1.3,
+"at": [
+"pay",
+0,
+-0.1
+]
+},
+{
+"type": "headline",
+"text": "WOULD YOU PAY?",
+"at": 1.14,
+"y": 64,
+"until": 4.76
+}
+]
+},
+{
+"line": 86,
+"bg": "paper",
+"real": true,
+"layers": [
+{
+"type": "chapterCard",
+"n": 9,
+"title": "SPEC OR WRECK?",
+"x": 960,
+"y": 560,
+"at": 0.05,
+"hold": 1.6
+},
+{
+"type": "scoreTable",
+"x": 800,
+"y": 300,
+"s": 1.08,
+"w": 1100,
+"rows": [],
+"show": 1.95
+},
+{
+"type": "product",
+"img": "cut_black",
+"x": 1620,
+"y": 860,
+"w": 380,
+"show": 1.95,
+"move": {
+"at": 1.7,
+"dur": 0.5,
+"w": 403
+}
+},
+{
+"type": "headline",
+"text": "LET'S SCORE IT",
+"at": 1.95,
+"y": 64,
+"until": 3.77,
+"acc": [
+"SCORE"
+],
+"show": 1.95
+}
+]
+},
+{
+"line": 87,
+"bg": "paper",
+"real": true,
+"layers": [
+{
+"type": "scoreTable",
+"x": 800,
+"y": 300,
+"s": 1.08,
+"w": 1100,
+"rows": [
+{
+"label": "Price vs rivals",
+"score": 12.5,
+"max": 25,
+"at": [
+"twelve",
+0,
+-0.1
+]
+}
+]
+},
+{
+"type": "product",
+"img": "cut_black",
+"x": 1620,
+"y": 860,
+"w": 380,
+"move": {
+"at": 2.96,
+"dur": 0.5,
+"w": 403
+}
+},
+{
+"type": "headline",
+"text": "12.5/25",
+"at": 4.61,
+"y": 64,
+"until": 6.58,
+"acc": [
+"12.5/25"
+]
+}
+],
+"xfade": true
+},
+{
+"line": 88,
+"bg": "paper",
+"real": true,
+"layers": [
+{
+"type": "scoreTable",
+"x": 800,
+"y": 300,
+"s": 1.08,
+"w": 1100,
+"rows": [
+{
+"label": "Price vs rivals",
+"score": 12.5,
+"max": 25,
+"at": -1
+},
+{
+"label": "Headline claim",
+"score": 12,
+"max": 20,
+"at": [
+"twelve",
+0,
+-0.1
+]
+}
+]
+},
+{
+"type": "product",
+"img": "cut_black",
+"x": 1620,
+"y": 860,
+"w": 380,
+"move": {
+"at": 2.11,
+"dur": 0.5,
+"w": 403
+}
+},
+{
+"type": "headline",
+"text": "12/20",
+"at": 2.71,
+"y": 64,
+"until": 4.68,
+"acc": [
+"12/20"
+]
+}
+],
+"xfade": false
+},
+{
+"line": 89,
+"bg": "paper",
+"real": true,
+"layers": [
+{
+"type": "scoreTable",
+"x": 800,
+"y": 300,
+"s": 1.08,
+"w": 1100,
+"rows": [
+{
+"label": "Price vs rivals",
+"score": 12.5,
+"max": 25,
+"at": -1
+},
+{
+"label": "Headline claim",
+"score": 12,
+"max": 20,
+"at": -1
+},
+{
+"label": "New / best",
+"score": 8,
+"max": 15,
+"at": [
+"eight",
+0,
+-0.1
+]
+}
+]
+},
+{
+"type": "product",
+"img": "cut_black",
+"x": 1620,
+"y": 860,
+"w": 380,
+"move": {
+"at": 2.66,
+"dur": 0.5,
+"w": 403
+}
+},
+{
+"type": "headline",
+"text": "8/15",
+"at": 4.94,
+"y": 64,
+"until": 5.92,
+"acc": [
+"8/15"
+]
+}
+],
+"xfade": true
+},
+{
+"line": 90,
+"bg": "paper",
+"real": true,
+"layers": [
+{
+"type": "scoreTable",
+"x": 800,
+"y": 300,
+"s": 1.08,
+"w": 1100,
+"rows": [
+{
+"label": "Price vs rivals",
+"score": 12.5,
+"max": 25,
+"at": -1
+},
+{
+"label": "Headline claim",
+"score": 12,
+"max": 20,
+"at": -1
+},
+{
+"label": "New / best",
+"score": 8,
+"max": 15,
+"at": -1
+},
+{
+"label": "Lasts / fixable",
+"score": 7.5,
+"max": 15,
+"at": [
+"seven",
+0,
+-0.1
+]
+}
+]
+},
+{
+"type": "product",
+"img": "cut_black",
+"x": 1620,
+"y": 860,
+"w": 380,
+"move": {
+"at": 2.81,
+"dur": 0.5,
+"w": 403
+}
+},
+{
+"type": "headline",
+"text": "7.5/15",
+"at": 4.28,
+"y": 64,
+"until": 6.25,
+"acc": [
+"7.5/15"
+]
+}
+],
+"xfade": false
+},
+{
+"line": 91,
+"bg": "paper",
+"real": true,
+"layers": [
+{
+"type": "scoreTable",
+"x": 800,
+"y": 300,
+"s": 1.08,
+"w": 1100,
+"rows": [
+{
+"label": "Price vs rivals",
+"score": 12.5,
+"max": 25,
+"at": -1
+},
+{
+"label": "Headline claim",
+"score": 12,
+"max": 20,
+"at": -1
+},
+{
+"label": "New / best",
+"score": 8,
+"max": 15,
+"at": -1
+},
+{
+"label": "Lasts / fixable",
+"score": 7.5,
+"max": 15,
+"at": -1
+},
+{
+"label": "The catch",
+"score": 8,
+"max": 15,
+"at": [
+"eight",
+0,
+-0.1
+]
+}
+]
+},
+{
+"type": "product",
+"img": "cut_black",
+"x": 1620,
+"y": 860,
+"w": 380,
+"move": {
+"at": 2.25,
+"dur": 0.5,
+"w": 403
+}
+},
+{
+"type": "headline",
+"text": "8/15",
+"at": 4.03,
+"y": 64,
+"until": 5.01,
+"acc": [
+"8/15"
+]
+}
+],
+"xfade": true
+},
+{
+"line": 92,
+"bg": "paper",
+"real": true,
+"layers": [
+{
+"type": "scoreTable",
+"x": 800,
+"y": 300,
+"s": 1.08,
+"w": 1100,
+"rows": [
+{
+"label": "Price vs rivals",
+"score": 12.5,
+"max": 25,
+"at": -1
+},
+{
+"label": "Headline claim",
+"score": 12,
+"max": 20,
+"at": -1
+},
+{
+"label": "New / best",
+"score": 8,
+"max": 15,
+"at": -1
+},
+{
+"label": "Lasts / fixable",
+"score": 7.5,
+"max": 15,
+"at": -1
+},
+{
+"label": "The catch",
+"score": 8,
+"max": 15,
+"at": -1
+},
+{
+"label": "Can you buy it",
+"score": 10,
+"max": 10,
+"at": [
+"ten",
+1,
+-0.1
+]
+}
+]
+},
+{
+"type": "product",
+"img": "cut_black",
+"x": 1620,
+"y": 860,
+"w": 380,
+"move": {
+"at": 2.11,
+"dur": 0.5,
+"w": 403
+}
+},
+{
+"type": "headline",
+"text": "10/10",
+"at": 3.7,
+"y": 64,
+"until": 4.68,
+"acc": [
+"10/10"
+]
+}
+],
+"xfade": false
+},
+{
+"line": 93,
+"bg": "paper",
+"real": true,
+"layers": [
+{
+"type": "scoreTable",
+"x": 800,
+"y": 300,
+"s": 1.08,
+"w": 1100,
+"rows": [
+{
+"label": "Price vs rivals",
+"score": 12.5,
+"max": 25,
+"at": -1
+},
+{
+"label": "Headline claim",
+"score": 12,
+"max": 20,
+"at": -1
+},
+{
+"label": "New / best",
+"score": 8,
+"max": 15,
+"at": -1
+},
+{
+"label": "Lasts / fixable",
+"score": 7.5,
+"max": 15,
+"at": -1
+},
+{
+"label": "The catch",
+"score": 8,
+"max": 15,
+"at": -1
+},
+{
+"label": "Can you buy it",
+"score": 10,
+"max": 10,
+"at": -1
+}
+],
+"total": "58",
+"totalAt": [
+"fifty",
+0,
+-0.1
+]
+},
+{
+"type": "product",
+"img": "cut_black",
+"x": 1620,
+"y": 860,
+"w": 380,
+"move": {
+"at": 1.25,
+"dur": 0.5,
+"w": 403
+}
+},
+{
+"type": "headline",
+"text": "TOTAL: 58",
+"at": 0.38,
+"y": 64,
+"until": 2.78,
+"acc": [
+"58"
+]
+}
+],
+"xfade": true
+},
+{
+"line": 94,
+"bg": "mint",
+"real": true,
+"layers": [
+{
+"type": "product",
+"img": "cut_black",
+"x": 560,
+"y": 660,
+"w": 820,
+"move": {
+"at": 1.14,
+"dur": 0.5,
+"w": 869
+}
+},
+{
+"type": "wordmark",
+"x": 1400,
+"y": 520,
+"px": 96,
+"snapAt": [
+"spec",
+0,
+0
+],
+"score": 58,
+"scoreAt": 0.1
+}
+]
+},
+{
+"line": 95,
+"bg": "mint",
+"real": true,
+"layers": [
+{
+"type": "product",
+"img": "ph_d",
+"x": 560,
+"y": 600,
+"w": 720,
+"card": true,
+"radius": 28,
+"move": {
+"at": 2.03,
+"dur": 0.5,
+"w": 763
+}
+},
+{
+"type": "pill",
+"x": 1380,
+"y": 600,
+"w": 560,
+"h": 140,
+"text": "\u2713 AI AT YOUR DESK",
+"px": 56,
+"fill": "ink",
+"col": "mari",
+"at": 0.1
+},
+{
+"type": "headline",
+"text": "GET ONE IF\u2026",
+"at": 0.05,
+"y": 64,
+"until": 3.95,
+"acc": [
+"GET"
+]
+}
+]
+},
+{
+"line": 96,
+"bg": "mint",
+"real": true,
+"layers": [
+{
+"type": "product",
+"img": "ph_d",
+"x": 560,
+"y": 600,
+"w": 720,
+"card": true,
+"radius": 28,
+"move": {
+"at": 1.88,
+"dur": 0.5,
+"w": 763
+}
+},
+{
+"type": "pill",
+"x": 1380,
+"y": 480,
+"w": 560,
+"h": 140,
+"text": "\u2713 AI AT YOUR DESK",
+"px": 56,
+"fill": "ink",
+"col": "mari",
+"at": -1
+},
+{
+"type": "pill",
+"x": 1380,
+"y": 720,
+"w": 560,
+"h": 140,
+"text": "\u2715 JUST GAMING",
+"px": 64,
+"fill": "wreck",
+"col": "paper",
+"at": [
+"gaming",
+0,
+-0.2
+]
+},
+{
+"type": "headline",
+"text": "NOT A GAMING PC",
+"at": 1.35,
+"y": 64,
+"until": 4.18,
+"acc": [
+"GAMING"
+]
+}
+],
+"xfade": true
+},
+{
+"line": 97,
+"bg": "mari",
+"real": true,
+"layers": [
+{
+"type": "product",
+"img": "cut_black",
+"x": 560,
+"y": 620,
+"w": 760,
+"move": {
+"at": 2.3,
+"dur": 0.5,
+"w": 806
+}
+},
+{
+"type": "speechBubble",
+"x": 1380,
+"y": 560,
+"s": 1.1,
+"text": "AI AT HOME?",
+"w": 600,
+"h": 220,
+"at": [
+"tell",
+0,
+-0.1
+]
+},
+{
+"type": "headline",
+"text": "TELL ME BELOW",
+"at": 0.05,
+"y": 64,
+"until": 3.95
+}
+]
+},
+{
+"endcard": true,
+"bg": "paper",
+"layers": [
+{
+"type": "wordmark",
+"x": 960,
+"y": 420,
+"px": 110,
+"snapAt": 0.6,
+"score": 58
+}
+]
+}
+]
+}
