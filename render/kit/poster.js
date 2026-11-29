@@ -3,7 +3,7 @@
 //     → cover.jpg, thumbnail.jpg (variant A, uploaded), cover_b.jpg, thumbnail_b.jpg (variant B, logged), <work>/poster.json
 // cues.thumb: { "img": "cut_hero", "thumbImg": "cut_wide" (optional, wider asset for 16:9), "bg": "blush", "tilt": -4,
 //               "a": { "words": "SOLD OUT?", "num": "$1,349", "emotion": "x" },     // A = number-led
-//               "b": { "words": "TOO LATE?", "num": "$1,049", "emotion": "arrow" } } // B = object/twist-led
+//               "b": { "words": "TOO LATE?", "num": "$1,049", "emotion": "arrow", "img": "cut_other" (optional) } } // B = object/twist-led
 //   emotion: tap (fingerTap on the screen) · x (crossMark) · q (questionStamp) · arrow (arrowPointer at the product) · tag (priceTag with the number)
 //   old keys still work: { img, bg, big → num, word → words, tag → emotion "tag" }.
 // render.js draws the same cover composition as layer {"type": "poster"} in scene 0, so frame 1 = cover.
@@ -35,7 +35,7 @@ function strokeText(ctx, t, x, y, fill, halo) { ctx.lineJoin = 'round'; ctx.line
 
 // draw one poster; returns metrics. lt: time for gentle motion (0 for stills). Draws its own background unless bg === false.
 function draw(ctx, fmt, th, v, IMG, K, { lt = 9, bg = true } = {}) {
-  const [W, H] = SIZE[fmt], p = variant(th, v), im = IMG[fmt === 'thumb' && th.thumbImg ? th.thumbImg : th.img]; if (!im) throw new Error('poster: missing asset ' + (fmt === 'thumb' && th.thumbImg ? th.thumbImg : th.img));
+  const [W, H] = SIZE[fmt], p = variant(th, v), imN = p.img || (fmt === 'thumb' && th.thumbImg ? th.thumbImg : th.img), im = IMG[imN]; if (!im) throw new Error('poster: missing asset ' + imN);
   ctx.save();
   const bgc = BG[th.bg] || th.bg || C.paper, darkBg = bgc === C.mari, halo = bgc;
   if (bg) { ctx.fillStyle = bgc; ctx.fillRect(0, 0, W, H); }
@@ -89,7 +89,7 @@ if (require.main === module) (async () => {
   const [work, cuesPath, outDir] = process.argv.slice(2);
   L.registerFonts(path.join(__dirname, '..', 'fonts'));
   const th = JSON.parse(fs.readFileSync(cuesPath)).thumb; if (!th) throw new Error('cues.kit.json has no "thumb"');
-  const IMG = {}; for (const n of [th.img, th.thumbImg].filter(Boolean)) IMG[n] = await L.loadImage(path.join(work, 'assets', n + '.png'));
+  const IMG = {}; for (const n of [th.img, th.thumbImg, th.b && th.b.img].filter(Boolean)) IMG[n] = await L.loadImage(path.join(work, 'assets', n + '.png'));
   try { IMG.wm_light = await L.loadImage(path.join(work, 'wm_light.png')); } catch (e) {}
   const K = require('./core')({ FPS: 30, IMG, MAP: null });
   const metrics = [];

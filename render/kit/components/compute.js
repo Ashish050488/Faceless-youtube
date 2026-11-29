@@ -1,7 +1,8 @@
 // kit component group 'compute': flat 2-D PC parts (our own drawings), drawn around (0,0); render.js places them
 // with x, y, s. chipDie (package + pins, die cells fill one by one; mode 'gpu' = dense green core field), ramStick
 // (sticks drop in and stack), fan (blades spin up), miniPc (generic unbranded mini PC box), consoleTower (generic
-// unbranded games console; `dark` variant).
+// unbranded games console; `dark` variant), dualTileChip (CPU + GPU tiles on one package, bridge packets), sharedPool
+// (one memory tank both chips plug into; split → merge; narrow pipe = bandwidth).
 const L = require('../../lib');
 const { C, clamp, lerp, easeOut, easeInOut, prog, rr, font } = L;
 module.exports = (K) => {
@@ -100,5 +101,51 @@ function gpuCard(ctx, lt, t0, { label = '' } = {}) { // generic 2-slot graphics 
   if (label) { font(ctx, 60, 'head'); ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(label, 20, 200); }
   ctx.restore();
 }
-Object.assign(K, { chipDie, ramStick, fan, miniPc, consoleTower, ssd, coreGrid, gpuCard });
+function dualTileChip(ctx, lt, t0, { joinAt, linkAt, fillAt, labels = ['CPU', 'GPU'], cpu = 20 } = {}) { // one package, CPU tile (10 big + 10 small cores) + GPU tile (dense core field); tiles slide together at joinAt, bridge glows + packets both ways from linkAt
+  ctx.save(); if (!enter(ctx, lt, t0)) { ctx.restore(); return; }
+  const j = joinAt === undefined ? 1 : easeInOut(prog(lt, joinAt, joinAt + 0.45)), gap = lerp(170, 0, j);
+  ctx.globalAlpha = clamp(j * 1.5);                                                                  // package substrate + pins
+  for (let i = 0; i < 16; i++) { const x = -360 + 24 + i * 44.5; box(ctx, x, -230, 16, 26, 4, C.mari, 4); box(ctx, x, 204, 16, 26, 4, C.mari, 4); }
+  box(ctx, -380, -206, 760, 412, 30, '#3F8F6B', 9);
+  ctx.globalAlpha = 1;
+  const tile = (cx, w, title, gpu) => { box(ctx, cx - w / 2, -160, w, 290, 18, C.inkSoft, 8);
+    const x0 = cx - w / 2 + 20, y0 = -140, D = w - 40, H = 220;
+    if (gpu) { const g = 16, c = D / g, r = 12, ch = H / r; for (let a = 0; a < g; a++) for (let b = 0; b < r; b++) {
+        const d = Math.hypot(a - g / 2 + 0.5, b - r / 2 + 0.5) / 10, on = fillAt !== undefined && lt > fillAt + d * 0.5;
+        ctx.fillStyle = on ? GREEN : C.inkLine; ctx.fillRect(x0 + a * c + 1.5, y0 + b * ch + 1.5, c - 3, ch - 3); } }
+    else { for (let k = 0; k < cpu; k++) { const big = k < cpu / 2, i = k % 5, row = Math.floor(k / 5), on = fillAt !== undefined && lt > fillAt + k * 0.03;
+        const cw = D / 5, rh = big ? 64 : 46, yy = big ? y0 + row * 66 : y0 + 132 + (row - 2) * 46;
+        box(ctx, x0 + i * cw + 4, yy + 3, cw - 8, rh - 6, 5, on ? (big ? C.mari : '#FFD98A') : C.inkLine, 3); } }
+    box(ctx, cx - 95, 136, 190, 62, 12, C.ink, 0); font(ctx, 54, 'head'); ctx.fillStyle = C.paper; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(title, cx, 186); };
+  tile(-185 - gap, 300, labels[0], false); tile(185 + gap, 300, labels[1], true);
+  if (j > 0.98) { const on = linkAt !== undefined && lt > linkAt, g = on ? clamp((lt - linkAt) / 0.3) : 0;  // NVLink bridge
+    box(ctx, -38, -60, 76, 90, 10, on ? C.mari : C.stone, 6);
+    if (on) { ctx.save(); ctx.beginPath(); rr(ctx, -38, -60, 76, 90, 10); ctx.clip(); ctx.fillStyle = C.ink;
+      for (let k = 0; k < 3; k++) { const ph = ((lt - linkAt) * 1.6 + k / 3) % 1;
+        ctx.globalAlpha = g; ctx.fillRect(lerp(-50, 40, ph), -44, 12, 18); ctx.fillRect(lerp(40, -50, ph), 6, 12, 18); }
+      ctx.restore(); ctx.globalAlpha = 1; } }
+  ctx.restore();
+}
+function sharedPool(ctx, lt, t0, { level = 1, fillAt, label = '', split = false, mergeAt, pipe = '', pipeAt, names = ['CPU', 'GPU'] } = {}) { // one memory tank both tiles plug into; split = two small tanks that merge at mergeAt; optional narrow pipe (bandwidth) with flow dots
+  ctx.save(); if (!enter(ctx, lt, t0)) { ctx.restore(); return; }
+  const m = split ? (mergeAt === undefined ? 0 : easeInOut(prog(lt, mergeAt, mergeAt + 0.5))) : 1;
+  const fl = fillAt === undefined ? level : level * easeOut(prog(lt, fillAt, fillAt + 0.8));
+  const tank = (x, w, h, f) => { const y = 260 - h; box(ctx, x - w / 2, y, w, h, 26, C.paperSoft, 9);
+    const lh = (h - 24) * f; if (lh > 1) { ctx.save(); ctx.beginPath(); rr(ctx, x - w / 2 + 12, y + 12, w - 24, h - 24, 18); ctx.clip();
+      ctx.fillStyle = C.mari; ctx.beginPath(); const top = y + h - 12 - lh; ctx.moveTo(x - w / 2, top);
+      for (let k = 0; k <= 20; k++) ctx.lineTo(x - w / 2 + k * w / 20, top + 5 * Math.sin(lt * 4 + k * 0.9)); ctx.lineTo(x + w / 2, y + h); ctx.lineTo(x - w / 2, y + h); ctx.fill(); ctx.restore(); }
+    ctx.strokeStyle = C.paperLine; ctx.lineWidth = 4; for (let k = 1; k < 4; k++) { const yy = y + h * k / 4; ctx.beginPath(); ctx.moveTo(x + w / 2 - 50, yy); ctx.lineTo(x + w / 2 - 16, yy); ctx.stroke(); } };
+  const chip = (x, name) => { box(ctx, x - 90, -300, 180, 110, 14, C.inkSoft, 8); font(ctx, 50, 'head'); ctx.fillStyle = C.paper; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(name, x, -244); };
+  const pw = pipe ? 26 : 44, xs = [-170, 170];
+  for (const x of xs) { box(ctx, x - pw / 2, -190, pw, split && m < 1 ? 120 : 140, 6, C.stone, 6); }
+  if (m < 1) { ctx.globalAlpha = 1 - m; for (const x of xs) tank(x, 280, 300, fl * 0.5); ctx.globalAlpha = 1; }
+  if (m > 0) { ctx.globalAlpha = m; tank(0, lerp(500, 640, m), lerp(300, 410, m), fl); ctx.globalAlpha = 1; }
+  for (let i = 0; i < 2; i++) chip(xs[i], names[i]);
+  if (pipe && pipeAt !== undefined && lt > pipeAt) { const a = clamp((lt - pipeAt) / 0.3); ctx.globalAlpha = a; ctx.fillStyle = C.ink;   // flow dots squeezing through the narrow pipes
+    for (const x of xs) for (let k = 0; k < 3; k++) { const ph = ((lt - pipeAt) * 0.9 + k / 3) % 1; ctx.beginPath(); ctx.arc(x, lerp(-60, -180, ph), 7, 0, 2 * Math.PI - 1e-4); ctx.fill(); }
+    font(ctx, 60, 'head'); ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(pipe, 0, -120); ctx.globalAlpha = 1; }
+  if (label) { font(ctx, 64, 'head'); ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(label, 0, 340); }
+  ctx.restore();
+}
+Object.assign(K, { chipDie, ramStick, fan, miniPc, consoleTower, ssd, coreGrid, gpuCard, dualTileChip, sharedPool });
 };

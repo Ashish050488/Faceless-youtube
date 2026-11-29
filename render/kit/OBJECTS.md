@@ -23,7 +23,7 @@ Every object is drawn once, saved here, and reused by every future video. Before
 | `product.js` | product cut-out + shadows |
 | `text.js` | label, headline, counter, bigWord, stamp, wordmark, pill |
 | `motion.js` | easing/spring helpers (not objects) |
-| `compute.js` | chips and PC parts: chipDie, ramStick, fan, ssd, miniPc, consoleTower coreGrid, gpuCard |
+| `compute.js` | chips and PC parts: chipDie, ramStick, fan, ssd, miniPc, consoleTower, coreGrid, gpuCard, dualTileChip, sharedPool |
 | `ui.js` | interface pieces: speechBubble, appTile |
 | `emotion.js` | poster/scene emotion objects: crossMark, questionStamp, arrowPointer |
 | `media.js` | discs, game cases, downloads: disc, gameCase, dvdStack, downloadBar |
@@ -83,6 +83,8 @@ Every object is drawn once, saved here, and reused by every future video. Before
 | appTile | ui.js | generic rounded app icon (house glyph, not a brand icon) + `label` | pops in | apps shutting down/moving, "the X app" |
 | coreGrid | compute.js | dark die with a grid of tiny core cells (`cols`×`rows`, `w`×`h`) | cells sweep-fill left→right from `fillAt` | core counts, "50,000 cores", parallelism |
 | gpuCard | compute.js | generic 2-slot graphics card: shroud, 2 spinning fans, bracket + ports, PCIe fingers, `label` under it | pops in, fans spin | consumer GPU comparisons (no brand imagery) |
+| dualTileChip | compute.js | one package (green substrate, pins) with a CPU tile (`cpu` cores: half big, half small) and a GPU tile (dense core field), `labels` [CPU, GPU] on ink tags; ~760×460 at `s` 1 | `joinAt`: tiles slide together onto the package; `fillAt`: cores light up; `linkAt`: centre bridge glows marigold, packets flow both ways | superchips, CPU+GPU on one package, chiplets, NVLink / chip-to-chip links |
+| sharedPool | compute.js | CPU + GPU chips on pipes into ONE memory tank (marigold liquid, wavy top, level ticks), `label` under it; ~640×640 | `fillAt` fills to `level`; `split` + `mergeAt`: two small tanks merge into one big one; `pipe` text + `pipeAt`: narrow pipes with flow dots (bandwidth limit) | unified / shared memory, "one pool vs two", memory bandwidth limits |
 | miniLedStack | screen.js | display cross-section: glass → LCD (RGB filter cells) → mini-LED backlight in zones, labels on the right | layers rise bottom-up from `at`; LEDs light + rays at `litAt` | mini-LED / LCD explainers, blooming |
 | oledStack | screen.js | display cross-section: glass → (touch, `touch`) → 1–2 self-lit OLED pixel layers (`layers`) | `layer2At` drops a 2nd layer (tandem); `crackAt` cracks + peels the layers; `offAt` pixels off | OLED / tandem OLED, teardown damage |
 | starScreen | screen.js | screen with bezel showing one white star on black (`zones` grid) | `bloomAt` zone glows + halo (blooming); `offAt` pixel grid all off | contrast, blooming vs true black |
