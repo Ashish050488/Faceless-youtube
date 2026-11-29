@@ -515,5 +515,18 @@
   "verdict": "SPEC 58",
   "hypothesis": "First pet-angle Short (Garmin dog profiles). Tests whether an everyday/pet hook beats spec-heavy Shorts on avg % viewed and Shorts-feed views at ~95 words; compare with sow025 (owner-update angle, health).",
   "builder_session": "session_01L2u12FB6129VffNdVngSsr"
+ },
+ {
+  "slug": "sow027-nvidia-rtx-spark-superchip",
+  "title": "NVIDIA Just Put Its AI SUPERCHIP in a Windows PC 😳",
+  "format": "long",
+  "status": "scripted",
+  "slot": "long",
+  "date": "2026-11-29",
+  "for_date": "2026-11-29",
+  "scripted_at": "2026-11-29T02:26Z",
+  "publish": "public as soon as ready (owner)",
+  "verdict": "SPEC 58",
+  "hypothesis": "Second long video: top-priority brand (NVIDIA) + highest-search hardware topic of the month (RTX Spark official video 2.9 M views) in our 'how it actually works' format; tests whether a chip explainer holds watch time like the sow015 product explainer."
  }
 ]
