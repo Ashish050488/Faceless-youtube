@@ -895,6 +895,11 @@
    "likes": 0,
    "shares": 0,
    "saved": 0
+  },
+  "stats_2026-11-29": {
+   "views": 3,
+   "reach": 2,
+   "likes": 0
   }
  },
  {
@@ -918,6 +923,11 @@
    "likes": 27,
    "shares": 2,
    "saved": 4
+  },
+  "stats_2026-11-29": {
+   "views": 1457,
+   "reach": 1242,
+   "likes": 28
   }
  },
  {
@@ -947,6 +957,11 @@
    "likes": 0,
    "shares": 0,
    "saved": 0
+  },
+  "stats_2026-11-29": {
+   "views": 4,
+   "reach": 2,
+   "likes": 0
   }
  },
  {
@@ -968,6 +983,11 @@
    "likes": 17,
    "shares": 9,
    "saved": 1
+  },
+  "stats_2026-11-29": {
+   "views": 1283,
+   "reach": 1128,
+   "likes": 35
   }
  },
  {
@@ -991,6 +1011,11 @@
    "slides": 6,
    "hook": "record/worst",
    "cover": "official chart"
+  },
+  "stats_2026-11-29": {
+   "views": 6,
+   "reach": 2,
+   "likes": 0
   }
  },
  {
@@ -1006,7 +1031,12 @@
    "KitGuru",
    "Notebookcheck",
    "AMD"
-  ]
+  ],
+  "stats_2026-11-29": {
+   "views": 1835,
+   "reach": 1480,
+   "likes": 32
+  }
  },
  {
   "date": "2026-11-27",
@@ -1029,6 +1059,11 @@
   "test_vars": {
    "hook": "curiosity/before-after",
    "image": "official space photo"
+  },
+  "stats_2026-11-29": {
+   "views": 1,
+   "reach": 1,
+   "likes": 0
   }
  },
  {
@@ -1044,6 +1079,33 @@
    "Samsung Mobile Press",
    "Android Authority",
    "Samsung US"
-  ]
+  ],
+  "stats_2026-11-29": {
+   "views": 223,
+   "reach": 198,
+   "likes": 6
+  }
+ },
+ {
+  "date": "2026-11-29",
+  "slot": "10:17 IST",
+  "type": "carousel",
+  "category": "EVs & self-driving",
+  "topic": "Tesla Cybercab personal-use preorders: $29,990 + mandatory $299/mo Autonomy Subscription, $1,000 non-refundable deposit, Austin TX Dec 2026, geofenced, no wheel/pedals",
+  "status": "published",
+  "postId": "5780e568-734e-4d0f-881d-4440e049fbc5",
+  "permalink": "https://www.instagram.com/p/DgUA2JEgFvc/",
+  "sources": [
+   "https://techcrunch.com/2026/11/14/tesla-opens-cybercab-pre-orders-for-personal-use-with-geo-restrictions-and-a-299-monthly-fee/",
+   "https://www.teslarati.com/tesla-cybercab-29990-december-deliveries/"
+  ],
+  "images": [
+   "Tesla Cybercab order page (credit: Tesla, via Teslarati)"
+  ],
+  "test_vars": {
+   "slides": 6,
+   "hook": "price + monthly fee",
+   "meme": true
+  }
  }
 ]
