@@ -520,13 +520,22 @@
   "slug": "sow027-nvidia-rtx-spark-superchip",
   "title": "NVIDIA Just Put Its AI SUPERCHIP in a Windows PC 😳",
   "format": "long",
-  "status": "scripted",
+  "status": "live",
   "slot": "long",
   "date": "2026-11-29",
   "for_date": "2026-11-29",
   "scripted_at": "2026-11-29T02:26Z",
   "publish": "public as soon as ready (owner)",
   "verdict": "SPEC 58",
-  "hypothesis": "Second long video: top-priority brand (NVIDIA) + highest-search hardware topic of the month (RTX Spark official video 2.9 M views) in our 'how it actually works' format; tests whether a chip explainer holds watch time like the sow015 product explainer."
+  "hypothesis": "Second long video: top-priority brand (NVIDIA) + highest-search hardware topic of the month (RTX Spark official video 2.9 M views) in our 'how it actually works' format; tests whether a chip explainer holds watch time like the sow015 product explainer.",
+  "id": "0bJQLXpgeA8",
+  "privacy": "public",
+  "uploaded_at": "2026-11-29T03:34:45Z",
+  "size_mb": 42.0,
+  "url": "https://youtu.be/0bJQLXpgeA8",
+  "duration_s": 464.3,
+  "builder_session": "session_01L2u12GZpWeVJus2J3TXgp8",
+  "handoff_commit": "bb292c3",
+  "comment_posted": true
  }
 ]
