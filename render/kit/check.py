@@ -12,6 +12,8 @@ Reads <work_dir>/check.json (from `render.js ... --check`) and counters.json / t
    WARN when the same transition runs twice in a row (§10); real-image screen time % (info)
 4. (with final.mp4) loudness −15 ± 1.5 LUFS integrated, true peak ≤ −1 dBTP, size < 20 MB, mean frame change 2.5–6,
    longest calm hold ≤ 2.5 s (these two warn only), content centre-x range (info). Paste the printed lines into qa.md.
+4a. (with final.mp4) frame 0 and the frame at 0.2 s match cover.jpg (long: thumbnail.jpg) next to the video: mean grey
+   difference ≤ 3 at 180×320 (FAIL) — the poster is frame 0, held 6–8 frames (§9/§10).
 4b. official clips (clips.json from render.js): each ≤ 3 s, all clips together ≤ 20 % of the video (FAIL).
 5. poster phone test (PRODUCTION_SPEC §9, from <work>/poster.json): words and number ≥ 14 px tall with the cover at
    180×320 and the thumbnail at 168×94 (FAIL); product ≥ 60 % cover height / ≥ 55 % thumbnail width (WARN).
@@ -102,6 +104,18 @@ def main():
             m = np.abs(f - np.median(f)) > 25
             if m.sum() > 50:
                 cx.append(np.nonzero(m)[1].mean() / fw)
+        # frame 0 = the poster (PRODUCTION_SPEC §9/§10: yt/publish.py uploads frame 0 as the thumbnail), held ≥ 6 frames
+        pf = os.path.join(os.path.dirname(video), "thumbnail.jpg" if LONG else "cover.jpg")
+        if os.path.exists(pf):
+            def grab(src, extra=[]):
+                return np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", *extra, "-i", src, "-frames:v", "1", "-vf", f"scale={fw * 2}:{fh * 2},format=gray", "-f", "rawvideo", "-"],
+                                                    capture_output=True).stdout, np.uint8).astype(np.int16)
+            ref = grab(pf); f0 = grab(video); f6 = grab(video, ["-ss", "0.2"])
+            d0, d6 = float(np.abs(f0 - ref).mean()), float(np.abs(f6 - ref).mean())
+            notes.append(f"frame 0 vs {os.path.basename(pf)}: diff {d0:.2f}, at 0.2 s {d6:.2f}")
+            if d0 > 3 or d6 > 3: fails.append(f"frame 0 / 0.2 s differ from {os.path.basename(pf)} ({d0:.1f} / {d6:.1f} > 3): the poster must be frame 0, held 6–8 frames")
+        else:
+            fails.append(f"no {os.path.basename(pf)} next to the video: frame 0 can't be checked against the poster")
         mfc = float(d.mean())
         notes.append(f"mean frame change {mfc:.2f}, longest calm hold {calm / fps:.2f} s, centre-x {min(cx):.2f}–{max(cx):.2f}")
         # warnings, not fails: light flat backgrounds read low on this metric (sow004 shipped at 1.21 / 4.0 s)
