@@ -6,7 +6,8 @@ On a 90×160 grey copy at 10 fps (same scale as check.py):
   mean   = mean absolute frame change (0–255 grey levels)
   moving = share of frames with change ≥ 0.3 (something is moving)
   calm   = longest run of frames under 0.3 (s)
-  jumps  = frames with change ≥ 12 (hard visual jumps: cuts and pops; smooth transitions spread this over frames)
+  pops   = at 30 fps: one-frame changes ≥ 8 with both neighbours < 2 (a hard cut or an element that pops with no
+           motion; a smooth transition spreads its change over several frames and does not count)
 With timeline.json (render.js) it also counts scene changes and the transitions used.
 """
 import collections
@@ -28,8 +29,13 @@ def main():
     for v in d:
         run = run + 1 if v < 0.3 else 0
         calm = max(calm, run)
+    raw30 = subprocess.run(["ffmpeg", "-v", "error", "-i", video, "-vf", f"scale={fw}:{fh},format=gray", "-f", "rawvideo", "-"],
+                           capture_output=True).stdout
+    f30 = np.frombuffer(raw30, np.uint8).reshape(-1, fh, fw).astype(np.int16)
+    d30 = np.abs(np.diff(f30, axis=0)).mean(axis=(1, 2))
+    pops = int(sum(1 for i in range(1, len(d30) - 1) if d30[i] >= 8 and d30[i - 1] < 2 and d30[i + 1] < 2))
     out = {"seconds": round(len(fr) / 10, 1), "mean": round(float(d.mean()), 2), "moving": f"{(d >= 0.3).mean():.0%}",
-           "calm_s": round(calm / 10, 1), "jumps": int((d >= 12).sum())}
+           "calm_s": round(calm / 10, 1), "pops": pops}
     if len(sys.argv) > 2:
         tl = json.load(open(sys.argv[2]))
         out["scenes"] = len(tl)

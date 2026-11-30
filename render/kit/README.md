@@ -112,14 +112,41 @@ measure, map, screen. core.js loads them in that order.
   64 px tall, 90 % opacity; dark or light version picked from the background.
 - **SFX:** generated automatically: one default per component, cuts, crossfade moves, the loop cut, and every
   plan event's `sfx`. Add more per scene with `sfx`.
-- **Worked example:** `examples/sow004.cues.json` plus `examples/sow004.plan.json` is sow004 re-laid out so that
-  nothing touches. It passes `check.py`.
+- **Worked examples:** `examples/sow029.v2.cues.json` (Motion v2: full-bleed photos, intro, transitions) and
+  `examples/sow004.cues.json` + `sow004.plan.json` (nothing touches; passed check.py before Motion v2 — the camera
+  push can add a few px, so re-run check on any old layout you copy).
 
 ## Clips (Motion v2, PRODUCTION_SPEC §1/§10)
 - Official product clips only (brand product page / newsroom), 2–4 per video, muted, our graphics on top, never boxed.
 - Cut frames: `render/tools/clip_frames.sh <clip.mp4> <start_s> <dur_s ≤ 3> <work> <name>` → `<work>/clips/<name>/NNN.jpg`
   at 30 fps (refuses > 3 s). render.js loads clip frames lazily around the current time (memory stays flat).
 - check.py FAILs a clip over 3 s or clips playing more than 20 % of the video in total (from `clips.json`).
+
+## Motion v2 (PRODUCTION_SPEC §10, built 2026-11-30)
+What changed in the kit (all automatic unless noted): `card`/`crop` banned → whole cut-outs or `fullbleed`/`clip`;
+poster → video intro morph + seamless loop back; transition library (7 moves, auto-picked, never twice in a row);
+camera push-in + parallax + product lift/shadow; eased exits; motion blur (3–5 sub-frames on fast moves); spring
+entrance + breathe on every object; per-letter stress words; official clips (≤ 3 s, ≤ 20 %); 10 objects upgraded.
+Worked example: `examples/sow029.v2.cues.json` (sow029 re-laid out: D/E press photos full-bleed instead of cards,
+first headline gets an `until` because the intro now shows it from 0.55 s, calendar 30 px lower for the camera push).
+
+Proof — sow029 (45.9 s) re-rendered with Motion v2 vs the uploaded version (`render/kit/motion_stats.py`, 90×160 grey):
+
+| | old (uploaded) | Motion v2 |
+|---|---|---|
+| mean frame change (10 fps; target 2.5–6) | 1.93 | **3.35** (check.py) / 3.28 |
+| frames with visible motion | 36 % | **66 %** |
+| longest calm hold | 2.6 s | **2.0 s** |
+| one-frame pops (hard cut / element with no motion, 30 fps) | 11 | **0** |
+| scene changes | 7 cuts + 7 crossfades | matchCut 5, whipVertical 2, objectMorph 2, zoomThrough 2, maskWipe 1, flashSweep 1, splitReveal 1 |
+| hard cuts / 75 s (check.py) | 11.4 | 11.4 |
+| boxed product images | 3 scenes (`card`) | 0 (full-bleed) |
+| frame 0 → video | poster held 2.6 s, then hard swap | poster 0.23 s, one 0.32 s morph |
+| render time (frames only, this container, 4 cores) | — | 57 s for 45.9 s (≈ 75 s per 60 s Short; limit 20 min) |
+| check.py | PASS | PASS (−15.6 LUFS, 7.6 MB) |
+
+Caveat: the proof used the 800 px press previews (the full-size Samsung press download API is blocked for us), so
+photos are soft; no official clip was used in the proof (the clip path was tested with a scratch clip only).
 
 ## Long videos (1920×1080): `SOW_FMT=long`
 - `SOW_FMT=long render/kit/build.sh check|stills|video <slug> <work>` renders 1920×1080 (lib.js W/H), watermark top-left

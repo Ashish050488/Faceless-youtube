@@ -25,12 +25,14 @@ Work dir: `$W = <scratchpad>/<slug>`. Delete the previous video's work dir first
    `render/kit/build.sh voice <slug> $W`.
    - Locked settings: Kokoro af_heart 0.795, gaps 0.30/0.42, pronunciations from config/.
    - Writes words.json, voice_seconds.txt and the watermarks.
-2. **Assets:** put whole-product cut-outs in `$W/assets/` (see §2).
+2. **Assets:** put whole-product cut-outs in `$W/assets/` (see §2). Lifestyle/press photos go in as they are (jpg) for
+   `fullbleed` layers — never as boxed cards. Official clips: `render/tools/clip_frames.sh` (≤ 3 s each, §1/§10).
    - For a map, also run `render/tools/make_map.py`.
 3. **Plan and composition:** write two files in scripts/<slug>/.
    - plan.json: named events tied to spoken words. Each event has cue, line, word, nth, offset and an optional sfx.
    - cues.kit.json: one scene per sentence. Layers come from the kit table, with times as `"@cue"` or word refs.
-   - Copy the pattern of render/kit/examples/sow004.*.json. Never write renderer code per video. If an object is
+   - Copy the pattern of render/kit/examples/sow029.v2.cues.json (Motion v2: full-bleed photos, poster intro,
+     transitions; PRODUCTION_SPEC §10). Never write renderer code per video. If an object is
      missing, add a small component file to render/kit/components/ and one line to DRAWERS in render.js.
 4. **Code QA:** `render/kit/build.sh check <slug> $W` until PASS. It checks:
    - overlaps between text, products, 2-D objects and the watermark, and the 54 px side margin;
@@ -42,6 +44,7 @@ Work dir: `$W = <scratchpad>/<slug>`. Delete the previous video's work dir first
 6. **Video:** `render/kit/build.sh video <slug> $W`. It produces frames, room tone, the music bed and SFX, the mix,
    the native 1080×1920 export (CRF 19, §6), the §9 poster (cover + thumbnail, A and B), captions, sha256 and check.txt.
    - Use `REUSE_FRAMES=1` to redo only the audio and export.
+   - Motion numbers for qa.md / the competitor check: `$PY render/kit/motion_stats.py $W/out/video.mp4 $W/timeline.json`.
 7. **Handoff:** write qa.md from check.txt plus measure_timing, then push the out/ files to `handoff/<slug>`
    (WORKFLOW.md). Send one message to the script session.
 

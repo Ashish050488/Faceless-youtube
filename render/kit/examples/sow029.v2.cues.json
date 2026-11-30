@@ -1,0 +1,726 @@
+{
+ "slug": "sow029-samsung-galaxy-s25-us-ban",
+ "plan": "../../../scripts/sow029-samsung-galaxy-s25-us-ban/plan.json",
+ "thumb": {
+  "img": "A",
+  "bg": "paper",
+  "tilt": -6,
+  "a": {
+   "words": "TAP = BAN?",
+   "num": "NOV 24",
+   "emotion": "q"
+  },
+  "b": {
+   "words": "BAN?",
+   "num": "60 DAYS",
+   "emotion": "tap"
+  }
+ },
+ "scenes": [
+  {
+   "line": 0,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "poster",
+     "overlap": true
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 670,
+     "w": 520,
+     "seed": 0.4,
+     "push": true,
+     "show": "@blocked"
+    },
+    {
+     "type": "customsGate",
+     "x": 540,
+     "y": 1650,
+     "w": 640,
+     "label": "US",
+     "at": "@blocked",
+     "dropAt": [
+      "@blocked",
+      0,
+      0.25
+     ],
+     "show": "@blocked"
+    },
+    {
+     "type": "headline",
+     "text": "BLOCKED?",
+     "at": "@blocked",
+     "col": "ember",
+     "y": 240,
+     "until": [
+      "@us",
+      0,
+      -0.2
+     ]
+    }
+   ]
+  },
+  {
+   "line": 0,
+   "from": "why",
+   "xfade": true,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "B",
+     "id": "back",
+     "x": 540,
+     "y": 1000,
+     "w": 500,
+     "seed": 0.5,
+     "push": true
+    },
+    {
+     "type": "focusFrame",
+     "x": 386,
+     "y": 640,
+     "size": 250,
+     "exposure": false,
+     "at": "@box0",
+     "overlap": true
+    },
+    {
+     "type": "headline",
+     "text": "WHY?",
+     "at": 0.05,
+     "until": "@box0"
+    },
+    {
+     "type": "headline",
+     "text": "A TINY BOX?",
+     "at": "@box0",
+     "col": "ember"
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "bg": "sky",
+   "layers": [
+    {
+     "type": "focusFrame",
+     "x": 490,
+     "y": 880,
+     "size": 520,
+     "at": 0.1
+    },
+    {
+     "type": "questionStamp",
+     "x": 540,
+     "y": 1480,
+     "s": 0.8,
+     "at": "@yep",
+     "sfx": false
+    },
+    {
+     "type": "headline",
+     "text": "A BOX?",
+     "at": 0.05,
+     "until": "@yep"
+    },
+    {
+     "type": "headline",
+     "text": "YEP.",
+     "at": "@yep",
+     "col": "ember"
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "from": "tap",
+   "xfade": true,
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "viewfinderPhone",
+     "x": 540,
+     "y": 900,
+     "h": 860,
+     "at": 0.05
+    },
+    {
+     "type": "fingerTap",
+     "x": 459,
+     "y": 1048,
+     "s": 0.8,
+     "at": 0.1,
+     "tapAt": [
+      "@tap",
+      0,
+      0.15
+     ],
+     "hide": "@move",
+     "overlap": true
+    },
+    {
+     "type": "focusFrame",
+     "x": 459,
+     "y": 1038,
+     "size": 150,
+     "exposure": false,
+     "at": "@pops",
+     "moveAt": "@move",
+     "dx": 162,
+     "dy": -155,
+     "overlap": true
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 1640,
+     "w": 290,
+     "seed": 0.5
+    },
+    {
+     "type": "headline",
+     "text": "TAP",
+     "at": 0.05,
+     "until": "@move"
+    },
+    {
+     "type": "headline",
+     "text": "TAP + MOVE",
+     "at": "@move",
+     "col": "ember"
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "from": "japan's",
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "countryShape",
+     "x": 540,
+     "y": 720,
+     "iso": "JPN",
+     "h": 480,
+     "label": "MAXELL \u00b7 JAPAN",
+     "at": 0.05
+    },
+    {
+     "type": "pill",
+     "text": "US PATENT 11,490,004",
+     "x": 540,
+     "y": 1170,
+     "w": 900,
+     "h": 100,
+     "at": "@patent"
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 1560,
+     "w": 360,
+     "seed": 0.4
+    },
+    {
+     "type": "headline",
+     "text": "THE PATENT",
+     "at": "@patent",
+     "col": "ember"
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "fullbleed",
+     "img": "D",
+     "fit": "width",
+     "anchor": "bottom",
+     "keep": [
+      0.28,
+      0.22,
+      0.73,
+      0.83
+     ],
+     "push": 0.03
+    },
+    {
+     "type": "calendar",
+     "x": 540,
+     "y": 730,
+     "s": 2.0,
+     "month": "NOV",
+     "year": "2026",
+     "from": [
+      "OCT",
+      "2026"
+     ],
+     "at": "@november"
+    },
+    {
+     "type": "pill",
+     "text": "US TRADE COMMISSION",
+     "x": 540,
+     "y": 1110,
+     "w": 860,
+     "h": 100,
+     "at": "@commission"
+    },
+    {
+     "type": "headline",
+     "text": "NOV 24",
+     "at": [
+      "@november",
+      0,
+      0.3
+     ],
+     "col": "ember",
+     "until": "@infringed"
+    },
+    {
+     "type": "headline",
+     "text": "INFRINGED",
+     "at": "@infringed"
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": [
+    "the",
+    1
+   ],
+   "xfade": true,
+   "bg": "blush",
+   "real": true,
+   "layers": [
+    {
+     "type": "fullbleed",
+     "img": "D",
+     "fit": "width",
+     "anchor": "top",
+     "keep": [
+      0.28,
+      0.22,
+      0.73,
+      0.83
+     ],
+     "push": 0.03
+    },
+    {
+     "type": "customsGate",
+     "x": 540,
+     "y": 1560,
+     "w": 640,
+     "at": 0.05,
+     "dropAt": "@import"
+    },
+    {
+     "type": "stamp",
+     "text": "IMPORT BAN",
+     "y": 1100,
+     "px": 104,
+     "at": "@ban",
+     "sfx": false
+    },
+    {
+     "type": "pill",
+     "text": "NOT FINAL",
+     "x": 540,
+     "y": 1290,
+     "w": 400,
+     "h": 90,
+     "at": [
+      "@ban",
+      0,
+      0.45
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "THE RESULT?",
+     "at": 0.05
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "bg": "blush",
+   "real": true,
+   "shake": [
+    "@catch",
+    0,
+    -0.2
+   ],
+   "layers": [
+    {
+     "type": "product",
+     "img": "C",
+     "x": 540,
+     "y": 1240,
+     "w": 380,
+     "seed": 0.4,
+     "ltOffset": 5
+    },
+    {
+     "type": "stamp",
+     "text": "THE CATCH",
+     "y": 480,
+     "px": 110,
+     "at": [
+      "@catch",
+      0,
+      -0.2
+     ],
+     "hide": "@final"
+    },
+    {
+     "type": "headline",
+     "text": "FINAL",
+     "y": 480,
+     "at": "@final",
+     "strike": [
+      "@final",
+      0,
+      0.25
+     ]
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "from": "first",
+   "xfade": true,
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "number",
+     "value": 60,
+     "unit": " DAYS",
+     "x": 540,
+     "y": 470,
+     "px": 150,
+     "at": "@sixty",
+     "col": "ember"
+    },
+    {
+     "type": "hourglass",
+     "x": 540,
+     "y": 800,
+     "at": 0.05,
+     "flipAt": [
+      "@sixty",
+      0,
+      0.1
+     ]
+    },
+    {
+     "type": "pill",
+     "text": "PRESIDENTIAL REVIEW",
+     "x": 540,
+     "y": 1150,
+     "w": 880,
+     "h": 100,
+     "at": "@presidential"
+    },
+    {
+     "type": "product",
+     "img": "C",
+     "x": 540,
+     "y": 1560,
+     "w": 260,
+     "seed": 0.4
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "from": "stores",
+   "xfade": true,
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "fullbleed",
+     "img": "E",
+     "fit": "width",
+     "anchor": "top",
+     "keep": [
+      0.22,
+      0.18,
+      0.84,
+      0.82
+     ],
+     "push": 0.03
+    },
+    {
+     "type": "priceTag",
+     "x": 540,
+     "y": 1110,
+     "text": "$799.99",
+     "at": "@selling"
+    },
+    {
+     "type": "pill",
+     "text": "LAUNCH PRICE",
+     "x": 540,
+     "y": 1700,
+     "w": 560,
+     "h": 96,
+     "at": [
+      "@selling",
+      0,
+      0.3
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "STILL ON SALE",
+     "at": 0.05,
+     "y": 280
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "from": "own",
+   "xfade": true,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 800,
+     "w": 560,
+     "seed": 0.4
+    },
+    {
+     "type": "toggle",
+     "x": 540,
+     "y": 1380,
+     "flipAt": "@fine"
+    },
+    {
+     "type": "pill",
+     "text": "REPAIRS + WARRANTY OK",
+     "x": 540,
+     "y": 1620,
+     "w": 900,
+     "h": 96,
+     "at": [
+      "@fine",
+      0,
+      0.2
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "OWN ONE?",
+     "at": 0.05,
+     "until": "@fine"
+    },
+    {
+     "type": "headline",
+     "text": "YOU'RE FINE",
+     "at": "@fine",
+     "col": "ember"
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "scoreTable",
+     "x": 540,
+     "y": 480,
+     "w": 940,
+     "total": "51/100",
+     "totalAt": "@score",
+     "rows": [
+      {
+       "label": "PRICE",
+       "score": 12.5,
+       "max": 25,
+       "at": 0.2
+      },
+      {
+       "label": "CLAIM",
+       "score": 10,
+       "max": 20,
+       "at": 0.35
+      },
+      {
+       "label": "NEW",
+       "score": 0,
+       "max": 15,
+       "at": 0.5
+      },
+      {
+       "label": "LASTS",
+       "score": 10,
+       "max": 15,
+       "at": 0.65
+      },
+      {
+       "label": "CATCH",
+       "score": 8,
+       "max": 15,
+       "at": 0.8
+      },
+      {
+       "label": "BUY",
+       "score": 10,
+       "max": 10,
+       "at": 0.95
+      }
+     ]
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 1560,
+     "w": 330,
+     "seed": 0.4
+    },
+    {
+     "type": "headline",
+     "text": "OUR SCORE",
+     "at": 0.05,
+     "until": "@score"
+    },
+    {
+     "type": "headline",
+     "text": "51/100",
+     "at": "@score",
+     "col": "ember"
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "from": "it's",
+   "xfade": true,
+   "bg": "blush",
+   "real": true,
+   "layers": [
+    {
+     "type": "wordmark",
+     "y": 560,
+     "score": 51,
+     "scoreAt": 0.1,
+     "snapAt": [
+      "@wreck",
+      0,
+      -0.05
+     ],
+     "px": 125
+    },
+    {
+     "type": "pill",
+     "text": "NEW BUYERS: WAIT",
+     "x": 540,
+     "y": 1090,
+     "w": 700,
+     "h": 96,
+     "at": "@skip"
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 1560,
+     "w": 340,
+     "seed": 0.4
+    },
+    {
+     "type": "headline",
+     "text": "WRECK",
+     "at": "@wreck",
+     "until": "@skip",
+     "col": "wreck",
+     "y": 260
+    },
+    {
+     "type": "headline",
+     "text": "SKIP FOR NOW",
+     "at": "@skip",
+     "y": 260
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 670,
+     "w": 520,
+     "seed": 0.4
+    },
+    {
+     "type": "customsGate",
+     "x": 540,
+     "y": 1650,
+     "w": 640,
+     "label": "US",
+     "at": 0.05,
+     "dropAt": 0.1
+    },
+    {
+     "type": "questionStamp",
+     "x": 540,
+     "y": 1250,
+     "s": 0.6,
+     "at": [
+      "@loop",
+      0,
+      0.1
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "WOULD YOU?",
+     "at": 0.05,
+     "col": "ember",
+     "y": 240
+    }
+   ]
+  },
+  {
+   "endcard": true,
+   "bg": "paper",
+   "layers": [
+    {
+     "type": "wordmark",
+     "y": 900,
+     "score": 51,
+     "snapAt": 0.7
+    }
+   ]
+  }
+ ]
+}
