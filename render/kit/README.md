@@ -58,6 +58,21 @@ measure, map, screen. core.js loads them in that order.
   next scene starts. Scene 0 starts at 0. The end card starts 0.3 s after the last word. The last 0.35 s loops
   back to frame 1.
 - `bg`: paper · cool · lav · blush · sand, or a hex value. Never black.
+- `transition` (Motion v2, components/transitions.js): how this scene arrives, 8–14 frames centred on the cut, eased,
+  motion-blurred, with its whoosh on the middle frame. `matchCut` (both heroes pinned to the same spot, then ease to the
+  new layout) · `zoomThrough` (push into the old hero, the new scene emerges from it) · `whipVertical` (up and out,
+  layers at parallax depth) · `maskWipe` (marigold circle out of the hero, new scene in a trailing circle) ·
+  `objectMorph` (old hero becomes a marigold shape that flows onto the new hero) · `splitReveal` (frame splits at the
+  middle, halves slide up/down) · `flashSweep` (light band + white flash; THE CATCH) · `cut` · `xfade`. Missing → auto:
+  stamp in the first 0.6 s → flashSweep; `xfade` scenes → matchCut (both have a product/photo) else objectMorph; hard
+  cuts rotate whip / zoom / mask / split. Never the same twice in a row (check.py warns). `transitionFrames` 8–14.
+  Hero = first product (or fullbleed `keep` box), else the first 2-D object. matchCut / objectMorph / xfade do not
+  count as hard cuts.
+- **Camera (automatic):** every hold pushes in (products 2.2 %, objects 1.2 %, text locked); products spring up from
+  90 px below with ~8 % overshoot, float 5 px, and their contact shadow grows/softens as they lift; layers with `hide`
+  (and headlines/numbers with `until`) ease out over 0.2 s; transitions, the intro, the loop back, product entrances
+  and stamp slams are rendered as 3–5 sub-frames (motion blur). `"camera": false` on a layer turns its push off.
+- Test a slice of the video: `node render/kit/render.js <work> <cues> --range 4:9` (frames.mp4 of 4–9 s).
 - **Time refs** (`at`, `until`, `show`, `hide`, `flipAt`, `snapAt`, pins, …) are measured from the scene start
   and can be written as:
   - `"@cue"` or `["@cue", 0, offset]`: an event from plan.json (preferred, because the same event drives its SFX);

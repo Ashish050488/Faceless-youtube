@@ -243,12 +243,12 @@ function sfxTimes(s, l, key) {
   if (key === 'rows') return l.rows.map(r => tref(s, r.at) + 0.6);
   const m = key.match(/^(\w+)(?:\+([\d.]+))?$/); const base = l[m[1]] !== undefined ? tref(s, l[m[1]]) : 0; return [base + Number(m[2] || 0)];
 }
+const TR_SFX = { matchCut: [['move', 0.35]], zoomThrough: [['whoosh', 0.5]], whipVertical: [['whoosh', 0.55]], maskWipe: [['wipe', 0.45]], objectMorph: [['zip', 0.3], ['move', 0.3]], splitReveal: [['swish', 0.5], ['whoosh', 0.3]], flashSweep: [['whoosh', 0.45], ['shimmer', 0.45]] }; // same as K.TRANSITION.SFX
 const EV = [];
 S.forEach((s, i) => {
   for (const l of s.layers || []) for (const [key, kind, g] of (l.sfx === false ? [] : SFX_DEFAULT[l.type] || [])) for (const t of sfxTimes(s, l, key)) if (t >= 0 && t < s.dur) EV.push({ t: +(s.start + t).toFixed(3), kind, gain: g });
   for (const e of s.sfx || []) EV.push({ t: +(s.start + tref(s, e.at)).toFixed(3), kind: e.kind, gain: e.gain ?? 0.4 });
   if (s.shake) EV.push({ t: +(s.start + tref(s, s.shake)).toFixed(3), kind: 'thud', gain: 1.0 });
-  if (i) EV.push({ t: +s.start.toFixed(3), kind: s.xfade ? 'move' : 'cut', gain: 0.3 });
 });
 if (LOOP_BACK) EV.push({ t: +(DURATION - LOOP_BACK).toFixed(3), kind: 'cut', gain: 0.3 });
 for (const e of PLAN) if (e.sfx) EV.push({ t: CUE[e.cue], kind: e.sfx, gain: e.gain ?? 0.5 });
@@ -257,12 +257,62 @@ S.forEach(s => (s.layers || []).filter(l => l.type === 'number').forEach(l => { 
 
 // ---------- compositor ----------
 const isDarkHex = h => { const c = h.replace('#', ''); const r = parseInt(c.slice(0, 2), 16), g = parseInt(c.slice(2, 4), 16), b = parseInt(c.slice(4, 6), 16); return (0.2126 * r + 0.7152 * g + 0.0722 * b) < 90; };
-function drawScene(ctx, s, t, noBg = false) {
-  const lt = t - s.start; if (!noBg) { ctx.fillStyle = BG[s.bg] || s.bg || C.paper; ctx.fillRect(0, 0, W, H); }
+// ---------- camera + depth (PRODUCTION_SPEC §10) ----------
+// cam = { z, zx, zy, tx, ty, dy }: translate(tx, ty) · scale(z) · translate(−zx, −zy) on the whole scene (transitions);
+// dy moves each layer by its parallax depth. Every hold also pushes in slowly: products 2.2 %, objects 1.2 %, photos
+// by their own `push`; text stays locked (legibility + margins). Layers with `hide` (and headlines / numbers with
+// `until`) ease out over the last 0.2 s instead of vanishing.
+const TEXT_T = new Set(['headline', 'number', 'label', 'pill', 'stamp', 'wordmark', 'poster', 'chapterCard', 'scoreTable']);
+const PAR = l => l.type === 'fullbleed' ? 0.85 : l.type === 'product' ? 1 : TEXT_T.has(l.type) ? 1.25 : 1.1;
+const PUSH = l => l.type === 'fullbleed' || l.push || l.camera === false ? 0 : (l.type === 'product' || l.of || l.under) ? 0.022 : TEXT_T.has(l.type) ? 0 : 0.012;
+const CAM0 = { z: 1, zx: W / 2, zy: H / 2, tx: W / 2, ty: H / 2, dy: 0 }, EXIT = 0.2;
+function drawLayer(ctx, s, l, lt, R, cam = CAM0) {
   ctx.save();
+  const k = PUSH(l); if (k) { const z = 1 + k * easeInOut(clamp(lt / Math.max(1, s.dur))); ctx.translate(W / 2, H * 0.55); ctx.scale(z, z); ctx.translate(-W / 2, -H * 0.55); }
+  if (cam.dy) ctx.translate(0, cam.dy * PAR(l));
+  const end = l.hide !== undefined ? tref(s, l.hide) : (l.until !== undefined && (l.type === 'headline' || l.type === 'number')) ? tref(s, l.until) : null;
+  if (end !== null && lt > end - EXIT && !CHECK) { const q = easeInOut((lt - (end - EXIT)) / EXIT), ax = l.x ?? CX, ay = (l.y ?? H / 2) + (l.type === 'headline' ? 60 : 0);
+    ctx.globalAlpha *= 1 - q; ctx.translate(ax, ay - 24 * q); ctx.scale(1 - 0.12 * q, 1 - 0.12 * q); ctx.translate(-ax, -ay); }
+  const r = DRAWERS[l.type](ctx, l, lt, s, R); ctx.restore(); return r;
+}
+const visible = (s, l, lt) => !(l.show !== undefined && lt < tref(s, l.show)) && !(l.hide !== undefined && lt >= tref(s, l.hide));
+function drawScene(ctx, s, t, noBg = false, cam = CAM0) {
+  const lt = t - s.start; ctx.save(); ctx.translate(cam.tx, cam.ty); ctx.scale(cam.z, cam.z); ctx.translate(-cam.zx, -cam.zy);
+  if (!noBg) { ctx.fillStyle = BG[s.bg] || s.bg || C.paper; if (cam.dy) ctx.fillRect(-W, cam.dy, 3 * W, H); else ctx.fillRect(-4 * W, -4 * H, 9 * W, 9 * H); }
   if (s.shake !== undefined) { const ts = tref(s, s.shake); if (lt >= ts && lt < ts + 6 * FR) { const k = Math.round((lt - ts) / FR); ctx.translate([3, -3, 2, -2, 1, -1][k] || 0, [-2, 3, -3, 2, -1, 1][k] || 0); } }
-  const R = {}; for (const l of s.layers || []) { if (l.show !== undefined && lt < tref(s, l.show)) continue; if (l.hide !== undefined && lt >= tref(s, l.hide)) continue; DRAWERS[l.type](ctx, l, lt, s, R); }
+  const R = {}; for (const l of s.layers || []) if (visible(s, l, lt)) drawLayer(ctx, s, l, lt, R, cam);
   ctx.restore();
+}
+
+// ---------- transitions (components/transitions.js) ----------
+// scene.transition: one of K.TRANSITION.names, or "cut" / "xfade" (old behaviour). Missing → auto: a scene with a stamp
+// in its first 0.6 s → flashSweep; xfade scenes → matchCut when both scenes show a product, else objectMorph; hard cuts →
+// whipVertical / zoomThrough / maskWipe / splitReveal in turn, never the same twice in a row. Window centred on the cut.
+const TR_FRAMES = { matchCut: 12, zoomThrough: 12, whipVertical: 10, maskWipe: 14, objectMorph: 14, splitReveal: 12, flashSweep: 10 };
+const TRS = [];
+(function setupTransitions() {
+  const rot = ['whipVertical', 'zoomThrough', 'maskWipe', 'splitReveal'], hasP = s => (s.layers || []).some(l => l.type === 'product' || l.type === 'fullbleed'); let last = null, k = 0;
+  S.forEach((s, i) => { if (!i) return; let n = s.transition;
+    if (!n) { const st = (s.layers || []).find(l => l.type === 'stamp'); if (st && tref(s, st.at, 0.1) < 0.6) n = 'flashSweep'; else if (s.xfade) n = hasP(s) && hasP(S[i - 1]) ? 'matchCut' : 'objectMorph'; else { do { n = rot[k++ % rot.length]; } while (n === last); } if (n === last) n = s.xfade ? 'objectMorph' : 'splitReveal'; }
+    s.transition = n; last = n; for (const [kind, gain] of (TR_SFX[n] || [[n === 'xfade' ? 'move' : 'cut', 0.3]])) EV.push({ t: +s.start.toFixed(3), kind, gain }); // whoosh on the middle frame
+    if (n === 'cut' || n === 'xfade') return;
+    if (!TR_FRAMES[n]) throw new Error(`scene ${i}: unknown transition "${n}" (have: ${Object.keys(TR_FRAMES).join(', ')}, cut, xfade)`);
+    const d = clamp(Math.round(s.transitionFrames || TR_FRAMES[n]), 8, 14) / FPS; TRS.push({ i, name: n, t0: s.start - d / 2, t1: s.start + d / 2 }); });
+})();
+const HERO = {};
+function heroRect(s, lt) { // first product (or photo) else the first 2-D object's opaque box, else a centre square
+  const key = s.i + '|' + lt.toFixed(2); if (HERO[key]) return HERO[key]; const R = {}; let r = null;
+  for (const l of s.layers || []) { if (!visible(s, l, lt)) continue; if (l.type === 'product') { r = DRAWERS.product(dummy, l, lt, s, R); break; }
+    if (l.type === 'fullbleed' && l.keep) { const k = DRAWERS.fullbleed(dummy, l, lt, s, R).keep; r = { x0: k.x0, y0: k.y0, w: k.x1 - k.x0, h: k.y1 - k.y0 }; break; } }
+  if (!r) for (const l of s.layers || []) { if (!visible(s, l, lt) || TEXT_T.has(l.type) || l.type === 'fullbleed') continue; const m = maskOf(c => DRAWERS[l.type](c, l, lt, s, R)); if (!m) continue;
+    let x0 = QW, y0 = QH, x1 = 0, y1 = 0; for (let y = 0; y < QH; y++) for (let x = 0; x < QW; x++) if (m[y * QW + x]) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    r = { x0: x0 * QS, y0: y0 * QS, w: (x1 - x0 + 1) * QS, h: (y1 - y0 + 1) * QS }; break; }
+  return HERO[key] = r || { x0: W / 2 - 220, y0: H / 2 - 220, w: 440, h: 440 };
+}
+function drawTransition(ctx, tr, t) {
+  const s = S[tr.i], prev = S[tr.i - 1], p = (t - tr.t0) / (tr.t1 - tr.t0);
+  const o = { a: heroRect(prev, Math.max(0, tr.t0 - prev.start)), b: heroRect(s, Math.max(0, tr.t1 - s.start)), accent: col(s.accent || 'mari') };
+  K.TRANSITION.draw(tr.name, ctx, p, (c, cam) => drawScene(c, prev, t, false, cam), (c, cam) => drawScene(c, s, t, false, cam), o);
 }
 function watermark(ctx, s) { if (s.endcard) return; const im = isDarkHex(BG[s.bg] || C.paper) ? IMG.wm_dark : IMG.wm_light, h = 64, w = h * im.width / im.height; ctx.save(); ctx.globalAlpha = 0.9; if (LONG) ctx.drawImage(im, 48, 40, 56 * im.width / im.height, 56); else ctx.drawImage(im, 880 - w, 1330 - h, w, h); ctx.restore(); } // long: top-left x 48 y 40 h 56 (state/brand.md)
 function sceneAt(t) { const i = S.findIndex(s => t >= s.start && t < s.end); return S[i < 0 ? S.length - 1 : i]; }
@@ -318,8 +368,9 @@ function frame(ctx, t) {
     const q = clamp(p / 0.45); // the end card shrinks + fades away while the poster pieces fly back in
     posterMorph(ctx, 1 - easeInOut(p), last, c => { if (q < 1) { c.save(); c.globalAlpha = 1 - q; c.translate(W / 2, H / 2); c.scale(1 - 0.25 * q, 1 - 0.25 * q); c.translate(-W / 2, -H / 2); drawScene(c, last, t, true); c.restore(); } }, true);
     if (p >= 1 - FR / LOOP_BACK) posterFull(ctx); return last; }
+  const tr = TRS.find(x => t >= x.t0 && t < x.t1); if (tr) { drawTransition(ctx, tr, t); watermark(ctx, S[tr.i]); return S[tr.i]; }
   const s = sceneAt(t), prev = S[s.i - 1], lt = t - s.start;
-  if (prev && s.xfade && lt < 0.2) { drawScene(ctx, prev, t); ctx.save(); ctx.globalAlpha = easeInOut(lt / 0.2); drawScene(ctx, s, t); ctx.restore(); } else drawScene(ctx, s, t);
+  if (prev && s.transition === 'xfade' && lt < 0.2) { drawScene(ctx, prev, t); ctx.save(); ctx.globalAlpha = easeInOut(lt / 0.2); drawScene(ctx, s, t); ctx.restore(); } else drawScene(ctx, s, t);
   watermark(ctx, s); return s;
 }
 
@@ -358,7 +409,7 @@ let WM_MASK = null;
 function overlaps(s, t) {
   const lt = t - s.start, layers = (s.layers || []).filter(l => !(l.show !== undefined && lt < tref(s, l.show)) && !(l.hide !== undefined && lt >= tref(s, l.hide)));
   const BGL = new Set(['fullbleed']); // background layers: everything sits on top of them by design
-  const masks = layers.map((l, k) => { if (BGL.has(l.type)) return null; const R = {}; for (let j = 0; j < k; j++) if (layers[j].type === 'product') DRAWERS.product(dummy, layers[j], lt, s, R); return maskOf(c => DRAWERS[l.type](c, l, lt, s, R)); });
+  const masks = layers.map((l, k) => { if (BGL.has(l.type)) return null; const R = {}; for (let j = 0; j < k; j++) if (layers[j].type === 'product') DRAWERS.product(dummy, layers[j], lt, s, R); return maskOf(c => drawLayer(c, s, l, lt, R)); });
   if (!s.endcard) { if (!WM_MASK) WM_MASK = maskOf(c => watermark(c, s)); layers.push({ type: 'watermark' }); masks.push(WM_MASK); }
   const out = [], name = l => l.type + (l.text ? ` "${l.text}"` : l.id ? ` #${l.id}` : l.img ? ` ${l.img}` : '');
   const ML = Math.floor(MARGIN / QS) - 1, MR = Math.ceil((W - MARGIN) / QS); // cells fully inside the side margins
@@ -378,7 +429,7 @@ function overlaps(s, t) {
 async function main() {
   await loadAssets(); K = makeKit({ FPS, IMG, MAP, COUNTRIES, words, SCR: cues.screen }); setupIntro();
   const cv = createCanvas(W, H), ctx = cv.getContext('2d'); instrument(ctx);
-  fs.writeFileSync(path.join(work, 'timeline.json'), JSON.stringify(S.map(s => ({ i: s.i, line: s.line ?? -1, start: +s.start.toFixed(2), end: +s.end.toFixed(2), bg: s.bg, real: !!s.real, xfade: !!s.xfade, endcard: !!s.endcard })), null, 1));
+  fs.writeFileSync(path.join(work, 'timeline.json'), JSON.stringify(S.map(s => ({ i: s.i, line: s.line ?? -1, start: +s.start.toFixed(2), end: +s.end.toFixed(2), bg: s.bg, real: !!s.real, xfade: !!s.xfade, transition: s.i ? s.transition : null, endcard: !!s.endcard })), null, 1));
   fs.writeFileSync(path.join(work, 'cues.json'), JSON.stringify(CUE, null, 1));
   fs.writeFileSync(path.join(work, 'counters.json'), JSON.stringify(COUNTERS, null, 1));
   const cat = S.find(s => (s.layers || []).some(l => l.type === 'stamp')), ver = S.find(s => (s.layers || []).some(l => l.type === 'wordmark' && l.snapAt !== undefined && !s.endcard));
@@ -387,8 +438,8 @@ async function main() {
   if (CHECK) { // sample 4 fps: OverlapCheck + text on frame + contrast + on-screen numbers
     RECORD = true; const issues = []; let n = 0;
     for (let t = 0; t < DURATION; t += 0.25) {
-      CUR_T = t; const s = sceneAt(t); CUR_S = s.i; RECORD = !(s.xfade && t - s.start < 0.2); ctx.clearRect(0, 0, W, H); frame(ctx, t); n++; // no text check mid-crossfade (frame is drawn twice)
-      if (!(s.xfade && t - s.start < 0.2)) issues.push(...overlaps(s, t));
+      CUR_T = t; const s = sceneAt(t); CUR_S = s.i; const inTr = TRS.some(x => t >= x.t0 && t < x.t1) || (s.transition === 'xfade' && t - s.start < 0.2) || (INTRO && t < INTRO.end) || (LOOP_BACK && t >= DURATION - LOOP_BACK); RECORD = !inTr; ctx.clearRect(0, 0, W, H); frame(ctx, t); n++; // no text check mid-crossfade (frame is drawn twice)
+      if (!inTr) issues.push(...overlaps(s, t));
     }
     const seenN = {}; for (const tx of TEXTS) seenN[tx.scene + '|' + tx.text] = (seenN[tx.scene + '|' + tx.text] || 0) + 1; // transient = mid-roll counter / entrance overshoot
     const warnings = [...WARN]; issues.push(...ISSUES);
@@ -407,11 +458,19 @@ async function main() {
     for (const t of ts) { frame(ctx, t); fs.writeFileSync(path.join(work, 'stills', `t${t.toFixed(2).padStart(6, '0')}.png`), cv.toBuffer('image/png')); }
     console.log('stills', ts.length); return;
   }
-  const N = Math.round(DURATION * FPS);
+  // motion blur (PRODUCTION_SPEC §10): fast moves are drawn as the average of 3–5 sub-frames over half a frame (180° shutter):
+  // every transition window (K.TRANSITION.BLUR), the intro morph, the loop back, product entrances and stamp slams (3).
+  const FAST = []; for (const s of S) for (const l of s.layers || []) { const a = l.type === 'product' ? (l.show !== undefined ? tref(s, l.show) : 0) : l.type === 'stamp' ? tref(s, l.at, 0.1) : null; if (a !== null) FAST.push([s.start + a, s.start + a + 0.25]); }
+  const subN = t => { const tr = TRS.find(x => t >= x.t0 && t < x.t1); if (tr) return K.TRANSITION.BLUR[tr.name] || 3; if (INTRO && t >= HOLD && t < INTRO.end) return 4; if (LOOP_BACK && t >= DURATION - LOOP_BACK && t < DURATION - FR) return 4; return FAST.some(([a, b]) => t >= a && t < b) ? 3 : 1; };
+  const cvS = createCanvas(W, H), cS = cvS.getContext('2d');
+  function render(t) { const n = subN(t); if (n <= 1) { frame(ctx, t); return 1; }
+    for (let k = 0; k < n; k++) { const tk = t + (k / (n - 1) - 0.5) * FR * 0.5; frame(cS, Math.max(0, tk)); ctx.globalAlpha = 1 / (k + 1); ctx.drawImage(cvS, 0, 0); } ctx.globalAlpha = 1; return n; }
+  const rg = args.includes('--range') ? args[args.indexOf('--range') + 1].split(':').map(Number) : [0, DURATION]; // test a slice: --range 4:9
+  const N = Math.round(DURATION * FPS), F0 = Math.round(rg[0] * FPS), F1 = Math.min(N, Math.round(rg[1] * FPS));
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${W}x${H}`, '-r', String(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '14', '-pix_fmt', 'yuv420p', path.join(work, 'frames.mp4')], { stdio: ['pipe', 'inherit', 'inherit'] });
-  const t0 = Date.now();
-  for (let f = 0; f < N; f++) { frame(ctx, f / FPS); if (!ff.stdin.write(cv.data())) await new Promise(r => ff.stdin.once('drain', r)); }
+  const t0 = Date.now(); let draws = 0;
+  for (let f = F0; f < F1; f++) { draws += render(f / FPS); if (!ff.stdin.write(cv.data())) await new Promise(r => ff.stdin.once('drain', r)); }
   ff.stdin.end(); await new Promise(r => ff.on('close', r));
-  console.log(JSON.stringify({ frames: N, duration: DURATION, seconds: (Date.now() - t0) / 1000 }));
+  console.log(JSON.stringify({ frames: F1 - F0, draws, duration: DURATION, seconds: (Date.now() - t0) / 1000 }));
 }
 main().catch(e => { console.error(e.message || e); process.exit(1); });

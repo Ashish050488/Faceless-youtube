@@ -8,7 +8,8 @@ Reads <work_dir>/check.json (from `render.js ... --check`) and counters.json / t
    (every element ≥ 54 px from the left/right edge at 1080 w; labels and headlines auto-shrink to fit), contrast < 3 for ≥ 60 px text, < 4.5 below. No safe-zone rules (owner 2026-11-17, full-frame layout)
 2. every on-screen number string-matches factsheet.md (digits compared with separators removed; "1100 NITS" ok
    for "1,100 nits"; a rounded display of a decimal factsheet value also passes: "27 h" for 27.08); years and "1 kg" scale marks need to be in the factsheet too, or they FAIL
-3. counters hold ≥ 1.2 s; headlines ≤ 4 s; hard cuts 8–12 per 75 s; real-image screen time % (info)
+3. counters hold ≥ 1.2 s; headlines ≤ 4 s; hard cuts 8–12 per 75 s (every transition except matchCut / objectMorph / xfade counts);
+   WARN when the same transition runs twice in a row (§10); real-image screen time % (info)
 4. (with final.mp4) loudness −15 ± 1.5 LUFS integrated, true peak ≤ −1 dBTP, size < 20 MB, mean frame change 2.5–6,
    longest calm hold ≤ 2.5 s (these two warn only), content centre-x range (info). Paste the printed lines into qa.md.
 5. poster phone test (PRODUCTION_SPEC §9, from <work>/poster.json): words and number ≥ 14 px tall with the cover at
@@ -54,7 +55,11 @@ def main():
         if h["hold"] > 4.0:
             fails.append(f"headline '{h['text']}' on screen {h['hold']} s > 4")
     tl = json.load(open(os.path.join(work, "timeline.json")))
-    hard = sum(1 for s in tl[1:] if not s.get("xfade"))
+    tr = [s.get("transition") or ("xfade" if s.get("xfade") else "cut") for s in tl[1:]]
+    hard = sum(1 for n in tr if n not in ("xfade", "matchCut", "objectMorph"))  # continuity moves keep the picture; every other transition is a cut
+    for a, b, s in zip(tr, tr[1:], tl[2:]):
+        if a == b and a not in ("cut", "xfade"): notes.append(f"WARN s{s['i']}: transition '{b}' twice in a row (PRODUCTION_SPEC §10)")
+    notes.append("transitions " + ", ".join(f"{n} {tr.count(n)}" for n in sorted(set(tr))))
     dur = tl[-1]["end"]
     per75 = hard * 75 / dur
     (fails if not 8 <= per75 <= 12.5 else notes).append(f"hard cuts {hard} in {dur:.1f} s = {per75:.1f}/75 s")

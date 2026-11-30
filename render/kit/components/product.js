@@ -12,12 +12,15 @@ function product(ctx, im, cx, cy, w, { lt = 0, t0 = 0, crop = null, card = false
   if (card) throw new Error('card: true is banned for product shots (PRODUCTION_SPEC §10) — use a whole cut-out or a fullbleed layer');
   if (crop) throw new Error('crop on a product leaves a hard edge — use the whole cut-out or a fullbleed layer');
   const h = w * im.height / im.width;
-  const e = spr(lt - t0, 13, 0.72);                       // entrance
+  const e = spr(lt - t0, 14, 0.62);                       // entrance: springs up from 90 px below, ~8 % overshoot
   const focus = 10 * (1 - clamp((lt - t0) / 0.35));       // focus pull 10 px → 0 in 0.35 s
   const rot = (1.5 * Math.PI / 180) * Math.sin(lt * 0.45 + seed);
-  const s = lerp(0.94, 1, e) * (1 + 0.02 * clamp(push));
-  ctx.save(); ctx.globalAlpha = alpha;
-  if (shadow) { const sw2 = w * 0.78; ctx.globalAlpha *= 0.85; ctx.drawImage(SHADOW, cx - sw2 / 2, cy + h / 2 * s - 26, sw2, 52); ctx.globalAlpha = alpha; }
+  const s = lerp(0.88, 1, e) * (1 + 0.02 * clamp(push));
+  const lift = (e - 1) * 90 + 5 * Math.sin(lt * 1.25 + seed * 6) * clamp((lt - t0) / 0.6); // px above rest: entrance overshoot + idle float
+  ctx.save(); ctx.globalAlpha = alpha * clamp(e * 3);
+  if (shadow) { const k = clamp(lift / 120, -0.5, 1), sw2 = w * 0.78 * (1 + 0.35 * k); ctx.globalAlpha *= 0.85 * (1 - 0.45 * k); // lifts → shadow grows, softens
+    ctx.drawImage(SHADOW, cx - sw2 / 2, cy + h / 2 * s - 26 - 10 * k, sw2, 52 * (1 + 0.6 * k)); ctx.globalAlpha = alpha * clamp(e * 3); }
+  cy -= lift;
   ctx.translate(cx, cy); ctx.rotate(rot); ctx.scale(s, s);
   if (focus > 0.3) ctx.filter = `blur(${focus.toFixed(1)}px)`;
   ctx.drawImage(im, -w / 2, -h / 2, w, h);
