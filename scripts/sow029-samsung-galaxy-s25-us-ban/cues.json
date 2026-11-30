@@ -1,0 +1,150 @@
+{
+ "id": "sow029-samsung-galaxy-s25-us-ban",
+ "format": "short",
+ "export": "PRODUCTION_SPEC §6 (1080×1920, ≤ 20 MB)",
+ "rules": "PRODUCTION_SPEC §1/§3/§9; flat LIGHT backgrounds; product cut out from Samsung press JPGs (white bg A–C; D/E framed cards); 1–3 words on screen; a detailed 2-D object in every shot; watermark below content; logo end card; audio LOCKED. Length 45–55 s, HARD CAP 58 s. Draw no Samsung/Maxell/ITC logos or seals (text names only). Never show a real Samsung camera-app screenshot — draw a generic viewfinder. 'IMPORT BAN' always next to 'not final' / '60-day review' (never imply phones are already gone). Don't list S25+/Ultra as named in the ruling.",
+ "numbers_shown": [
+  "S25",
+  "11,490,004",
+  "NOV 24 2026",
+  "60 DAYS",
+  "$799.99",
+  "51/100"
+ ],
+ "official_clips": "none (press stills only)",
+ "palette_for_this_video": "paper main; sky for the how-it-works and review beats; blush for the ban, THE CATCH and WRECK",
+ "assets": "assets_sources.md (A–E official Samsung press images, 4500–8256 px)",
+ "new_objects": "focusFrame (yellow corner-bracket tap-to-focus square: pop, pulse, drag; reusable for any camera/AF story) and customsGate (striped border barrier arm that drops; reusable for import bans/tariffs/region locks) — add both to render/kit/OBJECTS.md. Reuse: phoneOutline, fingerTap, questionStamp, finePrint, countryShape, calendar, stamp, crossMark, bigWord, hourglass, counter, priceTag, pill, toggle, label, scoreTable.",
+ "scenes": [
+  {
+   "n": 1,
+   "anchor": "Samsung's Galaxy S twenty-five could get blocked from the US.",
+   "bg": "paper",
+   "image": "A cut out centred 80% height, slow push-in",
+   "object": "customsGate (NEW): striped barrier arm drops in front of the phone; small pill 'US'; poster layout = frame 1",
+   "text": "BLOCKED?",
+   "sfx": "barrier clack",
+   "note": "frame 1 = poster A layout: phone + 'BANNED?' + focus box"
+  },
+  {
+   "n": 2,
+   "anchor": "Why? A tiny box in the camera.",
+   "bg": "paper",
+   "image": "B (back, cameras) cut out 70%, zoom toward the camera module",
+   "object": "focusFrame (NEW): yellow corner-bracket square pops onto the lens area, pulses once",
+   "text": "A BOX?",
+   "sfx": "camera focus beep"
+  },
+  {
+   "n": 3,
+   "anchor": "Wait, a box? Yep.",
+   "bg": "sky",
+   "image": "none (object-only beat, 1 s)",
+   "object": "questionStamp slams beside a big focusFrame",
+   "text": "YEP.",
+   "sfx": "stamp"
+  },
+  {
+   "n": 4,
+   "anchor": "Tap the viewfinder, a focus frame pops up, and you can move it.",
+   "bg": "sky",
+   "image": "A small 35% bottom-left (reference)",
+   "object": "phoneOutline with a simple drawn viewfinder (flat landscape shapes, no Samsung UI); fingerTap taps → focusFrame appears; second fingerTap drags it right",
+   "text": "TAP + MOVE",
+   "sfx": "tap x2, whoosh"
+  },
+  {
+   "n": 5,
+   "anchor": "Japan's Maxell owns a patent on that.",
+   "bg": "paper",
+   "image": "A holds small 40% right",
+   "object": "finePrint document card titled 'US PATENT 11,490,004' (claims 1 & 10 highlighted), countryShape Japan with pin 'Kyoto'; text names only (no Maxell logo)",
+   "text": "PATENT",
+   "sfx": "paper slide"
+  },
+  {
+   "n": 6,
+   "anchor": "On November twenty-fourth, the US Trade Commission ruled Samsung infringed it.",
+   "bg": "paper",
+   "image": "D family framed card 70% top",
+   "object": "calendar flips to 'NOV 24 2026'; pill 'US ITC ruling'",
+   "text": "NOV 24",
+   "sfx": "page flip"
+  },
+  {
+   "n": 7,
+   "anchor": "The result? An import ban.",
+   "bg": "blush",
+   "image": "D holds, slides behind gate",
+   "object": "customsGate arm slams down; stamp 'IMPORT BAN' (red, tilted); pill 'not final'",
+   "text": "IMPORT BAN",
+   "sfx": "stamp thud"
+  },
+  {
+   "n": 8,
+   "anchor": "Here's the catch. It's not final.",
+   "bg": "blush",
+   "image": "C angled 70%",
+   "object": "crossMark NOT on the phone: crossMark strikes the word 'FINAL' (bigWord)",
+   "text": "NOT FINAL",
+   "sfx": "record-scratch"
+  },
+  {
+   "n": 9,
+   "anchor": "First comes a sixty-day presidential review,",
+   "bg": "sky",
+   "image": "C holds 55% top",
+   "object": "hourglass + counter rolling '60 DAYS'; pill 'presidential review'",
+   "text": "60 DAYS",
+   "sfx": "tick-tock"
+  },
+  {
+   "n": 10,
+   "anchor": "and stores can keep selling it.",
+   "bg": "sky",
+   "image": "E (4 colours) framed card 75%",
+   "object": "priceTag swings in '$799.99 launch' with pill 'still on sale'",
+   "text": "STILL ON SALE",
+   "sfx": "cash ding"
+  },
+  {
+   "n": 11,
+   "anchor": "Own one? You're fine.",
+   "bg": "paper",
+   "image": "A 70%",
+   "object": "toggle flips ON + label 'repairs + warranty exempt' (green check)",
+   "text": "YOU'RE FINE",
+   "sfx": "soft pop"
+  },
+  {
+   "n": 12,
+   "anchor": "By our score? Fifty-one out of a hundred.",
+   "bg": "paper",
+   "image": "A small 40% top",
+   "object": "scoreTable: price 12.5 · claim 10 · new 0 · lasts 10 · catch 8 · buy 10 → counter rolls to '51/100'",
+   "text": "51/100",
+   "sfx": "counter ticks"
+  },
+  {
+   "n": 13,
+   "anchor": "It's a wreck. Buying new? Skip it for now.",
+   "bg": "blush",
+   "image": "A masked 75%",
+   "object": "k falls (WRECK end-card motion); pill 'for new buyers'",
+   "text": "WRECK",
+   "sfx": "fall-thud"
+  },
+  {
+   "n": 14,
+   "anchor": "Would you still buy one?",
+   "bg": "paper",
+   "image": "A centred 80% exactly as frame 1",
+   "object": "customsGate + focusFrame + questionStamp; ends on frame-1 layout",
+   "text": "WOULD YOU?",
+   "sfx": "riser tail",
+   "note": "match frame 1 (seamless loop)"
+  }
+ ],
+ "thumbnail": "1280×720: A (Galaxy S25 front) cut out right (80% height) with a yellow focusFrame on its screen; left: 'TAP = BAN?' HUGE (title says 'BANNED in the US', thumb shows the odd cause); accent: small pill 'Nov 24 ruling'; emotion object: questionStamp; flat paper background; readable at 168×94. Poster B: 'IMPORT BAN' stamp + customsGate + A.",
+ "credits": "Product images: Samsung (Samsung Mobile Press). Ruling: US ITC (Federal Register 30 Nov 2026); reporting: Digital Trends, GSMArena."
+}
