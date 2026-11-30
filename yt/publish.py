@@ -75,12 +75,12 @@ def main():
     print("uploaded:", vid, r["status"].get("privacyStatus"))
 
     def thumb_file():
-        """Shorts (vertical video): the thumbnail is FRAME 0 of the video itself (owner 2026-11-30), so the feed image
-        turns into the playing video with no jump. Long videos: the 16:9 thumbnail.jpg."""
+        """EVERY video (owner 2026-11-30): the thumbnail is FRAME 0 of the video itself, so the feed image turns into the
+        playing video with no jump. Shorts: frame 0 = the 9:16 poster. Long videos: frame 0 = the 16:9 thumbnail poster."""
         import subprocess
         wh = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
                              "-of", "csv=p=0", str(video)], capture_output=True, text=True).stdout.strip().split(",")
-        if len(wh) == 2 and int(wh[1]) > int(wh[0]):
+        if len(wh) == 2:
             out = handoff / "frame0.jpg"
             for q in (2, 4, 6, 8):  # YouTube thumbnail limit 2 MB
                 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-frames:v", "1", "-q:v", str(q), str(out)], check=True)
