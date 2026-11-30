@@ -563,13 +563,21 @@
   "slug": "sow029-samsung-galaxy-s25-us-ban",
   "title": "Samsung's Galaxy S25 Could Be BANNED in the US 😳",
   "format": "short",
-  "status": "scripted",
+  "status": "scheduled",
   "slot": "2",
   "date": "2026-11-30",
   "for_date": "2026-11-30",
   "scripted_at": "2026-11-30T05:29Z",
   "publish_at": "2026-11-30T13:00:00Z",
   "verdict": "WRECK 51",
-  "hypothesis": "Non-GPU Short in the GPU test (WORKFLOW): big-brand 'ban' story with a concrete odd cause (a tap-to-focus box) in the hook. Compare views and avg % viewed with today's sow028 (GPU) and the non-GPU median; 105 words, target ≤ 55 s."
+  "hypothesis": "Non-GPU Short in the GPU test (WORKFLOW): big-brand 'ban' story with a concrete odd cause (a tap-to-focus box) in the hook. Compare views and avg % viewed with today's sow028 (GPU) and the non-GPU median; 105 words, target ≤ 55 s.",
+  "id": "y1q6x8O3tl4",
+  "privacy": "private→public 2026-11-30T13:00:00Z",
+  "uploaded_at": "2026-11-30T05:47Z",
+  "size_mb": 5.5,
+  "builder_session": "session_01L2u12E4iEU2eMKDjCy75tg",
+  "seconds": 45.93,
+  "handoff_commit": "d4842a1",
+  "comment": "pending (403 while private; retry after public)"
  }
 ]
