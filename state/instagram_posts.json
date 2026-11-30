@@ -1129,5 +1129,12 @@
    "hook": "twist (vendor, not Uber)",
    "image": "logo"
   }
+ },
+ {
+  "date": "2026-11-30",
+  "slot": "10:17 IST",
+  "type": "carousel",
+  "status": "skipped",
+  "reason": "No candidate passed the 2-source rule: Adobe BF final $13.1B (aggregators only), OpenAI-Apple countersuit, vivo X500 India price (leaks only), Pakistani astronaut return, WLFI crash, Flipkart CEO exit, Nvidia SE Asia (old/overlap)."
  }
 ]
