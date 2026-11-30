@@ -12,6 +12,7 @@ Reads <work_dir>/check.json (from `render.js ... --check`) and counters.json / t
    WARN when the same transition runs twice in a row (§10); real-image screen time % (info)
 4. (with final.mp4) loudness −15 ± 1.5 LUFS integrated, true peak ≤ −1 dBTP, size < 20 MB, mean frame change 2.5–6,
    longest calm hold ≤ 2.5 s (these two warn only), content centre-x range (info). Paste the printed lines into qa.md.
+4b. official clips (clips.json from render.js): each ≤ 3 s, all clips together ≤ 20 % of the video (FAIL).
 5. poster phone test (PRODUCTION_SPEC §9, from <work>/poster.json): words and number ≥ 14 px tall with the cover at
    180×320 and the thumbnail at 168×94 (FAIL); product ≥ 60 % cover height / ≥ 55 % thumbnail width (WARN).
 """
@@ -63,6 +64,14 @@ def main():
     dur = tl[-1]["end"]
     per75 = hard * 75 / dur
     (fails if not 8 <= per75 <= 12.5 else notes).append(f"hard cuts {hard} in {dur:.1f} s = {per75:.1f}/75 s")
+    cj = os.path.join(work, "clips.json")  # official clips (PRODUCTION_SPEC §1/§10): ≤ 3 s each, ≤ 20 % of the video in total
+    if os.path.exists(cj):
+        clips = json.load(open(cj))
+        for c in clips:
+            if c["source_s"] > 3.0: fails.append(f"clip '{c['name']}' is {c['source_s']} s > 3 s (render/tools/clip_frames.sh cuts ≤ 3 s)")
+        tot = sum(c["plays_s"] for c in clips)
+        if clips: notes.append(f"clips {len(clips)}, {tot:.1f} s playing = {tot / dur:.0%} of the video")
+        if tot > 0.2 * dur: fails.append(f"clips play {tot:.1f} s = {tot / dur:.0%} > 20 % of the video")
     real = sum(s["end"] - s["start"] for s in tl if s.get("real")) / dur
     notes.append(f"real-image screen time {real:.0%}")
     if video:

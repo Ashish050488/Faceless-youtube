@@ -45,12 +45,13 @@ function tref(sc, at, dflt = 0) {
 }
 
 // ---------- assets ----------
-const IMG = {}, CLIPS = {}; let MAP = null, COUNTRIES = null;
+const IMG = {}, CLIPS = {}, CLIPIMG = {}; let MAP = null, COUNTRIES = null; // CLIPS: name → frame paths; CLIPIMG: name → {index: image} (lazy, evicted)
 async function loadAssets() {
   const d = path.join(work, 'assets');
   for (const f of fs.readdirSync(d)) { if (/\.(png|jpg)$/.test(f)) IMG[f.replace(/\.\w+$/, '')] = await L.loadImage(path.join(d, f)); if (f.endsWith('.json') && f.startsWith('map')) MAP = JSON.parse(fs.readFileSync(path.join(d, f))); if (f === 'countries.json') COUNTRIES = JSON.parse(fs.readFileSync(path.join(d, f))); }
   const cd = path.join(work, 'clips'); // official product-page clips: <work>/clips/<name>/NNN.jpg at 30 fps (≤ 3 s, muted; PRODUCTION_SPEC §1)
-  if (fs.existsSync(cd)) for (const n of fs.readdirSync(cd)) { CLIPS[n] = []; for (const f of fs.readdirSync(path.join(cd, n)).sort()) if (/\.(jpg|png)$/.test(f)) CLIPS[n].push(await L.loadImage(path.join(cd, n, f))); }
+  if (fs.existsSync(cd)) for (const n of fs.readdirSync(cd)) { CLIPS[n] = fs.readdirSync(path.join(cd, n)).sort().filter(f => /\.(jpg|png)$/.test(f)).map(f => path.join(cd, n, f));
+    CLIPIMG[n] = { 0: await L.loadImage(CLIPS[n][0]) }; CLIPIMG[n][CLIPS[n].length - 1] = await L.loadImage(CLIPS[n][CLIPS[n].length - 1]); }
   IMG.wm_light = await L.loadImage(path.join(work, 'wm_light.png')); IMG.wm_dark = await L.loadImage(path.join(work, 'wm_dark.png'));
 }
 let K = null; const POSTER = require('./poster');
@@ -165,12 +166,9 @@ const DRAWERS = {
   gameCase(ctx, l, lt, sc) { sc_(ctx, l, () => K.gameCase(ctx, lt, tref(sc, l.at, 0.05), l.openAt !== undefined ? tref(sc, l.openAt) : 1e9, l.cover ? IMG[l.cover] : null)); },
   dvdStack(ctx, l, lt, sc) { sc_(ctx, l, () => K.dvdStack(ctx, lt, tref(sc, l.at, 0.05), l.n || 45)); },
   downloadBar(ctx, l, lt, sc) { sc_(ctx, l, () => K.downloadBar(ctx, lt, tref(sc, l.at, 0.05), tref(sc, l.fillAt ?? l.at, 0.2), l.to ?? 1, l.w || 760)); },
-  clip(ctx, l, lt, sc) { // official clip as a rounded card: plays from `at` (holds frame 0 before, last frame after); w = width px
-    const fr = CLIPS[l.name]; if (!fr || !fr.length) throw new Error('missing clip ' + l.name);
-    const i = clamp(Math.floor((lt - tref(sc, l.at, 0)) * FPS), 0, fr.length - 1), im = fr[i], w = l.w || 900, h = w * im.height / im.width, x = l.x ?? CX, y = l.y ?? 900, r = l.radius ?? 36;
-    const e = K.spr(lt, 13, 0.72), s = lerp(0.94, 1, e);
-    ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.shadowColor = 'rgba(21,19,18,0.16)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 18;
-    L.rr(ctx, -w / 2, -h / 2, w, h, r); ctx.fillStyle = '#ddd'; ctx.fill(); ctx.shadowColor = 'transparent'; ctx.clip(); ctx.drawImage(im, -w / 2, -h / 2, w, h); ctx.restore();
+  clip(ctx, l, lt, sc, R) { // official clip (≤ 3 s, muted): full-bleed by default (= fullbleed with clip), or mode "cutout" = PNG frames with alpha as a moving cut-out
+    if (l.mode !== 'cutout') return DRAWERS.fullbleed(ctx, { ...l, clip: l.name, img: undefined }, lt, sc, R);
+    const r = K.product(ctx, clipFrame(l, lt, sc), l.x ?? CX, l.y ?? 900, l.w || 700, { lt, t0: tref(sc, l.show ?? l.at, 0), seed: l.seed ?? 0.3 }); if (l.id) R[l.id] = r; return r;
   },
   miniLedStack(ctx, l, lt, sc) { sc_(ctx, l, () => K.miniLedStack(ctx, lt, tref(sc, l.at, 0.05), { w: l.w || 900, labels: l.labels !== false, litAt: l.litAt !== undefined ? tref(sc, l.litAt) : null })); },
   oledStack(ctx, l, lt, sc) { sc_(ctx, l, () => K.oledStack(ctx, lt, tref(sc, l.at, 0.05), { w: l.w || 900, layers: l.layers || 1, layer2At: l.layer2At !== undefined ? tref(sc, l.layer2At) : null, touch: !!l.touch, crackAt: l.crackAt !== undefined ? tref(sc, l.crackAt) : null, labels: l.labels !== false, offAt: l.offAt !== undefined ? tref(sc, l.offAt) : null })); },
@@ -211,7 +209,16 @@ const DRAWERS = {
   pill(ctx, l, lt, sc) { const t0 = tref(sc, l.at, 0); if (lt < t0) return; const e = K.spr(lt - t0, 16); ctx.save(); ctx.globalAlpha = clamp(e * 1.4); K.pill2(ctx, l.x - l.w / 2, l.y - l.h / 2, l.w, l.h, col(l.fill || 'ink')); K.label(ctx, l.text, l.x, l.y + (l.px || 64) * 0.35, l.px || 64, col(l.col || 'mari')); ctx.restore(); },
 };
 function sc_(ctx, l, fn) { ctx.save(); ctx.translate(l.x ?? CX, l.y); ctx.scale(l.s || 1, l.s || 1); fn(); ctx.restore(); } // repair.js diagrams: x, y, s (scale)
-function clipFrame(l, lt, sc) { const fr = CLIPS[l.clip || l.name]; if (!fr || !fr.length) throw new Error('missing clip ' + (l.clip || l.name)); return fr[clamp(Math.floor((lt - tref(sc, l.at, 0)) * FPS), 0, fr.length - 1)]; } // holds frame 0 before `at`, last frame after
+const clipIdx = (l, lt, sc) => { const n = l.clip || l.name, fr = CLIPS[n]; if (!fr || !fr.length) throw new Error('missing clip ' + n + ' (render/tools/clip_frames.sh)'); return clamp(Math.floor((lt - tref(sc, l.at, 0)) * FPS * (l.rate || 1)), 0, fr.length - 1); };
+function clipFrame(l, lt, sc) { const n = l.clip || l.name, i = clipIdx(l, lt, sc), c = CLIPIMG[n]; if (c[i]) return c[i]; // holds frame 0 before `at`, last frame after
+  let b = 0; for (const k in c) if (Math.abs(k - i) < Math.abs(b - i)) b = +k; return c[b]; } // not prefetched (hero probe): nearest loaded frame
+async function prefetch(t) { // load the clip frames needed around t, drop the rest (keeps memory flat: ~8 MB per 1080p frame)
+  const s = sceneAt(t), need = {};
+  for (const sc of [S[s.i - 1], s, S[s.i + 1]].filter(Boolean)) for (const l of sc.layers || []) { const n = l.clip || (l.type === 'clip' ? l.name : null); if (!n) continue;
+    for (const dt of [-FR, 0, FR]) { const i = clipIdx(l, t + dt - sc.start, sc); (need[n] = need[n] || new Set()).add(i); } }
+  for (const n in need) for (const i of need[n]) if (!CLIPIMG[n][i]) CLIPIMG[n][i] = await L.loadImage(CLIPS[n][i]);
+  for (const n in CLIPIMG) for (const k of Object.keys(CLIPIMG[n])) if (+k !== 0 && +k !== CLIPS[n].length - 1 && !(need[n] && need[n].has(+k))) delete CLIPIMG[n][k];
+}
 function flag(sc, issue) { if (RECORD) ISSUES.push({ t: +CUR_T.toFixed(2), scene: sc.i, issue }); }
 // scrim bands behind the scene's text layers visible at lt (headline, number, label, pill, stamp)
 function autoScrims(sc, lt) {
@@ -263,8 +270,8 @@ const isDarkHex = h => { const c = h.replace('#', ''); const r = parseInt(c.slic
 // by their own `push`; text stays locked (legibility + margins). Layers with `hide` (and headlines / numbers with
 // `until`) ease out over the last 0.2 s instead of vanishing.
 const TEXT_T = new Set(['headline', 'number', 'label', 'pill', 'stamp', 'wordmark', 'poster', 'chapterCard', 'scoreTable']);
-const PAR = l => l.type === 'fullbleed' ? 0.85 : l.type === 'product' ? 1 : TEXT_T.has(l.type) ? 1.25 : 1.1;
-const PUSH = l => l.type === 'fullbleed' || l.push || l.camera === false ? 0 : (l.type === 'product' || l.of || l.under) ? 0.022 : TEXT_T.has(l.type) ? 0 : 0.012;
+const PAR = l => l.type === 'fullbleed' || l.type === 'clip' ? 0.85 : l.type === 'product' ? 1 : TEXT_T.has(l.type) ? 1.25 : 1.1;
+const PUSH = l => l.type === 'fullbleed' || l.type === 'clip' || l.push || l.camera === false ? 0 : (l.type === 'product' || l.of || l.under) ? 0.022 : TEXT_T.has(l.type) ? 0 : 0.012;
 const CAM0 = { z: 1, zx: W / 2, zy: H / 2, tx: W / 2, ty: H / 2, dy: 0 }, EXIT = 0.2;
 function drawLayer(ctx, s, l, lt, R, cam = CAM0) {
   ctx.save();
@@ -273,7 +280,7 @@ function drawLayer(ctx, s, l, lt, R, cam = CAM0) {
   const end = l.hide !== undefined ? tref(s, l.hide) : (l.until !== undefined && (l.type === 'headline' || l.type === 'number')) ? tref(s, l.until) : null;
   if (end !== null && lt > end - EXIT && !CHECK) { const q = easeInOut((lt - (end - EXIT)) / EXIT), ax = l.x ?? CX, ay = (l.y ?? H / 2) + (l.type === 'headline' ? 60 : 0);
     ctx.globalAlpha *= 1 - q; ctx.translate(ax, ay - 24 * q); ctx.scale(1 - 0.12 * q, 1 - 0.12 * q); ctx.translate(-ax, -ay); }
-  if (!TEXT_T.has(l.type) && l.type !== 'product' && l.type !== 'fullbleed' && !l.of && !l.under && l.alive !== false) { // every 2-D object: spring in, then breathe
+  if (!TEXT_T.has(l.type) && l.type !== 'product' && l.type !== 'fullbleed' && l.type !== 'clip' && !l.of && !l.under && l.alive !== false) { // every 2-D object: spring in, then breathe
     const a0 = l.show !== undefined ? tref(s, l.show) : tref(s, l.at, 0), e = K.spr(lt - a0, 15, 0.6), ax = l.x ?? CX, ay = l.y ?? H / 2, ph = (l.x ?? 0) * 0.01 + (l.y ?? 0) * 0.003;
     const sc = lerp(0.86, 1, e) * (1 + 0.007 * Math.sin(lt * 2.1 + ph)), dy = (1 - e) * 40 + 2.5 * Math.sin(lt * 1.5 + ph);
     if (lt >= a0 - 0.01) { ctx.translate(ax, ay + dy); ctx.scale(sc, sc); ctx.translate(-ax, -ay); }
@@ -296,7 +303,7 @@ function drawScene(ctx, s, t, noBg = false, cam = CAM0) {
 const TR_FRAMES = { matchCut: 12, zoomThrough: 12, whipVertical: 10, maskWipe: 14, objectMorph: 14, splitReveal: 12, flashSweep: 10 };
 const TRS = [];
 (function setupTransitions() {
-  const rot = ['whipVertical', 'zoomThrough', 'maskWipe', 'splitReveal'], hasP = s => (s.layers || []).some(l => l.type === 'product' || l.type === 'fullbleed'); let last = null, k = 0;
+  const rot = ['whipVertical', 'zoomThrough', 'maskWipe', 'splitReveal'], hasP = s => (s.layers || []).some(l => l.type === 'product' || l.type === 'fullbleed' || l.type === 'clip'); let last = null, k = 0;
   S.forEach((s, i) => { if (!i) return; let n = s.transition;
     if (!n) { const st = (s.layers || []).find(l => l.type === 'stamp'); if (st && tref(s, st.at, 0.1) < 0.6) n = 'flashSweep'; else if (s.xfade) n = hasP(s) && hasP(S[i - 1]) ? 'matchCut' : 'objectMorph'; else { do { n = rot[k++ % rot.length]; } while (n === last); } if (n === last) n = s.xfade ? 'objectMorph' : 'splitReveal'; }
     s.transition = n; last = n; for (const [kind, gain] of (TR_SFX[n] || [[n === 'xfade' ? 'move' : 'cut', 0.3]])) EV.push({ t: +s.start.toFixed(3), kind, gain }); // whoosh on the middle frame
@@ -309,7 +316,7 @@ function heroRect(s, lt) { // first product (or photo) else the first 2-D object
   const key = s.i + '|' + lt.toFixed(2); if (HERO[key]) return HERO[key]; const R = {}; let r = null;
   for (const l of s.layers || []) { if (!visible(s, l, lt)) continue; if (l.type === 'product') { r = DRAWERS.product(dummy, l, lt, s, R); break; }
     if (l.type === 'fullbleed' && l.keep) { const k = DRAWERS.fullbleed(dummy, l, lt, s, R).keep; r = { x0: k.x0, y0: k.y0, w: k.x1 - k.x0, h: k.y1 - k.y0 }; break; } }
-  if (!r) for (const l of s.layers || []) { if (!visible(s, l, lt) || TEXT_T.has(l.type) || l.type === 'fullbleed') continue; const m = maskOf(c => DRAWERS[l.type](c, l, lt, s, R)); if (!m) continue;
+  if (!r) for (const l of s.layers || []) { if (!visible(s, l, lt) || TEXT_T.has(l.type) || l.type === 'fullbleed' || l.type === 'clip') continue; const m = maskOf(c => DRAWERS[l.type](c, l, lt, s, R)); if (!m) continue;
     let x0 = QW, y0 = QH, x1 = 0, y1 = 0; for (let y = 0; y < QH; y++) for (let x = 0; x < QW; x++) if (m[y * QW + x]) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
     r = { x0: x0 * QS, y0: y0 * QS, w: (x1 - x0 + 1) * QS, h: (y1 - y0 + 1) * QS }; break; }
   return HERO[key] = r || { x0: W / 2 - 220, y0: H / 2 - 220, w: 440, h: 440 };
@@ -413,8 +420,8 @@ function maskOf(drawFn) { qctx.setTransform(1, 0, 0, 1, 0, 0); qctx.clearRect(0,
 let WM_MASK = null;
 function overlaps(s, t) {
   const lt = t - s.start, layers = (s.layers || []).filter(l => !(l.show !== undefined && lt < tref(s, l.show)) && !(l.hide !== undefined && lt >= tref(s, l.hide)));
-  const BGL = new Set(['fullbleed']); // background layers: everything sits on top of them by design
-  const masks = layers.map((l, k) => { if (BGL.has(l.type)) return null; const R = {}; for (let j = 0; j < k; j++) if (layers[j].type === 'product') DRAWERS.product(dummy, layers[j], lt, s, R); return maskOf(c => drawLayer(c, s, l, lt, R)); });
+  const BGL = new Set(['fullbleed']); const isBg = l => BGL.has(l.type) || (l.type === 'clip' && l.mode !== 'cutout'); // background layers: everything sits on top of them by design
+  const masks = layers.map((l, k) => { if (isBg(l)) return null; const R = {}; for (let j = 0; j < k; j++) if (layers[j].type === 'product') DRAWERS.product(dummy, layers[j], lt, s, R); return maskOf(c => drawLayer(c, s, l, lt, R)); });
   if (!s.endcard) { if (!WM_MASK) WM_MASK = maskOf(c => watermark(c, s)); layers.push({ type: 'watermark' }); masks.push(WM_MASK); }
   const out = [], name = l => l.type + (l.text ? ` "${l.text}"` : l.id ? ` #${l.id}` : l.img ? ` ${l.img}` : '');
   const ML = Math.floor(MARGIN / QS) - 1, MR = Math.ceil((W - MARGIN) / QS); // cells fully inside the side margins
@@ -437,13 +444,15 @@ async function main() {
   fs.writeFileSync(path.join(work, 'timeline.json'), JSON.stringify(S.map(s => ({ i: s.i, line: s.line ?? -1, start: +s.start.toFixed(2), end: +s.end.toFixed(2), bg: s.bg, real: !!s.real, xfade: !!s.xfade, transition: s.i ? s.transition : null, endcard: !!s.endcard })), null, 1));
   fs.writeFileSync(path.join(work, 'cues.json'), JSON.stringify(CUE, null, 1));
   fs.writeFileSync(path.join(work, 'counters.json'), JSON.stringify(COUNTERS, null, 1));
+  fs.writeFileSync(path.join(work, 'clips.json'), JSON.stringify(S.flatMap(s => (s.layers || []).filter(l => l.clip || l.type === 'clip').map(l => { const n = l.clip || l.name, a = Math.max(0, tref(s, l.show ?? l.at, 0)), b = Math.min(s.dur, l.hide !== undefined ? tref(s, l.hide) : s.dur);
+    return { name: n, scene: s.i, source_s: +((CLIPS[n] || []).length / FPS).toFixed(2), plays_s: +Math.min(b - a, Math.max(0, ((CLIPS[n] || []).length / FPS) / (l.rate || 1) - Math.max(0, a - tref(s, l.at, 0)))).toFixed(2) }; })), null, 1));
   const cat = S.find(s => (s.layers || []).some(l => l.type === 'stamp')), ver = S.find(s => (s.layers || []).some(l => l.type === 'wordmark' && l.snapAt !== undefined && !s.endcard));
   fs.writeFileSync(path.join(work, 'events.json'), JSON.stringify({ catch: cat ? cat.start + tref(cat, cat.layers.find(l => l.type === 'stamp').at, 0.1) + 0.22 : 0, verdict: ver ? ver.start : DURATION - 15, end: DURATION }, null, 1));
   fs.writeFileSync(path.join(work, 'sfx.json'), JSON.stringify(EV.sort((a, b) => a.t - b.t)));
   if (CHECK) { // sample 4 fps: OverlapCheck + text on frame + contrast + on-screen numbers
     RECORD = true; const issues = []; let n = 0;
     for (let t = 0; t < DURATION; t += 0.25) {
-      CUR_T = t; const s = sceneAt(t); CUR_S = s.i; const inTr = TRS.some(x => t >= x.t0 && t < x.t1) || (s.transition === 'xfade' && t - s.start < 0.2) || (INTRO && t < INTRO.end) || (LOOP_BACK && t >= DURATION - LOOP_BACK); RECORD = !inTr; ctx.clearRect(0, 0, W, H); frame(ctx, t); n++; // no text check mid-crossfade (frame is drawn twice)
+      await prefetch(t); CUR_T = t; const s = sceneAt(t); CUR_S = s.i; const inTr = TRS.some(x => t >= x.t0 && t < x.t1) || (s.transition === 'xfade' && t - s.start < 0.2) || (INTRO && t < INTRO.end) || (LOOP_BACK && t >= DURATION - LOOP_BACK); RECORD = !inTr; ctx.clearRect(0, 0, W, H); frame(ctx, t); n++; // no text check mid-crossfade (frame is drawn twice)
       if (!inTr) issues.push(...overlaps(s, t));
     }
     const seenN = {}; for (const tx of TEXTS) seenN[tx.scene + '|' + tx.text] = (seenN[tx.scene + '|' + tx.text] || 0) + 1; // transient = mid-roll counter / entrance overshoot
@@ -460,7 +469,7 @@ async function main() {
   if (stillsArg) {
     const ts = stillsArg === 'cues' ? S.flatMap(s => [s.start + 0.02, s.start + s.dur * 0.5, s.end - 0.05]) : stillsArg.split(',').map(Number);
     fs.mkdirSync(path.join(work, 'stills'), { recursive: true });
-    for (const t of ts) { frame(ctx, t); fs.writeFileSync(path.join(work, 'stills', `t${t.toFixed(2).padStart(6, '0')}.png`), cv.toBuffer('image/png')); }
+    for (const t of ts) { await prefetch(t); frame(ctx, t); fs.writeFileSync(path.join(work, 'stills', `t${t.toFixed(2).padStart(6, '0')}.png`), cv.toBuffer('image/png')); }
     console.log('stills', ts.length); return;
   }
   // motion blur (PRODUCTION_SPEC §10): fast moves are drawn as the average of 3–5 sub-frames over half a frame (180° shutter):
@@ -474,7 +483,7 @@ async function main() {
   const N = Math.round(DURATION * FPS), F0 = Math.round(rg[0] * FPS), F1 = Math.min(N, Math.round(rg[1] * FPS));
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${W}x${H}`, '-r', String(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '14', '-pix_fmt', 'yuv420p', path.join(work, 'frames.mp4')], { stdio: ['pipe', 'inherit', 'inherit'] });
   const t0 = Date.now(); let draws = 0;
-  for (let f = F0; f < F1; f++) { draws += render(f / FPS); if (!ff.stdin.write(cv.data())) await new Promise(r => ff.stdin.once('drain', r)); }
+  for (let f = F0; f < F1; f++) { await prefetch(f / FPS); draws += render(f / FPS); if (!ff.stdin.write(cv.data())) await new Promise(r => ff.stdin.once('drain', r)); }
   ff.stdin.end(); await new Promise(r => ff.on('close', r));
   console.log(JSON.stringify({ frames: F1 - F0, draws, duration: DURATION, seconds: (Date.now() - t0) / 1000 }));
 }

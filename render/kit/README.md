@@ -106,6 +106,7 @@ measure, map, screen. core.js loads them in that order.
 | connector, speaker, usbc (x, y, at, flipAt = break/slide time) · cable (x, y, at, mode hinge or short) · lockScrews (x, y, at) | repair.js: own 2-D teardown diagrams |
 | billStack (x, y = bottom centre, n, label, at, every, plus, plusAt) · finePrint (x, y, claim, note, at, zoomAt) | money.js |
 | loupe, motionLines, screenDim, playIcon | of (a product id); the screen layers use `screen` |
+| clip | name (folder in `<work>/clips/`), at (plays from here; holds frame 0 before, last frame after), rate; default = full-bleed (same keys as fullbleed: fit, anchor, focus, keep, push, scrim); `mode: "cutout"` = PNG frames with alpha drawn like a product (x, y, w, spring + float + shadow) |
 
 - **Watermark:** added automatically on every scene except the end card. Right edge x 880, bottom y 1330,
   64 px tall, 90 % opacity; dark or light version picked from the background.
@@ -113,6 +114,12 @@ measure, map, screen. core.js loads them in that order.
   plan event's `sfx`. Add more per scene with `sfx`.
 - **Worked example:** `examples/sow004.cues.json` plus `examples/sow004.plan.json` is sow004 re-laid out so that
   nothing touches. It passes `check.py`.
+
+## Clips (Motion v2, PRODUCTION_SPEC §1/§10)
+- Official product clips only (brand product page / newsroom), 2–4 per video, muted, our graphics on top, never boxed.
+- Cut frames: `render/tools/clip_frames.sh <clip.mp4> <start_s> <dur_s ≤ 3> <work> <name>` → `<work>/clips/<name>/NNN.jpg`
+  at 30 fps (refuses > 3 s). render.js loads clip frames lazily around the current time (memory stays flat).
+- check.py FAILs a clip over 3 s or clips playing more than 20 % of the video in total (from `clips.json`).
 
 ## Long videos (1920×1080): `SOW_FMT=long`
 - `SOW_FMT=long render/kit/build.sh check|stills|video <slug> <work>` renders 1920×1080 (lib.js W/H), watermark top-left
