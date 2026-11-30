@@ -74,8 +74,23 @@ def main():
     vid = r["id"]
     print("uploaded:", vid, r["status"].get("privacyStatus"))
 
+    def thumb_file():
+        """Shorts (vertical video): the thumbnail is FRAME 0 of the video itself (owner 2026-11-30), so the feed image
+        turns into the playing video with no jump. Long videos: the 16:9 thumbnail.jpg."""
+        import subprocess
+        wh = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                             "-of", "csv=p=0", str(video)], capture_output=True, text=True).stdout.strip().split(",")
+        if len(wh) == 2 and int(wh[1]) > int(wh[0]):
+            out = handoff / "frame0.jpg"
+            for q in (2, 4, 6, 8):  # YouTube thumbnail limit 2 MB
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-frames:v", "1", "-q:v", str(q), str(out)], check=True)
+                if out.stat().st_size < 2_000_000:
+                    break
+            return str(out)
+        return str(handoff / "thumbnail.jpg")
+
     for step, fn in [
-        ("thumbnail", lambda: client.set_thumbnail(vid, str(handoff / "thumbnail.jpg"))),
+        ("thumbnail", lambda: client.set_thumbnail(vid, thumb_file())),
         ("captions", lambda: client.upload_captions(vid, str(handoff / "captions.srt"))),
         ("playlist", lambda: client.add_to_playlist(find_or_create_playlist(meta.get("playlist", "New Gadgets: Spec or Wreck")), vid)),
         ("comment", lambda: client.post_comment(vid, meta["pinned_comment"])),

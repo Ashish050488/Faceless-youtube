@@ -133,7 +133,10 @@ Owner feedback: images get cut inside boxes; transitions are plain; want clips, 
   fully: (a) whole-product cut-out, never cropped, or (b) full-bleed — the photo/clip fills the whole frame edge to edge
   (cover-fit, slow push-in), with our text/objects on top (scrim only where text sits, contrast still checked).
   check.py fails `card: true` and any product drawn smaller than its own bounding box would need.
-- **Thumbnail → video intro.** Frame 1 = the poster (§9). In the first 0.3–0.5 s the poster comes alive: product
+- **Thumbnail → video intro (seamless).** The Short's YouTube thumbnail IS frame 0 of the video (yt/publish.py extracts
+  frame 0 and uploads it; the 16:9 thumbnail.jpg is only for long videos). Frame 0 must therefore be the full §9 poster,
+  pixel-identical, held still for the first 6–8 frames (0.2–0.25 s) so the feed image and the playing video match exactly.
+  Frame 1 = the poster (§9). In the first 0.3–0.5 s the poster comes alive: product
   lifts off with a spring, the huge words slide/scale into the first headline, background flips to scene 1's colour on
   the first beat — one continuous move, no cut. Same object continuity at the loop point back to frame 1.
 - **Transition library (pick per beat, never the same twice in a row):** match-cut on the product (same position/size
