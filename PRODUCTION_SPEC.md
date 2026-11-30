@@ -126,3 +126,28 @@ So make three things look like one poster: frame 1, `cover.jpg` (1080×1920) and
 - Make 2 versions (A: price/number-led, B: object/twist-led), upload A; log B in qa.md for later A/B (Studio
   "Test & compare" when it's available for the format).
 - Script chat writes the thumbnail words + emotion object in cues.json → "thumbnail"; the video chat builds it.
+
+## 10. Motion v2 — super smooth, animation-heavy (owner 2026-11-30: "everything very detailed and super smooth")
+Owner feedback: images get cut inside boxes; transitions are plain; want clips, thumbnail→video transition, more detail.
+- **No boxed images.** `card` mode (photo inside a rounded box with a clip) is BANNED for product shots. Use the image
+  fully: (a) whole-product cut-out, never cropped, or (b) full-bleed — the photo/clip fills the whole frame edge to edge
+  (cover-fit, slow push-in), with our text/objects on top (scrim only where text sits, contrast still checked).
+  check.py fails `card: true` and any product drawn smaller than its own bounding box would need.
+- **Thumbnail → video intro.** Frame 1 = the poster (§9). In the first 0.3–0.5 s the poster comes alive: product
+  lifts off with a spring, the huge words slide/scale into the first headline, background flips to scene 1's colour on
+  the first beat — one continuous move, no cut. Same object continuity at the loop point back to frame 1.
+- **Transition library (pick per beat, never the same twice in a row):** match-cut on the product (same position/size
+  across scenes), zoom-through (push into a part → it becomes the next scene), vertical whip with motion blur, shape/
+  mask wipe in the accent colour, object morph (price tag → bar chart), split-reveal, light-sweep flash on THE CATCH.
+  Every transition 8–14 frames, eased (no linear moves), with a whoosh on the same frame.
+- **Camera feel:** slow push-in on every hold (1–3 %), parallax between background / product / text layers, subtle
+  2-D depth (shadow grows when the product lifts), motion blur on fast moves (3–5 sub-frames).
+- **Animation everywhere:** every element enters (spring overshoot 4–8 %), lives (float / breathe / shimmer) and exits;
+  text animates per word or per letter on stress words; numbers roll; objects animate their meaning in steps that
+  land on spoken words. Nothing appears or disappears without motion.
+- **Clips:** try for 2–4 official product clips per video (brand's own product page / newsroom videos, §1 limits:
+  ≤ 3 s each, ≤ 20 % total, muted, our graphics on top). Full-bleed, never boxed.
+- **Components get richer over time:** each video upgrades at least 2 existing objects (more parts, shading,
+  highlights, micro-animation) and logs it in OBJECTS.md. Detail level target: looks hand-made, not icon-like.
+- **Competitor check before each build:** compare against the newest top Short of a benchmark channel (motion count,
+  cuts, transitions, text style) and beat it on at least one measured number; note it in qa.md.

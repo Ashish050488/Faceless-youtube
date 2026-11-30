@@ -32,6 +32,11 @@
   oddball humour (Venom "tractor headphones" 846K). Outlier lengths 16–171 s (median ~62 s) → length alone doesn't make hits;
   the topic does. Techy or Not: median 8.5K, his outlier "Why Is This $60 Trackball Mouse Already Sold Out?" 254K.
 
+## 2026-11-30
+- Owner: videos must be smoother and more detailed. Product photos were cropped by the kit's `card` box → banned;
+  full cut-out or full-bleed only. New §10 Motion v2 (poster→video intro, transition library, clips, richer objects).
+  Weekly 'kit improvement' job added so the kit improves without being asked.
+
 ## 2026-11-24
 - Voice switched to Chatterbox cloning our Kokoro voice (+9 % speed). Cloning copies the reference's flatness: a
   synthetic reference sounds less natural than Chatterbox's own voice. Chatterbox can skip words → Whisper guard in voice.yml.
