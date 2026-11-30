@@ -68,6 +68,7 @@ const SFX_DEFAULT = { connector: [['at', 'pop', 0.4], ['flipAt', 'thud', 0.8]], 
 Object.assign(SFX_DEFAULT, { billStack: [['at', 'clunk', 0.5], ['plusAt', 'thud', 0.7]], finePrint: [['at', 'pop', 0.4], ['zoomAt', 'whoosh', 0.45]] });
 Object.assign(SFX_DEFAULT, { countryShape: [['at', 'pop', 0.45], ['priceAt', 'pin', 0.6]], ventGrid: [['at', 'pop', 0.4], ['litAt', 'whoosh', 0.4]], paramCloud: [['at', 'shimmer', 0.4]] });
 Object.assign(SFX_DEFAULT, { miniLedStack: [['at', 'whoosh', 0.35], ['litAt', 'shimmer', 0.35]], oledStack: [['at', 'whoosh', 0.35], ['layer2At', 'clunk', 0.6], ['crackAt', 'thud', 0.8]], starScreen: [['at', 'pop', 0.35], ['bloomAt', 'shimmer', 0.35], ['offAt', 'switch', 0.5]], fingerTap: [['at+0.3', 'tick', 0.5]], chapterCard: [['at', 'whoosh', 0.5]], scoreTable: [['rows', 'blip', 0.4]], frameStrip: [['at', 'zip', 0.45]], pixelGrid: [['at', 'blip', 0.4], ['quarterAt', 'pop', 0.5]], monitorOutline: [['at', 'pop', 0.4]], phoneOutline: [['at', 'pop', 0.4]], watchOutline: [['at', 'pop', 0.4]], lightBeam: [['at', 'click', 0.6]], mountainSunrise: [['at', 'whoosh', 0.3], ['riseAt', 'shimmer', 0.4]], rotorSpin: [['at', 'pop', 0.4], ['spinAt', 'whoosh', 0.5]], ln2Pot: [['at', 'clunk', 0.5], ['pourAt', 'hiss', 0.7]], serialPlate: [['at', 'clunk', 0.5], ['scrambleAt', 'zip', 0.5]], sleepMoon: [['at', 'shimmer', 0.35], ['dotsAt', 'zip', 0.45]], dualTileChip: [['at', 'pop', 0.4], ['joinAt', 'clunk', 0.6], ['linkAt', 'zip', 0.45]], sharedPool: [['at', 'pop', 0.4], ['fillAt', 'blip', 0.4], ['mergeAt', 'whoosh', 0.45]] });
+Object.assign(SFX_DEFAULT, { focusFrame: [['at', 'beep', 0.45]], viewfinderPhone: [['at', 'pop', 0.4]], customsGate: [['at', 'pop', 0.35], ['dropAt', 'clunk', 0.8]] });
 const DRAWERS = {
   product(ctx, l, lt, sc, R) {
     const im = IMG[l.img]; if (!im) throw new Error('missing asset ' + l.img);
@@ -175,6 +176,9 @@ const DRAWERS = {
   frameStrip(ctx, l, lt, sc) { sc_(ctx, l, () => K.frameStrip(ctx, lt, tref(sc, l.at, 0.05), { w: l.w || 900, hz: l.hz || 1100, label: l.label || '', n: l.n || 4 })); },
   pixelGrid(ctx, l, lt, sc) { sc_(ctx, l, () => K.pixelGrid(ctx, lt, tref(sc, l.at, 0.05), { size: l.size || 340, gap: l.gap ?? 120, quarterAt: l.quarterAt !== undefined ? tref(sc, l.quarterAt) : null, labels: l.labels || ['2560×1440', '1280×720'] })); },
   monitorOutline(ctx, l, lt, sc) { sc_(ctx, l, () => K.monitorOutline(ctx, lt, tref(sc, l.at, 0.05), { w: l.w || 420, label: l.label || '' })); },
+  focusFrame(ctx, l, lt, sc) { sc_(ctx, l, () => K.focusFrame(ctx, lt, tref(sc, l.at, 0.05), { size: l.size || 220, moveAt: l.moveAt !== undefined ? tref(sc, l.moveAt) : null, dx: l.dx || 0, dy: l.dy || 0, exposure: l.exposure !== false })); },
+  viewfinderPhone(ctx, l, lt, sc) { sc_(ctx, l, () => K.viewfinderPhone(ctx, lt, tref(sc, l.at, 0.05), { h: l.h || 900 })); },
+  customsGate(ctx, l, lt, sc) { sc_(ctx, l, () => K.customsGate(ctx, lt, tref(sc, l.at, 0.05), { w: l.w || 760, dropAt: l.dropAt !== undefined ? tref(sc, l.dropAt) : null, label: l.label || '' })); },
   phoneOutline(ctx, l, lt, sc) { sc_(ctx, l, () => K.phoneOutline(ctx, lt, tref(sc, l.at, 0.05), { h: l.h || 560, label: l.label || '', size: l.size || '' })); },
   ventGrid(ctx, l, lt, sc) { sc_(ctx, l, () => K.ventGrid(ctx, lt, tref(sc, l.at, 0.05), tref(sc, l.litAt ?? l.at, 0.3), { cols: l.cols, rows: l.rows, size: l.size, label: l.label || '', dur: l.dur })); },
   paramCloud(ctx, l, lt, sc) { sc_(ctx, l, () => K.paramCloud(ctx, lt, tref(sc, l.at, 0.05), { n: l.n, r: l.r, label: l.label || '', dur: l.dur })); },

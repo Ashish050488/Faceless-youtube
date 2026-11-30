@@ -42,12 +42,12 @@ Digital Trends 29 Nov. Different from Short 1 (sow028 NVIDIA RTX 5090 price). Br
 ## VERDICT (VERDICT.md) — "Galaxy S25, buying it new today in the US"
 | # | Criterion | Data | Points |
 |---|---|---|---|
-| 1 | Price vs rivals | S25 is last year's model; today's prices vary by retailer, no clean like-for-like official current price → no data, half points | 12.5 |
-| 2 | Headline claim holds up | No independent test of a marketed headline number gathered for this story → half points | 10 |
-| 3 | Genuinely new / best in class | Previous generation: Galaxy S26 series is on sale (AA, GSM feeds) → behind | 0 |
-| 4 | Lasts and can be fixed | 7 years of OS + security updates (+5, SAM/9to5); battery and brand spare parts not verified → half of the other 10 (+5) | 10 |
-| 5 | The catch | Final ITC import ban + stop order, pending presidential review; repairs exempt → moderate | 8 |
-| 6 | Can people buy it | On sale in US/EU/India now (US sales continue during review, DT/GSM) | 10 |
+| 1 | Price vs rivals | S25 is last year's model; today's prices vary by retailer, no clean like-for-like official current price → no data, half points | 12.5 / 25 |
+| 2 | Headline claim holds up | No independent test of a marketed headline number gathered for this story → half points | 10 / 20 |
+| 3 | Genuinely new / best in class | Previous generation: Galaxy S26 series is on sale (AA, GSM feeds) → behind | 0 / 15 |
+| 4 | Lasts and can be fixed | 7 years of OS + security updates (+5, SAM/9to5); battery and brand spare parts not verified → half of the other 10 (+5) | 10 / 15 |
+| 5 | The catch | Final ITC import ban + stop order, pending presidential review; repairs exempt → moderate | 8 / 15 |
+| 6 | Can people buy it | On sale in US/EU/India now (US sales continue during review, DT/GSM) | 10 / 10 |
 | | **Total** | 50.5 → shown as **51/100** | **WRECK** (< 55) |
 
 Said as: "By our score? Fifty-one out of a hundred. It's a wreck. Buying new? Skip it for now." Who it isn't for: new US

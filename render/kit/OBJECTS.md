@@ -33,6 +33,8 @@ Every object is drawn once, saved here, and reused by every future video. Before
 | `ai.js` | AI hardware explainers: ventGrid, paramCloud |
 | `cooling.js` | extreme cooling: ln2Pot |
 | `money.js` | price multiples, fine print: billStack, finePrint |
+| `camera.js` | camera UI: focusFrame, viewfinderPhone |
+| `trade.js` | borders, customs, import bans, tariffs: customsGate |
 | `ports.js` (add) | usbPort (A/C), audioJack, ethernetPort, hdmiPort |
 
 ## Index (one row per object — keep it updated)
@@ -112,3 +114,6 @@ Every object is drawn once, saved here, and reused by every future video. Before
 | ln2Pot | cooling.js | copper LN2 pot on a bare die + PCB strip (side view), machined rings, frost band with sparkles, `label` under it (~620 px wide incl. vapour, ~760 px tall incl. flask) | pops in; `pourAt`: dewar flask tips in from the upper right and pours, pot fills, frost creeps up, vapour curls spill over the rim and roll down (alpha ≤ 0.45, never an overlap) | overclocking records, liquid nitrogen / extreme cooling, "ran on ice" |
 | billStack | money.js | `n` generic cash bundles (cream notes, marigold band with `label`, no real currency design) stacked upward from (x, y) = bottom centre, `w` ~560; `plus` adds a smaller wreck-red "+" bundle on top | bundles drop one by one from `at` (`every` 0.22 s); "+" lands at `plusAt` | "3× the price", price multiples, "costs N of these", "more than N×" |
 | finePrint | money.js | white claim card (~780×520; lens hangs ~150 px below): `claim` big + two grey fine-print lines with a tiny "*" | pops in; at `zoomAt` a magnifier springs in over the fine print and shows `note` large in wreck red ("\n" = 2 lines) | asterisk claims, "up to", marketing fine print, conditions behind a headline number |
+| focusFrame | camera.js | tap-to-focus square: marigold corner brackets on an ink outline, centre tick, optional exposure slider with sun knob (`exposure`, default on); `size` px | pops in (1.45→1) at `at`, pulses once; drags by `dx`,`dy` at `moveAt` (0.45 s) | camera autofocus, tap-to-focus, "the box in the camera", camera-UI patents |
+| viewfinderPhone | camera.js | generic unbranded phone showing a flat drawn camera scene (sky, sun, clouds, hills, tree, red flower, dark control strip with shutter / gallery / flip); `h` tall; flower at (−0.2w, +0.16h), tree at (+0.2w, −0.02h) from centre (w = 0.47h) | pops in; clouds drift, flower turns | camera features without a real camera-app screenshot; pair with fingerTap + focusFrame |
+| customsGate | trade.js | border barrier: pivot post with warning lamp + counterweight, red/white striped arm, rest post with fork, base plates, optional `label` sign (e.g. "US"); (0,0) = arm centre when down, posts reach +266; `w` | rises in; arm swings down from upright at `dropAt` with a bounce, lamp blinks once down | import bans, customs, tariffs, region locks, "blocked from the US" |
