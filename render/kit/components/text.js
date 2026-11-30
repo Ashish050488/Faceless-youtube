@@ -84,15 +84,27 @@ function counter(ctx, value, from, lt, t0, x, y, px, col, { prefix = '', unit = 
 // ---------- flat 2-D objects: stroke draws on (12 frames) → fill pops 1.04→1.0 → idle life; soft shadow ----------
 function bigWord(ctx, text, lt, t0, col = C.ink, y = 300) { return headline(ctx, text, lt, false, { t0, y, col }); }
 // ---- new 2-D objects ----
-function stamp(ctx, text, cx, cy, p, col, px = 150) { if (p <= 0) return; const q = easeOut(p), s = lerp(1.3, 1, q), r = lerp(-4, 0, q) * Math.PI / 180;
-  ctx.save(); ctx.translate(cx, cy); ctx.rotate(r); ctx.scale(s, s); ctx.globalAlpha = clamp(p * 3); font(ctx, px, 'head'); const w = ctx.measureText(text).width + px * 0.7, h = px * 1.2;
-  ctx.lineWidth = 12; ctx.strokeStyle = col; rr(ctx, -w / 2, -h / 2, w, h, 22); ctx.stroke(); ctx.fillStyle = col; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 0, px * 0.06); ctx.restore(); ctx.textAlign = 'left'; }
+function stamp(ctx, text, cx, cy, p, col, px = 150, { since = -1 } = {}) { // v2: double rule, ink bleed ring + splatter on landing, knocked-out specks, settle bounce
+  if (p <= 0) return; const q = easeOut(p), bounce = since >= 0 ? 1 + 0.05 * Math.exp(-since * 10) * Math.cos(since * 30) : 1, s = lerp(1.3, 1, q) * bounce, r = (lerp(-4, 0, q) - 2) * Math.PI / 180;
+  ctx.save(); ctx.translate(cx, cy); if (since >= 0) K.burst(ctx, since, 0, { n: 14, r0: px * 1.4, r1: px * 3.2, size: px * 0.09, col, seed: 7 });
+  ctx.rotate(r); ctx.scale(s, s); ctx.globalAlpha *= clamp(p * 3); font(ctx, px, 'head'); const w = ctx.measureText(text).width + px * 0.7, h = px * 1.2;
+  if (since >= 0 && since < 0.4) { ctx.save(); ctx.globalAlpha *= 0.35 * (1 - since / 0.4); ctx.lineWidth = 6; ctx.strokeStyle = col; const g = 1 + since * 0.5; rr(ctx, -w / 2 * g, -h / 2 * g, w * g, h * g, 22 * g); ctx.stroke(); ctx.restore(); }
+  ctx.lineWidth = 12; ctx.strokeStyle = col; rr(ctx, -w / 2, -h / 2, w, h, 22); ctx.stroke(); ctx.lineWidth = 4; rr(ctx, -w / 2 + 15, -h / 2 + 15, w - 30, h - 30, 12); ctx.stroke();
+  ctx.fillStyle = col; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 0, px * 0.06);
+  ctx.fillStyle = 'rgba(255,255,255,0.5)'; for (let i = 0; i < 22; i++) { const u = Math.abs(Math.sin(i * 12.99 + 1.3)), v = Math.abs(Math.sin(i * 78.23 + 4.1)); ctx.beginPath(); ctx.arc(-w / 2 + 8 + u * (w - 16), -h / 2 + 8 + v * (h - 16), 2 + 3 * Math.abs(Math.cos(i * 4.7)), 0, Math.PI * 2 - 1e-4); ctx.fill(); }
+  ctx.restore(); ctx.textAlign = 'left'; }
 function wordmark(ctx, cx, cy, px, tip, dark, a = 1) { dark = false; font(ctx, px, 'logo'); const parts = [['spec ', dark ? C.paper : C.ink], ['or ', C.ember], ['wrec', dark ? C.paper : C.ink]];
   const kW = ctx.measureText('k').width, total = parts.reduce((s, [t]) => s + ctx.measureText(t).width, 0) + kW; let x = cx - total / 2; ctx.save(); ctx.globalAlpha = a; ctx.textBaseline = 'alphabetic';
   for (const [t, col] of parts) { ctx.fillStyle = col; ctx.fillText(t, x, cy); x += ctx.measureText(t).width; }
   ctx.save(); ctx.translate(x + kW, cy + 4 * tip); ctx.rotate(18 * tip * Math.PI / 180); ctx.fillStyle = dark ? C.paper : C.ink; ctx.fillText('k', -kW, 0); ctx.restore(); ctx.restore(); }
 
-function pill2(ctx, x, y, w, h, fill) { ctx.save(); ctx.shadowColor = 'rgba(21,19,18,0.18)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 8; rr(ctx, x, y, w, h, h / 2); ctx.fillStyle = fill; ctx.fill(); ctx.restore(); }
+function pill2(ctx, x, y, w, h, fill, { lt = 9, t0 = 0 } = {}) { // v2: shadow, flat highlight, ink rim + inner light rim, sheen every 3 s
+  const path = () => rr(ctx, x, y, w, h, h / 2);
+  ctx.save(); ctx.shadowColor = 'rgba(21,19,18,0.22)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 9; path(); ctx.fillStyle = fill; ctx.fill(); ctx.restore();
+  K.hilite(ctx, path, x, y, w, h, { top: 0.45, a: 0.1, shade: 0 });
+  ctx.save(); path(); ctx.lineWidth = 4; ctx.strokeStyle = C.ink; ctx.stroke(); rr(ctx, x + 6, y + 6, w - 12, h - 12, (h - 12) / 2); ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.stroke(); ctx.restore();
+  K.sheen(ctx, path, x, y, w, h, lt, { every: 3.1, a: 0.3, phase: 1.2 - t0 });
+}
 
 // chapterCard (long videos): "CHAPTER n" + big title on a band; rises in at t0, holds `hold` s, then slides away
 function chapterCard(ctx, lt, t0, { n = 1, title = '', hold = 1.5, fill = C.ink, w = 1400 } = {}) {

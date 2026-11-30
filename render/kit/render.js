@@ -117,7 +117,7 @@ const DRAWERS = {
   map(ctx, l, lt, sc) { if (!MAP) throw new Error('map layer needs assets/map*.json (kit/make_map.py)'); K.worldMap(ctx, l.x ?? CX, l.y ?? 770, l.w || 900, lt, tref(sc, l.at, 0), (l.pins || []).map(p => tref(sc, p))); },
   countryShape(ctx, l, lt, sc) { sc_(ctx, l, () => K.countryShape(ctx, lt, tref(sc, l.at, 0.05), { iso: l.iso, h: l.h || 520, fill: l.fill ? col(l.fill) : C.mari, label: l.label || '', price: l.price || '', priceAt: l.priceAt !== undefined ? tref(sc, l.priceAt) : null, side: l.side || 1 })); },
   bars(ctx, l, lt, sc) { K.bars(ctx, l.x ?? CX, l.base, lt, l.items.map(b => ({ ...b, col: col(b.col || 'mari'), t0: tref(sc, b.at, 0.1) })), l.h || 520); },
-  stamp(ctx, l, lt, sc) { const t0 = tref(sc, l.at, 0.1); K.stamp(ctx, l.text, l.x ?? CX, l.y ?? 600, prog(lt, t0, t0 + 0.22), col(l.col || 'wreck'), l.px || 112); if (l.flash !== false && !CHECK && lt >= t0 + 0.22 && lt < t0 + 0.22 + FR) { ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.fillRect(0, 0, W, H); } },
+  stamp(ctx, l, lt, sc) { const t0 = tref(sc, l.at, 0.1); K.stamp(ctx, l.text, l.x ?? CX, l.y ?? 600, prog(lt, t0, t0 + 0.22), col(l.col || 'wreck'), l.px || 112, { since: lt >= t0 + 0.22 ? lt - t0 - 0.22 : -1 }); if (l.flash !== false && !CHECK && lt >= t0 + 0.22 && lt < t0 + 0.22 + FR) { ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.fillRect(0, 0, W, H); } },
   clock(ctx, l, lt, sc) { K.clockRing(ctx, l.x, l.y, l.r || 86, lt, tref(sc, l.at, 0), l.hours); },
   hourglass(ctx, l, lt, sc) { K.hourglass(ctx, l.x, l.y, lt, tref(sc, l.at, 0.05), tref(sc, l.flipAt), false); },
   toggle(ctx, l, lt, sc) { K.toggle(ctx, l.x, l.y, lt, tref(sc, l.flipAt), false); },
@@ -206,7 +206,7 @@ const DRAWERS = {
   speechBubble(ctx, l, lt, sc) { sc_(ctx, l, () => K.speechBubble(ctx, lt, tref(sc, l.at, 0.05), { text: l.text || '', wavy: !!l.wavy, w: l.w || 520, h: l.h || 200, tail: l.tail || 'left' })); },
   sleepMoon(ctx, l, lt, sc) { sc_(ctx, l, () => K.sleepMoon(ctx, lt, tref(sc, l.at, 0.05), { n: l.n || 5, dotsAt: tref(sc, l.dotsAt ?? 0.4), labels: l.labels || [], gap: l.gap || 170 })); },
   appTile(ctx, l, lt, sc) { sc_(ctx, l, () => K.appTile(ctx, lt, tref(sc, l.at, 0.05), { label: l.label || '' })); },
-  pill(ctx, l, lt, sc) { const t0 = tref(sc, l.at, 0); if (lt < t0) return; const e = K.spr(lt - t0, 16); ctx.save(); ctx.globalAlpha = clamp(e * 1.4); K.pill2(ctx, l.x - l.w / 2, l.y - l.h / 2, l.w, l.h, col(l.fill || 'ink')); K.label(ctx, l.text, l.x, l.y + (l.px || 64) * 0.35, l.px || 64, col(l.col || 'mari')); ctx.restore(); },
+  pill(ctx, l, lt, sc) { const t0 = tref(sc, l.at, 0); if (lt < t0) return; const e = K.spr(lt - t0, 16, 0.55), k = lerp(0.7, 1, e); ctx.save(); ctx.globalAlpha *= clamp(e * 1.6); ctx.translate(l.x, l.y + (1 - e) * 20); ctx.scale(k, k); K.pill2(ctx, -l.w / 2, -l.h / 2, l.w, l.h, col(l.fill || 'ink'), { lt, t0 }); K.label(ctx, l.text, 0, (l.px || 64) * 0.35, l.px || 64, col(l.col || 'mari'), { room: l.w - 44 }); ctx.restore(); }, // v2: springs in (0.7 → 1, rises), text shrinks to fit the pill
 };
 function sc_(ctx, l, fn) { ctx.save(); ctx.translate(l.x ?? CX, l.y); ctx.scale(l.s || 1, l.s || 1); fn(); ctx.restore(); } // repair.js diagrams: x, y, s (scale)
 const clipIdx = (l, lt, sc) => { const n = l.clip || l.name, fr = CLIPS[n]; if (!fr || !fr.length) throw new Error('missing clip ' + n + ' (render/tools/clip_frames.sh)'); return clamp(Math.floor((lt - tref(sc, l.at, 0)) * FPS * (l.rate || 1)), 0, fr.length - 1); };

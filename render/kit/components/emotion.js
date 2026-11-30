@@ -13,13 +13,18 @@ function crossMark(ctx, lt, t0) {
   for (const [w, col] of [[86, C.ink], [62, C.wreck]]) { ctx.lineWidth = w; ctx.strokeStyle = col; ctx.beginPath(); ctx.moveTo(-120, -120); ctx.lineTo(120, 120); ctx.moveTo(120, -120); ctx.lineTo(-120, 120); ctx.stroke(); }
   ctx.restore();
 }
-function questionStamp(ctx, lt, t0) {
+function questionStamp(ctx, lt, t0) { // v2: drop shadow, flat highlight, rotating dashed ring, "?" shadow, ink splatter on the slam, sheen, wobble
   const s = slam(lt, t0); if (!s) return;
-  ctx.save(); ctx.scale(s, s); ctx.rotate(-0.16);
-  ctx.beginPath(); ctx.arc(0, 0, 150, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = C.mari; ctx.fill(); ctx.lineWidth = 16; ctx.strokeStyle = C.ink; ctx.stroke();
-  ctx.beginPath(); ctx.arc(0, 0, 122, 0, 2 * Math.PI - 1e-4); ctx.lineWidth = 6; ctx.stroke();
-  font(ctx, 230, 'logo'); ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('?', 4, 14);
-  ctx.restore();
+  K.burst(ctx, lt, t0 + 0.12, { n: 12, r0: 150, r1: 290, size: 13, col: C.ink, seed: 3 });
+  ctx.save(); ctx.scale(s, s); ctx.rotate(-0.16 + 0.03 * Math.sin((lt - t0) * 2.3));
+  const disc = () => { ctx.beginPath(); ctx.arc(0, 0, 150, 0, 2 * Math.PI - 1e-4); };
+  ctx.save(); ctx.shadowColor = 'rgba(21,19,18,0.25)'; ctx.shadowBlur = 26; ctx.shadowOffsetY = 12; disc(); ctx.fillStyle = C.mari; ctx.fill(); ctx.restore();
+  K.hilite(ctx, disc, -150, -150, 300, 300, { top: 0.42, a: 0.2, shade: 0.08 });
+  disc(); ctx.lineWidth = 16; ctx.strokeStyle = C.ink; ctx.stroke();
+  ctx.save(); ctx.rotate((lt - t0) * 0.6); ctx.setLineDash([20, 13]); ctx.beginPath(); ctx.arc(0, 0, 122, 0, 2 * Math.PI - 1e-4); ctx.lineWidth = 6; ctx.stroke(); ctx.restore();
+  font(ctx, 230, 'logo'); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = 'rgba(21,19,18,0.2)'; ctx.fillText('?', 13, 25); ctx.fillStyle = C.ink; ctx.fillText('?', 4, 14);
+  K.sheen(ctx, disc, -150, -150, 300, 300, lt, { every: 2.8, phase: 0.6 - t0 });
+  ctx.restore(); ctx.textAlign = 'left';
 }
 function arrowPointer(ctx, lt, t0, angle = 0) {
   if (lt < t0) return; const p = easeOut(prog(lt, t0, t0 + 0.25));

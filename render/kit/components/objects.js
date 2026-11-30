@@ -15,19 +15,25 @@ function sun(ctx, cx, cy, r, lt, t0, grow, { dark = true } = {}) { dark = false;
   if (lt >= t0 + DRAW) { ctx.beginPath(); ctx.arc(0, 0, r - 5, 0, 7); ctx.fillStyle = C.mari; ctx.fill(); }
   ctx.restore();
 }
-function priceTag(ctx, ax, ay, lt, t0, text, { dark = true } = {}) { dark = false; // hangs from (ax, ay), swings and settles with damping
+function priceTag(ctx, ax, ay, lt, t0, text, { dark = true } = {}) { dark = false; // v2: hangs from (ax, ay) on a curved string that lags the swing; eyelet ring, folded corner, dashed inner rule, sheen
   const e = clamp((lt - t0) / 0.25); if (e <= 0) return;
-  const sw = (lt - t0) < 0 ? 0 : 0.5 * Math.exp(-(lt - t0) * 1.6) * Math.sin((lt - t0) * 6.5) + 0.03 * Math.sin(lt * 1.3);
+  const sw = (lt - t0) < 0 ? 0 : 0.5 * Math.exp(-(lt - t0) * 1.6) * Math.sin((lt - t0) * 6.5) + 0.03 * Math.sin(lt * 1.3), lag = (lt - t0) < 0 ? 0 : 0.5 * Math.exp(-(lt - t0 - 0.08) * 1.6) * Math.sin((lt - t0 - 0.08) * 6.5);
   const drop = (1 - easeOut(e)) * -160;
   ctx.save(); ctx.translate(ax, ay + drop); ctx.rotate(sw);
-  ctx.strokeStyle = dark ? C.paper : C.ink; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 120); ctx.stroke();
+  ctx.strokeStyle = C.ink; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(-60 * (lag - sw), 60, 0, 112); ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, 0, 9, 0, Math.PI * 2 - 1e-4); ctx.fillStyle = C.stone; ctx.fill(); ctx.lineWidth = 4; ctx.stroke(); // pin
   ctx.translate(0, 120); const w = 330, h = 190;
-  ctx.shadowColor = 'rgba(0,0,0,0.25)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 12;
-  ctx.beginPath(); ctx.moveTo(-50, 0); ctx.lineTo(50, 0); ctx.lineTo(w / 2, 60); ctx.lineTo(w / 2, h); ctx.lineTo(-w / 2, h); ctx.lineTo(-w / 2, 60); ctx.closePath();
-  ctx.fillStyle = C.mari; ctx.fill(); ctx.shadowColor = 'transparent'; ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
-  ctx.beginPath(); ctx.arc(0, 26, 12, 0, 7); ctx.fillStyle = dark ? C.ink : C.paper; ctx.fill(); ctx.stroke();
+  const tag = () => { ctx.beginPath(); ctx.moveTo(-50, 0); ctx.lineTo(50, 0); ctx.lineTo(w / 2, 60); ctx.lineTo(w / 2, h); ctx.lineTo(-w / 2, h); ctx.lineTo(-w / 2, 60); ctx.closePath(); };
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.25)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 12; tag(); ctx.fillStyle = C.mari; ctx.fill(); ctx.restore();
+  K.hilite(ctx, tag, -w / 2, 0, w, h, { top: 0.3, a: 0.18, shade: 0.08 });
+  ctx.save(); ctx.beginPath(); ctx.moveTo(w / 2 - 46, h); ctx.lineTo(w / 2, h - 46); ctx.lineTo(w / 2, h); ctx.closePath(); ctx.fillStyle = 'rgba(21,19,18,0.18)'; ctx.fill(); ctx.restore(); // folded corner
+  ctx.save(); ctx.setLineDash([12, 10]); ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(21,19,18,0.45)'; ctx.beginPath(); ctx.moveTo(-40, 16); ctx.lineTo(40, 16); ctx.lineTo(w / 2 - 18, 68); ctx.lineTo(w / 2 - 18, h - 18); ctx.lineTo(-w / 2 + 18, h - 18); ctx.lineTo(-w / 2 + 18, 68); ctx.closePath(); ctx.stroke(); ctx.restore();
+  tag(); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, 26, 17, 0, Math.PI * 2 - 1e-4); ctx.fillStyle = C.stone; ctx.fill(); ctx.lineWidth = 5; ctx.stroke(); // eyelet ring
+  ctx.beginPath(); ctx.arc(0, 26, 9, 0, Math.PI * 2 - 1e-4); ctx.fillStyle = C.paper; ctx.fill(); ctx.lineWidth = 3; ctx.stroke();
   font(ctx, 110, 'head'); const tw = ctx.measureText(text).width; if (tw > w - 50) font(ctx, Math.floor(110 * (w - 50) / tw), 'head'); ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 0, 128); ctx.textAlign = 'left';
-  ctx.restore();
+  K.sheen(ctx, tag, -w / 2, 0, w, h, lt, { every: 2.7, phase: 1.5 - t0 });
+  ctx.restore()
 }
 function calipers(ctx, xL, xR, y, lt, t0, dark) { dark = false; // jaws slide in and clamp the edge
   const p = prog(lt, t0, t0 + DRAW), c = easeOut(prog(lt, t0 + DRAW, t0 + DRAW + 0.35));

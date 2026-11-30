@@ -20,9 +20,10 @@ Every object is drawn once, saved here, and reused by every future video. Before
 | `repair.js` | internals/repair: connector, speaker, cable, usbc, lockScrews |
 | `screen.js` | displays: screenPath, motionLines, screenDim, playIcon, loupe |
 | `map.js` | worldMap (Natural Earth), countryShape |
-| `product.js` | product cut-out + shadows |
+| `product.js` | product cut-out + shadows, `fullbleed` photo/clip layer |
 | `text.js` | label, headline, counter, bigWord, stamp, wordmark, pill |
-| `motion.js` | easing/spring helpers (not objects) |
+| `motion.js` | easing/spring helpers + detail helpers `sheen` (light sweep clipped to a shape), `hilite` (flat top highlight + bottom shade), `burst` (slam specks) — not objects |
+| `transitions.js` | scene transitions (not objects): matchCut, zoomThrough, whipVertical, maskWipe, objectMorph, splitReveal, flashSweep |
 | `compute.js` | chips and PC parts: chipDie, ramStick, fan, ssd, miniPc, consoleTower, coreGrid, gpuCard, dualTileChip, sharedPool |
 | `ui.js` | interface pieces: speechBubble, appTile |
 | `emotion.js` | poster/scene emotion objects: crossMark, questionStamp, arrowPointer |
@@ -36,6 +37,20 @@ Every object is drawn once, saved here, and reused by every future video. Before
 | `camera.js` | camera UI: focusFrame, viewfinderPhone |
 | `trade.js` | borders, customs, import bans, tariffs: customsGate |
 | `ports.js` (add) | usbPort (A/C), audioJack, ethernetPort, hdmiPort |
+
+## Upgrade log (PRODUCTION_SPEC §10: each video upgrades ≥ 2 objects; newest first)
+- 2026-11-30 Motion v2 (the 10 most-used objects in sow020–sow029):
+  `pill` — springs in (0.7 → 1, rises), drop shadow, flat highlight, ink rim + inner light rim, sheen every 3.1 s, text shrinks to fit the pill ·
+  `questionStamp` — drop shadow, flat highlight, dashed inner ring that rotates, "?" with offset shadow, ink splatter on the slam, wobble, sheen ·
+  `scoreTable` — zebra rows, bar highlight + white end knob, sheen on full bars, score rolls up with the bar, green tick on a full score, TOTAL rule draws + value springs ·
+  `priceTag` — string curves and lags the swing, pin, metal eyelet ring, folded corner, dashed inner rule, highlight/shade, sheen ·
+  `stamp` — double rule, ink-bleed ring + splatter on landing, settle bounce, knocked-out ink specks ·
+  `calendar` — page stack behind, metal binder rings, header highlight, page shades while it flips, sheen ·
+  `ramStick` — spring drop with bounce, real notch gap, gold traces, SMD row, chip highlights, sheen per stick ·
+  `gauge` — bezel ring, drop shadow, needle springs past and settles exactly on the value, needle shadow + counterweight + marigold hub, glass glint ·
+  `chipDie` — drop shadow, SMD caps, pin-1 marker, heat-spreader highlight + sheen, lit cells get a highlight ·
+  `bars` — spring growth (exact to scale after 0.9 s), axis with ticks, soft contact shadow, left highlight, sheen, labels pop with a spring.
+- Every object also gets the generic Motion v2 spring entrance + idle breathe from render.js (`"alive": false` to opt out).
 
 ## Index (one row per object — keep it updated)
 | Name | File | Shows | Animate (`t`) | Use for |
@@ -81,6 +96,7 @@ Every object is drawn once, saved here, and reused by every future video. Before
 | crossMark | emotion.js | thick red ✕ with ink outline | slams in at `at` | "no X", missing feature (poster emotion `x`) |
 | questionStamp | emotion.js | round marigold "?" stamp | slams + tilt | open question, curiosity gap (poster emotion `q`) |
 | arrowPointer | emotion.js | fat curved red arrow, `angle` = direction | slides in | point at the catch (poster emotion `arrow`) |
+| fullbleed / clip | product.js + render.js | photo or official clip edge to edge (fit cover/width), push-in, scrims behind text, `keep` box crop check | push over the scene; clip plays from `at` | big product photos, lifestyle shots, official clips (never boxed) |
 | poster | ../poster.js | §9 poster: huge product + 1–3 huge words + accent number + one emotion object | gentle tilt float | frame 1 (layer `poster`), cover.jpg, thumbnail.jpg (A/B) |
 | speechBubble | ui.js | rounded bubble + tail (`tail` left/right), `text` inside or `wavy` lines | pops in; wavy lines draw on | talking, voice assistants, quotes-free "says" |
 | appTile | ui.js | generic rounded app icon (house glyph, not a brand icon) + `label` | pops in | apps shutting down/moving, "the X app" |
