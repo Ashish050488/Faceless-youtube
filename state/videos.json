@@ -537,5 +537,18 @@
   "builder_session": "session_01L2u12GZpWeVJus2J3TXgp8",
   "handoff_commit": "bb292c3",
   "comment_posted": true
+ },
+ {
+  "slug": "sow028-nvidia-rtx-5090-price-3x",
+  "title": "NVIDIA's $1,999 GPU Now Costs OVER $6,700 😳",
+  "format": "short",
+  "status": "scripted",
+  "slot": "1",
+  "date": "2026-11-30",
+  "for_date": "2026-11-30",
+  "scripted_at": "2026-11-30T00:58Z",
+  "publish_at": "2026-11-30T07:30:00Z",
+  "verdict": "WRECK 53",
+  "hypothesis": "GPU test Short #1 of 6 (test since 29 Nov) (WORKFLOW GPU line): a price-shock GPU story (topic priority: NVIDIA + price shock) with the number in the title. Tests whether GPU Shorts keep ≥ 2× the non-GPU median; compare with sow024 (AMD 4.8 GHz) on views and avg % viewed, at 105 words."
  }
 ]

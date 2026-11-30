@@ -1,0 +1,138 @@
+{
+ "id": "sow028-nvidia-rtx-5090-price-3x",
+ "format": "short",
+ "export": "PRODUCTION_SPEC §6 (1080×1920, ≤ 20 MB)",
+ "rules": "PRODUCTION_SPEC §1/§3/§9; flat LIGHT backgrounds; product cut out from NVIDIA press JPGs (dark studio bg — mask or framed card); 1–3 words on screen; a detailed 2-D object in every shot; watermark below content; logo end card; audio LOCKED. Length 45–55 s, HARD CAP 58 s. Draw no NVIDIA/GeForce/Amazon/Hardware Unboxed logos (text names only). No Hardware Unboxed footage or thumbnails. Street prices always with pill naming the source ('Hardware Unboxed data' / 'Amazon US · 29 Nov'). '2×' always with 'up to' + 'with DLSS 4'.",
+ "numbers_shown": [
+  "$1,999",
+  "3×",
+  "10 countries",
+  "NOV 2026",
+  "$6,730",
+  "$7,478",
+  "$999",
+  "≈ 2×",
+  "UP TO 2×",
+  "DLSS 4",
+  "53/100"
+ ],
+ "official_clips": "none (press stills only)",
+ "palette_for_this_video": "paper main; sky for the tracker/numbers; blush for THE CATCH and WRECK",
+ "assets": "assets_sources.md (A–C official NVIDIA press images, 3840×2160)",
+ "new_objects": "none needed. Reuse: priceTag, slash, bigWord, worldMap, counter, calendar, pill, gpuCard, bars, speechBubble, frameStrip, scoreTable, crossMark, questionStamp.",
+ "scenes": [
+  {
+   "n": 1,
+   "anchor": "NVIDIA's best graphics card launched at two thousand dollars.",
+   "bg": "paper",
+   "image": "A cut out centred 85% width, slow push-in",
+   "object": "priceTag swings in from top, value rolls 0→'$1,999'; small pill 'launch price'",
+   "text": "$1,999",
+   "sfx": "cash-register ding",
+   "note": "frame 1 = poster A layout: card + tag + 'x3' peeking"
+  },
+  {
+   "n": 2,
+   "anchor": "Today? You'd pay more than three times that.",
+   "bg": "paper",
+   "image": "A holds 75%, shifts up",
+   "object": "slash strikes '$1,999' on the priceTag; bigWord '3×' slams beside it",
+   "text": "3× MORE",
+   "sfx": "record-scratch"
+  },
+  {
+   "n": 3,
+   "anchor": "Okay, so, Hardware Unboxed tracks the cheapest cards in ten countries.",
+   "bg": "sky",
+   "image": "C (50 series family) framed rounded card 70% top",
+   "object": "worldMap with 10 pins dropping one by one: US, Canada, Brazil, UK, Netherlands, Germany, Poland, India, Philippines, Australia; counter '10' ",
+   "text": "10 COUNTRIES",
+   "sfx": "pin pops x10"
+  },
+  {
+   "n": 4,
+   "anchor": "November's numbers just landed.",
+   "bg": "sky",
+   "image": "C holds small 45% top",
+   "object": "calendar page flips to 'NOV 2026'; pill 'Hardware Unboxed data'",
+   "text": "NOV 2026",
+   "sfx": "page flip"
+  },
+  {
+   "n": 5,
+   "anchor": "Get this. The RTX fifty-ninety now averages about sixty-seven hundred dollars.",
+   "bg": "paper",
+   "image": "A cut out 60% bottom",
+   "object": "counter rolls $1,999→'$6,730' huge; gpuCard outline traces the shroud; pill 'avg · 10 countries'",
+   "text": "$6,730",
+   "sfx": "tick-roll",
+   "note": "no NVIDIA logo drawn; name as text only"
+  },
+  {
+   "n": 6,
+   "anchor": "On Amazon US, the cheapest one's almost seventy-five hundred!",
+   "bg": "paper",
+   "image": "A holds 50% left",
+   "object": "priceTag #2 '$7,478' drops next to '$6,730'; pill 'cheapest · Amazon US · 29 Nov'",
+   "text": "$7,478",
+   "sfx": "thud"
+  },
+  {
+   "n": 7,
+   "anchor": "And the fifty-eighty? Roughly double its thousand-dollar price.",
+   "bg": "sky",
+   "image": "B (RTX 5080) cut out 60%",
+   "object": "bars to scale: '$999 launch' vs '$1,850–2,199 now'; label '≈ 2×'",
+   "text": "≈ 2×",
+   "sfx": "ding"
+  },
+  {
+   "n": 8,
+   "anchor": "Here's the catch. NVIDIA claimed up to twice the forty-ninety's speed.",
+   "bg": "blush",
+   "image": "A 55% right, slight tilt",
+   "object": "speechBubble 'UP TO 2×!' from the card; pill 'NVIDIA, CES 2025'",
+   "text": "UP TO 2×",
+   "sfx": "stamp"
+  },
+  {
+   "n": 9,
+   "anchor": "That \"twice\" leans on DLSS four.",
+   "bg": "blush",
+   "image": "A holds 45%",
+   "object": "the '2×' bubble gets an asterisk; frameStrip scrolls with every other frame stamped 'AI' (DLSS 4 frame generation); pill 'NVIDIA fine print'",
+   "text": "*WITH DLSS 4",
+   "sfx": "thud"
+  },
+  {
+   "n": 10,
+   "anchor": "By our score? Fifty-three out of a hundred.",
+   "bg": "paper",
+   "image": "A small 35% top",
+   "object": "scoreTable 6 rows fill (0/25 · 12/20 · 15/15 · 7.5/15 · 8/15 · 10/10) → counter '53/100'",
+   "text": "53/100",
+   "sfx": "tick x6"
+  },
+  {
+   "n": 11,
+   "anchor": "It's a wreck. Skip it unless your work needs that power.",
+   "bg": "blush",
+   "image": "A masked card 80%",
+   "object": "k falls (WRECK end-card motion); crossMark over '$7,478' priceTag; pill 'for pro work only'",
+   "text": "WRECK",
+   "sfx": "fall-thud"
+  },
+  {
+   "n": 12,
+   "anchor": "Would you pay seven grand for a graphics card?",
+   "bg": "paper",
+   "image": "A centred 85% exactly as frame 1",
+   "object": "priceTag '$7,000?' swings; questionStamp; ends on the frame-1 layout",
+   "text": "WOULD YOU?",
+   "sfx": "riser tail",
+   "note": "match frame 1 (seamless loop)"
+  }
+ ],
+ "thumbnail": "1280×720: A (RTX 5090) cut out right (75% height) with a priceTag hanging off it showing '$1,999' slashed; left: 'PRICE ×3' HUGE (title says $6,700, thumb shows the jump) + small pill '$6,730 avg'; emotion object: arrowPointer shooting up; flat paper background; readable at 168×94. Poster B: '$7,478' HUGE + crossMark + A.",
+ "credits": "Product images: NVIDIA (press kit). Price data: Hardware Unboxed (via Notebookcheck), Basketprice (Amazon US)."
+}
