@@ -1151,5 +1151,26 @@
    "Basketprice",
    "NVIDIA newsroom"
   ]
+ },
+ {
+  "date": "2026-11-30",
+  "slot": "13:43 IST",
+  "type": "single",
+  "category": "space",
+  "topic": "Cygnus XL 'S.S. James Jim A. Lovell' (NG-25) launched on Falcon 9 29 Nov with ~11,000 lb cargo; ISS capture 1 Dec",
+  "status": "published",
+  "postId": "42b64949-63f4-4925-aa7a-c67fb3c1b963",
+  "permalink": "https://www.instagram.com/p/DgW8-nhlveZ/",
+  "sources": [
+   "https://www.nasa.gov/news-release/nasa-science-cargo-launch-aboard-northrop-grumman-crs-25/",
+   "https://www.space.com/space-exploration/launches-spacecraft/spacex-falcon-9-launch-cygnus-xl-cargo-spacecraft-crs-ng-25"
+  ],
+  "images": [
+   "NASA launch photo (nasa.gov)"
+  ],
+  "test_vars": {
+   "hook": "name/history + number",
+   "image": "official launch photo"
+  }
  }
 ]
