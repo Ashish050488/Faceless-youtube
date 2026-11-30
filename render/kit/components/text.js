@@ -28,7 +28,7 @@ function headline(ctx, text, lt, dark, { t0 = 0.05, y = 300, acc = [], col = nul
     r.forEach(wd => {
       const p = spr(lt - t0 - k * 0.07, 16, 0.55);      // overshoots ~1.02
       const blur = 6 * (1 - clamp(p));
-      ctx.save(); ctx.globalAlpha = clamp(p * 1.4);
+      ctx.save(); ctx.globalAlpha *= clamp(p * 1.4);
       const cxw = x + ctx.measureText(wd).width / 2, cyw = y + ri * lh + px * 0.4;
       ctx.translate(cxw, cyw + (1 - clamp(p)) * 24); const sc = 0.98 + 0.02 * p; ctx.scale(sc, sc); ctx.translate(-cxw, -cyw);
       if (blur > 0.3) ctx.filter = `blur(${blur.toFixed(1)}px)`;

@@ -257,8 +257,8 @@ S.forEach(s => (s.layers || []).filter(l => l.type === 'number').forEach(l => { 
 
 // ---------- compositor ----------
 const isDarkHex = h => { const c = h.replace('#', ''); const r = parseInt(c.slice(0, 2), 16), g = parseInt(c.slice(2, 4), 16), b = parseInt(c.slice(4, 6), 16); return (0.2126 * r + 0.7152 * g + 0.0722 * b) < 90; };
-function drawScene(ctx, s, t) {
-  const lt = t - s.start; ctx.fillStyle = BG[s.bg] || s.bg || C.paper; ctx.fillRect(0, 0, W, H);
+function drawScene(ctx, s, t, noBg = false) {
+  const lt = t - s.start; if (!noBg) { ctx.fillStyle = BG[s.bg] || s.bg || C.paper; ctx.fillRect(0, 0, W, H); }
   ctx.save();
   if (s.shake !== undefined) { const ts = tref(s, s.shake); if (lt >= ts && lt < ts + 6 * FR) { const k = Math.round((lt - ts) / FR); ctx.translate([3, -3, 2, -2, 1, -1][k] || 0, [-2, 3, -3, 2, -1, 1][k] || 0); } }
   const R = {}; for (const l of s.layers || []) { if (l.show !== undefined && lt < tref(s, l.show)) continue; if (l.hide !== undefined && lt >= tref(s, l.hide)) continue; DRAWERS[l.type](ctx, l, lt, s, R); }
@@ -266,8 +266,58 @@ function drawScene(ctx, s, t) {
 }
 function watermark(ctx, s) { if (s.endcard) return; const im = isDarkHex(BG[s.bg] || C.paper) ? IMG.wm_dark : IMG.wm_light, h = 64, w = h * im.width / im.height; ctx.save(); ctx.globalAlpha = 0.9; if (LONG) ctx.drawImage(im, 48, 40, 56 * im.width / im.height, 56); else ctx.drawImage(im, 880 - w, 1330 - h, w, h); ctx.restore(); } // long: top-left x 48 y 40 h 56 (state/brand.md)
 function sceneAt(t) { const i = S.findIndex(s => t >= s.start && t < s.end); return S[i < 0 ? S.length - 1 : i]; }
+
+// ---------- poster → video intro + loop back (PRODUCTION_SPEC §9/§10) ----------
+// Frame 0 = the full poster, pixel-identical with cover.jpg (long: thumbnail.jpg), held HOLD s. Then in MORPH s the poster
+// comes alive in one move: the number block + emotion object spring away, the product springs from its poster spot to
+// scene 0's product, the huge words shrink into scene 0's first headline, and the background flips on the beat.
+// The last LOOP_BACK s run the same move backwards from the end card, so the loop lands on frame 0 again.
+const HOLD = 7 / 30, MORPH = 0.32, PFMT = LONG ? 'thumb' : 'cover', PK = LONG ? W / 1280 : 1;
+const easeOutBack = (p, c1 = 1.2) => { p = clamp(p); const c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); };
+let INTRO = null; // { end, prod (layer), head (layer), geo }
+function setupIntro() {
+  const s0 = S[0], pl = (s0.layers || []).find(l => l.type === 'poster'); if (!pl || !cues.thumb || cues.intro === false) return;
+  const geo = POSTER.draw(dummy, PFMT, cues.thumb, pl.variant || 'a', IMG, K, { lt: 9, bg: false }).geo, end = HOLD + MORPH;
+  const prod = (s0.layers || []).find(l => l.type === 'product'), head = (s0.layers || []).find(l => l.type === 'headline');
+  // scene 0 shows its hero product + first headline from the end of the morph (they ARE the poster's product and words)
+  s0.layers = s0.layers.filter(l => l !== pl).map(l => l === prod ? { ...l, show: undefined, ltOffset: (l.ltOffset || 0) + 1 } : l === head ? { ...l, at: end - 0.6 } : l);
+  INTRO = { end, geo, variant: pl.variant || 'a', prod: s0.layers.find(l => l.type === 'product'), head: s0.layers.find(l => l.type === 'headline') };
+}
+function posterFull(ctx) { ctx.save(); ctx.scale(PK, PK); POSTER.draw(ctx, PFMT, cues.thumb, INTRO.variant, IMG, K, { lt: 9, bg: true }); ctx.restore(); }
+// p: 0 = poster, 1 = scene 0. Draws background flip, flying product, morphing words, outgoing poster bits.
+function posterMorph(ctx, p, toScene, drawTarget, rev = false) { // rev: loop back — pieces come from below / small, not from scene 0
+  const g = INTRO.geo, pbg = BG[cues.thumb.bg] || cues.thumb.bg || C.paper, e = easeOutBack(p);
+  ctx.fillStyle = p < 0.5 ? pbg : (BG[toScene.bg] || toScene.bg || C.paper); ctx.fillRect(0, 0, W, H);
+  if (drawTarget) drawTarget(ctx);
+  ctx.save(); ctx.scale(PK, PK); POSTER.draw(ctx, PFMT, cues.thumb, INTRO.variant, IMG, K, { lt: 9, bg: false, omit: ['product', 'words', 'mark'], out: clamp(p * 1.6) }); ctx.restore();
+  const R = {}, tl = rev ? { x0: g.cx * PK - g.pw * PK * 0.4, y0: H + 80, w: g.pw * PK * 0.8, h: g.ph * PK * 0.8 } : INTRO.prod ? DRAWERS.product(dummy, INTRO.prod, INTRO.end, S[0], R) : null;
+  const im = IMG[g.img]; if (im) { // product: poster spot → scene spot, tilt → 0, lifts (shadow grows) on the way
+    const pcx = g.cx * PK, pcy = g.cy * PK, pw = g.pw * PK, tcx = tl ? tl.x0 + tl.w / 2 : pcx, tcy = tl ? tl.y0 + tl.h / 2 : pcy, tw = tl ? tl.w : pw;
+    const cx = lerp(pcx, tcx, e), cy = lerp(pcy, tcy, e) - 60 * Math.sin(Math.PI * clamp(p)), w = lerp(pw, tw, e), h = w * im.height / im.width, lift = Math.sin(Math.PI * clamp(p));
+    ctx.save(); ctx.globalAlpha = 0.6 - 0.25 * lift; const sw = w * (0.8 + 0.35 * lift); ctx.drawImage(K.SHADOW, cx - sw / 2, cy + h / 2 - 20 + 50 * lift, sw, 52 + 30 * lift); ctx.restore();
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(g.tilt * (1 - e)); ctx.drawImage(im, -w / 2, -h / 2, w, h); ctx.restore();
+  }
+  const wg = g.words, hl = rev ? null : INTRO.head; if (!wg) return; // words: huge poster words ⇄ first headline, scale + move, crossfade mid-way
+  const hm = hl ? K.headline(dummy, hl.text, 9, false, { t0: 0, y: hl.y ?? 300, maxW: hl.maxW }) : null;
+  const pTop = (wg.y0 - wg.cap) * PK, pH = (wg.lines.length - 1) * wg.lh * PK + wg.cap * PK, hTop = hm ? (hl.y ?? 300) : pTop, hH = hm ? hm.bottom - hTop : pH;
+  const k = rev ? 0.5 : hH / pH, sc = lerp(1, k, e), cyW = lerp(pTop + pH / 2, hTop + hH / 2, e), cxW = LONG && wg.align === 'left' ? lerp(wg.x * PK + 300, W / 2, e) : W / 2, fade = clamp((p - 0.3) / 0.4);
+  ctx.save(); ctx.globalAlpha = rev ? 1 - clamp(p / 0.6) : 1 - fade; ctx.translate(cxW, cyW); ctx.scale(sc * PK, sc * PK); ctx.translate(-wg.x, -(pTop / PK + pH / PK / 2));
+  font(ctx, wg.px, 'logo'); ctx.textAlign = wg.align; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(10, wg.cap * 0.12); ctx.strokeStyle = wg.halo; ctx.fillStyle = C.ink;
+  let y = wg.y0; for (const line of wg.lines) { ctx.strokeText(line, wg.x, y); ctx.fillText(line, wg.x, y); y += wg.lh; } ctx.restore(); ctx.textAlign = 'left';
+  if (hm && fade > 0) { ctx.save(); ctx.globalAlpha = fade; ctx.translate(cxW, cyW); ctx.scale(sc / k, sc / k); ctx.translate(-W / 2, -(hTop + hH / 2));
+    K.headline(ctx, hl.text, 9, false, { t0: 0, y: hl.y ?? 300, maxW: hl.maxW, col: hl.col ? col(hl.col) : null, acc: hl.acc || [] }); ctx.restore(); }
+}
 function frame(ctx, t) {
-  if (LOOP_BACK && t >= DURATION - LOOP_BACK) { drawScene(ctx, S[0], 0); watermark(ctx, S[0]); return S[0]; }
+  if (INTRO && t < HOLD) { posterFull(ctx); return S[0]; } // frame 0…6 = the poster, still (= cover.jpg / thumbnail.jpg)
+  if (INTRO && t < INTRO.end) { // scene 0 minus its hero/headline underneath, then the morph on top
+    const s0 = S[0]; posterMorph(ctx, (t - HOLD) / MORPH, s0, c => { const keep = s0.layers; s0.layers = keep.filter(l => l !== INTRO.prod && l !== INTRO.head); drawScene(c, s0, t, true); s0.layers = keep; });
+    watermark(ctx, s0); return s0; }
+  if (LOOP_BACK && t >= DURATION - LOOP_BACK) { // loop back: end card hands over to the poster (reverse move), lands on frame 0
+    const last = sceneAt(DURATION - LOOP_BACK - FR), p = (t - (DURATION - LOOP_BACK)) / LOOP_BACK;
+    if (!INTRO) { drawScene(ctx, S[0], 0); watermark(ctx, S[0]); return S[0]; }
+    const q = clamp(p / 0.45); // the end card shrinks + fades away while the poster pieces fly back in
+    posterMorph(ctx, 1 - easeInOut(p), last, c => { if (q < 1) { c.save(); c.globalAlpha = 1 - q; c.translate(W / 2, H / 2); c.scale(1 - 0.25 * q, 1 - 0.25 * q); c.translate(-W / 2, -H / 2); drawScene(c, last, t, true); c.restore(); } }, true);
+    if (p >= 1 - FR / LOOP_BACK) posterFull(ctx); return last; }
   const s = sceneAt(t), prev = S[s.i - 1], lt = t - s.start;
   if (prev && s.xfade && lt < 0.2) { drawScene(ctx, prev, t); ctx.save(); ctx.globalAlpha = easeInOut(lt / 0.2); drawScene(ctx, s, t); ctx.restore(); } else drawScene(ctx, s, t);
   watermark(ctx, s); return s;
@@ -326,7 +376,7 @@ function overlaps(s, t) {
   return out;
 }
 async function main() {
-  await loadAssets(); K = makeKit({ FPS, IMG, MAP, COUNTRIES, words, SCR: cues.screen });
+  await loadAssets(); K = makeKit({ FPS, IMG, MAP, COUNTRIES, words, SCR: cues.screen }); setupIntro();
   const cv = createCanvas(W, H), ctx = cv.getContext('2d'); instrument(ctx);
   fs.writeFileSync(path.join(work, 'timeline.json'), JSON.stringify(S.map(s => ({ i: s.i, line: s.line ?? -1, start: +s.start.toFixed(2), end: +s.end.toFixed(2), bg: s.bg, real: !!s.real, xfade: !!s.xfade, endcard: !!s.endcard })), null, 1));
   fs.writeFileSync(path.join(work, 'cues.json'), JSON.stringify(CUE, null, 1));

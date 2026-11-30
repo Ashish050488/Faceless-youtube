@@ -34,7 +34,9 @@ function fitWords(ctx, text, maxW, pxStart, pxMin, maxLines = 3) {
 function strokeText(ctx, t, x, y, fill, halo) { ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(10, ctx.measureText('H').actualBoundingBoxAscent * 0.12); ctx.strokeStyle = halo; ctx.strokeText(t, x, y); ctx.fillStyle = fill; ctx.fillText(t, x, y); }
 
 // draw one poster; returns metrics. lt: time for gentle motion (0 for stills). Draws its own background unless bg === false.
-function draw(ctx, fmt, th, v, IMG, K, { lt = 9, bg = true } = {}) {
+// intro (render.js, PRODUCTION_SPEC §10): `omit` = parts to skip ('product', 'words', 'num', 'emotion', 'mark'); `out` 0→1
+// springs the number block + emotion object away. M.geo returns where the product and words sit, for the morph.
+function draw(ctx, fmt, th, v, IMG, K, { lt = 9, bg = true, omit = [], out = 0 } = {}) {
   const [W, H] = SIZE[fmt], p = variant(th, v), imN = p.img || (fmt === 'thumb' && th.thumbImg ? th.thumbImg : th.img), im = IMG[imN]; if (!im) throw new Error('poster: missing asset ' + imN);
   ctx.save();
   const bgc = BG[th.bg] || th.bg || C.paper, darkBg = bgc === C.mari, halo = bgc;
@@ -45,8 +47,9 @@ function draw(ctx, fmt, th, v, IMG, K, { lt = 9, bg = true } = {}) {
   let pw, ph, cx, cy;
   if (fmt === 'cover') { const maxW = W - 2 * 54 - 90, maxH = H * 0.64; /* − room for the tilt */ ph = maxH; pw = ph * im.width / im.height; if (pw > maxW) { pw = maxW; ph = pw * im.height / im.width; } cx = W / 2; cy = H - 70 - ph / 2; }
   else { const maxW = W * 0.56, maxH = H - 60; pw = maxW; ph = pw * im.height / im.width; if (ph > maxH) { ph = maxH; pw = ph * im.width / im.height; } cx = W - 40 - pw / 2; cy = H / 2 + 10; }
-  ctx.save(); ctx.translate(cx, cy); ctx.rotate(tilt); ctx.shadowColor = 'rgba(21,19,18,0.38)'; ctx.shadowBlur = fmt === 'cover' ? 70 : 40; ctx.shadowOffsetY = fmt === 'cover' ? 36 : 20;
-  ctx.drawImage(im, -pw / 2, -ph / 2, pw, ph); ctx.restore();
+  M.geo = { img: imN, cx, cy, pw, ph, tilt, words: null };
+  if (!omit.includes('product')) { ctx.save(); ctx.translate(cx, cy); ctx.rotate(tilt); ctx.shadowColor = 'rgba(21,19,18,0.38)'; ctx.shadowBlur = fmt === 'cover' ? 70 : 40; ctx.shadowOffsetY = fmt === 'cover' ? 36 : 20;
+  ctx.drawImage(im, -pw / 2, -ph / 2, pw, ph); ctx.restore(); }
   Object.assign(M, { productW: +(pw / W).toFixed(3), productH: +(ph / H).toFixed(3) });
   // ---- words (huge, ink; halo in the background colour so they read over the product)
   ctx.textBaseline = 'alphabetic'; ctx.textAlign = fmt === 'cover' ? 'center' : 'left';
@@ -54,33 +57,36 @@ function draw(ctx, fmt, th, v, IMG, K, { lt = 9, bg = true } = {}) {
   let y;
   if (fmt === 'cover') {
     const f = fitWords(ctx, p.words.toUpperCase(), W - 2 * 54 - 44, 340, 318); /* − halo stroke */ font(ctx, f.px, 'logo'); const lh = f.cap * 1.18; y = 186 + f.cap;
-    for (const line of f.lines) { strokeText(ctx, line, W / 2, y, ink, halo); y += lh; }
+    M.geo.words = { lines: f.lines, px: f.px, cap: f.cap, x: W / 2, y0: y, lh, align: 'center', halo };
+    for (const line of f.lines) { if (!omit.includes('words')) strokeText(ctx, line, W / 2, y, ink, halo); y += lh; }
     M.wordsCap = Math.round(f.cap); y += 10 - lh + f.cap * 0.25;
   } else {
     const colW = W - pw - 40 - 54 - 10, f = fitWords(ctx, p.words.toUpperCase(), Math.max(colW, 720), 190, 152, 2); font(ctx, f.px, 'logo'); const lh = f.cap * 1.2; y = 52 + f.cap;
-    for (const line of f.lines) { strokeText(ctx, line, 54, y, ink, halo); y += lh; }
+    M.geo.words = { lines: f.lines, px: f.px, cap: f.cap, x: 54, y0: y, lh, align: 'left', halo };
+    for (const line of f.lines) { if (!omit.includes('words')) strokeText(ctx, line, 54, y, ink, halo); y += lh; }
     M.wordsCap = Math.round(f.cap); y += f.cap * 0.1 - lh + f.cap * 0.35;
   }
   // ---- number: accent block (ember, white text) — the biggest thing after the product
-  if (p.num && p.emotion !== 'tag') {
+  const gone = e => omit.includes(e) || out >= 1, outS = out < 0.25 ? 1 + 0.12 * Math.sin(out / 0.25 * Math.PI) : 1 - (u => u * u * (3 - 2 * u))((out - 0.25) / 0.75); // anticipation bump, then shrinks away
+  if (p.num && p.emotion !== 'tag' && !gone('num')) {
     let px = fmt === 'cover' ? 200 : 170; font(ctx, px, 'logo'); while (ctx.measureText(p.num).width + 0.64 * px > (fmt === 'cover' ? W - 2 * 54 - 20 : W * 0.62) && px > 80) { px -= 4; font(ctx, px, 'logo'); } const tw = ctx.measureText(p.num).width, cap = capOf(ctx), padX = px * 0.32, bh = cap * 1.55;
     const bx = fmt === 'cover' ? W / 2 - tw / 2 - padX : 54, by = y + 6;
-    ctx.save(); ctx.translate(bx + (tw + 2 * padX) / 2, by + bh / 2); ctx.rotate(fmt === 'cover' ? -0.035 : -0.03); ctx.shadowColor = 'rgba(21,19,18,0.3)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 10;
+    ctx.save(); ctx.translate(bx + (tw + 2 * padX) / 2, by + bh / 2); ctx.rotate((fmt === 'cover' ? -0.035 : -0.03) - out * 0.5); if (out > 0) ctx.scale(Math.max(0.001, outS), Math.max(0.001, outS)); ctx.shadowColor = 'rgba(21,19,18,0.3)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 10;
     rr(ctx, -(tw + 2 * padX) / 2, -bh / 2, tw + 2 * padX, bh, 26); ctx.fillStyle = C.ember; ctx.fill(); ctx.shadowColor = 'transparent'; ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
     ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(p.num, 0, cap / 2); ctx.restore();
     M.numCap = Math.round(cap);
   }
   // ---- ONE emotion object
   const ex = Math.min(W - 54 - (fmt === 'cover' ? 175 : 110), cx + pw * (fmt === 'cover' ? 0.36 : 0.30)), ey = cy + ph * (fmt === 'cover' ? 0.18 : 0.02), es = fmt === 'cover' ? 1.0 : 0.62;
-  ctx.save(); ctx.translate(ex, ey); ctx.scale(es, es);
+  if (!gone('emotion')) { ctx.save(); ctx.translate(ex, ey); ctx.scale(es, es); if (out > 0) { ctx.rotate(out * 0.6); ctx.scale(Math.max(0.001, outS), Math.max(0.001, outS)); }
   if (p.emotion === 'x') K.crossMark(ctx, lt, 0);
   else if (p.emotion === 'arrow') K.arrowPointer(ctx, lt, 0, Math.PI * 1.22) // from the lower right, pointing back at the product;
   else if (p.emotion === 'tag') { ctx.scale(1.25, 1.25); K.priceTag(ctx, 0, -160, lt, -9, p.num || '?'); font(ctx, 110, 'head'); M.numCap = Math.round(capOf(ctx) * es * 1.25); }
   else if (p.emotion === 'tap') { ctx.translate(-pw * 0.42, -ph * 0.05); K.fingerTap(ctx, lt, 0); }
   else K.questionStamp(ctx, lt, 0);
-  ctx.restore();
+  ctx.restore(); }
   // our tiny mark
-  if (bg && IMG.wm_light) { const h = fmt === 'cover' ? 54 : 40, w = h * IMG.wm_light.width / IMG.wm_light.height; ctx.globalAlpha = 0.9; ctx.drawImage(IMG.wm_light, W - 54 - w, fmt === 'cover' ? 120 - h : 24, w, h); ctx.globalAlpha = 1; }
+  if (bg && IMG.wm_light && !omit.includes('mark')) { const h = fmt === 'cover' ? 54 : 40, w = h * IMG.wm_light.width / IMG.wm_light.height; ctx.globalAlpha = 0.9; ctx.drawImage(IMG.wm_light, W - 54 - w, fmt === 'cover' ? 120 - h : 24, w, h); ctx.globalAlpha = 1; }
   ctx.restore(); return M;
 }
 module.exports = { draw, variant, SIZE };

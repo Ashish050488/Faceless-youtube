@@ -109,8 +109,15 @@ measure, map, screen. core.js loads them in that order.
   emotion: `x` crossMark · `q` questionStamp · `arrow` arrowPointer · `tag` priceTag holding the number.
   Keep `num` short (one number/price, e.g. "$1,349"), words 1–3 and short enough to stay ≥ 14 px at phone size.
   Tall product → set `thumbImg` to a wider official cut-out so the 16:9 product reaches 55 % width.
-- Frame 1: put `{"type": "poster", "until": "@firstcue", "overlap": true}` first in scene 0, give the scene the same
-  `bg` as `thumb.bg`, and `show` the scene's other layers from that cue. Then frame 1 is exactly the cover.
+- Frame 0: put `{"type": "poster", "overlap": true}` first in scene 0 and give the scene the same `bg` as `thumb.bg`.
+  **Intro (Motion v2, automatic):** frames 0–6 (0.23 s) are the full poster, pixel-identical with cover.jpg (long:
+  thumbnail.jpg) — yt/publish.py uploads frame 0 as the thumbnail. Then in 0.32 s the poster comes alive: number block +
+  emotion object spring away, the poster product springs (tilt → 0, lifts, shadow grows) onto scene 0's first `product`,
+  the huge words shrink + crossfade into scene 0's first `headline`, the background flips at the half-way beat. Both
+  targets show from the end of the morph (their `show` is ignored). The poster's old `until` is ignored.
+  **Loop back:** the last 0.35 s run it backwards from the end card (product rises from below, words grow back, the
+  number/emotion spring in) and land on the exact poster, so the loop to frame 0 is seamless. `"intro": false` at the
+  top of cues.kit.json turns both off.
 - `build.sh check` renders the posters and check.py runs the phone test (cover at 180×320, thumbnail at 168×94: text
   ≥ 14 px or FAIL; product size WARN). `build.sh video` writes cover/thumbnail A + B and includes them in sha256.txt.
 
