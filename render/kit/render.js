@@ -72,11 +72,21 @@ Object.assign(SFX_DEFAULT, { focusFrame: [['at', 'beep', 0.45]], viewfinderPhone
 const DRAWERS = {
   product(ctx, l, lt, sc, R) {
     const im = IMG[l.img]; if (!im) throw new Error('missing asset ' + l.img);
+    if (l.card || l.crop) { if (CHECK) { flag(sc, `product ${l.img}: ${l.card ? 'card: true' : 'crop'} is banned (PRODUCTION_SPEC §10) — whole cut-out or fullbleed`); l = { ...l, card: false, crop: null }; } }
     const t = l.move ? easeInOut(prog(lt, tref(sc, l.move.at), tref(sc, l.move.at) + (l.move.dur || 0.4))) : 0;
     const x = l.move ? lerp(l.x, l.move.x ?? l.x, t) : l.x, y = l.move ? lerp(l.y, l.move.y ?? l.y, t) : l.y, w = l.move ? lerp(l.w, l.move.w ?? l.w, t) : l.w;
     const dim = l.dim ? (l.dim.to ?? 0.5) * easeInOut(prog(lt, tref(sc, l.dim.at), tref(sc, l.dim.at) + 0.4)) : 0;
     const alpha = l.fade ? 1 - (1 - (l.fade.to ?? 0.4)) * clamp((lt - tref(sc, l.fade.at, 0)) / (2 * FR)) : (l.alpha ?? 1);
-    const r = K.product(ctx, im, x, y, w, { lt: lt + (l.ltOffset || 0), t0: 0, seed: l.seed ?? 0.5, push: l.push ? lt / sc.dur : 0, dim, alpha, shadow: l.shadow !== false, card: !!l.card, radius: l.radius ?? 44, crop: l.crop || null });
+    const r = K.product(ctx, im, x, y, w, { lt: lt + (l.ltOffset || 0), t0: 0, seed: l.seed ?? 0.5, push: l.push ? lt / sc.dur : 0, dim, alpha, shadow: l.shadow !== false, card: !!l.card, crop: l.crop || null });
+    if (CHECK && (r.x0 < -1 || r.y0 < -1 || r.x0 + r.w > W + 1 || r.y0 + r.h > H + 1)) flag(sc, `product ${l.img} cut by the frame edge (whole product must show)`);
+    if (l.id) R[l.id] = r; return r;
+  },
+  fullbleed(ctx, l, lt, sc, R) { // photo (img) or official clip (clip) edge to edge; scrims behind this scene's text (auto)
+    const im = l.clip ? clipFrame(l, lt, sc) : IMG[l.img]; if (!im) throw new Error('missing asset ' + (l.img || l.clip));
+    const scrims = l.scrim === false ? [] : Array.isArray(l.scrim) ? l.scrim : autoScrims(sc, lt);
+    const r = K.fullbleed(ctx, im, { pp: lt / sc.dur, fit: l.fit || 'cover', anchor: l.anchor || 'center', focus: l.focus || [0.5, 0.5], push: l.push ?? 0.025, keep: l.keep || null, scrims, scrimCol: BG[sc.bg] || sc.bg || C.paper, scrimA: l.scrimA ?? 0.84 });
+    if (CHECK && r.keep && (r.keep.x0 < -1 || r.keep.y0 < -1 || r.keep.x1 > W + 1 || r.keep.y1 > H + 1)) flag(sc, `fullbleed ${l.img || l.clip}: product (keep box) cut by the frame — use fit "width" or move focus`);
+    if (CHECK && r.upscale > 2.05) WARN.push({ scene: sc.i, issue: `fullbleed ${l.img || l.clip} upscaled ${r.upscale.toFixed(1)}× — soft; find a bigger source or use fit "width"` });
     if (l.id) R[l.id] = r; return r;
   },
   headline(ctx, l, lt, sc) {
@@ -201,6 +211,19 @@ const DRAWERS = {
   pill(ctx, l, lt, sc) { const t0 = tref(sc, l.at, 0); if (lt < t0) return; const e = K.spr(lt - t0, 16); ctx.save(); ctx.globalAlpha = clamp(e * 1.4); K.pill2(ctx, l.x - l.w / 2, l.y - l.h / 2, l.w, l.h, col(l.fill || 'ink')); K.label(ctx, l.text, l.x, l.y + (l.px || 64) * 0.35, l.px || 64, col(l.col || 'mari')); ctx.restore(); },
 };
 function sc_(ctx, l, fn) { ctx.save(); ctx.translate(l.x ?? CX, l.y); ctx.scale(l.s || 1, l.s || 1); fn(); ctx.restore(); } // repair.js diagrams: x, y, s (scale)
+function clipFrame(l, lt, sc) { const fr = CLIPS[l.clip || l.name]; if (!fr || !fr.length) throw new Error('missing clip ' + (l.clip || l.name)); return fr[clamp(Math.floor((lt - tref(sc, l.at, 0)) * FPS), 0, fr.length - 1)]; } // holds frame 0 before `at`, last frame after
+function flag(sc, issue) { if (RECORD) ISSUES.push({ t: +CUR_T.toFixed(2), scene: sc.i, issue }); }
+// scrim bands behind the scene's text layers visible at lt (headline, number, label, pill, stamp)
+function autoScrims(sc, lt) {
+  const out = [];
+  for (const l of sc.layers || []) { if (l.show !== undefined && lt < tref(sc, l.show)) continue; if (l.hide !== undefined && lt >= tref(sc, l.hide)) continue;
+    if (l.type === 'headline') { if (l.until !== undefined && lt >= tref(sc, l.until)) continue; const m = K.headline(dummy, l.text, 9, false, { t0: 0, y: l.y ?? 300, maxW: l.maxW }); if (m) out.push([(l.y ?? 300) - 30, m.bottom + 20]); }
+    else if (l.type === 'number') { const px = l.px || 158; out.push([(l.y ?? 470) - px * 0.85, (l.y ?? 470) + px * 0.2]); }
+    else if (l.type === 'label') { const px = l.px || 72; out.push([l.y - px * 0.85, l.y + px * 0.25]); }
+    else if (l.type === 'pill') out.push([l.y - l.h / 2 - 10, l.y + l.h / 2 + 10]);
+    else if (l.type === 'stamp') { const px = l.px || 112; out.push([(l.y ?? 600) - px * 0.75, (l.y ?? 600) + px * 0.75]); } }
+  out.sort((a, b) => a[0] - b[0]); const m = []; for (const b of out) { const p = m[m.length - 1]; if (p && b[0] <= p[1] + 60) p[1] = Math.max(p[1], b[1]); else m.push([...b]); } return m;
+}
 function anchorXY(l, R) { if (l.of) { const r = R[l.of]; return [r.x0 + r.w * l.u, r.y0 + r.h * l.v]; } return [l.x, l.y]; }
 
 // ---------- timeline ----------
@@ -251,7 +274,7 @@ function frame(ctx, t) {
 }
 
 // ---------- checks (code before images, §8) ----------
-const TEXTS = []; let RECORD = false, CUR_T = 0, CUR_S = null;
+const TEXTS = [], ISSUES = [], WARN = []; let RECORD = false, CUR_T = 0, CUR_S = null;
 const hex2rgb = h => { const c = String(h).replace('#', ''); return c.length >= 6 ? [0, 2, 4].map(i => parseInt(c.slice(i, i + 2), 16)) : null; };
 const lum = ([r, g, b]) => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
 const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
@@ -284,7 +307,8 @@ function maskOf(drawFn) { qctx.setTransform(1, 0, 0, 1, 0, 0); qctx.clearRect(0,
 let WM_MASK = null;
 function overlaps(s, t) {
   const lt = t - s.start, layers = (s.layers || []).filter(l => !(l.show !== undefined && lt < tref(s, l.show)) && !(l.hide !== undefined && lt >= tref(s, l.hide)));
-  const masks = layers.map((l, k) => { const R = {}; for (let j = 0; j < k; j++) if (layers[j].type === 'product') DRAWERS.product(dummy, layers[j], lt, s, R); return maskOf(c => DRAWERS[l.type](c, l, lt, s, R)); });
+  const BGL = new Set(['fullbleed']); // background layers: everything sits on top of them by design
+  const masks = layers.map((l, k) => { if (BGL.has(l.type)) return null; const R = {}; for (let j = 0; j < k; j++) if (layers[j].type === 'product') DRAWERS.product(dummy, layers[j], lt, s, R); return maskOf(c => DRAWERS[l.type](c, l, lt, s, R)); });
   if (!s.endcard) { if (!WM_MASK) WM_MASK = maskOf(c => watermark(c, s)); layers.push({ type: 'watermark' }); masks.push(WM_MASK); }
   const out = [], name = l => l.type + (l.text ? ` "${l.text}"` : l.id ? ` #${l.id}` : l.img ? ` ${l.img}` : '');
   const ML = Math.floor(MARGIN / QS) - 1, MR = Math.ceil((W - MARGIN) / QS); // cells fully inside the side margins
@@ -317,7 +341,7 @@ async function main() {
       if (!(s.xfade && t - s.start < 0.2)) issues.push(...overlaps(s, t));
     }
     const seenN = {}; for (const tx of TEXTS) seenN[tx.scene + '|' + tx.text] = (seenN[tx.scene + '|' + tx.text] || 0) + 1; // transient = mid-roll counter / entrance overshoot
-    const warnings = [];
+    const warnings = [...WARN]; issues.push(...ISSUES);
     for (const tx of TEXTS) { const [x0, y0, x1, y1] = tx.box; if (seenN[tx.scene + '|' + tx.text] < 2) continue;
       if (y0 < TOP - 1) issues.push({ t: tx.t, scene: tx.scene, issue: `text above y ${TOP} (top margin)`, text: tx.text, box: tx.box });
       if (x0 < MARGIN - 1 || x1 > W - MARGIN + 1) issues.push({ t: tx.t, scene: tx.scene, issue: `text inside ${MARGIN} px side margin`, text: tx.text, box: tx.box });
