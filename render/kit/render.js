@@ -85,8 +85,8 @@ const DRAWERS = {
   fullbleed(ctx, l, lt, sc, R) { // photo (img) or official clip (clip) edge to edge; scrims behind this scene's text (auto)
     const im = l.clip ? clipFrame(l, lt, sc) : IMG[l.img]; if (!im) throw new Error('missing asset ' + (l.img || l.clip));
     const scrims = l.scrim === false ? [] : Array.isArray(l.scrim) ? l.scrim : autoScrims(sc, lt);
-    const r = K.fullbleed(ctx, im, { pp: lt / sc.dur, fit: l.fit || 'cover', anchor: l.anchor || 'center', focus: l.focus || [0.5, 0.5], push: l.push ?? 0.025, keep: l.keep || null, scrims, scrimCol: BG[sc.bg] || sc.bg || C.paper, scrimA: l.scrimA ?? 0.84 });
-    if (CHECK && r.keep && (r.keep.x0 < -1 || r.keep.y0 < -1 || r.keep.x1 > W + 1 || r.keep.y1 > H + 1)) flag(sc, `fullbleed ${l.img || l.clip}: product (keep box) cut by the frame — use fit "width" or move focus`);
+    const r = K.fullbleed(ctx, im, { pp: lt / sc.dur, fit: l.fit || 'cover', anchor: l.anchor || 'center', focus: l.focus || [0.5, 0.5], push: l.push ?? 0.025, keep: l.keep || null, scrims, scrimCol: BG[sc.bg] || sc.bg || C.paper, scrimA: l.scrimA ?? 0.84, dy: l.dy || 0 });
+    if (CHECK && r.keep && (r.keep.x0 < MARGIN - 1 || r.keep.y0 < TOP - 1 || r.keep.x1 > W - MARGIN + 1 || r.keep.y1 > H - BOTTOM + 1)) flag(sc, `fullbleed ${l.img || l.clip}: product (keep box) inside the safe space (${MARGIN} sides / ${TOP} top / ${BOTTOM} bottom) or cut — use fit "width", move focus, anchor or dy`);
     if (CHECK && r.upscale > 2.05) WARN.push({ scene: sc.i, issue: `fullbleed ${l.img || l.clip} upscaled ${r.upscale.toFixed(1)}× — soft; find a bigger source or use fit "width"` });
     if (l.id) R[l.id] = r; return r;
   },

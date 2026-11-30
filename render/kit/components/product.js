@@ -44,13 +44,13 @@ function tint(ctx, im, w, h, style) {
 //   the rest of the frame is the scene's flat colour). push = slow push-in amount over the scene (0.01–0.03).
 // keep [u0,v0,u1,v1] = where the product sits in the image; returned in frame coords so render.js can fail a crop.
 // scrims [[y0,y1],…] = flat bands in scrimCol behind text only (feathered 36 px), so text contrast holds on photos.
-function fullbleed(ctx, im, { pp = 0, fit = 'cover', anchor = 'center', focus = [0.5, 0.5], push = 0.025, keep = null, scrims = [], scrimCol = C.paper, scrimA = 0.84, alpha = 1, zoom = 1 } = {}) {
+function fullbleed(ctx, im, { pp = 0, fit = 'cover', anchor = 'center', focus = [0.5, 0.5], push = 0.025, keep = null, scrims = [], scrimCol = C.paper, scrimA = 0.84, alpha = 1, zoom = 1, dy = 0 } = {}) {
   const iw = im.width, ih = im.height, s0 = fit === 'width' ? W / iw : Math.max(W / iw, H / ih);
   const s = s0 * (1 + push * easeInOut(pp)) * zoom, dw = iw * s, dh = ih * s;
   let x = W / 2 - focus[0] * dw, y;
   if (fit === 'width') { x = (W - dw) / 2; y = anchor === 'top' ? 0 : anchor === 'bottom' ? H - dh : H / 2 - dh / 2; if (anchor === 'top') y -= (dh - ih * s0 * zoom) * focus[1]; if (anchor === 'bottom') y += (dh - ih * s0 * zoom) * (1 - focus[1]); }
   else { y = H / 2 - focus[1] * dh; x = clamp(x, W - dw, 0); y = clamp(y, H - dh, 0); }
-  ctx.save(); ctx.globalAlpha *= alpha; ctx.drawImage(im, x, y, dw, dh);
+  y += dy; ctx.save(); ctx.globalAlpha *= alpha; ctx.drawImage(im, x, y, dw, dh);
   for (const [y0, y1] of scrims) { const f = 36, g = ctx.createLinearGradient(0, y0 - f, 0, y1 + f), c = scrimCol, h = (y1 - y0) + 2 * f;
     const a = (k) => c + Math.round(255 * scrimA * k).toString(16).padStart(2, '0');
     g.addColorStop(0, a(0)); g.addColorStop(f / h, a(1)); g.addColorStop(1 - f / h, a(1)); g.addColorStop(1, a(0)); ctx.fillStyle = g; ctx.fillRect(0, y0 - f, W, h); }

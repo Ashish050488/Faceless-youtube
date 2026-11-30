@@ -44,9 +44,12 @@ function draw(ctx, fmt, th, v, IMG, K, { lt = 9, bg = true, omit = [], out = 0 }
   const M = { fmt, variant: v, W, H, words: p.words, num: p.num, emotion: p.emotion };
   const tilt = (th.tilt ?? -4) * Math.PI / 180 + 0.004 * Math.sin(lt * 1.1);
   // ---- product (whole, never cropped): cover ≥ 60 % height, thumb ≥ 55 % width (as far as the aspect allows)
-  let pw, ph, cx, cy;
-  if (fmt === 'cover') { const maxW = W - 2 * 54 - 90, maxH = H * 0.64; /* − room for the tilt */ ph = maxH; pw = ph * im.width / im.height; if (pw > maxW) { pw = maxW; ph = pw * im.height / im.width; } cx = W / 2; cy = H - 70 - ph / 2; }
-  else { const maxW = W * 0.56, maxH = H - 60; pw = maxW; ph = pw * im.height / im.width; if (ph > maxH) { ph = maxH; pw = ph * im.width / im.height; } cx = W - 40 - pw / 2; cy = H / 2 + 10; }
+  let pw, ph, cx, cy; const sn = Math.abs(Math.sin(tilt)), cs = Math.abs(Math.cos(tilt)), ext = () => [(pw * cs + ph * sn) / 2, (pw * sn + ph * cs) / 2]; // half extents of the tilted product
+  // safe space (owner 2026-11-30: nothing touches an edge): cover = the Short's margins (54 sides / 54 bottom), thumbnail ≥ 24 px every side
+  if (fmt === 'cover') { const maxW = W - 2 * 54 - 90, maxH = H * 0.64; /* − room for the tilt */ ph = maxH; pw = ph * im.width / im.height; if (pw > maxW) { pw = maxW; ph = pw * im.height / im.width; }
+    let [ex, ey] = ext(); if (ex > W / 2 - 54 - 6) { const k = (W / 2 - 60) / ex; pw *= k; ph *= k; [ex, ey] = ext(); } cx = W / 2; cy = H - 54 - 10 - ey; }
+  else { const SF = 24, maxW = W * 0.56; pw = maxW; ph = pw * im.height / im.width; let [ex, ey] = ext();
+    const k = Math.min(1, (H - 2 * SF) / (2 * ey)); pw *= k; ph *= k; [ex, ey] = ext(); cx = W - SF - 4 - ex; cy = clamp(H / 2 + 10, SF + 4 + ey, H - SF - 4 - ey); }
   M.geo = { img: imN, cx, cy, pw, ph, tilt, words: null };
   if (!omit.includes('product')) { ctx.save(); ctx.translate(cx, cy); ctx.rotate(tilt); ctx.shadowColor = 'rgba(21,19,18,0.38)'; ctx.shadowBlur = fmt === 'cover' ? 70 : 40; ctx.shadowOffsetY = fmt === 'cover' ? 36 : 20;
   ctx.drawImage(im, -pw / 2, -ph / 2, pw, ph); ctx.restore(); }
@@ -101,7 +104,13 @@ if (require.main === module) (async () => {
   const metrics = [];
   for (const v of th.b ? ['a', 'b'] : ['a']) for (const fmt of ['cover', 'thumb']) {
     const [W, H] = SIZE[fmt], cv = createCanvas(W, H), ctx = cv.getContext('2d');
-    metrics.push(draw(ctx, fmt, th, v, IMG, K, { lt: 9 }));
+    const m = draw(ctx, fmt, th, v, IMG, K, { lt: 9 });
+    { // safe space: gap from the poster's content (no background, no tiny mark) to each edge, in px
+      const c2 = createCanvas(W, H), x2 = c2.getContext('2d'); draw(x2, fmt, th, v, IMG, K, { lt: 9, bg: false, omit: ['mark'] });
+      const d = x2.getImageData(0, 0, W, H).data; let l = W, t = H, r = -1, b = -1;
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (d[(y * W + x) * 4 + 3] > 128) { if (x < l) l = x; if (x > r) r = x; if (y < t) t = y; if (y > b) b = y; }
+      m.gap = { left: l, top: t, right: W - 1 - r, bottom: H - 1 - b }; }
+    metrics.push(m);
     const name = (fmt === 'cover' ? 'cover' : 'thumbnail') + (v === 'b' ? '_b' : '') + '.jpg';
     fs.mkdirSync(outDir, { recursive: true }); fs.writeFileSync(path.join(outDir, name), cv.toBuffer('image/jpeg', 92));
   }

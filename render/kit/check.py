@@ -3,6 +3,8 @@
     python render/kit/check.py <work_dir> <factsheet.md> [final.mp4]
 
 Reads <work_dir>/check.json (from `render.js ... --check`) and counters.json / timeline.json.
+0. safe space on ALL 4 sides (owner 2026-11-30, Shorts + long): side margin 54 px (long 96), top 170 (long 40), bottom 24
+   (both; products also ≥ 5 px from every edge) for every text, product, object and fullbleed `keep` box; poster: cover 54/170/24, thumbnail ≥ 24 px each side.
 1. issues found by render.js: `card: true` / `crop` on a product, a product (or a fullbleed `keep` box) cut by the frame
    edge (PRODUCTION_SPEC §10), OverlapCheck (text, products, 2-D objects and the watermark never touch), side margin
    (every element ≥ 54 px from the left/right edge at 1080 w, ≥ 24 px from the bottom, products ≥ 5 px from every edge; labels and headlines auto-shrink to fit), contrast < 3 for ≥ 60 px text, < 4.5 below. No safe-zone rules (owner 2026-11-17, full-frame layout)
@@ -128,6 +130,10 @@ def main():
             for key in ("wordsCap", "numCap"):
                 if m.get(key) is not None and m[key] * k < 14:
                     fails.append(f"phone test {m['variant'].upper()} {m['fmt']}: {key[:-3]} '{m['words'] if key == 'wordsCap' else m['num']}' is {m[key] * k:.1f} px tall at phone size (< 14)")
+            g, need_g = m.get("gap"), ({"left": 54, "right": 54, "top": 170, "bottom": 24} if m["fmt"] == "cover" else {"left": 24, "right": 24, "top": 24, "bottom": 24})
+            if g:  # safe space on all 4 sides (owner 2026-11-30): poster content never touches / overflows an edge
+                bad = [f"{k} {g[k]} px < {v}" for k, v in need_g.items() if g[k] < v]
+                if bad: fails.append(f"poster {m['variant'].upper()} {m['fmt']}: too close to the edge ({', '.join(bad)})")
             frac, need = (m["productH"], 0.6) if m["fmt"] == "cover" else (m["productW"], 0.55)
             if frac < need: notes.append(f"WARN poster {m['variant'].upper()} {m['fmt']}: product {frac:.0%} < {need:.0%} (tall/wide asset — set thumb.thumbImg)")
         notes.append("poster " + ", ".join(f"{m['variant'].upper()}/{m['fmt']} words {m['wordsCap'] * (320 / 1920 if m['fmt'] == 'cover' else 94 / 720):.0f} px @phone" for m in json.load(open(pj))))

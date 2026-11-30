@@ -39,7 +39,7 @@
     {
      "type": "customsGate",
      "x": 540,
-     "y": 1650,
+     "y": 1520,
      "w": 640,
      "label": "US",
      "at": "@blocked",
@@ -48,7 +48,8 @@
       0,
       0.25
      ],
-     "show": "@blocked"
+     "show": "@blocked",
+     "s": 0.9
     },
     {
      "type": "headline",
@@ -318,7 +319,8 @@
       0.73,
       0.83
      ],
-     "push": 0.03
+     "push": 0.03,
+     "dy": 70
     },
     {
      "type": "customsGate",
@@ -441,8 +443,8 @@
      "type": "product",
      "img": "C",
      "x": 540,
-     "y": 1560,
-     "w": 260,
+     "y": 1510,
+     "w": 230,
      "seed": 0.4
     }
    ]
@@ -465,7 +467,8 @@
       0.84,
       0.82
      ],
-     "push": 0.03
+     "push": 0.03,
+     "dy": 70
     },
     {
      "type": "priceTag",
@@ -684,11 +687,12 @@
     {
      "type": "customsGate",
      "x": 540,
-     "y": 1650,
+     "y": 1520,
      "w": 640,
      "label": "US",
      "at": 0.05,
-     "dropAt": 0.1
+     "dropAt": 0.1,
+     "s": 0.9
     },
     {
      "type": "questionStamp",

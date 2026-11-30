@@ -33,6 +33,8 @@ watermark included.
   fit automatically);
 - anything above y 170 (top margin for phone notches / Dynamic Island, owner 2026-11-18). Headlines default to
   y 300; keep `y` ≥ 170;
+- anything below y 1896 (bottom margin 24 px, Shorts and long, owner 2026-11-30: safe space on all 4 sides; products ≥ 5 px from every edge), incl. a fullbleed
+  `keep` box; poster content closer than 54/170/24 px (cover) or 24 px (thumbnail) to an edge;
 - contrast below 3 (text ≥ 60 px) or below 4.5 (smaller text);
 - an on-screen number missing from factsheet.md (a rounded decimal display passes: "27 h" for 27.08);
 - a counter hold under 1.2 s, or a headline on screen over 4 s;
@@ -88,7 +90,7 @@ measure, map, screen. core.js loads them in that order.
 | type | keys |
 |---|---|
 | product | img, x, y (centre), w, seed, push, shadow, ltOffset, alpha, fade{at,to}, dim{at,to}, move{at,dur,x,y,w}, id — whole cut-out only: `card` and `crop` are banned (§10) and a product cut by the frame edge FAILs |
-| fullbleed | img (photo) or clip (official clip, see Clips), fit `cover` (fills the frame; focus [u,v]) or `width` (edge to edge across, flush `anchor` top/bottom/center; rest = scene colour; for sources < 1920 px tall), push (push-in over the scene, 0.025), keep [u0,v0,u1,v1] (product box in the image: FAIL if the frame cuts it), scrim (auto = flat bands of the scene colour behind this scene's text; `false` or [[y0,y1]]), id. Background layer: not part of OverlapCheck; WARN when upscaled > 2× |
+| fullbleed | img (photo) or clip (official clip, see Clips), fit `cover` (fills the frame; focus [u,v]) or `width` (edge to edge across, flush `anchor` top/bottom/center; rest = scene colour; for sources < 1920 px tall), push (push-in over the scene, 0.025), keep [u0,v0,u1,v1] (product box in the image: FAIL if the frame cuts it), dy (shift px, e.g. to keep the `keep` box out of the top safe space), scrim (auto = flat bands of the scene colour behind this scene's text; `false` or [[y0,y1]]), id. Background layer: not part of OverlapCheck; WARN when upscaled > 2× |
 | headline | text, at, until, y=300 (≥ 170); px auto: cap height 4–5 % (px 106–132), numbers px 158, ≤ 864 px wide, col, acc[], strike (StrikeThrough at time) |
 | number | value, from=0, at, until, unit, prefix, comma, dec, x, y, px, col (RollingNumber ≤ 0.35 s) |
 | label | text, x, y, px, col=ember, at, align |
@@ -150,7 +152,7 @@ photos are soft; no official clip was used in the proof (the clip path was teste
 
 ## Long videos (1920×1080): `SOW_FMT=long`
 - `SOW_FMT=long render/kit/build.sh check|stills|video <slug> <work>` renders 1920×1080 (lib.js W/H), watermark top-left
-  x 48 y 40 h 56, side margin 96 px, top margin 40, no loop back to frame 1 (end card holds), export CRF 23 /
+  x 48 y 40 h 56, side margin 96 px, top margin 40, bottom margin 24, no loop back to frame 1 (end card holds), export CRF 23 /
   maxrate 6M / bufsize 12M, thumbnail only (no cover). Headlines: cap ≈ 6 % of 1080, `x`/`maxW` optional.
 - Kit objects are drawn for 1080 w: give them `s` ≈ 1.4–1.6. `battery` scales with `scale`, not `s`.
 - Chapter starts: a `chapterCard` layer (n, title) at 0.05 s, other layers `show` from ~1.95 s.

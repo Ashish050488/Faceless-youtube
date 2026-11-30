@@ -43,7 +43,8 @@ Benchmark for Shorts = Techy or Not (measured: state/competitor_watch/). Long vi
   | Shorts 1080×1920 | 54 px | 170 px | 24 px |
   | Long 1920×1080 | 96 px | 40 px | 24 px |
   Products also keep ≥ 5 px from every edge at every moment (also while springing in/out). Only full-bleed background
-  photos/clips and scene background colours may touch the edges.
+  photos/clips and scene background colours may touch the edges (the product inside a full-bleed photo — its `keep`
+  box — keeps the margins). Poster (frame 0): cover 54 sides / 170 top / 24 bottom, thumbnail ≥ 24 px every side.
 
 ## 3. Show, don't write (Mayer: coherence, signaling, redundancy, contiguity, segmenting)
 - One idea per scene; the ONE key thing gets the callout ring/underline/colour.
