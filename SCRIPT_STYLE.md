@@ -34,6 +34,23 @@ Read before writing script.md. The voice engine (Kokoro) reads exactly what we w
     "Spec, if photos matter more than precise finding." — the viewer feels lost.
     Good: "Sixty-eight out of a hundred. It's a spec. Grab it if photos matter more to you than finding keys to the inch."
 
+## Structure v2 — every Short (owner 2026-11-30, learned from top gadget Shorts; patterns only, never their lines)
+Beat by beat (45–60 s, 110–140 words):
+1. **Claim in the first 3 s:** product + price or superlative + why you should care. ("This ₹499 thing fixes the cable
+   mess on your desk.") No intro, no "hey guys", no channel name.
+2. **Open loop in the next sentence:** promise something later — "and the best one's last", "guess the price before I
+   tell you", "but there's one catch". The payoff must really come.
+3. **Feature stack that escalates:** 2–4 features, each bigger than the last; short adds ("and it even…", "plus…");
+   words that match what's on screen ("look at this hinge").
+4. **Subscribe ask right BEFORE the payoff** (one short line, our own wording, e.g. "Quick — follow for one honest
+   verdict a day."). Never at the start, never only at the very end.
+5. **Payoff:** the price reveal / the best item / the twist.
+6. **THE CATCH:** one honest limitation (brand line "Here's the catch." stays).
+7. **Verdict:** score + "It's a spec." / "It's a wreck." + who it's for (rule 11).
+8. **Share prompt to a specific person** instead of a generic loop question when it fits: "Send this to the friend whose
+   desk looks like this." Otherwise the "Be honest. Would you…?" question.
+Faceless honesty: we never own the products — never "I bought / I tried". Use "you" and what the product does.
+
 ## Reaction / emotion word bank (pick 3–5 per Short, never the same opener twice in a row)
 - Surprise / awe: Wait. · Okay, so… · Honestly? · Here's the wild part. · Get this. · No joke. · That's tiny. · That's a lot.
 - Doubt / catch: Hmm. · But… · Here's the catch. (brand line — keep) · Sounds great, right? · Not so fast.

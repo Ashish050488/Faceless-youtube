@@ -14,6 +14,7 @@ monetisation guidance regularly (state/policy_notes.md) and follow it; nothing r
      Xbox, Canon, Fujifilm…). Must be available (or officially coming) in the US/EU/India.
      MIX (owner clarification): mostly international brands; Chinese brands (Xiaomi, Huawei, Oppo…) are fine
      sometimes — at most ~1 in 4 videos, never two in a row, and prefer ones launching globally.
+   - Short 1 topic = today's category from CATEGORIES.md (Mon–Sat); Short 2 = the core news + verdict below.
    - Check real official images exist (press kit/store, ≥ 1600 px, whole product) before choosing the topic.
    - Verify every fact with 2 independent sources (primary source when reachable). No unconfirmed leaks.
    - VERDICT: score the product with VERDICT.md (6 criteria, 100 points, ≥ 55 = SPEC); put the table in factsheet.md;
