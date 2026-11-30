@@ -93,7 +93,7 @@ const DRAWERS = {
     if (l.until !== undefined && lt >= tref(sc, l.until)) return;
     K.headline(ctx, l.text, lt, false, { t0: tref(sc, l.at, 0.05), y: l.y ?? 300, x: l.x ?? CX, maxW: l.maxW, col: l.col ? col(l.col) : null, acc: l.acc || [], strike: l.strike !== undefined ? tref(sc, l.strike) : -1 });
   },
-  label(ctx, l, lt, sc) { const t0 = tref(sc, l.at, 0); if (lt < t0) return; K.label(ctx, l.text, l.x, l.y, l.px || 72, col(l.col || 'ember'), { a: easeOut(prog(lt, t0, t0 + 0.25)), align: l.align || 'center' }); },
+  label(ctx, l, lt, sc) { const t0 = tref(sc, l.at, 0); if (lt < t0) return; const e = K.spr(lt - t0, 16, 0.58); ctx.save(); ctx.translate(l.x, l.y + (1 - e) * 26); ctx.scale(lerp(0.9, 1, e), lerp(0.9, 1, e)); K.label(ctx, l.text, 0, 0, l.px || 72, col(l.col || 'ember'), { a: clamp(e * 1.5), align: l.align || 'center', room: l.align === 'left' ? W - 54 - l.x : l.align === 'right' ? l.x - 54 : 2 * Math.min(l.x - 54, W - 54 - l.x) }); ctx.restore(); },
   number(ctx, l, lt, sc) {
     if (l.until !== undefined && lt >= tref(sc, l.until)) return;
     K.counter(ctx, l.value, l.from || 0, lt, tref(sc, l.at, 0), l.x ?? CX, l.y ?? 470, l.px || 158, col(l.col || 'ember'), { prefix: l.prefix || '', unit: l.unit || '', comma: l.comma !== false, dec: l.dec || 0, dark: false });
@@ -273,6 +273,11 @@ function drawLayer(ctx, s, l, lt, R, cam = CAM0) {
   const end = l.hide !== undefined ? tref(s, l.hide) : (l.until !== undefined && (l.type === 'headline' || l.type === 'number')) ? tref(s, l.until) : null;
   if (end !== null && lt > end - EXIT && !CHECK) { const q = easeInOut((lt - (end - EXIT)) / EXIT), ax = l.x ?? CX, ay = (l.y ?? H / 2) + (l.type === 'headline' ? 60 : 0);
     ctx.globalAlpha *= 1 - q; ctx.translate(ax, ay - 24 * q); ctx.scale(1 - 0.12 * q, 1 - 0.12 * q); ctx.translate(-ax, -ay); }
+  if (!TEXT_T.has(l.type) && l.type !== 'product' && l.type !== 'fullbleed' && !l.of && !l.under && l.alive !== false) { // every 2-D object: spring in, then breathe
+    const a0 = l.show !== undefined ? tref(s, l.show) : tref(s, l.at, 0), e = K.spr(lt - a0, 15, 0.6), ax = l.x ?? CX, ay = l.y ?? H / 2, ph = (l.x ?? 0) * 0.01 + (l.y ?? 0) * 0.003;
+    const sc = lerp(0.86, 1, e) * (1 + 0.007 * Math.sin(lt * 2.1 + ph)), dy = (1 - e) * 40 + 2.5 * Math.sin(lt * 1.5 + ph);
+    if (lt >= a0 - 0.01) { ctx.translate(ax, ay + dy); ctx.scale(sc, sc); ctx.translate(-ax, -ay); }
+  }
   const r = DRAWERS[l.type](ctx, l, lt, s, R); ctx.restore(); return r;
 }
 const visible = (s, l, lt) => !(l.show !== undefined && lt < tref(s, l.show)) && !(l.hide !== undefined && lt >= tref(s, l.hide));
@@ -427,7 +432,7 @@ function overlaps(s, t) {
   return out;
 }
 async function main() {
-  await loadAssets(); K = makeKit({ FPS, IMG, MAP, COUNTRIES, words, SCR: cues.screen }); setupIntro();
+  await loadAssets(); K = makeKit({ FPS, IMG, MAP, COUNTRIES, words, SCR: cues.screen, CHECK }); setupIntro();
   const cv = createCanvas(W, H), ctx = cv.getContext('2d'); instrument(ctx);
   fs.writeFileSync(path.join(work, 'timeline.json'), JSON.stringify(S.map(s => ({ i: s.i, line: s.line ?? -1, start: +s.start.toFixed(2), end: +s.end.toFixed(2), bg: s.bg, real: !!s.real, xfade: !!s.xfade, transition: s.i ? s.transition : null, endcard: !!s.endcard })), null, 1));
   fs.writeFileSync(path.join(work, 'cues.json'), JSON.stringify(CUE, null, 1));

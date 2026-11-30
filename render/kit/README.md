@@ -72,6 +72,9 @@ measure, map, screen. core.js loads them in that order.
   90 px below with ~8 % overshoot, float 5 px, and their contact shadow grows/softens as they lift; layers with `hide`
   (and headlines/numbers with `until`) ease out over 0.2 s; transitions, the intro, the loop back, product entrances
   and stamp slams are rendered as 3–5 sub-frames (motion blur). `"camera": false` on a layer turns its push off.
+- **Animation everywhere (automatic):** every 2-D object springs in (scale 0.86 → 1, rises 40 px, ~6 % overshoot) at
+  its `at`/`show` and then breathes (0.7 % scale, 2.5 px float); `"alive": false` turns it off. Labels rise + spring;
+  headline words spring in per word, `acc` (stress) words flip up letter by letter (35 ms stagger) and keep breathing.
 - Test a slice of the video: `node render/kit/render.js <work> <cues> --range 4:9` (frames.mp4 of 4–9 s).
 - **Time refs** (`at`, `until`, `show`, `hide`, `flipAt`, `snapAt`, pins, …) are measured from the scene start
   and can be written as:

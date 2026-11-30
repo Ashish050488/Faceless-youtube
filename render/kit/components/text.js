@@ -5,9 +5,9 @@ const { C, W, H, clamp, lerp, easeOut, easeInOut, prog, rr, font } = L;
 module.exports = (K, env) => {
 const { FPS, IMG, MAP } = env, FR = 1 / FPS;
 const { spr } = K;
-function label(ctx, text, x, y, px, col, { align = 'center', a = 1, unit = null } = {}) { // big label next to its part
+function label(ctx, text, x, y, px, col, { align = 'center', a = 1, unit = null, room = null } = {}) { // big label next to its part
   ctx.save(); ctx.globalAlpha *= a; font(ctx, px, 'head');
-  const room = align === 'center' ? 2 * Math.min(x - 54, W - 54 - x) : align === 'right' ? x - 54 : W - 54 - x; // side margin 54 px: shrink to fit
+  room = room ?? (align === 'center' ? 2 * Math.min(x - 54, W - 54 - x) : align === 'right' ? x - 54 : W - 54 - x); // side margin 54 px: shrink to fit (room passed when drawn at a translated origin)
   while (px > 24 && ctx.measureText(text).width > room) { px -= 2; font(ctx, px, 'head'); }
   ctx.fillStyle = col; ctx.textBaseline = 'alphabetic'; ctx.textAlign = align; ctx.fillText(text, x, y); ctx.restore(); ctx.textAlign = 'left';
 }
@@ -28,13 +28,21 @@ function headline(ctx, text, lt, dark, { t0 = 0.05, y = 300, acc = [], col = nul
     r.forEach(wd => {
       const p = spr(lt - t0 - k * 0.07, 16, 0.55);      // overshoots ~1.02
       const blur = 6 * (1 - clamp(p));
-      ctx.save(); ctx.globalAlpha *= clamp(p * 1.4);
-      const cxw = x + ctx.measureText(wd).width / 2, cyw = y + ri * lh + px * 0.4;
-      ctx.translate(cxw, cyw + (1 - clamp(p)) * 24); const sc = 0.98 + 0.02 * p; ctx.scale(sc, sc); ctx.translate(-cxw, -cyw);
-      if (blur > 0.3) ctx.filter = `blur(${blur.toFixed(1)}px)`;
       const isAcc = acc.some(a => wd.toUpperCase().includes(a.toUpperCase()));
-      ctx.fillStyle = col || (isAcc ? (dark ? C.mari : C.ember) : (dark ? C.paper : C.ink));
-      ctx.textBaseline = 'top'; ctx.fillText(wd, x, y + ri * lh); ctx.restore();
+      const cxw = x + ctx.measureText(wd).width / 2, cyw = y + ri * lh + px * 0.4;
+      ctx.fillStyle = col || (isAcc ? (dark ? C.mari : C.ember) : (dark ? C.paper : C.ink)); ctx.textBaseline = 'top';
+      if (isAcc && !env.CHECK && lt - t0 - k * 0.07 < 0.9) { // stress word: letters flip up one by one (35 ms stagger, overshoot)
+        for (let j = 0; j < wd.length; j++) { const pl = spr(lt - t0 - k * 0.07 - j * 0.035, 18, 0.5); if (pl <= 0) continue;
+          const lx = x + ctx.measureText(wd.slice(0, j)).width, lw = ctx.measureText(wd[j]).width, by = y + ri * lh + px * 0.74;
+          ctx.save(); ctx.globalAlpha *= clamp(pl * 2); ctx.translate(lx + lw / 2, by + (1 - pl) * 50); ctx.rotate((1 - pl) * 0.3); ctx.scale(lerp(0.4, 1, pl), lerp(0.4, 1, pl)); ctx.translate(-(lx + lw / 2), -by);
+          ctx.fillText(wd[j], lx, y + ri * lh); ctx.restore(); }
+      } else {
+        ctx.save(); ctx.globalAlpha *= clamp(p * 1.4);
+        const br = isAcc && !env.CHECK ? 1 + 0.012 * Math.sin((lt - t0) * 3.2) : 1; // stress words keep breathing
+        ctx.translate(cxw, cyw + (1 - clamp(p)) * 24); const sc = (0.98 + 0.02 * p) * br; ctx.scale(sc, sc); ctx.translate(-cxw, -cyw);
+        if (blur > 0.3) ctx.filter = `blur(${blur.toFixed(1)}px)`;
+        ctx.fillText(wd, x, y + ri * lh); ctx.restore();
+      }
       boxes.push({ x, y: y + ri * lh, w: ctx.measureText(wd).width, h: px * 0.74 });
       x += ctx.measureText(wd + ' ').width; k++;
     });
