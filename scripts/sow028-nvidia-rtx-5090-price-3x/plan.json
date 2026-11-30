@@ -1,0 +1,23 @@
+[
+ {"cue": "launch", "line": 0, "word": "launched", "offset": -0.1},
+ {"cue": "dollars", "line": 0, "word": "two", "offset": -0.1, "sfx": "cart"},
+ {"cue": "today", "line": 0, "word": "today", "offset": -0.1, "sfx": "scratch"},
+ {"cue": "three", "line": 0, "word": "three", "offset": -0.1},
+ {"cue": "tracks", "line": 1, "word": "tracks", "offset": -0.1},
+ {"cue": "ten", "line": 1, "word": "ten", "offset": -0.1},
+ {"cue": "landed", "line": 1, "word": "numbers", "offset": -0.1},
+ {"cue": "get", "line": 2, "word": "get", "offset": -0.05},
+ {"cue": "avg", "line": 2, "word": "sixty-seven", "offset": -0.15},
+ {"cue": "amazon", "line": 2, "word": "amazon", "offset": -0.1},
+ {"cue": "n7478", "line": 2, "word": "seventy-five", "offset": -0.2, "sfx": "thud"},
+ {"cue": "r5080", "line": 2, "word": "fifty-eighty", "offset": -0.1},
+ {"cue": "double", "line": 2, "word": "double", "offset": -0.1},
+ {"cue": "catch", "line": 3, "word": "catch"},
+ {"cue": "claimed", "line": 3, "word": "claimed", "offset": -0.1},
+ {"cue": "twice", "line": 3, "word": "twice", "offset": -0.1},
+ {"cue": "dlss", "line": 3, "word": "dlss", "offset": -0.15},
+ {"cue": "score", "line": 4, "word": "fifty-three"},
+ {"cue": "wreck", "line": 4, "word": "wreck"},
+ {"cue": "skip", "line": 4, "word": "skip", "offset": -0.1},
+ {"cue": "loop", "line": 5, "word": "seven", "offset": -0.1}
+]

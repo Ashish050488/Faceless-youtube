@@ -1,0 +1,98 @@
+{
+ "slug": "sow028-nvidia-rtx-5090-price-3x",
+ "plan": "plan.json",
+ "thumb": {"img": "A", "bg": "paper", "tilt": -6,
+  "a": {"words": "PRICE ×3", "num": "$6,730", "emotion": "arrow"},
+  "b": {"words": "FOR A GPU?", "num": "$7,478", "emotion": "x"}},
+ "scenes": [
+  {"line": 0, "bg": "paper", "real": true, "layers": [
+   {"type": "poster", "until": "@launch", "overlap": true},
+   {"type": "product", "img": "A", "x": 540, "y": 840, "w": 760, "seed": 0.4, "push": true, "show": "@launch"},
+   {"type": "priceTag", "x": 540, "y": 1290, "text": "$1,999", "at": "@dollars"},
+   {"type": "headline", "text": "LAUNCH PRICE", "at": "@launch"}
+  ]},
+  {"line": 0, "from": "today", "bg": "paper", "real": true, "shake": ["@three", 0, 0.05], "layers": [
+   {"type": "product", "img": "D", "x": 540, "y": 790, "w": 640, "seed": 0.5},
+   {"type": "billStack", "x": 540, "y": 1790, "n": 3, "label": "$1,999", "at": 0.1, "plus": true, "plusAt": ["@three", 0, 0.35]},
+   {"type": "headline", "text": "TODAY?", "at": 0.05, "until": "@three"},
+   {"type": "headline", "text": "3× MORE", "at": "@three", "col": "ember"}
+  ]},
+  {"line": 1, "bg": "sky", "real": true, "layers": [
+   {"type": "map", "x": 540, "y": 900, "w": 960, "at": 0.05, "pins": [["@tracks", 0, 0.1], ["@tracks", 0, 0.22], ["@tracks", 0, 0.34], ["@tracks", 0, 0.46], ["@tracks", 0, 0.58], ["@tracks", 0, 0.7], ["@tracks", 0, 0.82], ["@tracks", 0, 0.94], ["@tracks", 0, 1.06], ["@tracks", 0, 1.18]]},
+   {"type": "pill", "text": "HARDWARE UNBOXED DATA", "x": 540, "y": 1440, "w": 950, "h": 96, "at": ["@tracks", 0, 0.2]},
+   {"type": "product", "img": "E", "x": 540, "y": 1700, "w": 400, "seed": 0.5},
+   {"type": "headline", "text": "PRICE TRACKER", "at": 0.05, "until": "@ten"},
+   {"type": "headline", "text": "10 COUNTRIES", "at": "@ten", "col": "ember"}
+  ]},
+  {"line": 1, "from": "november's", "xfade": true, "bg": "sky", "real": true, "layers": [
+   {"type": "calendar", "x": 540, "y": 860, "s": 2.2, "month": "NOV", "year": "2026", "from": ["OCT", "2026"], "at": "@landed"},
+   {"type": "product", "img": "E", "x": 540, "y": 1620, "w": 480, "seed": 0.5},
+   {"type": "headline", "text": "JUST IN", "at": 0.05}
+  ]},
+  {"line": 2, "bg": "paper", "real": true, "layers": [
+   {"type": "number", "value": 6730, "from": 1999, "prefix": "$", "x": 540, "y": 400, "px": 150, "at": "@avg", "col": "ember"},
+   {"type": "product", "img": "A", "x": 540, "y": 800, "w": 620, "seed": 0.5, "push": true},
+   {"type": "pill", "text": "AVG · 10 COUNTRIES", "x": 540, "y": 1170, "w": 640, "h": 96, "at": ["@avg", 0, 0.3]},
+   {"type": "bars", "base": 1780, "h": 420, "items": [
+    {"value": 1999, "label": "$1,999", "sub": "LAUNCH", "col": "stone", "at": 0.1},
+    {"value": 6730, "label": "$6,730", "sub": "NOW", "col": "wreck", "at": "@avg"}]}
+  ]},
+  {"line": 2, "from": "on", "xfade": true, "bg": "paper", "real": true, "layers": [
+   {"type": "product", "img": "D", "x": 540, "y": 760, "w": 600, "seed": 0.4},
+   {"type": "priceTag", "x": 540, "y": 1100, "text": "$7,478", "at": "@n7478"},
+   {"type": "pill", "text": "AMAZON US · 29 NOV", "x": 540, "y": 1580, "w": 660, "h": 96, "at": ["@amazon", 0, 0.1]},
+   {"type": "headline", "text": "CHEAPEST ONE", "at": 0.05}
+  ]},
+  {"line": 2, "from": "and", "bg": "sky", "real": true, "layers": [
+   {"type": "product", "img": "B", "x": 540, "y": 680, "w": 780, "seed": 0.5, "push": true},
+   {"type": "bars", "base": 1700, "h": 480, "items": [
+    {"value": 999, "label": "$999", "sub": "LAUNCH", "col": "stone", "at": ["@r5080", 0, 0.3]},
+    {"value": 2199, "label": "$2,199", "sub": "NOW", "col": "mari", "at": "@double"}]},
+   {"type": "headline", "text": "RTX 5080", "at": 0.05, "until": "@double"},
+   {"type": "headline", "text": "≈ 2×", "at": "@double", "col": "ember"}
+  ]},
+  {"line": 3, "bg": "blush", "real": true, "shake": ["@catch", 0, -0.2], "layers": [
+   {"type": "product", "img": "A", "x": 540, "y": 1000, "w": 620, "seed": 0.4, "ltOffset": 5, "fade": {"at": 0, "to": 0.45}},
+   {"type": "stamp", "text": "THE CATCH", "y": 520, "px": 110, "at": ["@catch", 0, -0.2], "sfx": false}
+  ]},
+  {"line": 3, "from": "nvidia", "xfade": true, "bg": "blush", "real": true, "layers": [
+   {"type": "speechBubble", "x": 540, "y": 580, "w": 600, "h": 210, "text": "UP TO 2×!", "tail": "left", "at": "@twice"},
+   {"type": "product", "img": "D", "x": 540, "y": 1010, "w": 520, "seed": 0.5},
+   {"type": "pill", "text": "NVIDIA · JAN 2025", "x": 540, "y": 1480, "w": 600, "h": 96, "at": ["@claimed", 0, 0.1]},
+   {"type": "headline", "text": "NVIDIA'S CLAIM", "at": 0.05, "y": 300}
+  ]},
+  {"line": 3, "from": "that", "xfade": true, "bg": "blush", "real": true, "layers": [
+   {"type": "finePrint", "x": 540, "y": 740, "claim": "UP TO 2×*", "note": "*WITH\nDLSS 4", "at": 0.05, "zoomAt": "@dlss"},
+   {"type": "product", "img": "A", "x": 540, "y": 1580, "w": 480, "seed": 0.4},
+   {"type": "headline", "text": "FINE PRINT", "at": 0.05, "col": "wreck"}
+  ]},
+  {"line": 4, "bg": "paper", "real": true, "layers": [
+   {"type": "scoreTable", "x": 540, "y": 480, "w": 940, "total": "53/100", "totalAt": "@score", "rows": [
+    {"label": "PRICE", "score": 0, "max": 25, "at": 0.2},
+    {"label": "CLAIM", "score": 12, "max": 20, "at": 0.35},
+    {"label": "NEW", "score": 15, "max": 15, "at": 0.5},
+    {"label": "LASTS", "score": 7.5, "max": 15, "at": 0.65},
+    {"label": "CATCH", "score": 8, "max": 15, "at": 0.8},
+    {"label": "BUY", "score": 10, "max": 10, "at": 0.95}]},
+   {"type": "product", "img": "A", "x": 540, "y": 1560, "w": 330, "seed": 0.4},
+   {"type": "headline", "text": "OUR SCORE", "at": 0.05, "until": "@score"},
+   {"type": "headline", "text": "53/100", "at": "@score", "col": "ember"}
+  ]},
+  {"line": 4, "from": "it's", "xfade": true, "bg": "blush", "real": true, "layers": [
+   {"type": "wordmark", "y": 560, "score": 53, "scoreAt": 0.1, "snapAt": ["@wreck", 0, -0.05], "px": 125},
+   {"type": "priceTag", "x": 540, "y": 1010, "text": "$7,478", "at": "@skip"},
+   {"type": "crossMark", "x": 540, "y": 1225, "s": 0.6, "at": ["@skip", 0, 0.35], "overlap": true},
+   {"type": "product", "img": "A", "x": 540, "y": 1620, "w": 300, "seed": 0.4},
+   {"type": "headline", "text": "WRECK", "at": "@wreck", "until": "@skip", "col": "wreck", "y": 260},
+   {"type": "headline", "text": "PRO WORK ONLY", "at": "@skip", "y": 260}
+  ]},
+  {"line": 5, "bg": "paper", "real": true, "layers": [
+   {"type": "product", "img": "A", "x": 540, "y": 880, "w": 760, "seed": 0.4},
+   {"type": "questionStamp", "x": 540, "y": 1640, "s": 0.7, "at": ["@loop", 0, 0.3]},
+   {"type": "headline", "text": "WOULD YOU?", "at": 0.05, "col": "ember"}
+  ]},
+  {"endcard": true, "bg": "paper", "layers": [
+   {"type": "wordmark", "y": 900, "score": 53, "snapAt": 0.7}
+  ]}
+ ]
+}

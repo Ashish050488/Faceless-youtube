@@ -32,6 +32,7 @@ Every object is drawn once, saved here, and reused by every future video. Before
 | `outdoor.js` | watches, lights, mountains: watchOutline, lightBeam, mountainSunrise, rotorSpin, serialPlate |
 | `ai.js` | AI hardware explainers: ventGrid, paramCloud |
 | `cooling.js` | extreme cooling: ln2Pot |
+| `money.js` | price multiples, fine print: billStack, finePrint |
 | `ports.js` (add) | usbPort (A/C), audioJack, ethernetPort, hdmiPort |
 
 ## Index (one row per object — keep it updated)
@@ -109,3 +110,5 @@ Every object is drawn once, saved here, and reused by every future video. Before
 | rotorSpin | outdoor.js | watch movement from the back: case ring, plate with perlage + jewels, marigold half-moon rotor (`r`), `label` under it | pops in; at `spinAt` a flick arrow draws on and the rotor spins fast then settles, marigold motion trail | automatic movements, "flick to spin", self-winding, rotating dials |
 | serialPlate | outdoor.js | brushed caseback plate with 4 screws, `label` ("LIMITED EDITION"), "No. `num` /" + edition total (`w`) | grey slots until `scrambleAt`, slots spin blank for `dur`, land on `total` ("???" in wreck red) — never shows invented digits | numbered/limited editions, undisclosed counts, serial numbers |
 | ln2Pot | cooling.js | copper LN2 pot on a bare die + PCB strip (side view), machined rings, frost band with sparkles, `label` under it (~620 px wide incl. vapour, ~760 px tall incl. flask) | pops in; `pourAt`: dewar flask tips in from the upper right and pours, pot fills, frost creeps up, vapour curls spill over the rim and roll down (alpha ≤ 0.45, never an overlap) | overclocking records, liquid nitrogen / extreme cooling, "ran on ice" |
+| billStack | money.js | `n` generic cash bundles (cream notes, marigold band with `label`, no real currency design) stacked upward from (x, y) = bottom centre, `w` ~560; `plus` adds a smaller wreck-red "+" bundle on top | bundles drop one by one from `at` (`every` 0.22 s); "+" lands at `plusAt` | "3× the price", price multiples, "costs N of these", "more than N×" |
+| finePrint | money.js | white claim card (~780×520; lens hangs ~150 px below): `claim` big + two grey fine-print lines with a tiny "*" | pops in; at `zoomAt` a magnifier springs in over the fine print and shows `note` large in wreck red ("\n" = 2 lines) | asterisk claims, "up to", marketing fine print, conditions behind a headline number |
