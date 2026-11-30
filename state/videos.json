@@ -542,7 +542,7 @@
   "slug": "sow028-nvidia-rtx-5090-price-3x",
   "title": "NVIDIA's $1,999 GPU Now Costs OVER $6,700 😳",
   "format": "short",
-  "status": "scheduled",
+  "status": "live",
   "slot": "1",
   "date": "2026-11-30",
   "for_date": "2026-11-30",
@@ -557,7 +557,8 @@
   "size_mb": 9.8,
   "seconds": 53.87,
   "handoff_commit": "4e70c84",
-  "comment": "pending (403 while private; retry after public)"
+  "comment": "posted 2026-11-30T07:36Z",
+  "reel": "requested from Instagram session 2026-11-30T07:36Z"
  },
  {
   "slug": "sow029-samsung-galaxy-s25-us-ban",
