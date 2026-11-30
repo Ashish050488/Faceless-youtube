@@ -78,7 +78,8 @@ const DRAWERS = {
     const x = l.move ? lerp(l.x, l.move.x ?? l.x, t) : l.x, y = l.move ? lerp(l.y, l.move.y ?? l.y, t) : l.y, w = l.move ? lerp(l.w, l.move.w ?? l.w, t) : l.w;
     const dim = l.dim ? (l.dim.to ?? 0.5) * easeInOut(prog(lt, tref(sc, l.dim.at), tref(sc, l.dim.at) + 0.4)) : 0;
     const alpha = l.fade ? 1 - (1 - (l.fade.to ?? 0.4)) * clamp((lt - tref(sc, l.fade.at, 0)) / (2 * FR)) : (l.alpha ?? 1);
-    const r = K.product(ctx, im, x, y, w, { lt: lt + (l.ltOffset || 0), t0: 0, seed: l.seed ?? 0.5, push: l.push ? lt / sc.dur : 0, dim, alpha, shadow: l.shadow !== false, card: !!l.card, crop: l.crop || null });
+    const hh = w * im.height / im.width, room = { down: (H - BOTTOM - EDGE) - (y + hh / 2), up: (y - hh / 2) - TOP };
+    const r = K.product(ctx, im, x, y, w, { room, lt: lt + (l.ltOffset || 0), t0: 0, seed: l.seed ?? 0.5, push: l.push ? lt / sc.dur : 0, dim, alpha, shadow: l.shadow !== false, card: !!l.card, crop: l.crop || null });
     if (CHECK && (r.x0 < 5 || r.y0 < 5 || r.x0 + r.w > W - 5 || r.y0 + r.h > H - 5)) flag(sc, `product ${l.img} within 5 px of / cut by the frame edge (whole product must show, ≥ 5 px gap every side)`);
     if (l.id) R[l.id] = r; return r;
   },
@@ -275,7 +276,10 @@ const PUSH = l => l.type === 'fullbleed' || l.type === 'clip' || l.push || l.cam
 const CAM0 = { z: 1, zx: W / 2, zy: H / 2, tx: W / 2, ty: H / 2, dy: 0 }, EXIT = 0.2;
 function drawLayer(ctx, s, l, lt, R, cam = CAM0) {
   ctx.save();
-  const k = PUSH(l); if (k) { const z = 1 + k * easeInOut(clamp(lt / Math.max(1, s.dur))); ctx.translate(W / 2, H * 0.55); ctx.scale(z, z); ctx.translate(-W / 2, -H * 0.55); }
+  const k = PUSH(l); if (k) { let z = 1 + k * easeInOut(clamp(lt / Math.max(1, s.dur)));
+    if (l.type === 'product' && IMG[l.img]) { // push-in clamped so the product never reaches the safe space (owner 2026-11-30)
+      const w = Math.max(l.w, l.move?.w ?? 0), h = w * IMG[l.img].height / IMG[l.img].width, cx0 = W / 2, cy0 = H * 0.55, x0 = l.x - w / 2, x1 = l.x + w / 2, y0 = l.y - h / 2, y1 = l.y + h / 2;
+      for (const [d, lim] of [[cx0 - x0, cx0 - MARGIN], [x1 - cx0, W - MARGIN - cx0], [cy0 - y0, cy0 - TOP], [y1 - cy0, H - BOTTOM - EDGE - cy0]]) if (d > 0) z = Math.min(z, Math.max(1, lim / d)); } ctx.translate(W / 2, H * 0.55); ctx.scale(z, z); ctx.translate(-W / 2, -H * 0.55); }
   if (cam.dy) ctx.translate(0, cam.dy * PAR(l));
   const end = l.hide !== undefined ? tref(s, l.hide) : (l.until !== undefined && (l.type === 'headline' || l.type === 'number')) ? tref(s, l.until) : null;
   if (end !== null && lt > end - EXIT && !CHECK) { const q = easeInOut((lt - (end - EXIT)) / EXIT), ax = l.x ?? CX, ay = (l.y ?? H / 2) + (l.type === 'headline' ? 60 : 0);

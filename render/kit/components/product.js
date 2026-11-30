@@ -8,7 +8,7 @@ const { spr } = K;
 const SHADOW = createCanvas(400, 90);
 { const x = SHADOW.getContext('2d'); x.filter = 'blur(16px)'; x.fillStyle = 'rgba(21,19,18,0.5)'; x.beginPath(); x.ellipse(200, 45, 160, 18, 0, 0, 7); x.fill(); }
 const off = createCanvas(1400, 1400);
-function product(ctx, im, cx, cy, w, { lt = 0, t0 = 0, crop = null, card = false, dim = 0, push = 0, alpha = 1, shadow = true, seed = 0 } = {}) {
+function product(ctx, im, cx, cy, w, { lt = 0, t0 = 0, crop = null, card = false, dim = 0, push = 0, alpha = 1, shadow = true, seed = 0, room = null } = {}) {
   if (card) throw new Error('card: true is banned for product shots (PRODUCTION_SPEC §10) — use a whole cut-out or a fullbleed layer');
   if (crop) throw new Error('crop on a product leaves a hard edge — use the whole cut-out or a fullbleed layer');
   const h = w * im.height / im.width;
@@ -20,7 +20,7 @@ function product(ctx, im, cx, cy, w, { lt = 0, t0 = 0, crop = null, card = false
   ctx.save(); ctx.globalAlpha = alpha * clamp(e * 3);
   if (shadow) { const k = clamp(lift / 120, -0.5, 1), sw2 = w * 0.78 * (1 + 0.35 * k); ctx.globalAlpha *= 0.85 * (1 - 0.45 * k); // lifts → shadow grows, softens
     ctx.drawImage(SHADOW, cx - sw2 / 2, cy + h / 2 * s - 26 - 10 * k, sw2, 52 * (1 + 0.6 * k)); ctx.globalAlpha = alpha * clamp(e * 3); }
-  cy -= lift;
+  const L_ = room ? clamp(lift, -Math.max(0, room.down), Math.max(0, room.up)) : lift; cy -= L_; // room: px it may move down/up before touching the safe space (springs from INSIDE the frame)
   ctx.translate(cx, cy); ctx.rotate(rot); ctx.scale(s, s);
   if (focus > 0.3) ctx.filter = `blur(${focus.toFixed(1)}px)`;
   ctx.drawImage(im, -w / 2, -h / 2, w, h);
