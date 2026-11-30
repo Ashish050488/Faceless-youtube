@@ -33,6 +33,8 @@
   the topic does. Techy or Not: median 8.5K, his outlier "Why Is This $60 Trackball Mouse Already Sold Out?" 254K.
 
 ## 2026-11-30
+- Owner: safe space on EVERY side (things touched the bottom). The kit checked left/right/top only → added bottom
+  24 px + products ≥ 5 px from every edge, Shorts and long videos (PRODUCTION_SPEC §2, render.js check).
 - Owner: videos must be smoother and more detailed. Product photos were cropped by the kit's `card` box → banned;
   full cut-out or full-bleed only. New §10 Motion v2 (poster→video intro, transition library, clips, richer objects).
   Weekly 'kit improvement' job added so the kit improves without being asked.

@@ -79,7 +79,7 @@ const DRAWERS = {
     const dim = l.dim ? (l.dim.to ?? 0.5) * easeInOut(prog(lt, tref(sc, l.dim.at), tref(sc, l.dim.at) + 0.4)) : 0;
     const alpha = l.fade ? 1 - (1 - (l.fade.to ?? 0.4)) * clamp((lt - tref(sc, l.fade.at, 0)) / (2 * FR)) : (l.alpha ?? 1);
     const r = K.product(ctx, im, x, y, w, { lt: lt + (l.ltOffset || 0), t0: 0, seed: l.seed ?? 0.5, push: l.push ? lt / sc.dur : 0, dim, alpha, shadow: l.shadow !== false, card: !!l.card, crop: l.crop || null });
-    if (CHECK && (r.x0 < -1 || r.y0 < -1 || r.x0 + r.w > W + 1 || r.y0 + r.h > H + 1)) flag(sc, `product ${l.img} cut by the frame edge (whole product must show)`);
+    if (CHECK && (r.x0 < 5 || r.y0 < 5 || r.x0 + r.w > W - 5 || r.y0 + r.h > H - 5)) flag(sc, `product ${l.img} within 5 px of / cut by the frame edge (whole product must show, ≥ 5 px gap every side)`);
     if (l.id) R[l.id] = r; return r;
   },
   fullbleed(ctx, l, lt, sc, R) { // photo (img) or official clip (clip) edge to edge; scrims behind this scene's text (auto)
@@ -413,7 +413,7 @@ function instrument(ctx) {
 // Each visible layer is drawn alone at 1/4 scale; opaque cells (alpha > 128, so soft shadows/glows don't count) are
 // compared pairwise and against the watermark. Exempt: a layer and the product it is attached to (of / under), and any
 // layer marked "overlap": true (deliberate, e.g. a number inside its clock ring, the CATCH stamp over a dimmed product).
-const QS = 4, QW = W / QS, QH = H / QS, MARGIN = LONG ? 96 : 54, TOP = LONG ? 40 : 170; // side margin at 1080 w; top margin for notch / Dynamic Island (PRODUCTION_SPEC §2)
+const QS = 4, QW = W / QS, QH = H / QS, MARGIN = LONG ? 96 : 54, TOP = LONG ? 40 : 170, BOTTOM = 24, EDGE = 5; // BOTTOM + EDGE: owner 2026-11-30, nothing may touch any frame edge (PRODUCTION_SPEC §2) // side margin at 1080 w; top margin for notch / Dynamic Island (PRODUCTION_SPEC §2)
 const qcv = createCanvas(QW, QH), qctx = qcv.getContext('2d'), dummy = createCanvas(4, 4).getContext('2d');
 function maskOf(drawFn) { qctx.setTransform(1, 0, 0, 1, 0, 0); qctx.clearRect(0, 0, QW, QH); qctx.setTransform(1 / QS, 0, 0, 1 / QS, 0, 0); drawFn(qctx); qctx.setTransform(1, 0, 0, 1, 0, 0);
   const d = qctx.getImageData(0, 0, QW, QH).data, m = new Uint8Array(QW * QH); let n = 0; for (let i = 0; i < m.length; i++) if (d[i * 4 + 3] > 128) { m[i] = 1; n++; } return n ? m : null; }
@@ -429,7 +429,9 @@ function overlaps(s, t) {
     for (let y = 0; y < QH; y++) for (let x = 0; x < QW; x++) if ((x <= ML || x >= MR) && m[y * QW + x]) n++;
     if (n > 2) out.push({ t: +t.toFixed(2), scene: s.i, issue: `side margin < ${MARGIN} px: ${name(l)}`, px: n * QS * QS });
     let nt = 0; for (let y = 0; y < Math.floor(TOP / QS) - 1; y++) for (let x = 0; x < QW; x++) if (m[y * QW + x]) nt++;
-    if (nt > 2) out.push({ t: +t.toFixed(2), scene: s.i, issue: `top margin < ${TOP} px: ${name(l)}`, px: nt * QS * QS }); });
+    if (nt > 2) out.push({ t: +t.toFixed(2), scene: s.i, issue: `top margin < ${TOP} px: ${name(l)}`, px: nt * QS * QS });
+    let nb = 0; for (let y = Math.ceil((H - BOTTOM) / QS); y < QH; y++) for (let x = 0; x < QW; x++) if (m[y * QW + x]) nb++;
+    if (nb > 2) out.push({ t: +t.toFixed(2), scene: s.i, issue: `bottom margin < ${BOTTOM} px: ${name(l)}`, px: nb * QS * QS }); });
   for (let a = 0; a < layers.length; a++) for (let b = a + 1; b < layers.length; b++) {
     const A = layers[a], B = layers[b], ma = masks[a], mb = masks[b]; if (!ma || !mb || A.overlap || B.overlap) continue;
     if ((A.id && (B.of === A.id || B.under === A.id)) || (B.id && (A.of === B.id || A.under === B.id))) continue;
@@ -459,6 +461,7 @@ async function main() {
     const warnings = [...WARN]; issues.push(...ISSUES);
     for (const tx of TEXTS) { const [x0, y0, x1, y1] = tx.box; if (seenN[tx.scene + '|' + tx.text] < 2) continue;
       if (y0 < TOP - 1) issues.push({ t: tx.t, scene: tx.scene, issue: `text above y ${TOP} (top margin)`, text: tx.text, box: tx.box });
+      if (y1 > H - BOTTOM + 1) issues.push({ t: tx.t, scene: tx.scene, issue: `text inside ${BOTTOM} px bottom margin`, text: tx.text, box: tx.box });
       if (x0 < MARGIN - 1 || x1 > W - MARGIN + 1) issues.push({ t: tx.t, scene: tx.scene, issue: `text inside ${MARGIN} px side margin`, text: tx.text, box: tx.box });
       if (tx.contrast !== null && tx.contrast < (tx.px >= 60 ? 3 : 4.5)) issues.push({ t: tx.t, scene: tx.scene, issue: `low contrast ${tx.contrast}`, text: tx.text }); }
     const numbers = [...new Set([...TEXTS.filter(x => seenN[x.scene + '|' + x.text] >= 3).map(x => x.text.trim()), ...COUNTERS.map(c => c.name)].filter(x => /\d/.test(x)))];

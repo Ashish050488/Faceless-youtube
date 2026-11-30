@@ -36,6 +36,14 @@ Benchmark for Shorts = Techy or Not (measured: state/competitor_watch/). Long vi
   frame (sow004 had a 1,086 px headline on a 1,080 frame). Shrink the text to fit; never let it touch an edge.
   Top margin (owner 2026-11-18): nothing above y 170 at 1080×1920 (≈ 9 %), so phone notches / Dynamic Island /
   punch-hole cameras never touch text or product. check.py fails anything inside it.
+  SAFE SPACE ON EVERY SIDE — Shorts AND long videos (owner 2026-11-30: "space from every side so nothing overflows"):
+  no text, product, object or watermark may touch or run past ANY frame edge. Minimums (check.py FAILS below them):
+  | | left / right | top | bottom |
+  |---|---|---|---|
+  | Shorts 1080×1920 | 54 px | 170 px | 24 px |
+  | Long 1920×1080 | 96 px | 40 px | 24 px |
+  Products also keep ≥ 5 px from every edge at every moment (also while springing in/out). Only full-bleed background
+  photos/clips and scene background colours may touch the edges.
 
 ## 3. Show, don't write (Mayer: coherence, signaling, redundancy, contiguity, segmenting)
 - One idea per scene; the ONE key thing gets the callout ring/underline/colour.
