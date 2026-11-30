@@ -1172,5 +1172,20 @@
    "hook": "name/history + number",
    "image": "official launch photo"
   }
+ },
+ {
+  "date": "2026-11-30",
+  "slot": null,
+  "type": "reel_crosspost",
+  "category": "phones & legal",
+  "topic": "US ITC rules Galaxy S25 infringes Maxell patent: possible US import ban, 60-day presidential review (YouTube Short y1q6x8O3tl4)",
+  "status": "published",
+  "mediaId": "18113537276577500",
+  "permalink": "https://www.instagram.com/reel/DgXetUwBE19/",
+  "sources": [
+   "US ITC (Federal Register)",
+   "Digital Trends",
+   "GSMArena"
+  ]
  }
 ]
