@@ -1,0 +1,175 @@
+{
+ "id": "sow030-portronics-3-gadgets-under-1000",
+ "format": "short",
+ "export": "PRODUCTION_SPEC §6 (1080×1920, ≤ 20 MB)",
+ "rules": "PRODUCTION_SPEC §1/§3/§9 + §10 Motion v2 + safe space; flat LIGHT backgrounds; Portronics store images (credit 'Images: Portronics'); crop away the brand's baked-in marketing text, show our own 1–3 words; a detailed 2-D object in every shot; every price on screen when said; watermark below content; logo end card; audio LOCKED. Length 45–55 s target, HARD CAP 58 s. No Apple logo/Find My icon drawn by us (text 'Find My' only; the brand photo C1 may show the app). Never write 'GPS' for Loca. Prices = 'Portronics store, 1 Dec' small caption on each price beat.",
+ "category": "3 under ₹X",
+ "subniche": "phone accessories",
+ "numbers_shown": [
+  "₹1,000",
+  "1.5V",
+  "1480mAh",
+  "₹449",
+  "100W",
+  "1 m / 100 cm",
+  "480 Mbps (small, optional)",
+  "₹549",
+  "20 m",
+  "1 year",
+  "₹649",
+  "60/100"
+ ],
+ "official_clips": "none (store stills only)",
+ "palette_for_this_video": "paper main; sky for feature beats; blush for the lost-keys hook and THE CATCH; mint for SPEC",
+ "assets": "assets_sources.md (A1–A3 Lithius, B1–B3 Konnect Recoil, C1–C3 Loca; all 1500×1500 Portronics store images)",
+ "new_objects": "rankBadge (round numbered badge 1/2/3, pop + pulse; reusable for every '3 under ₹X' list) and retractCable (reel with cable ends that pull out to a length and snap back) — add to render/kit/OBJECTS.md; usbCable only if no cable/plug object exists. Reuse: battery, coinCell, keyRing, trackerPing, trackerDisc, phoneOutline, priceTag, ruler, questionStamp, crossMark, fingerTap, speechBubble, scoreTable.",
+ "scenes": [
+  {
+   "n": 1,
+   "anchor": "Three useful gadgets under a thousand rupees.",
+   "bg": "paper",
+   "image": "A1, B1, C1 cut out, three small heroes in a row (each 30% width), pop in left→right",
+   "object": "rankBadge (NEW: round numbered badge 1/2/3) under each + priceTag '< ₹1,000' slams top",
+   "text": "UNDER ₹1,000",
+   "sfx": "pop x3",
+   "note": "frame 0 = poster A: C1 big right, A1+B1 small left, '3 UNDER ₹1,000'"
+  },
+  {
+   "n": 2,
+   "anchor": "And the best one's last.",
+   "bg": "paper",
+   "image": "A1 and B1 slide off left; C1 stays hidden behind a questionStamp",
+   "object": "questionStamp on slot 3; rankBadge '3' pulses",
+   "text": "BEST = LAST",
+   "sfx": "whoosh"
+  },
+  {
+   "n": 3,
+   "anchor": "Number one. A double-A battery… with a USB-C port.",
+   "bg": "sky",
+   "image": "A1 cut out 75% centred, slow push-in toward the cell top",
+   "object": "rankBadge '1' top-left; battery object (reuse) beside it with a USB-C port drawn on the + end; label 'AA · 1.5V · 1480mAh'",
+   "text": "USB-C AA",
+   "sfx": "click"
+  },
+  {
+   "n": 4,
+   "anchor": "Wait, really? Your phone cable charges it.",
+   "bg": "sky",
+   "image": "A2 crop (plug entering cell) 70% framed card",
+   "object": "usbCable (NEW if missing: flat USB-C plug + cable, slides in) plugs into the drawn battery; battery fill animates 0→100%; crossMark over a small drawn wall charger ('no charger needed' visual only)",
+   "text": "NO CHARGER",
+   "sfx": "plug-in click"
+  },
+  {
+   "n": 5,
+   "anchor": "A pair's four hundred forty-nine rupees.",
+   "bg": "paper",
+   "image": "A1 cut out 60% left",
+   "object": "priceTag '₹449' swings in right + pill 'pair'",
+   "text": "₹449",
+   "sfx": "cash ding"
+  },
+  {
+   "n": 6,
+   "anchor": "Number two. A hundred-watt cable that pulls out to one meter, then rolls back in.",
+   "bg": "sky",
+   "image": "B1 cut out 70% centred",
+   "object": "rankBadge '2'; retractCable (NEW: round reel, cable ends pull out both sides to a ruler 0→100 cm, then snap back in); ruler (reuse) under it; label '100W'",
+   "text": "100W · 1 M",
+   "sfx": "zip pull + snap"
+  },
+  {
+   "n": 7,
+   "anchor": "No more tangles! That's five hundred forty-nine.",
+   "bg": "paper",
+   "image": "B3 framed card 60% top (crop text out)",
+   "object": "tangled squiggle line straightens into a clean line; priceTag '₹549' slams",
+   "text": "₹549",
+   "sfx": "cash ding"
+  },
+  {
+   "n": 8,
+   "anchor": "Quick, follow for one honest verdict a day.",
+   "bg": "paper",
+   "image": "none (object beat)",
+   "object": "small k logo + pill 'FOLLOW' + fingerTap taps it; rankBadge '3' waiting greyed at right",
+   "text": "FOLLOW",
+   "sfx": "tap"
+  },
+  {
+   "n": 9,
+   "anchor": "Number three. Always losing your keys?",
+   "bg": "blush",
+   "image": "C1 hidden; questionStamp lifts to reveal C1 cut out 75%",
+   "object": "rankBadge '3' gold; keyRing (reuse) with keys drops and disappears into a drawn sofa gap",
+   "text": "LOST KEYS?",
+   "sfx": "reveal swoosh"
+  },
+  {
+   "n": 10,
+   "anchor": "This tag works with Apple's Find My. Your iPhone shows it on a map!",
+   "bg": "sky",
+   "image": "C1 cut out 70% (phone + tag)",
+   "object": "phoneOutline with a drawn generic map + trackerPing (reuse) rings on a pin; pill 'Find My network' (text only, no Apple logo)",
+   "text": "FIND MY",
+   "sfx": "ping"
+  },
+  {
+   "n": 11,
+   "anchor": "It even warns you if you leave it behind.",
+   "bg": "sky",
+   "image": "C2 framed card 65% (bag + notification crop)",
+   "object": "trackerDisc (reuse) left at a cafe table icon; phoneOutline buzzes with a drawn alert card 'Left behind'; label '20m buzzer · 1-yr coin cell' small",
+   "text": "LEFT BEHIND",
+   "sfx": "alert chime"
+  },
+  {
+   "n": 12,
+   "anchor": "Price? Six hundred forty-nine.",
+   "bg": "paper",
+   "image": "C1 cut out 60% left",
+   "object": "priceTag '₹649' swings in; coinCell (reuse) small",
+   "text": "₹649",
+   "sfx": "cash ding"
+  },
+  {
+   "n": 13,
+   "anchor": "Here's the catch. It's iPhone only. Android? It won't work.",
+   "bg": "blush",
+   "image": "C1 small 40% left",
+   "object": "phoneOutline (generic Android shape, no logos) with crossMark; second phoneOutline (iPhone shape) with check",
+   "text": "IPHONE ONLY",
+   "sfx": "buzzer"
+  },
+  {
+   "n": 14,
+   "anchor": "By our score? Sixty out of a hundred.",
+   "bg": "paper",
+   "image": "C1 cut out 50% right",
+   "object": "scoreTable (reuse) counts up to 60/100, rows: price 12.5, claim 12, new 7.5, fix 10, catch 8, buy 10",
+   "text": "SPEC SCORE 60",
+   "sfx": "tick-up"
+  },
+  {
+   "n": 15,
+   "anchor": "It's a spec. Got an iPhone? It's for you.",
+   "bg": "mint",
+   "image": "C1 cut out 60%",
+   "object": "k snaps upright (SPEC end-card motion); pill 'for iPhone users'",
+   "text": "SPEC",
+   "sfx": "snap"
+  },
+  {
+   "n": 16,
+   "anchor": "Send this to the friend who always loses their keys.",
+   "bg": "paper",
+   "image": "A1, B1, C1 exactly as frame 1",
+   "object": "rankBadge 1/2/3 + keyRing; speechBubble 'send to a friend' with paper-plane arrow; ends on frame-1 layout",
+   "text": "SEND IT",
+   "sfx": "whoosh tail"
+  }
+ ],
+ "thumbnail": "1280×720: C1 (Loca tags + iPhone map) cut out right, 80% height; left HUGE '#3 = ₹649' (title says 'Under ₹1,000 / Finds your KEYS', the thumbnail gives the one price); emotion object: keyRing + gold rankBadge '3'; small A1 + B1 bottom-left at 25% as 'the other two'; flat paper bg; readable at 168×94. Poster B: 'IPHONE ONLY?' + crossMark on an Android outline + C1.",
+ "credits": "Images: Portronics (official store). Not sponsored. Narration AI-generated."
+}

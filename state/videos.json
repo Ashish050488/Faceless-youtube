@@ -581,5 +581,19 @@
   "handoff_commit": "d4842a1",
   "comment": "posted 2026-11-30T13:09Z (Ugzd6p2OvTPrJPJHndp4AaABAg)",
   "reel": "requested from Instagram session 2026-11-30T13:10Z"
+ },
+ {
+  "slug": "sow030-portronics-3-gadgets-under-1000",
+  "slot": "1",
+  "for_date": "2026-12-01",
+  "scripted_at": "2026-12-01T01:00Z",
+  "status": "scripted",
+  "format": "short",
+  "category": "3 under ₹X",
+  "subniche": "phone accessories",
+  "price_cap": "₹1,000",
+  "title": "3 Useful Gadgets Under ₹1,000 — #3 Finds Your KEYS 🔑",
+  "verdict": "SPEC 60 (Loca)",
+  "publish_at": "2026-12-01T07:30:00Z"
  }
 ]
