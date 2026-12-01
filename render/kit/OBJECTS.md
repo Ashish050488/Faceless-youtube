@@ -36,9 +36,14 @@ Every object is drawn once, saved here, and reused by every future video. Before
 | `money.js` | price multiples, fine print: billStack, finePrint |
 | `camera.js` | camera UI: focusFrame, viewfinderPhone |
 | `trade.js` | borders, customs, import bans, tariffs: customsGate |
+| `charge.js` | charging: cables, plugs, rechargeable cells: plugC (helper), retractCable, aaCell |
 | `ports.js` (add) | usbPort (A/C), audioJack, ethernetPort, hdmiPort |
 
 ## Upgrade log (PRODUCTION_SPEC §10: each video upgrades ≥ 2 objects; newest first)
+- 2026-12-01 sow030: `phoneOutline` — `screen: "map"` (own drawn street map, river, park, pin drops + radar rings), `alertAt`/`alert`
+  notification card drops in + phone buzzes, `mark` "x"/"tick" badge slams in with a burst at `markAt`, `cam` "island" ·
+  `keyRing` — drop shadow, ring highlight, 2nd (ember) key behind, blade shading + groove, sheen on the bow, `tag` hangs a
+  generic tracker on the ring, `lostAt` = the bunch tips, falls and fades. Fonts: latin-ext merged (₹ renders; setup.sh).
 - 2026-11-30 Motion v2 (the 10 most-used objects in sow020–sow029):
   `pill` — springs in (0.7 → 1, rises), drop shadow, flat highlight, ink rim + inner light rim, sheen every 3.1 s, text shrinks to fit the pill ·
   `questionStamp` — drop shadow, flat highlight, dashed inner ring that rotates, "?" with offset shadow, ink splatter on the slam, wobble, sheen ·
@@ -132,4 +137,7 @@ Every object is drawn once, saved here, and reused by every future video. Before
 | finePrint | money.js | white claim card (~780×520; lens hangs ~150 px below): `claim` big + two grey fine-print lines with a tiny "*" | pops in; at `zoomAt` a magnifier springs in over the fine print and shows `note` large in wreck red ("\n" = 2 lines) | asterisk claims, "up to", marketing fine print, conditions behind a headline number |
 | focusFrame | camera.js | tap-to-focus square: marigold corner brackets on an ink outline, centre tick, optional exposure slider with sun knob (`exposure`, default on); `size` px | pops in (1.45→1) at `at`, pulses once; drags by `dx`,`dy` at `moveAt` (0.45 s) | camera autofocus, tap-to-focus, "the box in the camera", camera-UI patents |
 | viewfinderPhone | camera.js | generic unbranded phone showing a flat drawn camera scene (sky, sun, clouds, hills, tree, red flower, dark control strip with shutter / gallery / flip); `h` tall; flower at (−0.2w, +0.16h), tree at (+0.2w, −0.02h) from centre (w = 0.47h) | pops in; clouds drift, flower turns | camera features without a real camera-app screenshot; pair with fingerTap + focusFrame |
+| rankBadge | ui.js | round numbered list badge "#n" (marigold `gold` or paper face, rotating dashed ring, hilite, sheen), `r` radius; `dim` = greyed/waiting | slams in (1.6 → 1, burst) at `at`; `pulseAt` = one pulse | "3 under ₹X" lists, rankings, "number one/two/three", top-N |
+| retractCable | charge.js | round reel (lavender centre with wound spiral) + two USB-C cable ends, cm scale under it with marigold fill + "n cm" readout (hidden < 5 cm), `label`; ~±(len+125) px wide, `len` 400 = `cm` 100 | springs in; `pullAt`: ends pull out over 0.7 s (reel spins, count rolls); `backAt`: ends snap back in | retractable cables, cable length, "pulls out to 1 m", reels/tape measures |
+| aaCell | charge.js | upright AA cell (150×520) with a USB-C port in the + cap, charge window with % ticks, `label` under it | `plugAt`: USB-C plug on a cable drops into the port; `fillAt`: level rises to `to` (1.1 s) with a glowing bolt + optional `pct` readout | USB-C rechargeable batteries, charging, "no charger needed", battery level |
 | customsGate | trade.js | border barrier: pivot post with warning lamp + counterweight, red/white striped arm, rest post with fork, base plates, optional `label` sign (e.g. "US"); (0,0) = arm centre when down, posts reach +266; `w` | rises in; arm swings down from upright at `dropAt` with a bounce, lamp blinks once down | import bans, customs, tariffs, region locks, "blocked from the US" |

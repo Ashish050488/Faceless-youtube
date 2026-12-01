@@ -17,6 +17,13 @@ for f in inter-tight-latin-700-normal inter-tight-latin-800-normal inter-tight-l
 for f in inter-latin-600-normal inter-latin-700-normal; do
   [ -f "$R/render/fonts/$f.ttf" ] || { curl -sfL -o "/tmp/$f.woff2" "https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.20/files/$f.woff2"
     "$V/bin/python" -c "from fontTools.ttLib import TTFont; t=TTFont('/tmp/$f.woff2'); t.flavor=None; t.save('$R/render/fonts/$f.ttf')"; }; done
+# merge the latin-ext subset into each font so ₹ (U+20B9), ł, ő … render (sow030: Indian prices). Idempotent.
+for f in inter-tight-latin-700-normal inter-tight-latin-800-normal inter-tight-latin-900-normal inter-latin-600-normal inter-latin-700-normal; do
+  fam=$([[ $f == inter-tight-* ]] && echo inter-tight || echo inter); ext=${f/-latin-/-latin-ext-}
+  "$V/bin/python" -c "from fontTools.ttLib import TTFont; import sys; sys.exit(0 if 0x20B9 in TTFont('$R/render/fonts/$f.ttf').getBestCmap() else 1)" && continue
+  curl -sfL -o "/tmp/$ext.woff2" "https://cdn.jsdelivr.net/npm/@fontsource/$fam@5.0.20/files/$ext.woff2"
+  "$V/bin/python" -c "from fontTools.ttLib import TTFont; from fontTools.merge import Merger; e=TTFont('/tmp/$ext.woff2'); e.flavor=None; e.save('/tmp/$ext.ttf'); Merger().merge(['$R/render/fonts/$f.ttf', '/tmp/$ext.ttf']).save('$R/render/fonts/$f.ttf')"
+done
 # node canvas
 [ -d "$R/render/node_modules/@napi-rs/canvas" ] || (cd "$R/render" && npm install --silent)
 # Real-ESRGAN x4plus weights (only for upscaling small press images)

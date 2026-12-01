@@ -36,5 +36,25 @@ function appTile(ctx, lt, t0, { label = '', col = '#4C8DF6' } = {}) {
   if (label) { font(ctx, 52, 'head'); ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(label, 0, 200); }
   ctx.restore();
 }
-Object.assign(K, { speechBubble, appTile });
+// rankBadge: round numbered list badge (#1/#2/#3), Ø = 2r. Pops in with a slam + burst at t0, ring + number, gold
+// (marigold) or plain (paper) face; `pulseAt` = one pulse + rotating dashed ring; `dim` greys it out (waiting).
+function rankBadge(ctx, lt, t0, { n = 1, r = 90, gold = true, pulseAt = null, dim = false } = {}) {
+  if (lt < t0) return; const e = K.spr(lt - t0, 17, 0.5), pu = pulseAt != null && lt > pulseAt ? 0.12 * Math.exp(-(lt - pulseAt) * 5) * Math.sin((lt - pulseAt) * 16) : 0;
+  const sc = lerp(1.6, 1, e) + pu + 0.012 * Math.sin(lt * 2.4);
+  ctx.save(); ctx.globalAlpha = clamp((lt - t0) / 0.1) * (dim ? 0.45 : 1); ctx.scale(sc, sc); ctx.rotate(lerp(-0.4, 0, e) + 0.03 * Math.sin(lt * 1.7));
+  ctx.save(); ctx.shadowColor = 'rgba(21,19,18,0.22)'; ctx.shadowBlur = 22; ctx.shadowOffsetY = 10;
+  ctx.beginPath(); ctx.arc(0, 0, r, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = gold && !dim ? C.mari : C.paper; ctx.fill(); ctx.restore();
+  const disc = () => { ctx.beginPath(); ctx.arc(0, 0, r - 4, 0, 2 * Math.PI - 1e-4); };
+  K.hilite(ctx, disc, -r, -r, 2 * r, 2 * r, { top: 0.42, a: 0.3, shade: 0.08 });
+  ctx.lineWidth = 9; ctx.strokeStyle = C.ink; ctx.beginPath(); ctx.arc(0, 0, r, 0, 2 * Math.PI - 1e-4); ctx.stroke();
+  ctx.save(); ctx.rotate(lt * 0.6); ctx.setLineDash([10, 12]); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(21,19,18,0.45)'; ctx.beginPath(); ctx.arc(0, 0, r - 18, 0, 2 * Math.PI - 1e-4); ctx.stroke(); ctx.restore();
+  font(ctx, Math.round(r * 0.5), 'head'); const hw = ctx.measureText('#').width;
+  font(ctx, Math.round(r * 1.15), 'logo'); const nw = ctx.measureText(String(n)).width;
+  ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; const x0 = -(hw + nw) / 2;
+  font(ctx, Math.round(r * 0.5), 'head'); ctx.fillStyle = C.ink; ctx.fillText('#', x0, -r * 0.12);
+  font(ctx, Math.round(r * 1.15), 'logo'); ctx.fillStyle = 'rgba(21,19,18,0.18)'; ctx.fillText(String(n), x0 + hw + 4, r * 0.1); ctx.fillStyle = C.ink; ctx.fillText(String(n), x0 + hw, r * 0.06);
+  K.sheen(ctx, disc, -r, -r, 2 * r, 2 * r, lt, { every: 2.7, phase: n * 0.7 });
+  ctx.restore(); K.burst(ctx, lt, t0 + 0.08, { n: 9, r0: r * 1.05, r1: r * 1.9, size: 8, seed: n });
+}
+Object.assign(K, { speechBubble, appTile, rankBadge });
 };

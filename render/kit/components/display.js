@@ -61,19 +61,42 @@ function monitorOutline(ctx, lt, t0, { w = 420, label = '' } = {}) { // screen c
   if (label) txt(ctx, label, 0, h / 2 + 210, 52, C.ink, fadeIn(lt, t0 + 0.1, 0.25));
 }
 
-function phoneOutline(ctx, lt, t0, { h = 560, label = '', size = '' } = {}) { // generic unbranded slab phone, centre (0,0); `size` (e.g. 6.36") inside the screen, `label` under it
+function phoneOutline(ctx, lt, t0, { h = 560, label = '', size = '', screen = '', mark = '', markAt = null, alertAt = null, alert = '', buzzAt = null, cam = 'punch' } = {}) {
+  // generic unbranded slab phone, centre (0,0); `size` text in the screen, `label` under it.
+  // v2 (sow030): screen 'map' = drawn street map + pin with radar rings; alertAt = notification card drops in (`alert` text)
+  // + phone buzzes; mark 'x' (red cross) / 'tick' (green tick) badge at markAt; cam 'punch' | 'island' (pill cut-out).
   const f = K.pop(lt, t0); if (!f) return; const w = h * 0.46, r = w * 0.16;
-  ctx.save(); ctx.globalAlpha = fadeIn(lt, t0); ctx.scale(f, f); ctx.lineJoin = 'round';
+  const bz = buzzAt != null && lt > buzzAt && lt < buzzAt + 0.6 ? 7 * Math.sin((lt - buzzAt) * 70) * (1 - (lt - buzzAt) / 0.6) : 0;
+  ctx.save(); ctx.globalAlpha = fadeIn(lt, t0); ctx.translate(bz, 0); ctx.scale(f, f); ctx.lineJoin = 'round';
   ctx.shadowColor = 'rgba(21,19,18,0.16)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 12;
   rr(ctx, -w / 2, -h / 2, w, h, r); ctx.fillStyle = '#2B2826'; ctx.fill(); ctx.shadowColor = 'transparent';
   ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke(); // body
   for (const [yy, hh] of [[-h * 0.28, h * 0.09], [-h * 0.14, h * 0.13]]) { rr(ctx, w / 2 - 2, yy, 9, hh, 4); ctx.fillStyle = '#8C847C'; ctx.fill(); } // side buttons
-  ctx.save(); rr(ctx, -w / 2 + 14, -h / 2 + 14, w - 28, h - 28, r * 0.72); ctx.clip(); ctx.fillStyle = '#4A4F5A'; ctx.fillRect(-w / 2, -h / 2, w, h); // screen
+  ctx.save(); rr(ctx, -w / 2 + 14, -h / 2 + 14, w - 28, h - 28, r * 0.72); ctx.clip(); ctx.fillStyle = screen === 'map' ? '#E8EEE4' : '#4A4F5A'; ctx.fillRect(-w / 2, -h / 2, w, h); // screen
+  if (screen === 'map') { // our own drawn map: blocks, roads, park, river; pin + rings at the centre
+    ctx.fillStyle = '#CFE3C4'; ctx.fillRect(-w * 0.45, h * 0.12, w * 0.4, h * 0.2); ctx.fillStyle = '#BFD9F2'; ctx.beginPath(); ctx.moveTo(-w / 2, -h * 0.3); ctx.bezierCurveTo(-w * 0.1, -h * 0.22, w * 0.1, -h * 0.4, w / 2, -h * 0.33); ctx.lineTo(w / 2, -h * 0.26); ctx.bezierCurveTo(w * 0.1, -h * 0.33, -w * 0.1, -h * 0.15, -w / 2, -h * 0.23); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#FFFFFF'; ctx.lineCap = 'round'; for (const [x0, y0, x1, y1, lw] of [[-w / 2, -h * 0.05, w / 2, h * 0.02, 16], [-w * 0.12, -h / 2, -w * 0.02, h / 2, 14], [w * 0.25, -h / 2, w * 0.3, h / 2, 9], [-w / 2, h * 0.36, w / 2, h * 0.3, 9]]) { ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); }
+    const cx = w * 0.08, cy = h * 0.06; for (let k = 0; k < 2; k++) { const ph = ((lt - t0) * 0.9 + k / 2) % 1; ctx.save(); ctx.globalAlpha *= (1 - ph) * 0.8; ctx.strokeStyle = C.ember; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(cx, cy, 12 + ph * w * 0.3, 0, 2 * Math.PI - 1e-4); ctx.stroke(); ctx.restore(); }
+    const pe = K.spr(lt - t0 - 0.25, 15, 0.55); ctx.save(); ctx.translate(cx, cy + lerp(-80, 0, pe)); ctx.globalAlpha *= clamp((lt - t0 - 0.25) / 0.1); ctx.lineWidth = 5; ctx.strokeStyle = C.ink;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(-10, -20, -34, -38, -34, -62); ctx.arc(0, -62, 34, Math.PI, 0); ctx.bezierCurveTo(34, -38, 10, -20, 0, 0); ctx.closePath(); ctx.fillStyle = C.mari; ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, -63, 13, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = C.paper; ctx.fill(); ctx.stroke(); ctx.restore();
+  }
   const sw = ((lt - t0) * 0.45) % 1.8 - 0.4; ctx.fillStyle = 'rgba(255,255,255,0.15)'; ctx.beginPath(); ctx.moveTo(-w / 2 + sw * w, -h / 2); ctx.lineTo(-w / 2 + sw * w + 70, -h / 2); ctx.lineTo(-w / 2 + sw * w - 50, h / 2); ctx.lineTo(-w / 2 + sw * w - 120, h / 2); ctx.closePath(); ctx.fill(); // light sweep
+  if (alertAt != null && lt >= alertAt) { const ae = K.spr(lt - alertAt, 16, 0.55), ay = lerp(-h / 2 - 140, -h / 2 + 60, ae), aw = w - 44, ah = h * 0.17; // notification card drops in
+    ctx.save(); ctx.shadowColor = 'rgba(21,19,18,0.3)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 6; rr(ctx, -aw / 2, ay, aw, ah, 18); ctx.fillStyle = 'rgba(250,248,245,0.97)'; ctx.fill(); ctx.restore();
+    rr(ctx, -aw / 2 + 14, ay + ah / 2 - 22, 44, 44, 11); ctx.fillStyle = C.mari; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = C.ink; ctx.stroke();
+    ctx.fillStyle = C.ink; ctx.beginPath(); ctx.arc(-aw / 2 + 36, ay + ah / 2 - 2, 7, 0, 2 * Math.PI - 1e-4); ctx.fill(); rr(ctx, -aw / 2 + 33, ay + ah / 2 + 6, 6, 10, 2); ctx.fill(); // tiny "!" glyph
+    ctx.save(); font(ctx, Math.round(ah * 0.27), 'head'); ctx.fillStyle = C.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(alert, -aw / 2 + 70, ay + ah * 0.36); ctx.restore();
+    ctx.fillStyle = C.stone; rr(ctx, -aw / 2 + 70, ay + ah * 0.6, aw * 0.6, 9, 4); ctx.fill(); rr(ctx, -aw / 2 + 70, ay + ah * 0.76, aw * 0.4, 9, 4); ctx.fill(); }
   ctx.restore();
-  ctx.beginPath(); ctx.arc(0, -h / 2 + 36, 9, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = C.ink; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#8C847C'; ctx.stroke(); // punch-hole camera
-  rr(ctx, -w * 0.18, h / 2 - 34, w * 0.36, 8, 4); ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.fill(); // home bar
+  if (cam === 'island') { rr(ctx, -w * 0.15, -h / 2 + 26, w * 0.3, 26, 13); ctx.fillStyle = C.ink; ctx.fill(); }
+  else { ctx.beginPath(); ctx.arc(0, -h / 2 + 36, 9, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = C.ink; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#8C847C'; ctx.stroke(); } // camera
+  rr(ctx, -w * 0.18, h / 2 - 34, w * 0.36, 8, 4); ctx.fillStyle = screen === 'map' ? 'rgba(21,19,18,0.5)' : 'rgba(255,255,255,0.55)'; ctx.fill(); // home bar
   if (size) txt(ctx, size, 0, 22, Math.round(w * 0.3), C.paper, fadeIn(lt, t0 + 0.15, 0.25));
+  if (mark && markAt != null && lt >= markAt) { const me = K.spr(lt - markAt, 17, 0.5); ctx.save(); ctx.translate(w * 0.36, h * 0.36); ctx.scale(lerp(1.8, 1, me), lerp(1.8, 1, me)); ctx.globalAlpha *= clamp((lt - markAt) / 0.08);
+    ctx.beginPath(); ctx.arc(0, 0, 62, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = mark === 'x' ? C.wreck : '#2E9E5B'; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
+    ctx.lineWidth = 14; ctx.lineCap = 'round'; ctx.strokeStyle = C.paper; ctx.beginPath(); if (mark === 'x') { ctx.moveTo(-24, -24); ctx.lineTo(24, 24); ctx.moveTo(24, -24); ctx.lineTo(-24, 24); } else { ctx.moveTo(-26, 2); ctx.lineTo(-6, 22); ctx.lineTo(28, -20); } ctx.stroke(); ctx.restore();
+    K.burst(ctx, lt, markAt + 0.05, { n: 8, r0: 70, r1: 150, size: 7, col: mark === 'x' ? C.wreck : C.ink }); }
   ctx.restore();
   if (label) txt(ctx, label, 0, h / 2 * f + 80, 52, C.ink, fadeIn(lt, t0 + 0.1, 0.25));
 }

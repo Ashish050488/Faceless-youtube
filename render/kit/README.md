@@ -106,6 +106,7 @@ measure, map, screen. core.js loads them in that order.
 | wordmark | y, px, snapAt (EndCardLogo; the k snaps upright for SPEC), score (VERDICT.md 0–100: ≥ 55 SPEC k snaps up, < 55 WRECK k falls; shows "SPEC SCORE n" under the logo, n must be in factsheet.md), scoreAt (default snapAt − 0.35) |
 | clock, hourglass, toggle, ecg, waterDrop, waves, pulseFlame, zoneBar, calendar, slider, pill | see `DRAWERS` in render.js |
 | connector, speaker, usbc (x, y, at, flipAt = break/slide time) · cable (x, y, at, mode hinge or short) · lockScrews (x, y, at) | repair.js: own 2-D teardown diagrams |
+| rankBadge (x, y, n, r, gold, dim, pulseAt) · retractCable (x, y, s, len, cm, at, pullAt, backAt, label) · aaCell (x, y, s, at, plugAt, fillAt, to, pct, label) | ui.js / charge.js (sow030) |
 | billStack (x, y = bottom centre, n, label, at, every, plus, plusAt) · finePrint (x, y, claim, note, at, zoomAt) | money.js |
 | loupe, motionLines, screenDim, playIcon | of (a product id); the screen layers use `screen` |
 | clip | name (folder in `<work>/clips/`), at (plays from here; holds frame 0 before, last frame after), rate; default = full-bleed (same keys as fullbleed: fit, anchor, focus, keep, push, scrim); `mode: "cutout"` = PNG frames with alpha drawn like a product (x, y, w, spring + float + shadow) |

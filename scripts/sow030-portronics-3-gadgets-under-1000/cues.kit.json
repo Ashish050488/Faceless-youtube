@@ -1,0 +1,953 @@
+{
+ "slug": "sow030-portronics-3-gadgets-under-1000",
+ "plan": "plan.json",
+ "thumb": {
+  "img": "H",
+  "thumbImg": "C",
+  "bg": "paper",
+  "tilt": -5,
+  "a": {
+   "words": "IPHONE TAG",
+   "num": "₹649",
+   "emotion": "q"
+  },
+  "b": {
+   "words": "NO ANDROID",
+   "num": "₹649",
+   "emotion": "x"
+  }
+ },
+ "scenes": [
+  {
+   "line": 0,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "poster",
+     "overlap": true
+    },
+    {
+     "type": "product",
+     "img": "C",
+     "x": 860,
+     "y": 820,
+     "w": 300,
+     "seed": 0.4,
+     "push": true
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 220,
+     "y": 800,
+     "w": 250,
+     "seed": 0.3,
+     "show": [
+      "@three0",
+      0,
+      0.1
+     ]
+    },
+    {
+     "type": "product",
+     "img": "B",
+     "x": 540,
+     "y": 810,
+     "w": 270,
+     "seed": 0.6,
+     "show": [
+      "@three0",
+      0,
+      0.25
+     ]
+    },
+    {
+     "type": "rankBadge",
+     "n": 1,
+     "x": 220,
+     "y": 1150,
+     "r": 68,
+     "at": [
+      "@three0",
+      0,
+      0.15
+     ]
+    },
+    {
+     "type": "rankBadge",
+     "n": 2,
+     "x": 540,
+     "y": 1150,
+     "r": 68,
+     "at": [
+      "@three0",
+      0,
+      0.3
+     ]
+    },
+    {
+     "type": "rankBadge",
+     "n": 3,
+     "x": 860,
+     "y": 1110,
+     "r": 68,
+     "at": [
+      "@three0",
+      0,
+      0.45
+     ]
+    },
+    {
+     "type": "priceTag",
+     "x": 540,
+     "y": 1300,
+     "text": "₹1,000",
+     "at": "@rupees"
+    },
+    {
+     "type": "headline",
+     "text": "UNDER ₹1,000",
+     "at": 0.05,
+     "acc": [
+      "₹1,000"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 0,
+   "from": "and",
+   "xfade": true,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "rankBadge",
+     "n": 1,
+     "x": 280,
+     "y": 640,
+     "r": 80,
+     "at": 0.05,
+     "dim": true
+    },
+    {
+     "type": "rankBadge",
+     "n": 2,
+     "x": 540,
+     "y": 640,
+     "r": 80,
+     "at": 0.12,
+     "dim": true
+    },
+    {
+     "type": "rankBadge",
+     "n": 3,
+     "x": 800,
+     "y": 640,
+     "r": 100,
+     "at": 0.2,
+     "pulseAt": "@last"
+    },
+    {
+     "type": "questionStamp",
+     "x": 540,
+     "y": 1050,
+     "s": 0.8,
+     "at": "@last",
+     "sfx": false
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 330,
+     "y": 1600,
+     "w": 200,
+     "seed": 0.3
+    },
+    {
+     "type": "product",
+     "img": "B",
+     "x": 720,
+     "y": 1600,
+     "w": 250,
+     "seed": 0.6
+    },
+    {
+     "type": "headline",
+     "text": "BEST = LAST",
+     "at": "@best",
+     "col": "ember"
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "A",
+     "x": 370,
+     "y": 1010,
+     "w": 480,
+     "seed": 0.3,
+     "push": true
+    },
+    {
+     "type": "rankBadge",
+     "n": 1,
+     "x": 175,
+     "y": 520,
+     "r": 72,
+     "at": 0.05
+    },
+    {
+     "type": "aaCell",
+     "x": 850,
+     "y": 950,
+     "s": 0.78,
+     "at": "@usb",
+     "pct": false
+    },
+    {
+     "type": "label",
+     "text": "AA · 1.5V · 1480mAh",
+     "x": 540,
+     "y": 1600,
+     "px": 64,
+     "col": "ink",
+     "at": [
+      "@usb",
+      0,
+      0.3
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "NUMBER 1",
+     "at": 0.05,
+     "until": [
+      "@double",
+      0,
+      -0.2
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "USB-C AA",
+     "at": "@double",
+     "acc": [
+      "USB-C"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "from": "wait",
+   "xfade": true,
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "fullbleed",
+     "img": "E",
+     "fit": "width",
+     "anchor": "bottom",
+     "keep": [
+      0.3,
+      0.08,
+      0.66,
+      0.6
+     ],
+     "push": 0.03
+    },
+    {
+     "type": "aaCell",
+     "x": 540,
+     "y": 1040,
+     "s": 0.72,
+     "at": 0.05,
+     "plugAt": [
+      "@cable",
+      0,
+      0.15
+     ],
+     "fillAt": "@charges",
+     "pct": false
+    },
+    {
+     "type": "headline",
+     "text": "WAIT, REALLY?",
+     "at": 0.05,
+     "until": [
+      "@charges",
+      0,
+      -0.2
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "NO CHARGER",
+     "at": "@charges",
+     "col": "ember"
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "from": "pair",
+   "xfade": true,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "A",
+     "x": 300,
+     "y": 1000,
+     "w": 400,
+     "seed": 0.3,
+     "push": true
+    },
+    {
+     "type": "priceTag",
+     "x": 790,
+     "y": 640,
+     "text": "PAIR",
+     "at": 0.05
+    },
+    {
+     "type": "number",
+     "value": 449,
+     "prefix": "₹",
+     "x": 540,
+     "y": 380,
+     "px": 158,
+     "at": "@p449",
+     "col": "ember"
+    },
+    {
+     "type": "label",
+     "text": "PORTRONICS STORE · 1 DEC",
+     "x": 540,
+     "y": 1640,
+     "px": 44,
+     "col": "ink",
+     "at": 0.2
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "B",
+     "x": 600,
+     "y": 625,
+     "w": 255,
+     "seed": 0.6,
+     "push": true
+    },
+    {
+     "type": "rankBadge",
+     "n": 2,
+     "x": 220,
+     "y": 600,
+     "r": 72,
+     "at": 0.05
+    },
+    {
+     "type": "retractCable",
+     "x": 540,
+     "y": 1000,
+     "s": 0.88,
+     "len": 380,
+     "at": "@hundred",
+     "pullAt": "@pulls",
+     "backAt": "@rolls"
+    },
+    {
+     "type": "pill",
+     "text": "USB-C TO USB-C",
+     "x": 540,
+     "y": 1640,
+     "w": 640,
+     "h": 100,
+     "at": [
+      "@hundred",
+      0,
+      0.3
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "100W CABLE",
+     "at": 0.05,
+     "until": [
+      "@meter",
+      0,
+      -0.2
+     ],
+     "acc": [
+      "100W"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "1 METER",
+     "at": "@meter",
+     "until": [
+      "@rolls",
+      0,
+      -0.2
+     ],
+     "col": "ember"
+    },
+    {
+     "type": "headline",
+     "text": "ROLLS BACK",
+     "at": "@rolls"
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": "no",
+   "xfade": true,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "fullbleed",
+     "img": "F",
+     "fit": "width",
+     "anchor": "center",
+     "keep": [
+      0.4,
+      0.15,
+      0.82,
+      0.85
+     ],
+     "push": 0.03,
+     "dy": 60
+    },
+    {
+     "type": "headline",
+     "text": "NO TANGLES",
+     "at": 0.05,
+     "until": [
+      "@p549",
+      0,
+      -0.25
+     ]
+    },
+    {
+     "type": "number",
+     "value": 549,
+     "prefix": "₹",
+     "x": 540,
+     "y": 380,
+     "px": 158,
+     "at": "@p549",
+     "col": "ember"
+    },
+    {
+     "type": "label",
+     "text": "PORTRONICS STORE · 1 DEC",
+     "x": 540,
+     "y": 1640,
+     "px": 44,
+     "col": "ink",
+     "at": "@p549"
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "bg": "blush",
+   "layers": [
+    {
+     "type": "rankBadge",
+     "n": 3,
+     "x": 540,
+     "y": 560,
+     "r": 110,
+     "at": 0.05,
+     "pulseAt": "@always"
+    },
+    {
+     "type": "keyRing",
+     "x": 540,
+     "y": 1100,
+     "s": 0.85,
+     "at": "@always",
+     "lostAt": [
+      "@keys",
+      0,
+      0.35
+     ]
+    },
+    {
+     "type": "questionStamp",
+     "x": 540,
+     "y": 1560,
+     "s": 0.6,
+     "at": [
+      "@keys",
+      0,
+      0.4
+     ],
+     "sfx": false
+    },
+    {
+     "type": "headline",
+     "text": "NUMBER 3",
+     "at": 0.05,
+     "until": [
+      "@keys",
+      0,
+      -0.2
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "LOST KEYS?",
+     "at": "@keys",
+     "col": "ember"
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "from": "this",
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "C",
+     "id": "loca",
+     "x": 540,
+     "y": 870,
+     "w": 720,
+     "seed": 0.4,
+     "push": true
+    },
+    {
+     "type": "callout",
+     "of": "loca",
+     "u": 0.73,
+     "v": 0.5,
+     "r": 190,
+     "at": "@map"
+    },
+    {
+     "type": "trackerPing",
+     "x": 540,
+     "y": 1700,
+     "s": 0.75,
+     "at": [
+      "@map",
+      0,
+      0.1
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "FIND MY",
+     "at": 0.05,
+     "until": [
+      "@map",
+      0,
+      -0.2
+     ],
+     "acc": [
+      "FIND",
+      "MY"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "ON A MAP",
+     "at": "@map",
+     "col": "ember"
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "from": [
+    "it",
+    0
+   ],
+   "xfade": true,
+   "bg": "sky",
+   "layers": [
+    {
+     "type": "phoneOutline",
+     "x": 540,
+     "y": 880,
+     "h": 840,
+     "screen": "map",
+     "cam": "island",
+     "at": 0.05,
+     "alertAt": "@behind",
+     "alert": "LEFT BEHIND"
+    },
+    {
+     "type": "label",
+     "text": "20 m BUZZER · 1-YR CELL",
+     "x": 540,
+     "y": 1560,
+     "px": 54,
+     "col": "ink",
+     "at": [
+      "@behind",
+      0,
+      0.3
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "IT WARNS YOU",
+     "at": 0.05,
+     "until": [
+      "@behind",
+      0,
+      -0.2
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "LEFT BEHIND",
+     "at": "@behind",
+     "col": "ember"
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "from": "price",
+   "xfade": true,
+   "transition": "maskWipe",
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "C",
+     "x": 540,
+     "y": 860,
+     "w": 620,
+     "seed": 0.4,
+     "push": true
+    },
+    {
+     "type": "priceTag",
+     "x": 540,
+     "y": 1270,
+     "text": "₹649",
+     "at": "@p649"
+    },
+    {
+     "type": "headline",
+     "text": "PRICE?",
+     "at": 0.05
+    },
+    {
+     "type": "label",
+     "text": "PORTRONICS STORE · 1 DEC",
+     "x": 540,
+     "y": 1810,
+     "px": 44,
+     "col": "ink",
+     "at": [
+      "@p649",
+      0,
+      0.2
+     ]
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "bg": "blush",
+   "real": true,
+   "shake": [
+    "@catch",
+    0,
+    -0.2
+   ],
+   "layers": [
+    {
+     "type": "phoneOutline",
+     "x": 320,
+     "y": 990,
+     "h": 470,
+     "cam": "island",
+     "at": 0.1,
+     "mark": "tick",
+     "markAt": "@ionly"
+    },
+    {
+     "type": "phoneOutline",
+     "x": 740,
+     "y": 990,
+     "h": 470,
+     "at": 0.2,
+     "mark": "x",
+     "markAt": "@wont"
+    },
+    {
+     "type": "product",
+     "img": "C",
+     "x": 540,
+     "y": 1580,
+     "w": 380,
+     "seed": 0.4
+    },
+    {
+     "type": "stamp",
+     "text": "THE CATCH",
+     "y": 440,
+     "px": 96,
+     "at": [
+      "@catch",
+      0,
+      -0.2
+     ],
+     "hide": [
+      "@ionly",
+      0,
+      -0.1
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "IPHONE ONLY",
+     "at": "@ionly",
+     "until": [
+      "@android",
+      0,
+      -0.2
+     ],
+     "y": 380
+    },
+    {
+     "type": "headline",
+     "text": "NO ANDROID",
+     "at": "@android",
+     "col": "wreck",
+     "y": 380
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "scoreTable",
+     "x": 540,
+     "y": 480,
+     "w": 940,
+     "total": "60/100",
+     "totalAt": "@sixty",
+     "rows": [
+      {
+       "label": "PRICE",
+       "score": 12.5,
+       "max": 25,
+       "at": 0.2
+      },
+      {
+       "label": "CLAIM",
+       "score": 12,
+       "max": 20,
+       "at": 0.35
+      },
+      {
+       "label": "NEW",
+       "score": 7.5,
+       "max": 15,
+       "at": 0.5
+      },
+      {
+       "label": "LASTS",
+       "score": 10,
+       "max": 15,
+       "at": 0.65
+      },
+      {
+       "label": "CATCH",
+       "score": 8,
+       "max": 15,
+       "at": 0.8
+      },
+      {
+       "label": "BUY",
+       "score": 10,
+       "max": 10,
+       "at": 0.95
+      }
+     ]
+    },
+    {
+     "type": "product",
+     "img": "C",
+     "x": 540,
+     "y": 1580,
+     "w": 380,
+     "seed": 0.4
+    },
+    {
+     "type": "headline",
+     "text": "OUR SCORE",
+     "at": 0.05
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "from": "it's",
+   "xfade": true,
+   "bg": "mint",
+   "real": true,
+   "layers": [
+    {
+     "type": "wordmark",
+     "y": 560,
+     "score": 60,
+     "scoreAt": 0.1,
+     "snapAt": [
+      "@spec",
+      0,
+      -0.05
+     ],
+     "px": 125
+    },
+    {
+     "type": "pill",
+     "text": "FOR IPHONE USERS",
+     "x": 540,
+     "y": 1090,
+     "w": 760,
+     "h": 96,
+     "at": "@got"
+    },
+    {
+     "type": "product",
+     "img": "C",
+     "x": 540,
+     "y": 1580,
+     "w": 380,
+     "seed": 0.4
+    },
+    {
+     "type": "headline",
+     "text": "SPEC",
+     "at": "@spec",
+     "until": [
+      "@foryou",
+      0,
+      -0.2
+     ],
+     "col": "ember",
+     "y": 260
+    },
+    {
+     "type": "headline",
+     "text": "FOR YOU",
+     "at": "@foryou",
+     "y": 260
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "xfade": true,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "C",
+     "x": 540,
+     "y": 720,
+     "w": 560,
+     "seed": 0.4
+    },
+    {
+     "type": "speechBubble",
+     "x": 540,
+     "y": 1160,
+     "w": 600,
+     "h": 170,
+     "text": "SEND TO A FRIEND",
+     "at": [
+      "@send",
+      0,
+      0.1
+     ]
+    },
+    {
+     "type": "rankBadge",
+     "n": 1,
+     "x": 300,
+     "y": 1560,
+     "r": 72,
+     "at": "@friend"
+    },
+    {
+     "type": "rankBadge",
+     "n": 2,
+     "x": 540,
+     "y": 1560,
+     "r": 72,
+     "at": [
+      "@friend",
+      0,
+      0.1
+     ]
+    },
+    {
+     "type": "rankBadge",
+     "n": 3,
+     "x": 780,
+     "y": 1560,
+     "r": 72,
+     "at": [
+      "@friend",
+      0,
+      0.2
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "SEND THIS",
+     "at": 0.05,
+     "col": "ember"
+    }
+   ]
+  },
+  {
+   "endcard": true,
+   "bg": "paper",
+   "layers": [
+    {
+     "type": "wordmark",
+     "y": 900,
+     "score": 60,
+     "snapAt": 0.7
+    }
+   ]
+  }
+ ]
+}

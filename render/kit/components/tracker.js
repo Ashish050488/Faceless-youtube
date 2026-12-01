@@ -8,20 +8,34 @@ module.exports = (K) => {
 const fadeIn = (lt, t0, d = 0.15) => clamp((lt - t0) / d);
 const METAL = '#C9CDD2', METAL_D = '#8E949B';
 
-function keyRing(ctx, lt, t0) { // ring top at (0,-150); key hangs below and swings
+function keyRing(ctx, lt, t0, { lostAt = null, tag = false } = {}) { // ring top at (0,-150); keys hang below and swing
+  // v2 (sow030): drop shadow, metal ring highlight, 2nd key (ember, behind), key sheen + teeth shading; `tag` hangs a
+  // small generic tracker on the ring; `lostAt` = the bunch tips, falls 260 px and fades (lost keys).
   if (lt < t0) return; const e = K.spr(lt - t0, 14, 0.6), sw = 0.35 * Math.exp(-(lt - t0) * 1.8) * Math.sin((lt - t0) * 6) + 0.05 * Math.sin(lt * 1.4);
-  ctx.save(); ctx.globalAlpha = fadeIn(lt, t0); ctx.translate(0, lerp(-80, 0, e) - 80);
+  const lo = lostAt != null ? easeIn2(prog(lt, lostAt, lostAt + 0.55)) : 0;
+  ctx.save(); ctx.globalAlpha = fadeIn(lt, t0) * (1 - lo); ctx.translate(0, lerp(-80, 0, e) - 80 + lo * 260); ctx.rotate(lo * 0.5);
   for (const [w, c] of [[30, C.ink], [18, METAL]]) { ctx.lineWidth = w; ctx.strokeStyle = c; ctx.beginPath(); ctx.arc(0, 0, 80, 0, 2 * Math.PI - 1e-4); ctx.stroke(); }
+  ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.beginPath(); ctx.arc(0, 0, 80, -2.6, -1.4); ctx.stroke(); // ring highlight
   ctx.lineWidth = 4; ctx.strokeStyle = METAL_D; ctx.beginPath(); ctx.arc(0, 0, 80, -0.5, 0.4); ctx.stroke(); // split-ring gap line
+  if (tag) { ctx.save(); ctx.translate(-70, 70); ctx.rotate(0.5 + sw * 0.6); ctx.translate(0, 70); ctx.shadowColor = 'rgba(21,19,18,0.2)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 6;
+    rr(ctx, -55, -55, 110, 110, 30); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.shadowColor = 'transparent'; ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, -34, 9, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = C.paperLine; ctx.fill(); ctx.lineWidth = 4; ctx.stroke(); ctx.restore(); }
   ctx.translate(0, 80); ctx.rotate(sw);
   for (let i = 0; i < 2; i++) { ctx.save(); ctx.translate(0, 26 + i * 44); for (const [w, c] of [[16, C.ink], [7, METAL]]) { ctx.lineWidth = w; ctx.strokeStyle = c; ctx.beginPath(); ctx.ellipse(0, 0, 14, 26, 0, 0, 2 * Math.PI - 1e-4); ctx.stroke(); } ctx.restore(); }
-  ctx.translate(0, 110); ctx.lineJoin = 'round'; ctx.lineWidth = 10; ctx.strokeStyle = C.ink; ctx.fillStyle = C.mari; // key: bow + blade + teeth
-  ctx.beginPath(); ctx.arc(0, 50, 50, 0, 2 * Math.PI - 1e-4); ctx.fill(); ctx.stroke();
-  ctx.beginPath(); ctx.arc(0, 38, 14, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = C.paper; ctx.fill(); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(-16, 98); ctx.lineTo(-16, 250); ctx.lineTo(0, 270); ctx.lineTo(16, 250); ctx.lineTo(16, 230); ctx.lineTo(40, 230); ctx.lineTo(40, 205); ctx.lineTo(16, 205); ctx.lineTo(16, 185); ctx.lineTo(34, 185); ctx.lineTo(34, 160); ctx.lineTo(16, 160); ctx.lineTo(16, 98); ctx.closePath();
-  ctx.fillStyle = C.mari; ctx.fill(); ctx.stroke();
+  ctx.translate(0, 110); ctx.lineJoin = 'round';
+  const key = (fill) => { ctx.lineWidth = 10; ctx.strokeStyle = C.ink; ctx.fillStyle = fill; // bow + blade + teeth
+    ctx.beginPath(); ctx.arc(0, 50, 50, 0, 2 * Math.PI - 1e-4); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, 38, 14, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = C.paper; ctx.fill(); ctx.stroke();
+    const blade = () => { ctx.beginPath(); ctx.moveTo(-16, 98); ctx.lineTo(-16, 250); ctx.lineTo(0, 270); ctx.lineTo(16, 250); ctx.lineTo(16, 230); ctx.lineTo(40, 230); ctx.lineTo(40, 205); ctx.lineTo(16, 205); ctx.lineTo(16, 185); ctx.lineTo(34, 185); ctx.lineTo(34, 160); ctx.lineTo(16, 160); ctx.lineTo(16, 98); ctx.closePath(); };
+    blade(); ctx.fillStyle = fill; ctx.fill(); ctx.stroke();
+    ctx.save(); blade(); ctx.clip(); ctx.fillStyle = 'rgba(21,19,18,0.14)'; ctx.fillRect(2, 98, 40, 180); ctx.restore(); // blade shading
+    ctx.strokeStyle = 'rgba(21,19,18,0.35)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-4, 110); ctx.lineTo(-4, 245); ctx.stroke(); // groove
+    K.sheen(ctx, () => { ctx.beginPath(); ctx.arc(0, 50, 46, 0, 2 * Math.PI - 1e-4); }, -50, 0, 100, 100, lt, { every: 2.4 }); };
+  ctx.save(); ctx.rotate(0.38 + sw * 0.4); ctx.translate(-10, -10); key(C.ember); ctx.restore(); // 2nd key behind
+  ctx.save(); ctx.shadowColor = 'rgba(21,19,18,0.18)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 8; key(C.mari); ctx.restore();
   ctx.restore();
 }
+const easeIn2 = t => t * t;
 
 function trackerPing(ctx, lt, t0) { // pin tip at (0,0); rings pulse round the tip
   if (lt < t0) return; const e = K.spr(lt - t0, 15, 0.55);

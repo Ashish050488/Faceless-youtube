@@ -62,6 +62,7 @@ Work dir: `$W = <scratchpad>/<slug>`. Delete the previous video's work dir first
 - **Check image size before picking a topic.** Pick only products with at least 3 distinct whole, text-free shots of
   1200 px or more. The flashlight topic failed with about 600 px images.
 - **Cut-outs:** `$PY render/tools/cutout.py in.jpg out.png --mode white|ai [--strip-lines]`.
+  - Shots with several separate parts (2 tags + a phone, a pair of cells): add `--keep 0.05` (keeps every part ≥ 5 % of the largest; default keeps only the largest).
   - It keeps only the largest component and trims to the product.
   - Studio shots on white: use `--mode white`. It is cleaner than the AI mode.
   - Press renders with callout lines: add `--strip-lines`.
