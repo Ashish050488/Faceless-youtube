@@ -10,9 +10,6 @@ Number one. A double-A battery… with a USB-C port. Wait, really? Your phone ca
 [ITEM 2]
 Number two. A hundred-watt cable that pulls out to one meter, then rolls back in. No more tangles! That's five hundred forty-nine.
 
-[SUBSCRIBE]
-Quick, follow for one honest verdict a day.
-
 [PAYOFF]
 Number three. Always losing your keys? This tag works with Apple's Find My. Your iPhone shows it on a map! It even warns you if you leave it behind. Price? Six hundred forty-nine.
 

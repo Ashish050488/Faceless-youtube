@@ -587,13 +587,20 @@
   "slot": "1",
   "for_date": "2026-12-01",
   "scripted_at": "2026-12-01T01:00Z",
-  "status": "scripted",
+  "status": "scheduled",
   "format": "short",
   "category": "3 under ₹X",
   "subniche": "phone accessories",
   "price_cap": "₹1,000",
   "title": "3 Useful Gadgets Under ₹1,000 — #3 Finds Your KEYS 🔑",
   "verdict": "SPEC 60 (Loca)",
-  "publish_at": "2026-12-01T07:30:00Z"
+  "publish_at": "2026-12-01T07:30:00Z",
+  "id": "U01kKuGV4Qo",
+  "privacy": "private→public 07:30Z",
+  "uploaded_at": "2026-12-01T00:52:01Z",
+  "size_mb": 13.8,
+  "seconds": 57.5,
+  "handoff_commit": "2e22687",
+  "note": "builder cut the SUBSCRIBE line (voice 64.6 s > 58 s cap); script.md updated"
  }
 ]
