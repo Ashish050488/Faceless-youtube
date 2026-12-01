@@ -37,6 +37,7 @@ Every object is drawn once, saved here, and reused by every future video. Before
 | `camera.js` | camera UI: focusFrame, viewfinderPhone |
 | `trade.js` | borders, customs, import bans, tariffs: customsGate |
 | `charge.js` | charging: cables, plugs, rechargeable cells: plugC (helper), retractCable, aaCell |
+| `retail.js` | colourways, bundles, retail boxes: colorSwatchRow, bundleBox |
 | `ports.js` (add) | usbPort (A/C), audioJack, ethernetPort, hdmiPort |
 
 ## Upgrade log (PRODUCTION_SPEC §10: each video upgrades ≥ 2 objects; newest first)
@@ -141,3 +142,5 @@ Every object is drawn once, saved here, and reused by every future video. Before
 | retractCable | charge.js | round reel (lavender centre with wound spiral) + two USB-C cable ends, cm scale under it with marigold fill + "n cm" readout (hidden < 5 cm), `label`; ~±(len+125) px wide, `len` 400 = `cm` 100 | springs in; `pullAt`: ends pull out over 0.7 s (reel spins, count rolls); `backAt`: ends snap back in | retractable cables, cable length, "pulls out to 1 m", reels/tape measures |
 | aaCell | charge.js | upright AA cell (150×520) with a USB-C port in the + cap, charge window with % ticks, `label` under it | `plugAt`: USB-C plug on a cable drops into the port; `fillAt`: level rises to `to` (1.1 s) with a glowing bolt + optional `pct` readout | USB-C rechargeable batteries, charging, "no charger needed", battery level |
 | customsGate | trade.js | border barrier: pivot post with warning lamp + counterweight, red/white striped arm, rest post with fork, base plates, optional `label` sign (e.g. "US"); (0,0) = arm centre when down, posts reach +266; `w` | rises in; arm swings down from upright at `dropAt` with a bounce, lamp blinks once down | import bans, customs, tariffs, region locks, "blocked from the US" |
+| colorSwatchRow | retail.js | row of colour dots (ink rim, glint, sheen), optional "=" between dots (`eq`), `colors` [hex], `r`, `gap`; shared `price` pill under the row | dots pop in one by one from `at`; `ringAt` draws a marigold ring round dot `ring` (lifts + burst); `priceAt` springs the pill in | "same price in every colour", colourways, special editions vs standard |
+| bundleBox | retail.js | white retail box with a clear window showing `items` (asset names, whole), red front band with `label` (default BUNDLE ONLY), lid; `w`×`h` (620×560) | pops in; `closeAt` lid swings shut (burst); `lockAt` padlock drops onto the band and swings | bundle-only accessories, exclusives, "not sold separately", box contents |

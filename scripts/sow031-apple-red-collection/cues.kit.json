@@ -1,0 +1,949 @@
+{
+ "slug": "sow031-apple-red-collection",
+ "plan": "plan.json",
+ "thumb": {
+  "img": "C",
+  "thumbImg": "A",
+  "bg": "paper",
+  "tilt": -6,
+  "a": {
+   "words": "WORTH IT?",
+   "num": "$699",
+   "emotion": "q"
+  },
+  "b": {
+   "words": "SAME PRICE?",
+   "num": "$149",
+   "emotion": "arrow"
+  }
+ },
+ "scenes": [
+  {
+   "line": 0,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "poster",
+     "overlap": true
+    },
+    {
+     "type": "product",
+     "img": "C",
+     "x": 540,
+     "y": 880,
+     "w": 560,
+     "seed": 0.4,
+     "push": true
+    },
+    {
+     "type": "headline",
+     "text": "APPLE GOES RED",
+     "at": 0.05,
+     "col": "ember"
+    }
+   ]
+  },
+  {
+   "line": 0,
+   "from": "five",
+   "xfade": true,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 900,
+     "w": 940,
+     "seed": 0.4,
+     "push": true
+    },
+    {
+     "type": "number",
+     "value": 5,
+     "x": 540,
+     "y": 1420,
+     "px": 158,
+     "at": "@five",
+     "col": "ember"
+    },
+    {
+     "type": "colorSwatchRow",
+     "x": 540,
+     "y": 1660,
+     "colors": [
+      "#E5484D",
+      "#E5484D",
+      "#E5484D",
+      "#E5484D",
+      "#E5484D"
+     ],
+     "r": 40,
+     "gap": 36,
+     "at": [
+      "@five",
+      0,
+      0.15
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "5 GO RED",
+     "at": 0.05
+    }
+   ]
+  },
+  {
+   "line": 0,
+   "from": "one",
+   "xfade": true,
+   "bg": "blush",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "C",
+     "x": 540,
+     "y": 1000,
+     "w": 600,
+     "seed": 0.4,
+     "id": "watch",
+     "push": true
+    },
+    {
+     "type": "number",
+     "value": 699,
+     "prefix": "$",
+     "x": 540,
+     "y": 420,
+     "px": 158,
+     "at": "@p699",
+     "col": "ember"
+    },
+    {
+     "type": "headline",
+     "text": "ALMOST...",
+     "at": 0.05,
+     "until": [
+      "@p699",
+      0,
+      -0.2
+     ]
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "B",
+     "x": 290,
+     "y": 640,
+     "w": 340,
+     "seed": 0.3
+    },
+    {
+     "type": "product",
+     "img": "D",
+     "x": 800,
+     "y": 650,
+     "w": 300,
+     "seed": 0.5
+    },
+    {
+     "type": "product",
+     "img": "F",
+     "x": 290,
+     "y": 1430,
+     "w": 300,
+     "seed": 0.6
+    },
+    {
+     "type": "product",
+     "img": "H",
+     "x": 800,
+     "y": 1560,
+     "w": 150,
+     "seed": 0.7
+    },
+    {
+     "type": "questionStamp",
+     "x": 540,
+     "y": 1040,
+     "s": 0.7,
+     "at": "@guess",
+     "sfx": false
+    },
+    {
+     "type": "headline",
+     "text": "A GREAT DEAL",
+     "at": 0.05,
+     "until": [
+      "@guess",
+      0,
+      -0.2
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "CAN YOU GUESS?",
+     "at": "@guess",
+     "col": "ember"
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "bg": "paper",
+   "layers": [
+    {
+     "type": "calendar",
+     "x": 540,
+     "y": 760,
+     "s": 1.8,
+     "month": "DEC",
+     "year": "2026",
+     "at": 0.1,
+     "from": [
+      "DEC",
+      "2006"
+     ]
+    },
+    {
+     "type": "pill",
+     "text": "AGAINST AIDS",
+     "x": 540,
+     "y": 1170,
+     "w": 440,
+     "h": 96,
+     "at": "@aids"
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 1620,
+     "w": 640,
+     "seed": 0.5
+    },
+    {
+     "type": "number",
+     "value": 20,
+     "unit": " YEARS",
+     "x": 540,
+     "y": 330,
+     "px": 140,
+     "at": [
+      "@twenty",
+      0,
+      0.1
+     ],
+     "col": "ember"
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": [
+    "a",
+    4
+   ],
+   "xfade": true,
+   "bg": "blush",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "B",
+     "x": 540,
+     "y": 900,
+     "w": 700,
+     "seed": 0.4,
+     "push": true,
+     "id": "hp"
+    },
+    {
+     "type": "priceTag",
+     "x": 540,
+     "y": 1420,
+     "text": "$149",
+     "at": "@mini"
+    },
+    {
+     "type": "headline",
+     "text": "RED HOMEPOD",
+     "at": 0.05
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": [
+    "a",
+    5
+   ],
+   "xfade": true,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "C",
+     "x": 540,
+     "y": 930,
+     "w": 620,
+     "seed": 0.4,
+     "id": "w2",
+     "push": true
+    },
+    {
+     "type": "callout",
+     "of": "w2",
+     "u": 0.78,
+     "v": 0.62,
+     "r": 110,
+     "at": "@band"
+    },
+    {
+     "type": "label",
+     "text": "TITANIUM CASE",
+     "x": 540,
+     "y": 1500,
+     "px": 60,
+     "col": "ink",
+     "at": [
+      "@watch",
+      0,
+      0.3
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "A WATCH",
+     "at": 0.05,
+     "until": [
+      "@band",
+      0,
+      -0.2
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "RED BAND",
+     "at": "@band",
+     "col": "ember"
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": "airpods",
+   "xfade": true,
+   "bg": "lav",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "D",
+     "x": 400,
+     "y": 900,
+     "w": 500,
+     "seed": 0.4,
+     "id": "max",
+     "push": true
+    },
+    {
+     "type": "product",
+     "img": "E",
+     "x": 830,
+     "y": 920,
+     "w": 200,
+     "seed": 0.6,
+     "id": "side"
+    },
+    {
+     "type": "callout",
+     "of": "side",
+     "u": 0.5,
+     "v": 0.45,
+     "r": 60,
+     "at": "@touches"
+    },
+    {
+     "type": "label",
+     "text": "SILVER + RED",
+     "x": 540,
+     "y": 1520,
+     "px": 64,
+     "col": "ink",
+     "at": "@touches"
+    },
+    {
+     "type": "headline",
+     "text": "AIRPODS MAX",
+     "at": 0.05,
+     "until": [
+      "@touches",
+      0,
+      -0.2
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "RED TOUCHES",
+     "at": "@touches",
+     "col": "ember"
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": [
+    "a",
+    8
+   ],
+   "xfade": true,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "F",
+     "x": 330,
+     "y": 950,
+     "w": 420,
+     "seed": 0.4,
+     "push": true
+    },
+    {
+     "type": "product",
+     "img": "H",
+     "x": 790,
+     "y": 900,
+     "w": 180,
+     "seed": 0.6,
+     "show": [
+      "@airtag",
+      0,
+      -0.1
+     ]
+    },
+    {
+     "type": "pill",
+     "text": "STRAP",
+     "x": 330,
+     "y": 1500,
+     "w": 300,
+     "h": 90,
+     "at": [
+      "@strap",
+      0,
+      0.1
+     ]
+    },
+    {
+     "type": "pill",
+     "text": "KEY RING",
+     "x": 790,
+     "y": 1500,
+     "w": 300,
+     "h": 90,
+     "at": [
+      "@airtag",
+      0,
+      0.1
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "STRAP + RING",
+     "at": 0.05
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "pill",
+     "text": "FOLLOW",
+     "x": 540,
+     "y": 820,
+     "w": 440,
+     "h": 110,
+     "at": "@follow"
+    },
+    {
+     "type": "fingerTap",
+     "x": 640,
+     "y": 860,
+     "s": 0.7,
+     "at": 0.2,
+     "tapAt": [
+      "@follow",
+      0,
+      0.25
+     ],
+     "overlap": true
+    },
+    {
+     "type": "label",
+     "text": "DAILY VERDICT",
+     "x": 540,
+     "y": 1080,
+     "px": 64,
+     "col": "ink",
+     "at": "@verdict"
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 1600,
+     "w": 760,
+     "seed": 0.5
+    },
+    {
+     "type": "headline",
+     "text": "FOLLOW",
+     "at": 0.05
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "xfade": true,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "B",
+     "x": 300,
+     "y": 870,
+     "w": 400,
+     "seed": 0.4,
+     "push": true
+    },
+    {
+     "type": "product",
+     "img": "D",
+     "x": 790,
+     "y": 860,
+     "w": 330,
+     "seed": 0.5
+    },
+    {
+     "type": "colorSwatchRow",
+     "x": 300,
+     "y": 1420,
+     "colors": [
+      "#C9C3BC",
+      "#E5484D"
+     ],
+     "r": 56,
+     "eq": true,
+     "ring": 1,
+     "ringAt": "@same",
+     "price": "$149",
+     "priceAt": [
+      "@same",
+      0,
+      0.2
+     ],
+     "at": "@homepod2"
+    },
+    {
+     "type": "colorSwatchRow",
+     "x": 790,
+     "y": 1420,
+     "colors": [
+      "#C9C3BC",
+      "#E5484D"
+     ],
+     "r": 56,
+     "eq": true,
+     "ring": 1,
+     "ringAt": [
+      "@same",
+      0,
+      0.15
+     ],
+     "price": "$549",
+     "priceAt": [
+      "@same",
+      0,
+      0.35
+     ],
+     "at": "@max2"
+    },
+    {
+     "type": "headline",
+     "text": "THE DEAL?",
+     "at": 0.05,
+     "until": [
+      "@same",
+      0,
+      -0.2
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "SAME PRICE",
+     "at": "@same",
+     "col": "ember"
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "bg": "blush",
+   "real": true,
+   "shake": [
+    "@catch",
+    0,
+    -0.2
+   ],
+   "layers": [
+    {
+     "type": "product",
+     "img": "F",
+     "x": 330,
+     "y": 1250,
+     "w": 360,
+     "seed": 0.4
+    },
+    {
+     "type": "product",
+     "img": "H",
+     "x": 680,
+     "y": 1160,
+     "w": 150,
+     "seed": 0.6
+    },
+    {
+     "type": "stamp",
+     "text": "THE CATCH",
+     "y": 560,
+     "px": 110,
+     "at": [
+      "@catch",
+      0,
+      -0.2
+     ]
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "from": "strap",
+   "xfade": true,
+   "bg": "blush",
+   "real": true,
+   "layers": [
+    {
+     "type": "bundleBox",
+     "x": 540,
+     "y": 960,
+     "w": 760,
+     "h": 520,
+     "items": [
+      "F",
+      "H"
+     ],
+     "label": "BUNDLE ONLY",
+     "at": 0.05,
+     "closeAt": "@bundle",
+     "lockAt": [
+      "@bundle",
+      0,
+      0.35
+     ]
+    },
+    {
+     "type": "label",
+     "text": "STRAP: $249 → $269",
+     "x": 540,
+     "y": 1450,
+     "px": 60,
+     "col": "ink",
+     "at": [
+      "@bundle",
+      0,
+      0.2
+     ]
+    },
+    {
+     "type": "label",
+     "text": "RING: $29 → $59",
+     "x": 540,
+     "y": 1560,
+     "px": 60,
+     "col": "ink",
+     "at": [
+      "@bundle",
+      0,
+      0.45
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "NOT SOLD ALONE",
+     "at": 0.05
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "from": [
+    "the",
+    1
+   ],
+   "bg": "blush",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "C",
+     "x": 540,
+     "y": 640,
+     "w": 320,
+     "seed": 0.4
+    },
+    {
+     "type": "bars",
+     "x": 540,
+     "base": 1560,
+     "h": 520,
+     "items": [
+      {
+       "value": 399,
+       "label": "$399",
+       "sub": "ALUMINIUM",
+       "col": "stone",
+       "at": "@titanium"
+      },
+      {
+       "value": 699,
+       "label": "$699",
+       "sub": "TITANIUM",
+       "col": "wreck",
+       "at": [
+        "@titanium",
+        0,
+        0.2
+       ]
+      }
+     ]
+    },
+    {
+     "type": "number",
+     "value": 300,
+     "prefix": "+$",
+     "x": 540,
+     "y": 330,
+     "px": 150,
+     "at": [
+      "@three",
+      0,
+      -0.2
+     ],
+     "col": "ember"
+    },
+    {
+     "type": "headline",
+     "text": "TITANIUM ONLY",
+     "at": 0.05,
+     "until": [
+      "@three",
+      0,
+      -0.35
+     ]
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "scoreTable",
+     "x": 540,
+     "y": 480,
+     "w": 940,
+     "total": "60/100",
+     "totalAt": "@sixty",
+     "rows": [
+      {
+       "label": "PRICE",
+       "score": 15,
+       "max": 25,
+       "at": 0.2
+      },
+      {
+       "label": "CLAIM",
+       "score": 12,
+       "max": 20,
+       "at": 0.35
+      },
+      {
+       "label": "NEW",
+       "score": 8,
+       "max": 15,
+       "at": 0.5
+      },
+      {
+       "label": "LASTS",
+       "score": 7,
+       "max": 15,
+       "at": 0.65
+      },
+      {
+       "label": "CATCH",
+       "score": 8,
+       "max": 15,
+       "at": 0.8
+      },
+      {
+       "label": "BUY",
+       "score": 10,
+       "max": 10,
+       "at": 0.95
+      }
+     ]
+    },
+    {
+     "type": "product",
+     "img": "B",
+     "x": 540,
+     "y": 1600,
+     "w": 340,
+     "seed": 0.4
+    },
+    {
+     "type": "headline",
+     "text": "OUR SCORE",
+     "at": 0.05
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "from": "it's",
+   "xfade": true,
+   "bg": "mint",
+   "real": true,
+   "layers": [
+    {
+     "type": "wordmark",
+     "y": 560,
+     "score": 60,
+     "scoreAt": 0.1,
+     "snapAt": [
+      "@spec",
+      0,
+      -0.05
+     ],
+     "px": 125
+    },
+    {
+     "type": "pill",
+     "text": "BUYING ANYWAY?",
+     "x": 540,
+     "y": 1090,
+     "w": 760,
+     "h": 96,
+     "at": "@buying"
+    },
+    {
+     "type": "product",
+     "img": "B",
+     "x": 540,
+     "y": 1580,
+     "w": 380,
+     "seed": 0.4
+    },
+    {
+     "type": "headline",
+     "text": "SPEC",
+     "at": "@spec",
+     "until": [
+      "@gored",
+      0,
+      -0.2
+     ],
+     "col": "ember",
+     "y": 260
+    },
+    {
+     "type": "headline",
+     "text": "GO RED",
+     "at": "@gored",
+     "y": 260
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "xfade": true,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 760,
+     "w": 900,
+     "seed": 0.4
+    },
+    {
+     "type": "speechBubble",
+     "x": 540,
+     "y": 1200,
+     "w": 600,
+     "h": 170,
+     "text": "SEND TO A FRIEND",
+     "at": [
+      "@send",
+      0,
+      0.1
+     ]
+    },
+    {
+     "type": "priceTag",
+     "x": 540,
+     "y": 1450,
+     "text": "GIFT",
+     "at": "@friend"
+    },
+    {
+     "type": "headline",
+     "text": "SEND THIS",
+     "at": 0.05,
+     "col": "ember"
+    }
+   ]
+  },
+  {
+   "endcard": true,
+   "bg": "paper",
+   "layers": [
+    {
+     "type": "wordmark",
+     "y": 900,
+     "score": 60,
+     "snapAt": 0.7
+    }
+   ]
+  }
+ ]
+}

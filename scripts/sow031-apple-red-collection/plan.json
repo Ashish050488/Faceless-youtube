@@ -1,0 +1,219 @@
+[
+{
+"cue": "five",
+"line": 0,
+"word": "five",
+"offset": -0.1,
+"sfx": "pop"
+},
+{
+"cue": "almost",
+"line": 0,
+"word": "almost",
+"offset": -0.1
+},
+{
+"cue": "p699",
+"line": 0,
+"word": "seven",
+"offset": -0.1,
+"sfx": "tick"
+},
+{
+"cue": "deal",
+"line": 1,
+"word": "great",
+"offset": -0.1
+},
+{
+"cue": "guess",
+"line": 1,
+"word": "can",
+"offset": -0.1,
+"sfx": "thud"
+},
+{
+"cue": "twenty",
+"line": 2,
+"word": "twenty",
+"offset": -0.1
+},
+{
+"cue": "aids",
+"line": 2,
+"word": "against",
+"offset": -0.1
+},
+{
+"cue": "homepod",
+"line": 2,
+"word": "homepod",
+"offset": -0.15
+},
+{
+"cue": "mini",
+"line": 2,
+"word": "mini",
+"offset": -0.1
+},
+{
+"cue": "watch",
+"line": 2,
+"word": "watch",
+"offset": -0.1
+},
+{
+"cue": "band",
+"line": 2,
+"word": "band",
+"offset": -0.15
+},
+{
+"cue": "airpods",
+"line": 2,
+"word": "airpods",
+"offset": -0.1
+},
+{
+"cue": "touches",
+"line": 2,
+"word": "touches",
+"offset": -0.2
+},
+{
+"cue": "strap",
+"line": 2,
+"word": "strap",
+"offset": -0.1
+},
+{
+"cue": "airtag",
+"line": 2,
+"word": "airtag",
+"offset": -0.1
+},
+{
+"cue": "follow",
+"line": 3,
+"word": "follow",
+"offset": -0.1,
+"sfx": "pop"
+},
+{
+"cue": "verdict",
+"line": 3,
+"word": "verdict",
+"offset": -0.1
+},
+{
+"cue": "deal2",
+"line": 4,
+"word": "deal",
+"offset": -0.1
+},
+{
+"cue": "homepod2",
+"line": 4,
+"word": "homepod",
+"offset": -0.1
+},
+{
+"cue": "max2",
+"line": 4,
+"word": "max",
+"offset": -0.1
+},
+{
+"cue": "same",
+"line": 4,
+"word": "same",
+"offset": -0.15
+},
+{
+"cue": "colors",
+"line": 4,
+"word": "colors",
+"offset": -0.1
+},
+{
+"cue": "catch",
+"line": 5,
+"word": "catch",
+"offset": -0.1
+},
+{
+"cue": "strap2",
+"line": 5,
+"word": "strap",
+"offset": -0.1
+},
+{
+"cue": "bundle",
+"line": 5,
+"word": "bundleonly",
+"offset": -0.05
+},
+{
+"cue": "watch2",
+"line": 5,
+"word": "watch",
+"offset": -0.1
+},
+{
+"cue": "titanium",
+"line": 5,
+"word": "titanium",
+"offset": -0.1
+},
+{
+"cue": "three",
+"line": 5,
+"word": "three",
+"offset": -0.15,
+"sfx": "tick"
+},
+{
+"cue": "score",
+"line": 6,
+"word": "score",
+"offset": -0.1
+},
+{
+"cue": "sixty",
+"line": 6,
+"word": "sixty",
+"offset": -0.1,
+"sfx": "tick"
+},
+{
+"cue": "spec",
+"line": 6,
+"word": "spec",
+"offset": -0.1
+},
+{
+"cue": "buying",
+"line": 6,
+"word": "buying",
+"offset": -0.1
+},
+{
+"cue": "gored",
+"line": 6,
+"word": "go",
+"offset": -0.05,
+"sfx": "pop"
+},
+{
+"cue": "send",
+"line": 7,
+"word": "send",
+"offset": -0.1
+},
+{
+"cue": "friend",
+"line": 7,
+"word": "gifthunting",
+"offset": -0.1
+}
+]
