@@ -1187,5 +1187,29 @@
    "Digital Trends",
    "GSMArena"
   ]
+ },
+ {
+  "date": "2026-12-01",
+  "slot": "10:17 IST",
+  "type": "carousel",
+  "category": "AI & productivity apps",
+  "topic": "Amazon AWS Quick Docs/Sheets/Slides: AI-native office apps with agent editing; Docs preview Dec, Sheets/Slides Jan 2027; from $20/user/mo",
+  "status": "published",
+  "postId": "b2bd552d-19e8-4a01-bc9a-509846326b53",
+  "platformPostId": "18659903284004646",
+  "permalink": "https://www.instagram.com/p/DgZKUM0jWTt/",
+  "sources": [
+   "https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work",
+   "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
+   "https://aws.amazon.com/quick/"
+  ],
+  "images": [
+   "AWS Quick product screenshot (d1.awsstatic.com)"
+  ],
+  "test_vars": {
+   "slides": 6,
+   "hook": "big company vs rivals",
+   "image": "official product screenshot"
+  }
  }
 ]
