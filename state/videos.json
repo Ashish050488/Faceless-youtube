@@ -602,5 +602,18 @@
   "seconds": 57.5,
   "handoff_commit": "2e22687",
   "note": "builder cut the SUBSCRIBE line (voice 64.6 s > 58 s cap); script.md updated"
+ },
+ {
+  "slug": "sow031-apple-red-collection",
+  "slot": "2",
+  "for_date": "2026-12-01",
+  "scripted_at": "2026-12-01T05:40Z",
+  "status": "scripted",
+  "publish_at": "2026-12-01T13:00:00Z",
+  "format": "short",
+  "brand": "Apple",
+  "topic": "Apple all-new (RED) collection: 5 products for World AIDS Day / 20 years with (RED) ($149–$699)",
+  "title": "Apple Just Made 5 Products RED Again 🔴 (One Is $699)",
+  "verdict": "SPEC 60/100"
  }
 ]

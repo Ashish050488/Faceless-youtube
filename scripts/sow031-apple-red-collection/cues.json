@@ -1,0 +1,172 @@
+{
+ "id": "sow031-apple-red-collection",
+ "format": "short",
+ "export": "PRODUCTION_SPEC §6 (1080×1920, ≤ 20 MB)",
+ "rules": "PRODUCTION_SPEC §1/§3/§9; flat LIGHT backgrounds; products cut out from Apple Newsroom press JPGs (near-white bg); 1–3 words on screen; a detailed 2-D object in every shot; watermark below content; logo end card; audio LOCKED. Length 45–55 s, HARD CAP 58 s. Draw no Apple or (RED) logos, no AIDS ribbon (text names only). Never use the press-kit photos of people or the infographic. AirPods Max = silver with red accents (never draw them fully red). Red accent for products only; keep our brand palette for UI.",
+ "numbers_shown": [
+  "5",
+  "$699",
+  "20 YEARS",
+  "$149",
+  "$549",
+  "$249→$269",
+  "$29→$59",
+  "$399 vs $699",
+  "+$300",
+  "60/100"
+ ],
+ "official_clips": "none (Apple Newsroom has no clips for this release)",
+ "palette_for_this_video": "paper main; sky for the guess and score beats; blush for THE CATCH; mint for SPEC",
+ "assets": "assets_sources.md (A–H official Apple Newsroom images, 2160–3840 px)",
+ "new_objects": "colorSwatchRow (row of colour dots, one ringed, optional '=' and shared price; reusable for any 'same price, any colour' / colourway story) and bundleBox (box lid closes around 2 items, padlock on lid; reusable for bundle-only / exclusives) — add both to render/kit/OBJECTS.md. Reuse: counter, priceTag, questionStamp, calendar, label, watchOutline, arrowPointer, keyRing, bigWord, scale, scoreTable, speechBubble, pill.",
+ "scenes": [
+  {
+   "anchor": "Apple just made five products red.",
+   "bg": "paper",
+   "image": "A cut out, centred 85% width, slow push-in",
+   "object": "counter rolls 1→5 in a red pill above the lineup; each product gets a small red dot as the count hits it",
+   "text": "5 GO RED",
+   "sfx": "pop ×5",
+   "note": "frame 1 = poster A layout (lineup + '5 GO RED' + price pill)",
+   "n": 1
+  },
+  {
+   "anchor": "One's almost seven hundred dollars!",
+   "bg": "paper",
+   "image": "C (watch) cut out 70%, slides in from right, others in A dim to 30%",
+   "object": "priceTag swings in on the watch, value rolls to $699",
+   "text": "$699",
+   "sfx": "cash ding",
+   "n": 2
+  },
+  {
+   "anchor": "One's a great deal. Can you guess?",
+   "bg": "sky",
+   "image": "B, D, F, G as 4 small cut-out cards in a 2×2 grid",
+   "object": "questionStamp slams centre; cards wiggle one by one",
+   "text": "CAN YOU GUESS?",
+   "sfx": "stamp",
+   "n": 3
+  },
+  {
+   "anchor": "Twenty years of Apple and red, against AIDS.",
+   "bg": "paper",
+   "image": "none (object beat, 2 s)",
+   "object": "calendar flips 2006 → 2026, then counter rolls to '20'; plain red pill '(RED) + APPLE' as text only (no logos, no ribbon symbol)",
+   "text": "20 YEARS",
+   "sfx": "page flips",
+   "n": 4
+  },
+  {
+   "anchor": "A red HomePod mini.",
+   "bg": "paper",
+   "image": "B cut out 75%, drop-in with bounce",
+   "object": "label 'HomePod mini 2' + small priceTag $149",
+   "text": "$149",
+   "sfx": "soft thud",
+   "n": 5
+  },
+  {
+   "anchor": "A watch with a red band.",
+   "bg": "paper",
+   "image": "C cut out 75%",
+   "object": "watchOutline-style callout lines: 'titanium case' and 'red band' labels point to case + band",
+   "text": "RED BAND",
+   "sfx": "click",
+   "n": 6
+  },
+  {
+   "anchor": "AirPods Max with red touches.",
+   "bg": "paper",
+   "image": "D cut out 70% then quick cross-zoom to E (side, red crown)",
+   "object": "arrowPointer ×2 to the red cup mesh and the red Digital Crown; label 'silver + red'",
+   "text": "RED TOUCHES",
+   "sfx": "whoosh",
+   "n": 7
+  },
+  {
+   "anchor": "A red strap and AirTag ring.",
+   "bg": "paper",
+   "image": "F left 45%, G right 45%",
+   "object": "keyRing (reuse) swings beside G; small pill 'strap' under F",
+   "text": "STRAP + RING",
+   "sfx": "jingle",
+   "n": 8
+  },
+  {
+   "anchor": "Follow for an honest verdict daily.",
+   "bg": "sky",
+   "image": "A small (40%) bottom",
+   "object": "our follow button pill (brand, no YouTube logo) taps once",
+   "text": "FOLLOW",
+   "sfx": "tap",
+   "n": 9
+  },
+  {
+   "anchor": "The deal? HomePod and AirPods Max cost the same as other colors.",
+   "bg": "paper",
+   "image": "B left 40%, D right 40%",
+   "object": "colorSwatchRow (NEW): row of 5–6 colour dots under each product, the red dot ringed; one shared priceTag per product ($149 / $549) with '=' between dots",
+   "text": "SAME PRICE",
+   "sfx": "ding",
+   "n": 10
+  },
+  {
+   "anchor": "Here's the catch.",
+   "bg": "blush",
+   "image": "none",
+   "object": "bigWord 'THE CATCH' slides in, k wobbles",
+   "text": "THE CATCH",
+   "sfx": "record scratch",
+   "n": 11
+  },
+  {
+   "anchor": "Strap and ring? Bundle-only.",
+   "bg": "blush",
+   "image": "F and G small (35%) inside the box",
+   "object": "bundleBox (NEW): a box closes around strap+AirPods and ring+AirTag, padlock icon on the lid; strike-through priceTags show $249→$269 and $29→$59",
+   "text": "BUNDLE ONLY",
+   "sfx": "box shut + lock click",
+   "n": 12
+  },
+  {
+   "anchor": "The watch? Titanium only. Three hundred dollars more.",
+   "bg": "blush",
+   "image": "C cut out 60% right",
+   "object": "scale (reuse) tips: left pan 'aluminium $399', right pan 'titanium (RED) $699'; counter '+$300' springs up",
+   "text": "+$300",
+   "sfx": "scale clunk",
+   "n": 13
+  },
+  {
+   "anchor": "By our score? Sixty out of a hundred.",
+   "bg": "sky",
+   "image": "A small (35%) top",
+   "object": "scoreTable 6 rows (15/12/8/7/8/10), total rolls to 60",
+   "text": "60/100",
+   "sfx": "tick roll",
+   "n": 14
+  },
+  {
+   "anchor": "It's a spec. If you're buying anyway, go red.",
+   "bg": "mint",
+   "image": "B masked 70%",
+   "object": "k snaps upright (SPEC end-card motion); pill 'buying anyway? go red'",
+   "text": "SPEC",
+   "sfx": "snap",
+   "n": 15
+  },
+  {
+   "anchor": "Send this to your gift-hunting friend.",
+   "bg": "paper",
+   "image": "A centred 85% exactly as frame 1",
+   "object": "speechBubble 'send to a friend' + small gift-tag (priceTag variant, no price) ; ends on frame-1 layout",
+   "text": "SEND IT",
+   "sfx": "riser tail",
+   "note": "match frame 1 (seamless loop)",
+   "n": 16
+  }
+ ],
+ "thumbnail": "1280×720: A (lineup) cut out right (75% height) on flat paper; left: 'WORTH IT?' HUGE (title says '5 Products RED', thumb asks the verdict question); accent: priceTag '$699' hanging on the watch; emotion object: questionStamp; readable at 168×94. Poster B: B (red HomePod mini) huge centre + 'SAME PRICE?' + colorSwatchRow.",
+ "credits": "Product images: Apple (Apple Newsroom). Reporting: Notebookcheck, GSMArena, 9to5Mac. Not affiliated with Apple or (RED)."
+}
