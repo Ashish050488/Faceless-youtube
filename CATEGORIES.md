@@ -5,6 +5,17 @@ still follow ours as well." So **Short 1 (1:00 PM IST) = today's category**, and
 the hottest new big-brand tech story with a verdict, as before. Sunday is unchanged (long video only). Every video,
 whatever its category, still gets a VERDICT.md score and the full-sentence verdict ("It's a spec." / "It's a wreck.").
 
+## The category is the TOPIC, the verdict is the BRAND (owner 2026-12-01: "won't Spec or Wreck lose its value?")
+Every category video is still a Spec-or-Wreck review — the category only decides WHICH product we judge:
+- The hook ends with the question "Spec… or wreck?" (or the twist: "is it a spec or a wreck?") in the first 5 s.
+- One gadget: full VERDICT.md score + "It's a spec." / "It's a wreck." + who it's for, end card "SPEC SCORE NN".
+- 3-item lists: each item gets its own SPEC or WRECK stamp the moment its catch is said (at least one honest WRECK
+  when the facts say so — a list of only "spec"s is an ad, not a review); the best item gets the full score at the end.
+- Price shock: the verdict answers "is the price worth it?" — that's the core Spec-or-Wreck question.
+- THE CATCH beat is never skipped. No category video may be pure praise.
+- Weekly improvement job compares category Shorts vs core review Shorts (views, average view %, subscribers gained)
+  and reports whether the categories help or hurt the channel.
+
 ## The week (Short 1)
 | Day | Category | One-line brief | Title pattern (honest, ≤ 60 chars) |
 |---|---|---|---|
