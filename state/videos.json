@@ -608,12 +608,19 @@
   "slot": "2",
   "for_date": "2026-12-01",
   "scripted_at": "2026-12-01T05:40Z",
-  "status": "scripted",
+  "status": "scheduled",
   "publish_at": "2026-12-01T13:00:00Z",
   "format": "short",
   "brand": "Apple",
   "topic": "Apple all-new (RED) collection: 5 products for World AIDS Day / 20 years with (RED) ($149–$699)",
   "title": "Apple Just Made 5 Products RED Again 🔴 (One Is $699)",
-  "verdict": "SPEC 60/100"
+  "verdict": "SPEC 60/100",
+  "id": "L9YhO2tb-hg",
+  "privacy": "private→public 13:00Z",
+  "uploaded_at": "2026-12-01T05:46:08Z",
+  "size_mb": 16.1,
+  "seconds": 48.7,
+  "handoff_commit": "bde9c56",
+  "note": "pinned comment 403 while private; posted after public"
  }
 ]
