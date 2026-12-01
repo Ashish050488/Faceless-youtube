@@ -611,7 +611,7 @@
   "slot": "2",
   "for_date": "2026-12-01",
   "scripted_at": "2026-12-01T05:40Z",
-  "status": "scheduled",
+  "status": "live",
   "publish_at": "2026-12-01T13:00:00Z",
   "format": "short",
   "brand": "Apple",
@@ -619,11 +619,13 @@
   "title": "Apple Just Made 5 Products RED Again 🔴 (One Is $699)",
   "verdict": "SPEC 60/100",
   "id": "L9YhO2tb-hg",
-  "privacy": "private→public 13:00Z",
+  "privacy": "public",
   "uploaded_at": "2026-12-01T05:46:08Z",
   "size_mb": 16.1,
   "seconds": 48.7,
   "handoff_commit": "bde9c56",
-  "note": "pinned comment 403 while private; posted after public"
+  "went_public": "2026-12-01T13:00:00Z",
+  "comment_id": "UgzWNTDQ7DkSPyhmgKV4AaABAg",
+  "reel": "requested from Instagram session 13:08Z"
  }
 ]
