@@ -1227,5 +1227,28 @@
    "Vijay Sales",
    "Computech"
   ]
+ },
+ {
+  "date": "2026-12-01",
+  "slot": "13:43 IST",
+  "type": "single",
+  "category": "privacy",
+  "topic": "Google adds standalone opt-out from AI training on Search/Maps/Shopping activity without turning off history; rolling out globally",
+  "status": "published",
+  "postId": "df0171b8-6df8-4df2-9485-f0375c5e6c55",
+  "platformPostId": "17979119100151384",
+  "permalink": "https://www.instagram.com/p/DgZh11llZqx/",
+  "sources": [
+   "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
+   "https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/",
+   "https://support.google.com/websearch/answer/17024959"
+  ],
+  "images": [
+   "Google logo (Wikimedia Commons)"
+  ],
+  "test_vars": {
+   "hook": "backtrack/you can opt out",
+   "image": "logo"
+  }
  }
 ]
