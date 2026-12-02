@@ -38,9 +38,13 @@ Every object is drawn once, saved here, and reused by every future video. Before
 | `trade.js` | borders, customs, import bans, tariffs: customsGate |
 | `charge.js` | charging: cables, plugs, rechargeable cells: plugC (helper), retractCable, aaCell |
 | `retail.js` | colourways, bundles, retail boxes: colorSwatchRow, bundleBox |
+| `car.js` | cars and tyres: tyreGauge, carSocket, tyreNail |
 | `ports.js` (add) | usbPort (A/C), audioJack, ethernetPort, hdmiPort |
 
 ## Upgrade log (PRODUCTION_SPEC §10: each video upgrades ≥ 2 objects; newest first)
+- 2026-12-02 sow032: `phoneOutline` — `screen: "charge"` (big battery glyph, red sliver → marigold fill over 1.4 s, pulsing bolt,
+  rising sparks) + USB-C plug and cable rise into the bottom port at `chargeAt` · `battery` — drop shadow + white body, terminal
+  highlight, glass hilite + sheen, `bolt` (charging bolt springs in when full and pulses), `label` under the cell (hides day dots).
 - 2026-12-01 sow030: `phoneOutline` — `screen: "map"` (own drawn street map, river, park, pin drops + radar rings), `alertAt`/`alert`
   notification card drops in + phone buzzes, `mark` "x"/"tick" badge slams in with a burst at `markAt`, `cam` "island" ·
   `keyRing` — drop shadow, ring highlight, 2nd (ember) key behind, blade shading + groove, sheen on the bow, `tag` hangs a
@@ -144,3 +148,6 @@ Every object is drawn once, saved here, and reused by every future video. Before
 | customsGate | trade.js | border barrier: pivot post with warning lamp + counterweight, red/white striped arm, rest post with fork, base plates, optional `label` sign (e.g. "US"); (0,0) = arm centre when down, posts reach +266; `w` | rises in; arm swings down from upright at `dropAt` with a bounce, lamp blinks once down | import bans, customs, tariffs, region locks, "blocked from the US" |
 | colorSwatchRow | retail.js | row of colour dots (ink rim, glint, sheen), optional "=" between dots (`eq`), `colors` [hex], `r`, `gap`; shared `price` pill under the row | dots pop in one by one from `at`; `ringAt` draws a marigold ring round dot `ring` (lifts + burst); `priceAt` springs the pill in | "same price in every colour", colourways, special editions vs standard |
 | bundleBox | retail.js | white retail box with a clear window showing `items` (asset names, whole), red front band with `label` (default BUNDLE ONLY), lid; `w`×`h` (620×560) | pops in; `closeAt` lid swings shut (burst); `lockAt` padlock drops onto the band and swings | bundle-only accessories, exclusives, "not sold separately", box contents |
+| tyreGauge | car.js | round tyre-pressure dial on a hose + chuck: bezel, 270° scale 0..`max` (150), red LOW zone to `low`, tick labels `ticks` ([0,150]), unit, optional digital `readout`, `label`; `r` 220 | needle starts at `from`, moves to `value` at `moveAt` over `dur` (springs up / eases down + wobble), readout rolls with it | tyre pressure, PSI, "low tyre", inflators, any pressure |
+| carSocket | car.js | 12 V accessory socket in a dash panel (side cut-away: sleeve, + contact) + plug with tip, side springs, grip, LED, cable; `label` under it; ~800 px wide | springs in; `plugAt`: plug slides in from 230 px out, kicks, LED glows, current dots run up the cable | car 12 V / cigarette-lighter power, "plugs into your car", corded vs cordless |
+| tyreNail | car.js | tyre tread section (curved, tread blocks, sidewall, rim edge), `w` 820, `label` | `inAt`: marigold "air in" arrow pulses from the left; `nailAt`: nail hammered in + burst + red crack; `leakAt`: air puffs leak out (alpha ≤ 0.42) | punctures, "only adds air", tyre damage, leaks |

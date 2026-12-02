@@ -1,0 +1,843 @@
+{
+ "slug": "sow032-qubo-tyre-inflator-max",
+ "plan": "plan.json",
+ "thumb": {
+  "img": "A",
+  "bg": "paper",
+  "tilt": -6,
+  "a": {
+   "words": "NO PUMP?",
+   "num": "150 PSI",
+   "emotion": "q"
+  },
+  "b": {
+   "words": "TINY?",
+   "num": "₹2,650",
+   "emotion": "arrow"
+  },
+  "thumbImg": "S"
+ },
+ "scenes": [
+  {
+   "line": 0,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "poster",
+     "overlap": true
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 840,
+     "w": 300,
+     "seed": 0.4,
+     "push": true
+    },
+    {
+     "type": "tyreGauge",
+     "x": 540,
+     "y": 1440,
+     "s": 0.72,
+     "at": 0.05,
+     "from": 34,
+     "value": 12,
+     "moveAt": "@low",
+     "dur": 0.9,
+     "label": ""
+    },
+    {
+     "type": "headline",
+     "text": "LOW TYRE?",
+     "at": "@low",
+     "col": "ember",
+     "until": [
+      "@petrol",
+      0,
+      -0.15
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "NO PUMP?",
+     "at": "@petrol"
+    }
+   ]
+  },
+  {
+   "line": 0,
+   "from": "this",
+   "xfade": true,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "fullbleed",
+     "img": "I",
+     "fit": "width",
+     "anchor": "center",
+     "keep": [
+      0.3,
+      0.3,
+      0.72,
+      0.75
+     ],
+     "push": 0.03
+    },
+    {
+     "type": "headline",
+     "text": "GLOVEBOX SIZE",
+     "at": 0.05
+    },
+    {
+     "type": "number",
+     "value": 470,
+     "unit": " g",
+     "x": 540,
+     "y": 1560,
+     "px": 130,
+     "at": 0.1,
+     "col": "ink"
+    }
+   ]
+  },
+  {
+   "line": 0,
+   "from": "spec",
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 860,
+     "w": 360,
+     "seed": 0.4
+    },
+    {
+     "type": "questionStamp",
+     "x": 540,
+     "y": 1580,
+     "s": 0.75,
+     "at": [
+      "@spec",
+      0,
+      0.2
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "SPEC OR WRECK?",
+     "at": 0.05,
+     "acc": [
+      "WRECK?"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "priceTag",
+     "x": 540,
+     "y": 640,
+     "text": "₹ ? ? ?",
+     "at": 0.1
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 1450,
+     "w": 220,
+     "seed": 0.4
+    },
+    {
+     "type": "headline",
+     "text": "GUESS THE PRICE",
+     "at": 0.05,
+     "until": [
+      "@coming",
+      0,
+      -0.15
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "IT'S COMING",
+     "at": "@coming",
+     "col": "ember"
+    }
+   ],
+   "xfade": true
+  },
+  {
+   "line": 2,
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "fullbleed",
+     "img": "H",
+     "fit": "width",
+     "anchor": "top",
+     "dy": 170,
+     "keep": [
+      0.12,
+      0.1,
+      0.88,
+      0.9
+     ],
+     "push": 0.02,
+     "scrim": false
+    },
+    {
+     "type": "headline",
+     "text": "SET IT",
+     "at": 0.05,
+     "until": [
+      "@stops",
+      0,
+      -0.15
+     ],
+     "y": 1460
+    },
+    {
+     "type": "headline",
+     "text": "AUTO STOP",
+     "at": "@stops",
+     "col": "ember",
+     "y": 1460
+    },
+    {
+     "type": "toggle",
+     "x": 540,
+     "y": 1700,
+     "flipAt": "@stops"
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": "battery",
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "battery",
+     "x": 540,
+     "y": 520,
+     "scale": 0.8,
+     "segs": 7,
+     "max": 7,
+     "at": 0.1,
+     "bolt": true,
+     "label": "5200 mAh"
+    },
+    {
+     "type": "fullbleed",
+     "img": "D",
+     "fit": "width",
+     "anchor": "center",
+     "keep": [
+      0.06,
+      0.25,
+      0.94,
+      0.98
+     ],
+     "push": 0.02,
+     "dy": 20
+    },
+    {
+     "type": "carSocket",
+     "x": 430,
+     "y": 1520,
+     "s": 0.72,
+     "at": [
+      "@car",
+      0,
+      -0.1
+     ],
+     "plugAt": "@twelve",
+     "label": "12V"
+    },
+    {
+     "type": "headline",
+     "text": "CORDLESS",
+     "at": 0.05,
+     "until": [
+      "@car",
+      0,
+      -0.15
+     ],
+     "y": 280
+    },
+    {
+     "type": "headline",
+     "text": "OR CORDED",
+     "at": "@car",
+     "col": "ember",
+     "y": 280
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": "up",
+   "bg": "lav",
+   "real": true,
+   "layers": [
+    {
+     "type": "number",
+     "value": 150,
+     "unit": " PSI",
+     "x": 540,
+     "y": 330,
+     "px": 150,
+     "at": "@hundred",
+     "col": "ember"
+    },
+    {
+     "type": "tyreGauge",
+     "x": 540,
+     "y": 880,
+     "s": 1.05,
+     "at": 0.05,
+     "from": 0,
+     "value": 150,
+     "moveAt": "@hundred",
+     "dur": 0.9,
+     "readout": true
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 1640,
+     "w": 150,
+     "seed": 0.4
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": "even",
+   "xfade": true,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "A",
+     "x": 380,
+     "y": 900,
+     "w": 300,
+     "seed": 0.4
+    },
+    {
+     "type": "product",
+     "img": "N",
+     "x": 760,
+     "y": 980,
+     "w": 190,
+     "seed": 0.6
+    },
+    {
+     "type": "pill",
+     "text": "CAR",
+     "x": 250,
+     "y": 1560,
+     "w": 230,
+     "h": 96,
+     "at": 0.1
+    },
+    {
+     "type": "pill",
+     "text": "BIKE",
+     "x": 540,
+     "y": 1560,
+     "w": 230,
+     "h": 96,
+     "at": "@bikes"
+    },
+    {
+     "type": "pill",
+     "text": "BALL",
+     "x": 830,
+     "y": 1560,
+     "w": 230,
+     "h": 96,
+     "at": "@footballs"
+    },
+    {
+     "type": "headline",
+     "text": "BIKES + BALLS",
+     "at": "@bikes"
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": "phone",
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "A",
+     "x": 300,
+     "y": 900,
+     "w": 260,
+     "seed": 0.4
+    },
+    {
+     "type": "phoneOutline",
+     "x": 720,
+     "y": 860,
+     "h": 600,
+     "screen": "charge",
+     "chargeAt": "@power",
+     "at": 0.05
+    },
+    {
+     "type": "label",
+     "text": "5V 2A",
+     "x": 300,
+     "y": 1500,
+     "px": 56,
+     "col": "ink",
+     "at": "@power"
+    },
+    {
+     "type": "headline",
+     "text": "PHONE DYING?",
+     "at": 0.05,
+     "until": [
+      "@power",
+      0,
+      -0.15
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "POWER BANK",
+     "at": "@power",
+     "col": "ember"
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 880,
+     "w": 300,
+     "seed": 0.4
+    },
+    {
+     "type": "toggle",
+     "x": 540,
+     "y": 1560,
+     "flipAt": "@follow"
+    },
+    {
+     "type": "headline",
+     "text": "FOLLOW",
+     "at": "@follow",
+     "col": "ember"
+    }
+   ],
+   "xfade": true
+  },
+  {
+   "line": 4,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 930,
+     "w": 320,
+     "seed": 0.4,
+     "push": true
+    },
+    {
+     "type": "questionStamp",
+     "x": 540,
+     "y": 1620,
+     "s": 0.6,
+     "at": "@price"
+    },
+    {
+     "type": "headline",
+     "text": "TYRE INFLATOR MAX",
+     "at": 0.05,
+     "until": [
+      "@price",
+      0,
+      -0.15
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "PRICE?",
+     "at": "@price",
+     "col": "ember"
+    }
+   ],
+   "xfade": true
+  },
+  {
+   "line": 4,
+   "from": "two",
+   "transition": "maskWipe",
+   "bg": "mint",
+   "real": true,
+   "layers": [
+    {
+     "type": "number",
+     "value": 2650,
+     "prefix": "₹",
+     "comma": true,
+     "x": 540,
+     "y": 360,
+     "px": 158,
+     "at": "@two",
+     "col": "ember"
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 930,
+     "w": 290,
+     "seed": 0.4
+    },
+    {
+     "type": "priceTag",
+     "x": 540,
+     "y": 1330,
+     "text": "₹2,650",
+     "at": "@rupees"
+    },
+    {
+     "type": "label",
+     "text": "QUBO STORE · 2 DEC",
+     "x": 540,
+     "y": 1830,
+     "px": 44,
+     "col": "ink",
+     "at": "@two"
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "bg": "blush",
+   "real": true,
+   "shake": [
+    "@catch",
+    0,
+    -0.2
+   ],
+   "layers": [
+    {
+     "type": "tyreNail",
+     "x": 560,
+     "y": 860,
+     "s": 0.8,
+     "at": 0.05,
+     "inAt": "@adds"
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 1600,
+     "w": 170,
+     "seed": 0.4
+    },
+    {
+     "type": "stamp",
+     "text": "THE CATCH",
+     "y": 480,
+     "px": 104,
+     "at": [
+      "@catch",
+      0,
+      -0.2
+     ],
+     "hide": [
+      "@only",
+      0,
+      -0.1
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "ONLY ADDS AIR",
+     "at": "@only",
+     "y": 380
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "from": "nail",
+   "xfade": true,
+   "bg": "blush",
+   "real": true,
+   "layers": [
+    {
+     "type": "tyreNail",
+     "x": 560,
+     "y": 860,
+     "s": 0.8,
+     "at": 0.0,
+     "inAt": 0.0,
+     "nailAt": 0.1,
+     "leakAt": 0.45
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 1600,
+     "w": 170,
+     "seed": 0.4
+    },
+    {
+     "type": "headline",
+     "text": "A NAIL?",
+     "at": 0.05,
+     "until": [
+      "@puncture",
+      0,
+      -0.15
+     ],
+     "y": 380
+    },
+    {
+     "type": "headline",
+     "text": "PUNCTURE SHOP",
+     "at": "@puncture",
+     "col": "wreck",
+     "y": 380
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "scoreTable",
+     "x": 540,
+     "y": 480,
+     "w": 940,
+     "total": "64/100",
+     "totalAt": "@sixty",
+     "rows": [
+      {
+       "label": "PRICE",
+       "score": 12.5,
+       "max": 25,
+       "at": 0.2
+      },
+      {
+       "label": "CLAIM",
+       "score": 12,
+       "max": 20,
+       "at": 0.35
+      },
+      {
+       "label": "NEW",
+       "score": 7.5,
+       "max": 15,
+       "at": 0.5
+      },
+      {
+       "label": "LASTS",
+       "score": 7.5,
+       "max": 15,
+       "at": 0.65
+      },
+      {
+       "label": "CATCH",
+       "score": 15,
+       "max": 15,
+       "at": 0.8
+      },
+      {
+       "label": "BUY",
+       "score": 10,
+       "max": 10,
+       "at": 0.95
+      }
+     ]
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 1600,
+     "w": 190,
+     "seed": 0.4
+    },
+    {
+     "type": "headline",
+     "text": "OUR SCORE",
+     "at": 0.05,
+     "until": [
+      "@sixty",
+      0,
+      -0.15
+     ]
+    }
+   ],
+   "xfade": true
+  },
+  {
+   "line": 6,
+   "from": "it's",
+   "xfade": true,
+   "bg": "mint",
+   "real": true,
+   "layers": [
+    {
+     "type": "wordmark",
+     "y": 560,
+     "score": 64,
+     "scoreAt": 0.1,
+     "snapAt": [
+      "@spec2",
+      0,
+      -0.05
+     ],
+     "px": 125
+    },
+    {
+     "type": "pill",
+     "text": "FOR DRIVERS",
+     "x": 540,
+     "y": 1090,
+     "w": 640,
+     "h": 96,
+     "at": "@drive"
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 1560,
+     "w": 190,
+     "seed": 0.4
+    },
+    {
+     "type": "headline",
+     "text": "SPEC",
+     "at": "@spec2",
+     "until": [
+      "@foryou",
+      0,
+      -0.2
+     ],
+     "col": "ember",
+     "y": 260
+    },
+    {
+     "type": "headline",
+     "text": "FOR YOU",
+     "at": "@foryou",
+     "y": 260
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "xfade": true,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 720,
+     "w": 240,
+     "seed": 0.4
+    },
+    {
+     "type": "speechBubble",
+     "x": 540,
+     "y": 1110,
+     "w": 620,
+     "h": 170,
+     "text": "SEND TO A FRIEND",
+     "at": [
+      "@send",
+      0,
+      0.1
+     ]
+    },
+    {
+     "type": "tyreGauge",
+     "x": 540,
+     "y": 1540,
+     "s": 0.5,
+     "at": "@low2",
+     "from": 30,
+     "value": 10,
+     "moveAt": [
+      "@low2",
+      0,
+      0.1
+     ],
+     "dur": 0.8
+    },
+    {
+     "type": "headline",
+     "text": "SEND THIS",
+     "at": 0.05,
+     "col": "ember",
+     "until": [
+      "@low2",
+      0,
+      -0.15
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "ALWAYS LOW?",
+     "at": "@low2"
+    }
+   ]
+  },
+  {
+   "endcard": true,
+   "bg": "paper",
+   "layers": [
+    {
+     "type": "wordmark",
+     "y": 900,
+     "score": 64,
+     "snapAt": 0.7
+    }
+   ]
+  }
+ ]
+}

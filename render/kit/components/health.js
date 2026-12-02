@@ -20,14 +20,20 @@ function zoneBar(ctx, cx, y, lt, t0, dark) { dark = false; // heart-rate zones; 
     rr(ctx, x, y + (1 - e) * 30 + lift, 132, hl ? 110 : 80, 22); ctx.fillStyle = cols[i]; ctx.fill(); ctx.strokeStyle = C.ink; ctx.lineWidth = hl ? 8 : 5; ctx.stroke(); ctx.restore(); }
 }
 function colourDots(ctx, cx, y, lt, ts, cur, cols) { cols.forEach((c, i) => { const e = spr(lt - ts[i], 16), f = pop(lt, ts[i]) || 0, on = i === cur; ctx.save(); ctx.translate(cx - 320 + i * 160, y); ctx.scale(e * (on ? 1.25 : 1) * (f || 1), e * (on ? 1.25 : 1) * (f || 1)); ctx.beginPath(); ctx.arc(0, 0, 50, 0, 7); ctx.fillStyle = c; ctx.fill(); ctx.strokeStyle = C.ink; ctx.lineWidth = on ? 10 : 7; ctx.stroke(); ctx.restore(); }); }
-function battery(ctx, cx, cy, lt, segs, tFill, dark, { max = 7, drainTo = -1, tDrain = 1e9 } = {}) { dark = false; // cell + day dots; segments fill one by one
+function battery(ctx, cx, cy, lt, segs, tFill, dark, { max = 7, drainTo = -1, tDrain = 1e9, bolt = false, label = '', dots = true } = {}) { dark = false; // cell + day dots; segments fill one by one. v2 (sow032): drop shadow, terminal highlight, glass hilite + sheen, `bolt` = charging bolt pops in when full and pulses, `label` under the cell, `dots: false` hides the day dots
   const col = dark ? C.paper : C.ink, w = 620, h = 190;
-  ctx.save(); ctx.lineJoin = 'round'; rr(ctx, cx - w / 2, cy - h / 2, w, h, 36); ctx.lineWidth = 12; ctx.strokeStyle = col; ctx.stroke(); rr(ctx, cx + w / 2 + 8, cy - 44, 30, 88, 12); ctx.fillStyle = col; ctx.fill();
+  ctx.save(); ctx.lineJoin = 'round'; ctx.save(); ctx.shadowColor = 'rgba(21,19,18,0.16)'; ctx.shadowBlur = 26; ctx.shadowOffsetY = 12; rr(ctx, cx - w / 2, cy - h / 2, w, h, 36); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.restore(); rr(ctx, cx - w / 2, cy - h / 2, w, h, 36); ctx.lineWidth = 12; ctx.strokeStyle = col; ctx.stroke(); rr(ctx, cx + w / 2 + 8, cy - 44, 30, 88, 12); ctx.fillStyle = col; ctx.fill();
   let n = 0; for (let i = 0; i < max; i++) if (lt >= tFill + i * 0.11) n = i + 1; n = Math.min(n, segs);
   if (drainTo >= 0 && lt > tDrain) { const d = Math.floor((lt - tDrain) / 0.1); n = Math.max(drainTo, segs - d); }
   const sw = (w - 48 - (max - 1) * 10) / max;
   for (let i = 0; i < n; i++) { const f = pop(lt, tFill + i * 0.11) || 1; ctx.save(); const x = cx - w / 2 + 24 + i * (sw + 10); ctx.translate(x + sw / 2, cy); ctx.scale(f, f); rr(ctx, -sw / 2, -h / 2 + 24, sw, h - 48, 14); ctx.fillStyle = n <= 3 && drainTo >= 0 ? C.wreck : C.mari; ctx.fill(); ctx.restore(); }
-  for (let i = 0; i < max; i++) { ctx.beginPath(); ctx.arc(cx - w / 2 + 24 + i * (sw + 10) + sw / 2, cy + h / 2 + 50, 13, 0, 7); ctx.fillStyle = i < n ? col : (dark ? '#3A3633' : '#D9D3CC'); ctx.fill(); }
+  ctx.fillStyle = 'rgba(255,255,255,0.5)'; rr(ctx, cx + w / 2 + 14, cy - 36, 8, 40, 4); ctx.fill(); // terminal highlight
+  K.hilite(ctx, () => rr(ctx, cx - w / 2 + 6, cy - h / 2 + 6, w - 12, h - 12, 30), cx - w / 2, cy - h / 2, w, h, { a: 0.18, shade: 0.06 });
+  K.sheen(ctx, () => rr(ctx, cx - w / 2 + 6, cy - h / 2 + 6, w - 12, h - 12, 30), cx - w / 2, cy - h / 2, w, h, lt - tFill, { every: 2.8, a: 0.35 });
+  if (bolt && n >= segs && lt > tFill) { const tb = tFill + segs * 0.11, be = K.spr(lt - tb, 16, 0.5), pu = 1 + 0.06 * Math.sin((lt - tb) * 8); ctx.save(); ctx.translate(cx, cy); ctx.scale(be * pu, be * pu);
+    ctx.beginPath(); ctx.moveTo(14, -88); ctx.lineTo(-46, 10); ctx.lineTo(-4, 10); ctx.lineTo(-16, 88); ctx.lineTo(46, -10); ctx.lineTo(4, -10); ctx.closePath(); ctx.fillStyle = C.paper; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.restore(); }
+  if (label) { L.font(ctx, 60, 'head'); ctx.fillStyle = col; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(label, cx, cy + h / 2 + 70); }
+  if (dots) for (let i = 0; i < max; i++) { ctx.beginPath(); ctx.arc(cx - w / 2 + 24 + i * (sw + 10) + sw / 2, cy + h / 2 + 50, 13, 0, 7); ctx.fillStyle = i < n ? col : (dark ? '#3A3633' : '#D9D3CC'); ctx.fill(); }
   ctx.restore();
 }
 function toggle(ctx, cx, cy, lt, tFlip, dark) { dark = false; const p = spr(lt - tFlip, 18, 0.5); ctx.save(); rr(ctx, cx - 110, cy - 56, 220, 112, 56); ctx.fillStyle = lt > tFlip ? C.mari : (dark ? '#3A3633' : '#D9D3CC'); ctx.fill(); ctx.strokeStyle = dark ? C.paper : C.ink; ctx.lineWidth = 8; ctx.stroke(); ctx.beginPath(); ctx.arc(lerp(cx - 54, cx + 54, clamp(p, 0, 1.08)), cy, 40, 0, 7); ctx.fillStyle = dark ? C.paper : '#fff'; ctx.fill(); ctx.stroke(); ctx.restore(); }
