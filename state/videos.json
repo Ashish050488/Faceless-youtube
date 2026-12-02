@@ -633,13 +633,19 @@
   "slot": "1",
   "for_date": "2026-12-02",
   "scripted_at": "2026-12-02T00:55Z",
-  "status": "scripted",
+  "status": "scheduled",
   "format": "short",
   "category": "Everyday problem-solver",
   "subniche": "car",
   "price": "₹2,650",
   "title": "This ₹2,650 Gadget Pumps Car Tyres ANYWHERE 🚗",
   "verdict": "SPEC 64",
-  "publish_at": "2026-12-02T07:30:00Z"
+  "publish_at": "2026-12-02T07:30:00Z",
+  "id": "THLXVOZoSxw",
+  "privacy": "private",
+  "uploaded_at": "2026-12-02T00:45Z",
+  "size_mb": 9.7,
+  "seconds": 55.3,
+  "handoff_commit": "830e193"
  }
 ]
