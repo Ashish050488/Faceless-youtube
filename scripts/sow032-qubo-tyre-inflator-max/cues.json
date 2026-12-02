@@ -1,0 +1,179 @@
+{
+ "id": "sow032-qubo-tyre-inflator-max",
+ "format": "short",
+ "export": "PRODUCTION_SPEC §6 (1080×1920, ≤ 20 MB)",
+ "rules": "PRODUCTION_SPEC §1/§3/§9 + §10 Motion v2 + safe space; flat backgrounds; Qubo store images (credit 'Images: Qubo'); crop away Qubo's baked-in text, our own 1–3 words only; NEVER use the celebrity image (2b_…png); a detailed 2-D object in every shot; every number on screen when said; watermark below content; logo end card; audio LOCKED. Target 45–55 s, HARD CAP 58 s. Don't show inflation time, tyres-per-charge or dB (not double-sourced). Price caption 'Qubo store, 2 Dec' on the price beat.",
+ "category": "Everyday problem-solver",
+ "subniche": "car",
+ "numbers_shown": [
+  "5200 mAh",
+  "12V",
+  "150 PSI",
+  "470 g",
+  "5V 2A",
+  "₹2,650",
+  "64/100"
+ ],
+ "official_clips": "none (store stills only)",
+ "palette_for_this_video": "paper main; night (dark) for the low-tyre hook + 150 PSI; sky for feature beats; blush for THE CATCH; mint for price + SPEC",
+ "assets": "assets_sources.md (A1 2000 px hero; A3–A10 1000 px framed crops)",
+ "new_objects": "tyreGauge (round pressure dial, needle + red low zone, counts up), carSocket (12 V cigarette-lighter plug), tyreNail (tyre tread section with a nail + leaking air puffs) — add to render/kit/OBJECTS.md if missing. Reuse: battery, priceTag, questionStamp, crossMark, fingerTap, phoneOutline, usbCable, speechBubble, scoreTable.",
+ "scenes": [
+  {
+   "n": 1,
+   "anchor": "Low tyre, no petrol pump nearby?",
+   "bg": "night",
+   "image": "A3 cropped (tyre + inflator) as framed card, slow push-in",
+   "object": "tyreGauge needle dropping into red zone + fuel-pump icon with crossMark",
+   "text": "LOW TYRE?",
+   "sfx": "hiss",
+   "note": "frame 0 = poster A: A1 hero big right, 'NO PETROL PUMP?' left, tyreGauge"
+  },
+  {
+   "n": 2,
+   "anchor": "This fits in your glovebox.",
+   "bg": "paper",
+   "image": "A9 glovebox crop → A1 cut-out pops out of it, scale up to hero",
+   "object": "glovebox outline (open lid) + up-arrow; size label '470 g'",
+   "text": "GLOVEBOX SIZE",
+   "sfx": "pop"
+  },
+  {
+   "n": 3,
+   "anchor": "Spec… or wreck?",
+   "bg": "paper",
+   "image": "A1 hero centre",
+   "object": "questionStamp 'SPEC OR WRECK?' + k logo wobble",
+   "text": "SPEC OR WRECK?",
+   "sfx": "stamp"
+  },
+  {
+   "n": 4,
+   "anchor": "Guess the price. It's coming.",
+   "bg": "sky",
+   "image": "A1 small left",
+   "object": "priceTag with '₹ ? ? ?' digits rolling, lock icon",
+   "text": "GUESS THE PRICE",
+   "sfx": "tick"
+  },
+  {
+   "n": 5,
+   "anchor": "Okay, so… set the pressure, and it stops on its own.",
+   "bg": "sky",
+   "image": "A8 display crop as framed card",
+   "object": "digitalReadout counting 28→32→36 then STOP; fingerTap on button; power icon flash",
+   "text": "AUTO STOP",
+   "sfx": "beep x2"
+  },
+  {
+   "n": 6,
+   "anchor": "Battery, or your car's twelve-volt socket.",
+   "bg": "paper",
+   "image": "A6 battery crop left, A4 corded crop right (split)",
+   "object": "battery filling bars '5200 mAh' + carSocket plug '12V' with OR divider",
+   "text": "5200 mAh / 12V",
+   "sfx": "click"
+  },
+  {
+   "n": 7,
+   "anchor": "Up to a hundred and fifty PSI!",
+   "bg": "night",
+   "image": "A5 hand-held crop as framed card",
+   "object": "tyreGauge needle sweeps to 150 PSI, big number counter 0→150",
+   "text": "150 PSI",
+   "sfx": "whoosh-up"
+  },
+  {
+   "n": 8,
+   "anchor": "It even does bikes and footballs.",
+   "bg": "paper",
+   "image": "A1 nozzles cut-out (from A1 right side)",
+   "object": "mode icons row car→motorcycle→bicycle→ball pop in one by one (Qubo modes: car/motorcycle/bike/ball)",
+   "text": "CAR · BIKE · BALL",
+   "sfx": "pop x4"
+  },
+  {
+   "n": 9,
+   "anchor": "Phone dying? It's a power bank too.",
+   "bg": "sky",
+   "image": "A1 small",
+   "object": "phoneOutline battery 5%→charging bolt; usbCable from inflator to phone; label '5V 2A' small",
+   "text": "POWER BANK",
+   "sfx": "charge blip"
+  },
+  {
+   "n": 10,
+   "anchor": "Quick, follow for one honest verdict a day.",
+   "bg": "paper",
+   "image": "A1 small corner",
+   "object": "subscribe pill + k logo bounce",
+   "text": "FOLLOW",
+   "sfx": "pop"
+  },
+  {
+   "n": 11,
+   "anchor": "Qubo's Tyre Inflator Max. Price?",
+   "bg": "paper",
+   "image": "A1 hero centre big",
+   "object": "drumroll bars; priceTag flips",
+   "text": "QUBO TYRE INFLATOR MAX",
+   "sfx": "drumroll"
+  },
+  {
+   "n": 12,
+   "anchor": "Two thousand six hundred fifty rupees.",
+   "bg": "mint",
+   "image": "A1 hero",
+   "object": "priceTag slams '₹2,650' + small caption 'Qubo store, 2 Dec'",
+   "text": "₹2,650",
+   "sfx": "cash-register"
+  },
+  {
+   "n": 13,
+   "anchor": "Here's the catch. It only adds air.",
+   "bg": "blush",
+   "image": "A3 tyre crop",
+   "object": "tyre outline with nail + air puffs leaking out (hiss); air-in arrow vs leak-out arrows",
+   "text": "THE CATCH",
+   "sfx": "record scratch"
+  },
+  {
+   "n": 14,
+   "anchor": "A nail in your tyre? You'll still need a puncture shop.",
+   "bg": "blush",
+   "image": "none",
+   "object": "nail object in tyre tread + wrench/shop sign icon 'PUNCTURE SHOP'",
+   "text": "NAIL = SHOP",
+   "sfx": "clunk"
+  },
+  {
+   "n": 15,
+   "anchor": "By our score? Sixty-four out of a hundred. It's a spec.",
+   "bg": "mint",
+   "image": "A1 hero",
+   "object": "scoreTable 6 rows filling (12.5/12/7.5/7.5/15/10) → 'SPEC SCORE 64'; k snaps upright; SPEC stamp",
+   "text": "SPEC SCORE 64",
+   "sfx": "stamp + chime"
+  },
+  {
+   "n": 16,
+   "anchor": "Drive a lot? It's for you.",
+   "bg": "mint",
+   "image": "A4 two-wheel crop",
+   "object": "car + bike icons with check marks",
+   "text": "FOR DRIVERS",
+   "sfx": "pop"
+  },
+  {
+   "n": 17,
+   "anchor": "Send this to the friend whose tyres are always low.",
+   "bg": "paper",
+   "image": "A1 exactly as frame 1",
+   "object": "speechBubble 'send to a friend' + paper-plane; tyreGauge low; ends on frame-1 layout (loop)",
+   "text": "SEND IT",
+   "sfx": "whoosh tail"
+  }
+ ],
+ "thumbnail": "1280×720: A1 inflator cut out right, 80 % height, display reading visible; left HUGE 'NO PETROL PUMP?' (title gives price + ANYWHERE); emotion object: tyreGauge needle in red 'LOW'; small '₹2,650' tag; flat night bg with mint accent; readable at 168×94. Poster B: 'FITS IN A GLOVEBOX' + A9 crop.",
+ "credits": "Images: Qubo (official store). Narration AI-generated."
+}
