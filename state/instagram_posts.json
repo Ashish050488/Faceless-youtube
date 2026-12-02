@@ -1303,5 +1303,28 @@
    "Qubo official store",
    "Amazon India"
   ]
+ },
+ {
+  "date": "2026-12-02",
+  "slot": "13:43 IST",
+  "type": "single",
+  "category": "gaming",
+  "topic": "Sony PS5 Digital Edition Midnight Black: Japan-only, ¥55,000 (~$350), limited, locked to Japanese accounts; launched 19 Nov",
+  "status": "published",
+  "postId": "f8e0e7e0-ab45-4412-9242-0c663a3ca75c",
+  "platformPostId": "18117497570112227",
+  "permalink": "https://www.instagram.com/p/DgcG3qjllAh/",
+  "sources": [
+   "https://blog.ja.playstation.com/2026/10/13/20261013-ps5-dej-black-announcement-s/",
+   "https://www.playstation.com/ja-jp/ps5/buy-now/ps5-digital-edition-Japanese-only/",
+   "https://www.engadget.com/2328807/all-black-playstation-5-release-cant-buy"
+  ],
+  "images": [
+   "Sony PlayStation Blog Japan official photo"
+  ],
+  "test_vars": {
+   "hook": "cheap price + catch",
+   "image": "official product photo"
+  }
  }
 ]
