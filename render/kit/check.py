@@ -12,6 +12,7 @@ Reads <work_dir>/check.json (from `render.js ... --check`) and counters.json / t
    for "1,100 nits"; a rounded display of a decimal factsheet value also passes: "27 h" for 27.08); years and "1 kg" scale marks need to be in the factsheet too, or they FAIL
 3. counters hold ≥ 1.2 s; headlines ≤ 4 s; hard cuts 8–12 per 75 s (every transition except matchCut / objectMorph / xfade counts);
    WARN when the same transition runs twice in a row (§10); real-image screen time % (info)
+   FAIL when no scene change lands at 10–22 % of the video (re-hook, measured drop zone); WARN without progressPips in the first 30 %
 4. (with final.mp4) loudness −15 ± 1.5 LUFS integrated, true peak ≤ −1 dBTP, size < 20 MB, mean frame change 2.5–6,
    longest calm hold ≤ 2.5 s (these two warn only), content centre-x range (info). Paste the printed lines into qa.md.
 4a. (with final.mp4) frame 0 and the frame at 0.2 s match cover.jpg (long: thumbnail.jpg) next to the video: mean grey
@@ -76,6 +77,12 @@ def main():
         tot = sum(c["plays_s"] for c in clips)
         if clips: notes.append(f"clips {len(clips)}, {tot:.1f} s playing = {tot / dur:.0%} of the video")
         if tot > 0.2 * dur: fails.append(f"clips play {tot:.1f} s = {tot / dur:.0%} > 20 % of the video")
+    # Re-hook (improvement job 2026-12-02): 24–34 % of remaining viewers leave between 10 % and 20 % of the video
+    # (sow020–025, Analytics audienceWatchRatio). A new scene must land inside that window, and the payoff promise should be on screen.
+    rh = [s for s in tl[1:] if 0.10 * dur <= s["start"] <= 0.22 * dur and not s.get("endcard")]
+    if not rh: fails.append(f"no scene change between {0.10 * dur:.1f} s and {0.22 * dur:.1f} s (10–22 %: re-hook beat, PRODUCTION_SPEC §10)")
+    if "types" in tl[0] and not any("progressPips" in s.get("types", []) for s in tl if s["start"] <= 0.30 * dur):
+        notes.append("WARN no progressPips in the first 30 % — put the open loop on screen (1 · 2 · 3 · ?) unless the script has none")
     real = sum(s["end"] - s["start"] for s in tl if s.get("real")) / dur
     notes.append(f"real-image screen time {real:.0%}")
     if video:

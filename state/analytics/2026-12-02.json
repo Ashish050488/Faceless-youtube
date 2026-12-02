@@ -1,0 +1,496 @@
+{
+ "checked_at": "2026-12-02",
+ "window": "Analytics 2026-11-25..12-02 (data to 11-29); competitors' Shorts published since 2026-11-25",
+ "channel": {
+  "views": 3602,
+  "subs_gained": 7,
+  "subs_lost": 0,
+  "watch_min": 782
+ },
+ "videos": [
+  {
+   "slug": "sow019-motorola-edge-70-neo",
+   "slot": "2",
+   "cat": "-",
+   "date": "2026-11-24",
+   "sec": null,
+   "life": 22,
+   "an_views": 2,
+   "avp": 0,
+   "avd": 0,
+   "subs": 0
+  },
+  {
+   "slug": "sow020-coros-vertix-4",
+   "slot": "1",
+   "cat": "-",
+   "date": "2026-11-25",
+   "sec": null,
+   "life": 273,
+   "an_views": 255,
+   "avp": 53.0,
+   "avd": 25,
+   "subs": 1
+  },
+  {
+   "slug": "sow021-microsoft-surface-rtx-spark",
+   "slot": "2",
+   "cat": "-",
+   "date": "2026-11-25",
+   "sec": null,
+   "life": 1068,
+   "an_views": 1053,
+   "avp": 55.5,
+   "avd": 27,
+   "subs": 2
+  },
+  {
+   "slug": "sow022-motorola-signature-27",
+   "slot": "1",
+   "cat": "-",
+   "date": "2026-11-26",
+   "sec": 48.37,
+   "life": 123,
+   "an_views": 121,
+   "avp": 43.0,
+   "avd": 21,
+   "subs": 0
+  },
+  {
+   "slug": "sow023-fossil-avengers-doomsday-wa",
+   "slot": "2",
+   "cat": "-",
+   "date": "2026-11-26",
+   "sec": 45.3,
+   "life": 358,
+   "an_views": 307,
+   "avp": 44.3,
+   "avd": 20,
+   "subs": 0
+  },
+  {
+   "slug": "sow024-amd-rx-9060-xt-gpu-clock-re",
+   "slot": "1",
+   "cat": "-",
+   "date": "2026-11-27",
+   "sec": 48.4,
+   "life": 1020,
+   "an_views": 1015,
+   "avp": 55.9,
+   "avd": 27,
+   "subs": 1
+  },
+  {
+   "slug": "sow025-samsung-galaxy-watch8-one-u",
+   "slot": "2",
+   "cat": "-",
+   "date": "2026-11-27",
+   "sec": 49.9,
+   "life": 196,
+   "an_views": 194,
+   "avp": 42.4,
+   "avd": 21,
+   "subs": 0
+  },
+  {
+   "slug": "sow027-nvidia-rtx-spark-superchip",
+   "slot": "long",
+   "cat": "-",
+   "date": "2026-11-29",
+   "sec": null,
+   "life": 30,
+   "an_views": 22,
+   "avp": 30.5,
+   "avd": 141,
+   "subs": 0
+  },
+  {
+   "slug": "sow028-nvidia-rtx-5090-price-3x",
+   "slot": "1",
+   "cat": "-",
+   "date": "2026-11-30",
+   "sec": 53.87,
+   "life": 305,
+   "an_views": 1,
+   "avp": 0,
+   "avd": 0,
+   "subs": 0
+  },
+  {
+   "slug": "sow029-samsung-galaxy-s25-us-ban",
+   "slot": "2",
+   "cat": "-",
+   "date": "2026-11-30",
+   "sec": 45.93,
+   "life": 799,
+   "an_views": 0,
+   "avp": 0,
+   "avd": 0,
+   "subs": 0
+  },
+  {
+   "slug": "sow030-portronics-3-gadgets-under-",
+   "slot": "1",
+   "cat": "3 under ₹X",
+   "date": "2026-12-01",
+   "sec": 57.5,
+   "life": 123,
+   "an_views": 0,
+   "avp": 0,
+   "avd": 0,
+   "subs": 0
+  },
+  {
+   "slug": "sow031-apple-red-collection",
+   "slot": "2",
+   "cat": "-",
+   "date": "2026-12-01",
+   "sec": 48.7,
+   "life": 159,
+   "an_views": 0,
+   "avp": 0,
+   "avd": 0,
+   "subs": 0
+  },
+  {
+   "slug": "sow032-qubo-tyre-inflator-max",
+   "slot": "1",
+   "cat": "Everyday problem-solver",
+   "date": "2026-12-02",
+   "sec": 55.3,
+   "life": 21,
+   "an_views": 0,
+   "avp": 0,
+   "avd": 0,
+   "subs": 0
+  },
+  {
+   "slug": "sow033-nvidia-spacex-kyber-galaxy",
+   "slot": "2",
+   "cat": "-",
+   "date": "2026-12-02",
+   "sec": 49.57,
+   "life": 16,
+   "an_views": 0,
+   "avp": 0,
+   "avd": 0,
+   "subs": 0
+  }
+ ],
+ "retention_watch_ratio_at": {
+  "pct": [
+   1,
+   5,
+   10,
+   20,
+   30,
+   40,
+   50,
+   60,
+   70,
+   80,
+   90,
+   100
+  ],
+  "sow020": [
+   1.16,
+   1.11,
+   1.05,
+   0.69,
+   0.56,
+   0.47,
+   0.45,
+   0.45,
+   0.44,
+   0.34,
+   0.27,
+   0.19
+  ],
+  "sow021": [
+   1.12,
+   1.08,
+   1.03,
+   0.76,
+   0.66,
+   0.56,
+   0.53,
+   0.46,
+   0.43,
+   0.42,
+   0.29,
+   0.14
+  ],
+  "sow022": [
+   1.07,
+   1.05,
+   1,
+   0.67,
+   0.47,
+   0.4,
+   0.37,
+   0.33,
+   0.3,
+   0.21,
+   0.16,
+   0.07
+  ],
+  "sow023": [
+   1.09,
+   0.93,
+   0.81,
+   0.61,
+   0.52,
+   0.43,
+   0.38,
+   0.36,
+   0.33,
+   0.33,
+   0.22,
+   0.11
+  ],
+  "sow024": [
+   1.16,
+   1.14,
+   1.09,
+   0.82,
+   0.65,
+   0.55,
+   0.5,
+   0.46,
+   0.42,
+   0.37,
+   0.3,
+   0.17
+  ],
+  "sow025": [
+   1.04,
+   1,
+   0.86,
+   0.65,
+   0.57,
+   0.47,
+   0.37,
+   0.27,
+   0.22,
+   0.2,
+   0.16,
+   0.1
+  ]
+ },
+ "competitors": {
+  "Techy or Not": {
+   "id": "UC5lOPAwhZ6buYsbWK257YJg",
+   "subs": 24100,
+   "new": false,
+   "shorts_7d": 12,
+   "median_views": 8526,
+   "median_len_s": 107,
+   "top": [
+    [
+     58633,
+     103,
+     "2026-11-29T05:00:39Z",
+     "Xiaomi Built a Speaker With an Infinite Tunnel of Lights"
+    ],
+    [
+     42228,
+     96,
+     "2026-11-25T15:41:42Z",
+     "Teenage Engineering Made Its First CD Player, and It's Anything but Ordinary"
+    ]
+   ]
+  },
+  "Neural Stack": {
+   "id": "UCToFxQ5_N2Rr-m5xbhcet6w",
+   "subs": 76000,
+   "new": false,
+   "shorts_7d": 16,
+   "median_views": 19004,
+   "median_len_s": 19,
+   "top": [
+    [
+     105061,
+     13,
+     "2026-11-30T04:00:03Z",
+     "Inside an Abandoned Crypto Mining Farm 💀"
+    ],
+    [
+     85004,
+     11,
+     "2026-11-29T04:00:07Z",
+     "Too Much Thermal Paste... 💀"
+    ]
+   ]
+  },
+  "Venom's Tech Shorts": {
+   "id": "UCPjTlVpRM98uyVKLDJKpRrQ",
+   "subs": 230000,
+   "new": false,
+   "shorts_7d": 6,
+   "median_views": 30303,
+   "median_len_s": 77,
+   "top": [
+    [
+     198729,
+     165,
+     "2026-11-25T14:23:58Z",
+     "Samsung S26 Ultra vs iPhone 18 Pro: The Truth!"
+    ],
+    [
+     36231,
+     86,
+     "2026-11-28T15:17:12Z",
+     "Why Is Your Windows C Drive Still Full After Cleanup?"
+    ]
+   ]
+  },
+  "Techno Ruhez": {
+   "id": "UC8vlDm5xvbxOrCvdu9UNOiA",
+   "subs": 4340000,
+   "new": false,
+   "shorts_7d": 7,
+   "median_views": 143576,
+   "median_len_s": 119,
+   "top": [
+    [
+     472771,
+     157,
+     "2026-11-29T06:30:19Z",
+     "₹100 Mein Apple Airpods Max ! WTF 🤯 #shorts"
+    ],
+    [
+     256646,
+     127,
+     "2026-11-27T06:30:20Z",
+     "Why Is Nobody Buying This Phone? 😳 #shorts"
+    ]
+   ]
+  },
+  "MSquare Tech": {
+   "id": "UCejs-rXRR0Qnj8L-X28CDRA",
+   "subs": 74100,
+   "new": false,
+   "shorts_7d": 4,
+   "median_views": 115427,
+   "median_len_s": 43,
+   "top": [
+    [
+     306228,
+     43,
+     "2026-11-29T13:25:38Z",
+     "3 secret HomeButton Features #facts #factshorts #shorts"
+    ],
+    [
+     115427,
+     31,
+     "2026-12-01T11:00:35Z",
+     "Check Immediately #tech #technology #shorts"
+    ]
+   ]
+  },
+  "Sillycorns": {
+   "id": "UCKk9JCBLDy6bOp5cUAQYrUQ",
+   "subs": 795000,
+   "new": false,
+   "shorts_7d": 5,
+   "median_views": 82490,
+   "median_len_s": 53,
+   "top": [
+    [
+     299959,
+     53,
+     "2026-12-01T05:44:10Z",
+     "Galaxy S27 Ultra is Here...🔥"
+    ],
+    [
+     121837,
+     54,
+     "2026-11-29T05:30:27Z",
+     "These budget speakers are mind blowing🤯"
+    ]
+   ]
+  },
+  "TechWiser": {
+   "id": "UCdp6GUwjKscp5ST4M4WgIpw",
+   "subs": 2600000,
+   "new": false,
+   "shorts_7d": 2,
+   "median_views": 260699,
+   "median_len_s": 69,
+   "top": [
+    [
+     260699,
+     59,
+     "2026-11-28T10:10:36Z",
+     "Galaxy S27 Ultra Is Here!"
+    ],
+    [
+     172074,
+     69,
+     "2026-12-01T11:24:50Z",
+     "iPhone 18 Is a BIG UPGRADE.. /s"
+    ]
+   ]
+  },
+  "Classy Dash": {
+   "id": "UCB8x3bK08r9wRGJ1PD7vVrg",
+   "subs": 814000,
+   "new": true,
+   "shorts_7d": 14,
+   "median_views": 4841690,
+   "median_len_s": 13,
+   "top": [
+    [
+     19139835,
+     16,
+     "2026-11-27T15:00:04Z",
+     "Ghar Baithe Cinema Hall! #shorts #shortvideo #viral #trending #ytshorts #fyp #pr"
+    ],
+    [
+     17166775,
+     16,
+     "2026-11-26T14:00:10Z",
+     "Stunning Nail Designs You Must Try! #shorts #shortvideo #viral #trending #ytshor"
+    ]
+   ]
+  },
+  "MT GADGET": {
+   "id": "UCxSg2iryonaSrspGIgtSuxw",
+   "subs": 596000,
+   "new": true,
+   "shorts_7d": 7,
+   "median_views": 43146,
+   "median_len_s": 42,
+   "top": [
+    [
+     668667,
+     48,
+     "2026-11-27T13:10:06Z",
+     "🔥Top 3 Realistic RC Gadgets | AmazonGadgets #shorts #gadgets #youtubeshorts"
+    ],
+    [
+     121778,
+     45,
+     "2026-11-30T13:20:25Z",
+     "🔥Top 3 Must-Have Gadgets You Need in 2026! | AmazonGadgets #shorts #gadgets #you"
+    ]
+   ]
+  },
+  "Dere Forge": {
+   "id": "UCFX2PkSINXlxrH_y_Ti5VEA",
+   "subs": 475000,
+   "new": true,
+   "shorts_7d": 1,
+   "median_views": 71230,
+   "median_len_s": 55,
+   "top": [
+    [
+     71230,
+     55,
+     "2026-11-27T05:35:28Z",
+     "Introducing the \"VitaWear SmartBand,\" a next-generation wearablegadget #shorts #"
+    ]
+   ]
+  }
+ }
+}

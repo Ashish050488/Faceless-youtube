@@ -56,5 +56,39 @@ function rankBadge(ctx, lt, t0, { n = 1, r = 90, gold = true, pulseAt = null, di
   K.sheen(ctx, disc, -r, -r, 2 * r, 2 * r, lt, { every: 2.7, phase: n * 0.7 });
   ctx.restore(); K.burst(ctx, lt, t0 + 0.08, { n: 9, r0: r * 1.05, r1: r * 1.9, size: 8, seed: n });
 }
-Object.assign(K, { speechBubble, appTile, rankBadge });
+// progressPips (2026-12-02 improvement job): open-loop progress row, e.g. 1 · 2 · 3 · ? — tells the viewer how much is
+// still coming. Measured: 24–34 % of remaining viewers leave between 10 % and 20 % of our Shorts (just after the hook),
+// so the promise of the payoff must be ON SCREEN, not only spoken. n pips (radius r, centre spacing gap) on a rail; pip i
+// fills (marigold, spring + burst, rail draws on to it) at fills[i]; the next unfilled pip breathes a ring; the `last`
+// pip ('?' = catch/verdict) is ember-outlined and wobbles until it fills. labels[] (≤ 4 chars) sit inside the pips.
+// Repeat the layer in each scene with fills already passed as negative times (at: -1 = no re-entrance).
+function progressPips(ctx, lt, t0, { n = 4, r = 46, gap = 150, fills = [], last = '?', labels = null } = {}) {
+  if (lt < t0) return; const e = K.spr(lt - t0, 15, 0.55), x0 = -(n - 1) * gap / 2;
+  const fillE = (i) => fills[i] == null || lt < fills[i] ? 0 : K.spr(lt - fills[i], 17, 0.5);
+  const done = fills.filter((f) => f != null && lt >= f).length;
+  ctx.save(); ctx.globalAlpha = clamp((lt - t0) / 0.12); ctx.translate(0, lerp(36, 0, e));
+  ctx.lineCap = 'round'; ctx.lineWidth = 8; ctx.strokeStyle = 'rgba(21,19,18,0.16)'; // rail (empty)
+  ctx.beginPath(); ctx.moveTo(x0, 0); ctx.lineTo(x0 + (-2 * x0) * easeOut(prog(lt, t0 + 0.05, t0 + 0.4)), 0); ctx.stroke(); // rail draws on
+  let reach = 0; for (let i = 1; i < n; i++) { const p = fills[i] == null || lt < fills[i] ? 0 : easeOut(prog(lt, fills[i] - 0.18, fills[i])); reach += p; if (p < 1) break; }
+  if (reach > 0) { ctx.strokeStyle = C.ink; ctx.beginPath(); ctx.moveTo(x0, 0); ctx.lineTo(x0 + reach * gap, 0); ctx.stroke(); } // filled rail
+  for (let i = 0; i < n; i++) {
+    const x = x0 + i * gap, f = fillE(i), isLast = last && i === n - 1, next = i === done && !f;
+    const wob = isLast && !f ? 0.12 * Math.sin(lt * 5.2) : 0, pe = K.spr(lt - t0 - i * 0.07, 16, 0.55); // 70 ms stagger
+    const sc = pe * (1 + 0.35 * Math.max(0, f > 0 && f < 1.2 ? Math.sin(Math.min(f, 1) * Math.PI) : 0)) * (1 + 0.012 * Math.sin(lt * 2.4 + i));
+    ctx.save(); ctx.translate(x, 0); ctx.rotate(wob); ctx.scale(sc, sc);
+    if (next) { const b = (lt * 1.3) % 1; ctx.strokeStyle = `rgba(255,178,36,${0.7 * (1 - b)})`; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(0, 0, r + 6 + b * 22, 0, 2 * Math.PI - 1e-4); ctx.stroke(); }
+    ctx.save(); ctx.shadowColor = 'rgba(21,19,18,0.2)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 5;
+    const disc = () => { ctx.beginPath(); ctx.arc(0, 0, r, 0, 2 * Math.PI - 1e-4); };
+    disc(); ctx.fillStyle = f > 0.02 ? C.mari : C.paper; ctx.fill(); ctx.restore();
+    if (f > 0.02) K.hilite(ctx, disc, -r, -r, 2 * r, 2 * r, { top: 0.45, a: 0.32, shade: 0.1 });
+    ctx.lineWidth = 6; ctx.strokeStyle = isLast && !f ? C.ember : C.ink; disc(); ctx.stroke();
+    const txt = labels && labels[i] != null ? String(labels[i]) : isLast ? last : String(i + 1);
+    font(ctx, Math.round(r * (txt.length > 2 ? 0.7 : 1.0)), 'head'); // r 46 → 46 px digits (≥ 30 px at 720 w); 3–4-char labels need r ≥ 64 ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = isLast && !f ? C.ember : f > 0.02 ? C.ink : C.stone; ctx.fillText(txt, 0, r * 0.06);
+    if (f > 0.02 && r >= 60) K.sheen(ctx, disc, -r, -r, 2 * r, 2 * r, lt, { every: 3.1, phase: i * 0.9, a: 0.22 }); // the 120 px band washes out small pips
+    ctx.restore(); if (fills[i] != null && lt >= fills[i]) { ctx.save(); ctx.translate(x, 0); K.burst(ctx, lt, fills[i] + 0.05, { n: 7, r0: r * 1.05, r1: r * 1.9, size: 5, seed: i + 3 }); ctx.restore(); }
+  }
+  ctx.restore();
+}
+Object.assign(K, { speechBubble, appTile, rankBadge, progressPips });
 };

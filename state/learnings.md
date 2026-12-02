@@ -1,5 +1,23 @@
 # Learnings (newest first; only what still changes decisions — older notes are in git history)
 
+## 2026-12-02 — weekly improvement (state/analytics/2026-12-02.json; Analytics 25 Nov–2 Dec, data only to 29 Nov)
+- MEASURED: 3,602 views, +7 / −0 subs, 782 watch min. Best: Microsoft $6,000 NVIDIA box 1,053 views, 55.5 % viewed, +2;
+  AMD $300 GPU 1,015, 55.9 %, +1. Weakest: Motorola Signature 121 (43 %), Samsung Watch 194 (42 %).
+- MEASURED (retention curves, sow020–025): biggest loss in every video is 10 %→20 % (≈ 5–10 s): watch ratio −0.20 to −0.36, i.e. 24–34 % of the viewers
+  still there leave. Second loss 80 %→100 % (verdict/end).
+- Categories vs core: NOT MEASURABLE yet — only 2 category Shorts (sow030 1 Dec, sow032 2 Dec), Analytics not in.
+  Data API lifetime at the same age: sow030 (3 under ₹1,000) 123 vs same-day core sow031 (Apple RED) 159; sow032 21 vs sow033 16
+  (hours old). No change to CATEGORIES.md (rule: replace only after 2 clearly losing weeks). Decide 9 Dec.
+- GPU test (until 12 Dec): GPU Shorts lifetime 1,068 / 1,020 / 305 / 16 (new) vs ~200 for the rest — on track for ≥ 2×.
+- Competitors (10 channels, 74 Shorts, 7 d; competitors.md): top outliers = "Top 3 RC gadgets" list 15.5×, odd-design single
+  product 6.9×, versus 6.6×. Median length 44 s. 80 % post 9–13 or 18–21 IST.
+- CHANGED: (1) new kit object `progressPips` (1 · 2 · 3 · ? open loop on screen, fills per beat; ui.js, OBJECTS.md);
+  (2) check.py FAILs when no scene change lands at 10–22 % of the video, WARNs without progressPips in the first 30 %;
+  (3) SCRIPT_STYLE Structure v2 step 2 + PRODUCTION_SPEC §10: open loop by ~5 s with a countable promise, the most
+  surprising fact right after it. GUESSED: these lift the 20 % retention point; nothing proves it yet.
+- WATCH NEXT WEEK: watch-ratio at 20 % for videos built with progressPips vs sow020–025 (0.61–0.82); category vs core
+  Shorts once ≥ 4 category Shorts have Analytics; Tue/Fri list categories vs single-product days.
+
 ## 2026-11-29 — weekly analytics (state/analytics/2026-11-29.json; Analytics 17–26 Nov, data ≥ 72 h old)
 - MEASURED: 145 subs (+10 / −3 in window). 7,785 views, 1,539 watch min. Shorts lifetime views (Data API) 9,415.
   Traffic: Shorts feed 64 %, YouTube search 31 % (up from 25 %), subscribers 2 %. Countries: US 1,225, India 892,

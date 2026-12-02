@@ -39,6 +39,8 @@ watermark included.
 - an on-screen number missing from factsheet.md (a rounded decimal display passes: "27 h" for 27.08);
 - a counter hold under 1.2 s, or a headline on screen over 4 s;
 - hard cuts outside 8–12.5 per 75 s;
+- no scene change between 10 % and 22 % of the video (re-hook beat: our retention drops most there; WARN when no
+  `progressPips` shows in the first 30 %);
 - with a video: loudness outside −15 ± 1.5 LUFS, true peak above −1 dBTP, size ≥ 20 MB.
 
 It warns (does not fail) on mean frame change outside 2.5–6 or a calm hold over 2.5 s.
@@ -106,7 +108,7 @@ measure, map, screen. core.js loads them in that order.
 | wordmark | y, px, snapAt (EndCardLogo; the k snaps upright for SPEC), score (VERDICT.md 0–100: ≥ 55 SPEC k snaps up, < 55 WRECK k falls; shows "SPEC SCORE n" under the logo, n must be in factsheet.md), scoreAt (default snapAt − 0.35) |
 | clock, hourglass, toggle, ecg, waterDrop, waves, pulseFlame, zoneBar, calendar, slider, pill | see `DRAWERS` in render.js |
 | connector, speaker, usbc (x, y, at, flipAt = break/slide time) · cable (x, y, at, mode hinge or short) · lockScrews (x, y, at) | repair.js: own 2-D teardown diagrams |
-| rankBadge (x, y, n, r, gold, dim, pulseAt) · retractCable (x, y, s, len, cm, at, pullAt, backAt, label) · aaCell (x, y, s, at, plugAt, fillAt, to, pct, label) | ui.js / charge.js (sow030) |
+| progressPips (x, y, s, n, r, gap, at, fills[], last, labels) — open loop on screen, see OBJECTS.md · rankBadge (x, y, n, r, gold, dim, pulseAt) · retractCable (x, y, s, len, cm, at, pullAt, backAt, label) · aaCell (x, y, s, at, plugAt, fillAt, to, pct, label) | ui.js / charge.js (sow030) |
 | satelliteOrbit (x, y, s, at, deployAt, sunAt, orbit, globe, chip, parked, label, dark) · serverRack (x, y, s, h, w, trays, shrinkAt, shrinkTo, gap, labels, cables, cutAt, midplaneAt, dark) · radiatorUnfold (x, y, s, n, unfoldAt, flowAt, heatAt, label, dark) | space.js (sow033) |
 | billStack (x, y = bottom centre, n, label, at, every, plus, plusAt) · finePrint (x, y, claim, note, at, zoomAt) | money.js |
 | loupe, motionLines, screenDim, playIcon | of (a product id); the screen layers use `screen` |

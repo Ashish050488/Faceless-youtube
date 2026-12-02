@@ -40,6 +40,9 @@ Beat by beat (45–60 s, 110–140 words):
    mess on your desk.") No intro, no "hey guys", no channel name.
 2. **Open loop in the next sentence:** promise something later — "and the best one's last", "guess the price before I
    tell you", "but there's one catch". The payoff must really come.
+   It must be said by ~10 % of the video (≈ 5 s) and name a COUNT the viewer can track ("three things", "two
+   features and one catch") — the video shows it as progress pips. The line right after it (≈ 5–10 s, where we lose
+   the most viewers) is the most surprising fact, not context (measured 2 Dec: 24–34 % of remaining viewers leave in that window).
 3. **Feature stack that escalates:** 2–4 features, each bigger than the last; short adds ("and it even…", "plus…");
    words that match what's on screen ("look at this hinge").
 4. **Subscribe ask right BEFORE the payoff** (one short line, our own wording, e.g. "Quick — follow for one honest

@@ -158,6 +158,10 @@ Owner feedback: images get cut inside boxes; transitions are plain; want clips, 
 - **Animation everywhere:** every element enters (spring overshoot 4–8 %), lives (float / breathe / shimmer) and exits;
   text animates per word or per letter on stress words; numbers roll; objects animate their meaning in steps that
   land on spoken words. Nothing appears or disappears without motion.
+- **Re-hook at 10–22 % (measured 2026-12-02, Analytics retention sow020–025):** 24–34 % of the viewers still watching leave
+  between 10 % and 20 % of the video (≈ 5–10 s), the biggest drop in every video. A new scene (transition + new visual) must land in that
+  window (check.py FAILs otherwise), and the open loop is shown, not only said: `progressPips` (1 · 2 · 3 · ?) appears with
+  the open-loop sentence and fills as each promised beat lands (check.py WARNs when it's missing in the first 30 %).
 - **Clips:** try for 2–4 official product clips per video (brand's own product page / newsroom videos, §1 limits:
   ≤ 3 s each, ≤ 20 % total, muted, our graphics on top). Full-bleed, never boxed.
 - **Components get richer over time:** each video upgrades at least 2 existing objects (more parts, shading,

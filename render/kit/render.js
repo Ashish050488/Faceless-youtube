@@ -73,7 +73,7 @@ Object.assign(SFX_DEFAULT, { miniLedStack: [['at', 'whoosh', 0.35], ['litAt', 's
 Object.assign(SFX_DEFAULT, { tyreGauge: [['at', 'pop', 0.35], ['moveAt', 'whoosh', 0.45]], carSocket: [['at', 'pop', 0.35], ['plugAt', 'click', 0.8]], tyreNail: [['at', 'pop', 0.35], ['nailAt', 'thud', 0.8], ['leakAt', 'hiss', 0.5]] });
 Object.assign(SFX_DEFAULT, { satelliteOrbit: [['at', 'whoosh', 0.35], ['deployAt', 'clunk', 0.55], ['sunAt', 'shimmer', 0.4]], serverRack: [['at', 'clunk', 0.5], ['shrinkAt', 'zip', 0.5], ['cutAt', 'cut', 0.6], ['midplaneAt', 'click', 0.5]], radiatorUnfold: [['at', 'pop', 0.35], ['unfoldAt', 'clunk', 0.6], ['flowAt', 'blip', 0.35], ['heatAt', 'hiss', 0.45]] });
 Object.assign(SFX_DEFAULT, { focusFrame: [['at', 'beep', 0.45]], viewfinderPhone: [['at', 'pop', 0.4]], customsGate: [['at', 'pop', 0.35], ['dropAt', 'clunk', 0.8]] });
-Object.assign(SFX_DEFAULT, { rankBadge: [['at', 'pop', 0.5]], retractCable: [['at', 'pop', 0.35], ['pullAt', 'zip', 0.55], ['backAt', 'swish', 0.55]], aaCell: [['at', 'pop', 0.35], ['plugAt', 'click', 0.7], ['fillAt', 'shimmer', 0.4]], phoneOutline: [['at', 'pop', 0.35], ['alertAt', 'beep', 0.55], ['markAt', 'thud', 0.6]] });
+Object.assign(SFX_DEFAULT, { progressPips: [['at', 'pop', 0.3], ['fills', 'click', 0.45]], rankBadge: [['at', 'pop', 0.5]], retractCable: [['at', 'pop', 0.35], ['pullAt', 'zip', 0.55], ['backAt', 'swish', 0.55]], aaCell: [['at', 'pop', 0.35], ['plugAt', 'click', 0.7], ['fillAt', 'shimmer', 0.4]], phoneOutline: [['at', 'pop', 0.35], ['alertAt', 'beep', 0.55], ['markAt', 'thud', 0.6]] });
 const DRAWERS = {
   product(ctx, l, lt, sc, R) {
     const im = IMG[l.img]; if (!im) throw new Error('missing asset ' + l.img);
@@ -218,6 +218,7 @@ const DRAWERS = {
   poster(ctx, l, lt, sc) { if (l.until !== undefined && lt >= tref(sc, l.until)) return; if (LONG) { ctx.save(); ctx.scale(W / 1280, W / 1280); POSTER.draw(ctx, 'thumb', cues.thumb, l.variant || 'a', IMG, K, { lt: lt + 9, bg: false }); ctx.restore(); } else POSTER.draw(ctx, 'cover', cues.thumb, l.variant || 'a', IMG, K, { lt: lt + 9, bg: false }); }, // frame 1 = cover (§9)
   speechBubble(ctx, l, lt, sc) { sc_(ctx, l, () => K.speechBubble(ctx, lt, tref(sc, l.at, 0.05), { text: l.text || '', wavy: !!l.wavy, w: l.w || 520, h: l.h || 200, tail: l.tail || 'left' })); },
   sleepMoon(ctx, l, lt, sc) { sc_(ctx, l, () => K.sleepMoon(ctx, lt, tref(sc, l.at, 0.05), { n: l.n || 5, dotsAt: tref(sc, l.dotsAt ?? 0.4), labels: l.labels || [], gap: l.gap || 170 })); },
+  progressPips(ctx, l, lt, sc) { sc_(ctx, l, () => K.progressPips(ctx, lt, tref(sc, l.at, 0.05), { n: l.n ?? 4, r: l.r || 46, gap: l.gap || 150, fills: (l.fills || []).map((f) => f == null ? null : tref(sc, f)), last: l.last ?? '?', labels: l.labels || null })); },
   rankBadge(ctx, l, lt, sc) { sc_(ctx, l, () => K.rankBadge(ctx, lt, tref(sc, l.at, 0.05), { n: l.n ?? 1, r: l.r || 90, gold: l.gold !== false, pulseAt: l.pulseAt !== undefined ? tref(sc, l.pulseAt) : null, dim: !!l.dim })); },
   retractCable(ctx, l, lt, sc) { const o = k => l[k] !== undefined ? tref(sc, l[k]) : null; sc_(ctx, l, () => K.retractCable(ctx, lt, tref(sc, l.at, 0.05), { pullAt: o('pullAt'), backAt: o('backAt'), len: l.len || 400, cm: l.cm ?? 100, scale: l.scale !== false, label: l.label || '' })); },
   aaCell(ctx, l, lt, sc) { const o = k => l[k] !== undefined ? tref(sc, l[k]) : null; sc_(ctx, l, () => K.aaCell(ctx, lt, tref(sc, l.at, 0.05), { plugAt: o('plugAt'), fillAt: o('fillAt'), to: l.to ?? 1, label: l.label || '', pct: l.pct !== false })); },
@@ -262,6 +263,7 @@ const LOOP_BACK = LONG ? 0 : 0.35; // long videos hold the end card (no loop bac
 function sfxTimes(s, l, key) {
   if (key === 'land') return [tref(s, l.at, 0) + 0.33];
   if (key === 'pins') return (l.pins || []).map(p => tref(s, p));
+  if (key === 'fills') return (l.fills || []).filter(f => f != null).map(f => tref(s, f));
   if (key === 'bars') return l.items.map(b => tref(s, b.at, 0.1));
   if (key === 'rows') return l.rows.map(r => tref(s, r.at) + 0.6);
   const m = key.match(/^(\w+)(?:\+([\d.]+))?$/); const base = l[m[1]] !== undefined ? tref(s, l[m[1]]) : 0; return [base + Number(m[2] || 0)];
@@ -464,7 +466,7 @@ function overlaps(s, t) {
 async function main() {
   await loadAssets(); K = makeKit({ FPS, IMG, MAP, COUNTRIES, words, SCR: cues.screen, CHECK }); setupIntro();
   const cv = createCanvas(W, H), ctx = cv.getContext('2d'); instrument(ctx);
-  fs.writeFileSync(path.join(work, 'timeline.json'), JSON.stringify(S.map(s => ({ i: s.i, line: s.line ?? -1, start: +s.start.toFixed(2), end: +s.end.toFixed(2), bg: s.bg, real: !!s.real, xfade: !!s.xfade, transition: s.i ? s.transition : null, endcard: !!s.endcard })), null, 1));
+  fs.writeFileSync(path.join(work, 'timeline.json'), JSON.stringify(S.map(s => ({ i: s.i, line: s.line ?? -1, start: +s.start.toFixed(2), end: +s.end.toFixed(2), bg: s.bg, real: !!s.real, xfade: !!s.xfade, transition: s.i ? s.transition : null, endcard: !!s.endcard, types: [...new Set((s.layers || []).map(l => l.type))] })), null, 1));
   fs.writeFileSync(path.join(work, 'cues.json'), JSON.stringify(CUE, null, 1));
   fs.writeFileSync(path.join(work, 'counters.json'), JSON.stringify(COUNTERS, null, 1));
   fs.writeFileSync(path.join(work, 'clips.json'), JSON.stringify(S.flatMap(s => (s.layers || []).filter(l => l.clip || l.type === 'clip').map(l => { const n = l.clip || l.name, a = Math.max(0, tref(s, l.show ?? l.at, 0)), b = Math.min(s.dur, l.hide !== undefined ? tref(s, l.hide) : s.dur);
