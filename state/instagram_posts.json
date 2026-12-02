@@ -1326,5 +1326,20 @@
    "hook": "cheap price + catch",
    "image": "official product photo"
   }
+ },
+ {
+  "date": "2026-12-02",
+  "slot": null,
+  "type": "reel_crosspost",
+  "category": "AI hardware/space",
+  "topic": "NVIDIA Kyber Galaxy space AI supercomputer co-designed with SpaceX, launch 2027 (YouTube Short j8VvhQHUXqU)",
+  "status": "published",
+  "mediaId": "18137620558766122",
+  "permalink": "https://www.instagram.com/reel/DgcoGZcgCGu/",
+  "sources": [
+   "NVIDIA Newsroom",
+   "The Next Web",
+   "The Neuron"
+  ]
  }
 ]
