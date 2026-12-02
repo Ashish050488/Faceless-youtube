@@ -633,7 +633,7 @@
   "slot": "1",
   "for_date": "2026-12-02",
   "scripted_at": "2026-12-02T00:55Z",
-  "status": "scheduled",
+  "status": "live",
   "format": "short",
   "category": "Everyday problem-solver",
   "subniche": "car",
@@ -642,11 +642,14 @@
   "verdict": "SPEC 64",
   "publish_at": "2026-12-02T07:30:00Z",
   "id": "THLXVOZoSxw",
-  "privacy": "private",
+  "privacy": "public",
   "uploaded_at": "2026-12-02T00:45Z",
   "size_mb": 9.7,
   "seconds": 55.3,
-  "handoff_commit": "830e193"
+  "handoff_commit": "830e193",
+  "published_at": "2026-12-02T07:30:00Z",
+  "pinned_comment_id": "Ugz5ZpI5HG7syxDFR9J4AaABAg",
+  "reel_requested": "2026-12-02T07:36Z"
  },
  {
   "slug": "sow033-nvidia-spacex-kyber-galaxy",
