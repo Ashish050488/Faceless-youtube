@@ -647,5 +647,18 @@
   "size_mb": 9.7,
   "seconds": 55.3,
   "handoff_commit": "830e193"
+ },
+ {
+  "slug": "sow033-nvidia-spacex-kyber-galaxy",
+  "slot": "2",
+  "for_date": "2026-12-02",
+  "scripted_at": "2026-12-02T05:58Z",
+  "status": "scripted",
+  "format": "short",
+  "brand": "NVIDIA",
+  "topic": "NVIDIA + SpaceX Kyber Galaxy: Vera Rubin NVL72 redesigned for orbit (72 GPUs, 1/3 size, solar, 2027)",
+  "title": "NVIDIA Just Designed a Supercomputer for SPACE 🚀",
+  "verdict": "WRECK 45",
+  "publish_at": "2026-12-02T13:00:00Z"
  }
 ]

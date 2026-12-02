@@ -1,0 +1,169 @@
+{
+ "id": "sow033-nvidia-spacex-kyber-galaxy",
+ "format": "short",
+ "export": "PRODUCTION_SPEC §6 (1080×1920, ≤ 20 MB)",
+ "rules": "PRODUCTION_SPEC §1/§3/§9; brand palette; 'night' = our darkest brand background for space beats (ink/deep navy from state/brand.md, never pure black), other beats flat light; 1–3 words on screen; a detailed 2-D object in every shot; watermark below content; logo end card; audio LOCKED. Length 45–55 s, HARD CAP 58 s. Draw no NVIDIA or SpaceX logos (text names only). Never show it as launched/in service: it's a design for 2027. Never write 'FIRST'. Don't use the blog stage photo of Ian Buck. No rocket launch footage.",
+ "numbers_shown": [
+  "72 GPUs",
+  "36 CPUs",
+  "72 + 36",
+  "1/3 SIZE",
+  "100% SOLAR",
+  "2027",
+  "45/100"
+ ],
+ "official_clips": "none (NVIDIA newsroom has no downloadable product clip for Kyber Galaxy; the keynote video is not ours to reuse)",
+ "palette_for_this_video": "night (darkest brand bg) for space beats 1–2, 10, 16; paper for the specs; sky for question/solar/score; blush for THE CATCH + WRECK",
+ "assets": "assets_sources.md (A: official NVIDIA press image 1600×900 — satellite over Earth). Only one official image exists: lean on 2-D objects; A must be upscaled with care (1600 px wide → crop for 1080×1920: use full-bleed with blur-extended top/bottom or the night bg, never stretch).",
+ "new_objects": "satelliteOrbit (satellite body + 2 solar-panel wings, optional dashed orbit arc over a globe arc; reusable for any space/satellite story), serverRack (data-centre rack with compute trays + `shrinkTo` factor and labels; reusable for servers, data centres, AI clusters), radiatorUnfold (box + liquid loop + panels that unfold, heat lines radiate; reusable for cooling/space/thermal stories) — new file render/kit/space.js; add all three to render/kit/OBJECTS.md. Reuse: counter, coreGrid, chipDie, dualTileChip, questionStamp, thermometer, bigWord, pill, label, ruler, cable, crossMark, sun, battery, fingerTap, priceTag, calendar, scoreTable, speechBubble.",
+ "scenes": [
+  {
+   "anchor": "NVIDIA just designed an AI supercomputer for space!",
+   "bg": "night",
+   "image": "A full-bleed, slow push-in toward the satellite (top-left third), Earth glow below",
+   "object": "satelliteOrbit (NEW) traces A's satellite path: marigold dashed orbit arc over globe; small chipDie mode gpu badge pops on the satellite",
+   "text": "AI IN SPACE",
+   "sfx": "whoosh + pop",
+   "note": "frame 1 = poster A layout (A + 'AI IN SPACE' + '72 GPUs' pill)",
+   "n": 1
+  },
+  {
+   "anchor": "Seventy-two GPUs, in orbit.",
+   "bg": "night",
+   "image": "A dimmed 40%, kept as backdrop",
+   "object": "counter rolls 0→72 inside a pill; coreGrid of 72 GPU tiles (9×8) fills one by one around the satellite",
+   "text": "72 GPUs",
+   "sfx": "tick roll",
+   "n": 2
+  },
+  {
+   "anchor": "Wait till you see how it stays cool.",
+   "bg": "sky",
+   "image": "none (object beat)",
+   "object": "questionStamp slams centre; thermometer beside it, needle wobbles at the top",
+   "text": "HOW?",
+   "sfx": "stamp",
+   "n": 3
+  },
+  {
+   "anchor": "It's Kyber Galaxy, built with SpaceX.",
+   "bg": "paper",
+   "image": "A cut-down card 60% width, top",
+   "object": "wordmark-style text only: 'KYBER GALAXY' (bigWord) + label 'NVIDIA × SPACEX' in an ink pill — text only, no NVIDIA/SpaceX logos",
+   "text": "KYBER GALAXY",
+   "sfx": "click",
+   "n": 4
+  },
+  {
+   "anchor": "Seventy-two Rubin GPUs and thirty-six Vera CPUs work as one.",
+   "bg": "paper",
+   "image": "none",
+   "object": "dualTileChip: labels [36 VERA CPUs, 72 RUBIN GPUs], tiles slide together, linkAt: centre bridge glows (NVLink) with packets both ways; small label 'NVLINK'",
+   "text": "72 + 36",
+   "sfx": "whoosh-join",
+   "n": 5
+  },
+  {
+   "anchor": "NVIDIA says it's a third the size of the Earth version.",
+   "bg": "paper",
+   "image": "none",
+   "object": "serverRack (NEW): tall ground rack labelled 'ON EARTH' left; it shrinks to 1/3 height into a compact box labelled 'IN ORBIT' right; ruler on the side shows 1 → 1/3",
+   "text": "1/3 SIZE",
+   "sfx": "shrink zip",
+   "n": 6
+  },
+  {
+   "anchor": "No cables.",
+   "bg": "paper",
+   "image": "none",
+   "object": "cable bundle (repair.js cable ×4) inside the rack snaps away; crossMark over it; label 'MIDPLANE' on a flat board sliding in",
+   "text": "NO CABLES",
+   "sfx": "snip",
+   "n": 7
+  },
+  {
+   "anchor": "And it's all solar.",
+   "bg": "sky",
+   "image": "A crop 1:1 on satellite (scale 220%), right half",
+   "object": "sun (objects.js) rays hit satelliteOrbit's solar panels; battery fills to 100",
+   "text": "100% SOLAR",
+   "sfx": "shine",
+   "n": 8
+  },
+  {
+   "anchor": "Follow for one honest verdict a day.",
+   "bg": "paper",
+   "image": "none",
+   "object": "pill 'FOLLOW' + fingerTap on it; small k mascot nods",
+   "text": "FOLLOW",
+   "sfx": "tap",
+   "n": 9
+  },
+  {
+   "anchor": "The cooling? Liquid loops, and radiators that unfold into space.",
+   "bg": "night",
+   "image": "A dimmed 30% backdrop",
+   "object": "radiatorUnfold (NEW): compact box, liquid loop (marigold flow dots) to 4 radiator panels that unfold like a fan; wavy heat lines radiate out into black space; thermometer needle drops",
+   "text": "RADIATORS",
+   "sfx": "unfold clack + hiss",
+   "n": 10
+  },
+  {
+   "anchor": "Here's the catch.",
+   "bg": "blush",
+   "image": "none",
+   "object": "bigWord 'THE CATCH' (brand line)",
+   "text": "THE CATCH",
+   "sfx": "sting",
+   "n": 11
+  },
+  {
+   "anchor": "No price.",
+   "bg": "blush",
+   "image": "none",
+   "object": "priceTag swings in showing '$ ???', questionStamp small on it",
+   "text": "NO PRICE",
+   "sfx": "buzz",
+   "n": 12
+  },
+  {
+   "anchor": "And it won't fly until twenty twenty-seven.",
+   "bg": "blush",
+   "image": "none",
+   "object": "calendar flips 2026 → 2027; small rocket-free satelliteOrbit icon parked on the ground line (not launched)",
+   "text": "2027",
+   "sfx": "page flips",
+   "n": 13
+  },
+  {
+   "anchor": "Our score? Forty-five out of a hundred.",
+   "bg": "sky",
+   "image": "A small (35%) top",
+   "object": "scoreTable 6 rows (12/10/8/7/8/0), total rolls to 45",
+   "text": "45/100",
+   "sfx": "tick roll",
+   "n": 14
+  },
+  {
+   "anchor": "It's a wreck. A promise, not a product.",
+   "bg": "blush",
+   "image": "none",
+   "object": "k falls (WRECK end-card motion); pill 'PROMISE ≠ PRODUCT'",
+   "text": "WRECK",
+   "sfx": "fall thud",
+   "n": 15
+  },
+  {
+   "anchor": "Would you trust your AI to a satellite?",
+   "bg": "night",
+   "image": "A full-bleed exactly as frame 1",
+   "object": "speechBubble 'would you?' next to the satellite; ends on frame-1 layout",
+   "text": "WOULD YOU?",
+   "sfx": "riser tail",
+   "note": "match frame 1 (seamless loop)",
+   "n": 16
+  }
+ ],
+ "thumbnail": "1280×720: A (satellite over Earth) full-bleed, satellite enlarged right third; left: 'IN ORBIT?!' HUGE (title says 'Supercomputer for SPACE', thumb adds the doubt); accent: pill '72 GPUs'; emotion object: questionStamp; readable at 168×94. Poster B: serverRack shrinking to 1/3 + '1/3 SIZE' + satelliteOrbit small.",
+ "credits": "Image: NVIDIA (NVIDIA Newsroom press image). Reporting: The Next Web, The Neuron, VLSI Korea. Not affiliated with NVIDIA or SpaceX."
+}
