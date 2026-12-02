@@ -1266,5 +1266,28 @@
    "GSMArena",
    "9to5Mac"
   ]
+ },
+ {
+  "date": "2026-12-02",
+  "slot": "10:17 IST",
+  "type": "carousel",
+  "category": "space",
+  "topic": "Isar Aerospace Spectrum Super Heavy: 101 m, 50 t to LEO reusable, methalox, first test flight ~2031",
+  "status": "published",
+  "postId": "ad7e5aa1-8c66-4417-aed8-b70f38f49529",
+  "platformPostId": "18171533689433686",
+  "permalink": "https://www.instagram.com/p/DgbvKMtjYev/",
+  "sources": [
+   "https://isaraerospace.com/press/isar-aerospace-inaugurates-series-production-and-unveils-reusable-super-heavy-launcher",
+   "https://www.space.com/space-exploration/launches-spacecraft/meet-spectrum-super-heavy-isar-aerospace-announces-powerful-new-reusable-rocket"
+  ],
+  "images": [
+   "Isar Aerospace official render"
+  ],
+  "test_vars": {
+   "slides": 6,
+   "hook": "Europe vs SpaceX question",
+   "image": "official render"
+  }
  }
 ]
