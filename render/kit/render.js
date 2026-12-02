@@ -71,6 +71,7 @@ Object.assign(SFX_DEFAULT, { billStack: [['at', 'clunk', 0.5], ['plusAt', 'thud'
 Object.assign(SFX_DEFAULT, { countryShape: [['at', 'pop', 0.45], ['priceAt', 'pin', 0.6]], ventGrid: [['at', 'pop', 0.4], ['litAt', 'whoosh', 0.4]], paramCloud: [['at', 'shimmer', 0.4]] });
 Object.assign(SFX_DEFAULT, { miniLedStack: [['at', 'whoosh', 0.35], ['litAt', 'shimmer', 0.35]], oledStack: [['at', 'whoosh', 0.35], ['layer2At', 'clunk', 0.6], ['crackAt', 'thud', 0.8]], starScreen: [['at', 'pop', 0.35], ['bloomAt', 'shimmer', 0.35], ['offAt', 'switch', 0.5]], fingerTap: [['at+0.3', 'tick', 0.5]], chapterCard: [['at', 'whoosh', 0.5]], scoreTable: [['rows', 'blip', 0.4]], frameStrip: [['at', 'zip', 0.45]], pixelGrid: [['at', 'blip', 0.4], ['quarterAt', 'pop', 0.5]], monitorOutline: [['at', 'pop', 0.4]], phoneOutline: [['at', 'pop', 0.4]], watchOutline: [['at', 'pop', 0.4]], lightBeam: [['at', 'click', 0.6]], mountainSunrise: [['at', 'whoosh', 0.3], ['riseAt', 'shimmer', 0.4]], rotorSpin: [['at', 'pop', 0.4], ['spinAt', 'whoosh', 0.5]], ln2Pot: [['at', 'clunk', 0.5], ['pourAt', 'hiss', 0.7]], serialPlate: [['at', 'clunk', 0.5], ['scrambleAt', 'zip', 0.5]], sleepMoon: [['at', 'shimmer', 0.35], ['dotsAt', 'zip', 0.45]], dualTileChip: [['at', 'pop', 0.4], ['joinAt', 'clunk', 0.6], ['linkAt', 'zip', 0.45]], sharedPool: [['at', 'pop', 0.4], ['fillAt', 'blip', 0.4], ['mergeAt', 'whoosh', 0.45]] });
 Object.assign(SFX_DEFAULT, { tyreGauge: [['at', 'pop', 0.35], ['moveAt', 'whoosh', 0.45]], carSocket: [['at', 'pop', 0.35], ['plugAt', 'click', 0.8]], tyreNail: [['at', 'pop', 0.35], ['nailAt', 'thud', 0.8], ['leakAt', 'hiss', 0.5]] });
+Object.assign(SFX_DEFAULT, { satelliteOrbit: [['at', 'whoosh', 0.35], ['deployAt', 'clunk', 0.55], ['sunAt', 'shimmer', 0.4]], serverRack: [['at', 'clunk', 0.5], ['shrinkAt', 'zip', 0.5], ['cutAt', 'cut', 0.6], ['midplaneAt', 'click', 0.5]], radiatorUnfold: [['at', 'pop', 0.35], ['unfoldAt', 'clunk', 0.6], ['flowAt', 'blip', 0.35], ['heatAt', 'hiss', 0.45]] });
 Object.assign(SFX_DEFAULT, { focusFrame: [['at', 'beep', 0.45]], viewfinderPhone: [['at', 'pop', 0.4]], customsGate: [['at', 'pop', 0.35], ['dropAt', 'clunk', 0.8]] });
 Object.assign(SFX_DEFAULT, { rankBadge: [['at', 'pop', 0.5]], retractCable: [['at', 'pop', 0.35], ['pullAt', 'zip', 0.55], ['backAt', 'swish', 0.55]], aaCell: [['at', 'pop', 0.35], ['plugAt', 'click', 0.7], ['fillAt', 'shimmer', 0.4]], phoneOutline: [['at', 'pop', 0.35], ['alertAt', 'beep', 0.55], ['markAt', 'thud', 0.6]] });
 const DRAWERS = {
@@ -104,7 +105,7 @@ const DRAWERS = {
     K.counter(ctx, l.value, l.from || 0, lt, tref(sc, l.at, 0), l.x ?? CX, l.y ?? 470, l.px || 158, col(l.col || 'ember'), { prefix: l.prefix || '', unit: l.unit || '', comma: l.comma !== false, dec: l.dec || 0, dark: false });
   },
   priceTag(ctx, l, lt, sc) { K.priceTag(ctx, l.x, l.y, lt, tref(sc, l.at), l.text, { dark: false }); },
-  callout(ctx, l, lt, sc, R) { const t0 = tref(sc, l.at); const [x, y] = anchorXY(l, R); K.stroked(ctx, () => ctx.arc(x, y, l.r || 70, -Math.PI / 2, Math.PI * 1.5 - 1e-4), 2 * Math.PI * (l.r || 70), prog(lt, t0, t0 + K.DRAW), { lw: 9, col: col(l.col || 'ember') }); },
+  callout(ctx, l, lt, sc, R) { const t0 = tref(sc, l.at); const [x, y] = anchorXY(l, R); K.stroked(ctx, () => ctx.arc(x, y, l.r || 70, -Math.PI / 2, Math.PI * 1.5 - 1e-4), 2 * Math.PI * (l.r || 70), prog(lt, t0, t0 + K.DRAW), { lw: 9, col: col(l.col || 'ember') }); if (lt > t0 + K.DRAW) { const ph = ((lt - t0 - K.DRAW) % 1.6) / 1.6, r = (l.r || 70) * (1 + 0.4 * ph); ctx.save(); ctx.globalAlpha = 0.42 * (1 - ph); ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI - 1e-4); ctx.lineWidth = 6; ctx.strokeStyle = col(l.col || 'ember'); ctx.stroke(); ctx.restore(); } }, // v2 (sow033): echo ring pulses out every 1.6 s after the draw-on
   battery(ctx, l, lt, sc) { ctx.save(); ctx.translate(l.x, l.y); ctx.scale(l.scale || 1, l.scale || 1); K.battery(ctx, 0, 0, lt, l.segs ?? l.max ?? 7, l.at !== undefined ? tref(sc, l.at) : -9, false, { max: l.max || 7, drainTo: l.drainTo ?? -1, tDrain: l.drainAt !== undefined ? tref(sc, l.drainAt) : 1e9, bolt: !!l.bolt, label: l.label || '', dots: l.dots !== false && !l.label }); ctx.restore(); },
   calipers(ctx, l, lt, sc) { K.calipers(ctx, l.xL, l.xR, l.y, lt, tref(sc, l.at, 0.05), false); if (l.label && lt > tref(sc, l.at, 0.05) + 0.5) K.label(ctx, l.label, (l.xL + l.xR) / 2, l.y - 300, 64, C.ember); },
   calipersV(ctx, l, lt, sc, R) { // vertical clamp on a product's thickness: { of: productId, u: 0..1 along width, label }
@@ -193,6 +194,9 @@ const DRAWERS = {
   tyreGauge(ctx, l, lt, sc) { const o = k => l[k] !== undefined ? tref(sc, l[k]) : null; sc_(ctx, l, () => K.tyreGauge(ctx, lt, tref(sc, l.at, 0.05), { r: l.r || 220, max: l.max || 150, low: l.low ?? 25, from: l.from ?? 0, value: l.value ?? 0, moveAt: o('moveAt'), dur: l.dur || 0.9, readout: !!l.readout, unit: l.unit || 'PSI', label: l.label || '', ticks: l.ticks || [0, 150] })); },
   carSocket(ctx, l, lt, sc) { const o = k => l[k] !== undefined ? tref(sc, l[k]) : null; sc_(ctx, l, () => K.carSocket(ctx, lt, tref(sc, l.at, 0.05), { plugAt: o('plugAt'), label: l.label || '' })); },
   tyreNail(ctx, l, lt, sc) { const o = k => l[k] !== undefined ? tref(sc, l[k]) : null; sc_(ctx, l, () => K.tyreNail(ctx, lt, tref(sc, l.at, 0.05), { w: l.w || 820, nailAt: o('nailAt'), leakAt: o('leakAt'), inAt: o('inAt'), label: l.label || '' })); },
+  satelliteOrbit(ctx, l, lt, sc) { const o = k => l[k] !== undefined ? tref(sc, l[k]) : null; sc_(ctx, l, () => K.satelliteOrbit(ctx, lt, tref(sc, l.at, 0.05), { deployAt: o('deployAt'), sunAt: o('sunAt'), orbit: l.orbit !== false, globe: !!l.globe, chip: !!l.chip, parked: !!l.parked, label: l.label || '', dark: !!l.dark })); },
+  serverRack(ctx, l, lt, sc) { const o = k => l[k] !== undefined ? tref(sc, l[k]) : null; sc_(ctx, l, () => K.serverRack(ctx, lt, tref(sc, l.at, 0.05), { h: l.h || 860, w: l.w || 340, trays: l.trays || 9, shrinkAt: o('shrinkAt'), shrinkTo: l.shrinkTo || 1 / 3, gap: l.gap || 420, labels: l.labels || [], cables: !!l.cables, cutAt: o('cutAt'), midplaneAt: o('midplaneAt'), dark: !!l.dark })); },
+  radiatorUnfold(ctx, l, lt, sc) { const o = k => l[k] !== undefined ? tref(sc, l[k]) : null; sc_(ctx, l, () => K.radiatorUnfold(ctx, lt, tref(sc, l.at, 0.05), { n: l.n || 3, unfoldAt: o('unfoldAt'), flowAt: o('flowAt'), heatAt: o('heatAt'), label: l.label || '', dark: !!l.dark })); },
   customsGate(ctx, l, lt, sc) { sc_(ctx, l, () => K.customsGate(ctx, lt, tref(sc, l.at, 0.05), { w: l.w || 760, dropAt: l.dropAt !== undefined ? tref(sc, l.dropAt) : null, label: l.label || '' })); },
   phoneOutline(ctx, l, lt, sc) { const o = k => l[k] !== undefined ? tref(sc, l[k]) : null; sc_(ctx, l, () => K.phoneOutline(ctx, lt, tref(sc, l.at, 0.05), { h: l.h || 560, label: l.label || '', size: l.size || '', screen: l.screen || '', mark: l.mark || '', markAt: o('markAt'), alertAt: o('alertAt'), alert: l.alert || '', buzzAt: o('buzzAt') ?? o('alertAt'), cam: l.cam || 'punch', chargeAt: o('chargeAt') })); },
   ventGrid(ctx, l, lt, sc) { sc_(ctx, l, () => K.ventGrid(ctx, lt, tref(sc, l.at, 0.05), tref(sc, l.litAt ?? l.at, 0.3), { cols: l.cols, rows: l.rows, size: l.size, label: l.label || '', dur: l.dur })); },
@@ -358,16 +362,18 @@ function setupIntro() {
   const prod = (s0.layers || []).find(l => l.type === 'product'), head = (s0.layers || []).find(l => l.type === 'headline');
   // scene 0 shows its hero product + first headline from the end of the morph (they ARE the poster's product and words)
   s0.layers = s0.layers.filter(l => l !== pl).map(l => l === prod ? { ...l, show: undefined, ltOffset: (l.ltOffset || 0) + 1 } : l === head ? { ...l, at: end - 0.6 } : l);
-  INTRO = { end, geo, variant: pl.variant || 'a', prod: s0.layers.find(l => l.type === 'product'), head: s0.layers.find(l => l.type === 'headline') };
+  INTRO = { end, geo, variant: pl.variant || 'a', prod: s0.layers.find(l => l.type === 'product'), head: s0.layers.find(l => l.type === 'headline'), fb: s0.layers.find(l => l.type === 'fullbleed' && l.posterTarget) }; // fb: no product → the poster photo grows into scene 0's full-bleed photo (its poster img = the visible crop of that photo)
 }
 function posterFull(ctx) { ctx.save(); ctx.scale(PK, PK); POSTER.draw(ctx, PFMT, cues.thumb, INTRO.variant, IMG, K, { lt: 9, bg: true }); ctx.restore(); }
 // p: 0 = poster, 1 = scene 0. Draws background flip, flying product, morphing words, outgoing poster bits.
+// poster photo → full-bleed: posterTarget true, or {"padTop": px} when the poster img has that much extra sky on top of the visible crop
+function fbTarget() { const r = DRAWERS.fullbleed(dummy, INTRO.fb, INTRO.end, S[0], {}), pad = (INTRO.fb.posterTarget.padTop || 0) * r.w / (IMG[cues.thumb.img].width || 1); return { x0: r.x0, y0: r.y0 - pad, w: r.w, h: r.h + pad }; }
 function posterMorph(ctx, p, toScene, drawTarget, rev = false) { // rev: loop back — pieces come from below / small, not from scene 0
   const g = INTRO.geo, pbg = BG[cues.thumb.bg] || cues.thumb.bg || C.paper, e = easeOutBack(p);
   ctx.fillStyle = p < 0.5 ? pbg : (BG[toScene.bg] || toScene.bg || C.paper); ctx.fillRect(0, 0, W, H);
   if (drawTarget) drawTarget(ctx);
   ctx.save(); ctx.scale(PK, PK); POSTER.draw(ctx, PFMT, cues.thumb, INTRO.variant, IMG, K, { lt: 9, bg: false, omit: ['product', 'words', 'mark'], out: clamp(p * 1.6) }); ctx.restore();
-  const R = {}, tl = rev ? { x0: g.cx * PK - g.pw * PK * 0.4, y0: H + 80, w: g.pw * PK * 0.8, h: g.ph * PK * 0.8 } : INTRO.prod ? DRAWERS.product(dummy, INTRO.prod, INTRO.end, S[0], R) : null;
+  const R = {}, tl = rev ? { x0: g.cx * PK - g.pw * PK * 0.4, y0: H + 80, w: g.pw * PK * 0.8, h: g.ph * PK * 0.8 } : INTRO.prod ? DRAWERS.product(dummy, INTRO.prod, INTRO.end, S[0], R) : INTRO.fb ? fbTarget() : null;
   const im = IMG[g.img]; if (im) { // product: poster spot → scene spot, tilt → 0, lifts (shadow grows) on the way
     const pcx = g.cx * PK, pcy = g.cy * PK, pw = g.pw * PK, tcx = tl ? tl.x0 + tl.w / 2 : pcx, tcy = tl ? tl.y0 + tl.h / 2 : pcy, tw = tl ? tl.w : pw;
     const cx = lerp(pcx, tcx, e), cy = lerp(pcy, tcy, e) - 60 * Math.sin(Math.PI * clamp(p)), w = lerp(pw, tw, e), h = w * im.height / im.width, lift = Math.sin(Math.PI * clamp(p));
@@ -387,7 +393,7 @@ function posterMorph(ctx, p, toScene, drawTarget, rev = false) { // rev: loop ba
 function frame(ctx, t) {
   if (INTRO && t < HOLD) { posterFull(ctx); return S[0]; } // frame 0…6 = the poster, still (= cover.jpg / thumbnail.jpg)
   if (INTRO && t < INTRO.end) { // scene 0 minus its hero/headline underneath, then the morph on top
-    const s0 = S[0]; posterMorph(ctx, (t - HOLD) / MORPH, s0, c => { const keep = s0.layers; s0.layers = keep.filter(l => l !== INTRO.prod && l !== INTRO.head); drawScene(c, s0, t, true); s0.layers = keep; });
+    const s0 = S[0]; posterMorph(ctx, (t - HOLD) / MORPH, s0, c => { const keep = s0.layers; s0.layers = keep.filter(l => l !== INTRO.prod && l !== INTRO.head && l !== INTRO.fb); drawScene(c, s0, t, true); s0.layers = keep; });
     watermark(ctx, s0); return s0; }
   if (LOOP_BACK && t >= DURATION - LOOP_BACK) { // loop back: end card hands over to the poster (reverse move), lands on frame 0
     const last = sceneAt(DURATION - LOOP_BACK - FR), p = (t - (DURATION - LOOP_BACK)) / LOOP_BACK;

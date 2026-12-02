@@ -39,9 +39,13 @@ Every object is drawn once, saved here, and reused by every future video. Before
 | `charge.js` | charging: cables, plugs, rechargeable cells: plugC (helper), retractCable, aaCell |
 | `retail.js` | colourways, bundles, retail boxes: colorSwatchRow, bundleBox |
 | `car.js` | cars and tyres: tyreGauge, carSocket, tyreNail |
+| `space.js` | satellites, orbital compute, space cooling: satelliteOrbit, serverRack, radiatorUnfold |
 | `ports.js` (add) | usbPort (A/C), audioJack, ethernetPort, hdmiPort |
 
 ## Upgrade log (PRODUCTION_SPEC §10: each video upgrades ≥ 2 objects; newest first)
+- 2026-12-02 sow033: `thermometer` — glass highlight, minor ticks, meniscus, liquid turns ember when hot (> 0.7) and wobbles, bulb glint,
+  sheen, heat shimmer above a hot tube · `callout` — echo ring pulses out every 1.6 s after the draw-on (alpha ≤ 0.42) ·
+  intro: `fullbleed` `posterTarget` (true or {"padTop": px}) lets the poster photo grow into scene 0's full-bleed photo when there is no product cut-out.
 - 2026-12-02 sow032: `phoneOutline` — `screen: "charge"` (big battery glyph, red sliver → marigold fill over 1.4 s, pulsing bolt,
   rising sparks) + USB-C plug and cable rise into the bottom port at `chargeAt` · `battery` — drop shadow + white body, terminal
   highlight, glass hilite + sheen, `bolt` (charging bolt springs in when full and pulses), `label` under the cell (hides day dots).
@@ -151,3 +155,6 @@ Every object is drawn once, saved here, and reused by every future video. Before
 | tyreGauge | car.js | round tyre-pressure dial on a hose + chuck: bezel, 270° scale 0..`max` (150), red LOW zone to `low`, tick labels `ticks` ([0,150]), unit, optional digital `readout`, `label`; `r` 220 | needle starts at `from`, moves to `value` at `moveAt` over `dur` (springs up / eases down + wobble), readout rolls with it | tyre pressure, PSI, "low tyre", inflators, any pressure |
 | carSocket | car.js | 12 V accessory socket in a dash panel (side cut-away: sleeve, + contact) + plug with tip, side springs, grip, LED, cable; `label` under it; ~800 px wide | springs in; `plugAt`: plug slides in from 230 px out, kicks, LED glows, current dots run up the cable | car 12 V / cigarette-lighter power, "plugs into your car", corded vs cordless |
 | tyreNail | car.js | tyre tread section (curved, tread blocks, sidewall, rim edge), `w` 820, `label` | `inAt`: marigold "air in" arrow pulses from the left; `nailAt`: nail hammered in + burst + red crack; `leakAt`: air puffs leak out (alpha ≤ 0.42) | punctures, "only adds air", tyre damage, leaks |
+| satelliteOrbit | space.js | generic unbranded satellite: gold-foil body with crinkles, dish, 2 solar wings of 3 hinged cell panels; dashed marigold orbit arc with travelling dots; optional `globe` cap below (ocean, land, city lights), `chip` (GPU chip on the body), `label`, `dark` (paper label); ~800 px wide at `s` 1 | pops in, bobs; `deployAt` wings unfold panel by panel; `sunAt` wings glint + energy dots run into the body; `parked` = wings folded on a ground pad (not launched) | satellites, space computing, solar power in orbit, "not launched yet" |
+| serverRack | space.js | data-centre rack: frame, header display, `trays` compute trays (vents, marigold handles, blinking LEDs), `h`×`w` (860×340), `labels` | `shrinkAt`: a copy flies right and shrinks to `shrinkTo` (1/3) next to a dashed ghost of the full size + size bracket; `cables` + `cutAt`: front cables snap, fall, fade; `midplaneAt`: green PCB midplane slides in | servers, AI racks, "a third the size", cableless designs, data centres |
+| radiatorUnfold | space.js | dark compute module + marigold liquid loop to `n` radiator panels per side (fins), `label`, `dark`; ~730 px wide (+heat waves) | `unfoldAt`: panels fan out from edge-on; `flowAt`: flow dots out along the top, back along the bottom; `heatAt`: panels tint hot→cool, red heat waves radiate (alpha ≤ 0.45) | cooling, radiators, space thermal design, liquid cooling loops |

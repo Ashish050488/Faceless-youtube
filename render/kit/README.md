@@ -90,7 +90,7 @@ measure, map, screen. core.js loads them in that order.
 | type | keys |
 |---|---|
 | product | img, x, y (centre), w, seed, push, shadow, ltOffset, alpha, fade{at,to}, dim{at,to}, move{at,dur,x,y,w}, id — whole cut-out only: `card` and `crop` are banned (§10) and a product cut by the frame edge FAILs |
-| fullbleed | img (photo) or clip (official clip, see Clips), fit `cover` (fills the frame; focus [u,v]) or `width` (edge to edge across, flush `anchor` top/bottom/center; rest = scene colour; for sources < 1920 px tall), push (push-in over the scene, 0.025), keep [u0,v0,u1,v1] (product box in the image: FAIL if the frame cuts it), dy (shift px, e.g. to keep the `keep` box out of the top safe space), scrim (auto = flat bands of the scene colour behind this scene's text; `false` or [[y0,y1]]), id. Background layer: not part of OverlapCheck; WARN when upscaled > 2× |
+| fullbleed | posterTarget (scene 0 only: the poster photo = the visible crop of this photo, optionally {"padTop": px} of extra sky on top; the intro grows it into this layer when there is no product), img (photo) or clip (official clip, see Clips), fit `cover` (fills the frame; focus [u,v]) or `width` (edge to edge across, flush `anchor` top/bottom/center; rest = scene colour; for sources < 1920 px tall), push (push-in over the scene, 0.025), keep [u0,v0,u1,v1] (product box in the image: FAIL if the frame cuts it), dy (shift px, e.g. to keep the `keep` box out of the top safe space), scrim (auto = flat bands of the scene colour behind this scene's text; `false` or [[y0,y1]]), id. Background layer: not part of OverlapCheck; WARN when upscaled > 2× |
 | headline | text, at, until, y=300 (≥ 170); px auto: cap height 4–5 % (px 106–132), numbers px 158, ≤ 864 px wide, col, acc[], strike (StrikeThrough at time) |
 | number | value, from=0, at, until, unit, prefix, comma, dec, x, y, px, col (RollingNumber ≤ 0.35 s) |
 | label | text, x, y, px, col=ember, at, align |
@@ -107,6 +107,7 @@ measure, map, screen. core.js loads them in that order.
 | clock, hourglass, toggle, ecg, waterDrop, waves, pulseFlame, zoneBar, calendar, slider, pill | see `DRAWERS` in render.js |
 | connector, speaker, usbc (x, y, at, flipAt = break/slide time) · cable (x, y, at, mode hinge or short) · lockScrews (x, y, at) | repair.js: own 2-D teardown diagrams |
 | rankBadge (x, y, n, r, gold, dim, pulseAt) · retractCable (x, y, s, len, cm, at, pullAt, backAt, label) · aaCell (x, y, s, at, plugAt, fillAt, to, pct, label) | ui.js / charge.js (sow030) |
+| satelliteOrbit (x, y, s, at, deployAt, sunAt, orbit, globe, chip, parked, label, dark) · serverRack (x, y, s, h, w, trays, shrinkAt, shrinkTo, gap, labels, cables, cutAt, midplaneAt, dark) · radiatorUnfold (x, y, s, n, unfoldAt, flowAt, heatAt, label, dark) | space.js (sow033) |
 | billStack (x, y = bottom centre, n, label, at, every, plus, plusAt) · finePrint (x, y, claim, note, at, zoomAt) | money.js |
 | loupe, motionLines, screenDim, playIcon | of (a product id); the screen layers use `screen` |
 | clip | name (folder in `<work>/clips/`), at (plays from here; holds frame 0 before, last frame after), rate; default = full-bleed (same keys as fullbleed: fit, anchor, focus, keep, push, scrim); `mode: "cutout"` = PNG frames with alpha drawn like a product (x, y, w, spring + float + shadow) |

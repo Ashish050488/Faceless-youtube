@@ -88,13 +88,23 @@ function gauge(ctx, lt, t0, frac, markFrac, col) { // semicircle dial r 200, 21 
   ctx.beginPath(); ctx.arc(0, 0, r - 8, Math.PI * 1.12, Math.PI * 1.42); ctx.lineWidth = 14; ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineCap = 'round'; ctx.stroke(); // glass glint
   ctx.restore();
 }
-function thermometer(ctx, lt, t0, level) { // bulb + tube; liquid rises then settles at `level` (0..1)
+function thermometer(ctx, lt, t0, level) { // v2 (sow033): glass tube with highlight + minor ticks, liquid turns ember when hot (> 0.7) and wobbles, bulb glint, sheen, heat shimmer above a hot tube
   ctx.save(); if (!enter_(ctx, lt, t0)) { ctx.restore(); return; }
   const lv = lerp(0, 0.75, easeOut(prog(lt, t0, t0 + 0.35))) + (level - 0.75) * easeInOut(prog(lt, t0 + 0.35, t0 + 0.9));
+  const hot = clamp((lv - 0.55) / 0.3), liq = `rgb(${Math.round(lerp(91, 194, hot))},${Math.round(lerp(141, 65, hot))},${Math.round(lerp(239, 12, hot))})`;
+  const tube = () => { ctx.beginPath(); rr(ctx, -38, -200, 76, 300, 38); };
   box_(ctx, -38, -200, 76, 300, 38, C.paper);
-  ctx.beginPath(); ctx.arc(0, 130, 62, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = '#5B8DEF'; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = C.ink; ctx.stroke();
-  const top = lerp(90, -176, clamp(lv)); ctx.fillStyle = '#5B8DEF'; ctx.fillRect(-16, top, 32, 110 - top);
-  for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.moveTo(38, -160 + i * 44); ctx.lineTo(62, -160 + i * 44); ctx.lineWidth = 5; ctx.strokeStyle = C.ink; ctx.stroke(); }
+  const top = lerp(90, -176, clamp(lv)) + 3 * Math.sin(lt * 7) * clamp(lt - t0 - 0.9); ctx.fillStyle = liq; ctx.fillRect(-16, top, 32, 110 - top);
+  ctx.beginPath(); ctx.ellipse(0, top, 16, 5, 0, 0, 2 * Math.PI - 1e-4); ctx.fill();                     // meniscus
+  ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.fillRect(-28, -176, 7, 250);                                // glass highlight
+  ctx.beginPath(); ctx.arc(0, 130, 62, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = liq; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = C.ink; ctx.stroke();
+  ctx.beginPath(); ctx.arc(-20, 110, 13, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.fill(); // bulb glint
+  K.sheen(ctx, tube, -38, -200, 76, 300, lt, { every: 2.8, a: 0.35 });
+  for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.moveTo(38, -160 + i * 44); ctx.lineTo(62, -160 + i * 44); ctx.lineWidth = 5; ctx.strokeStyle = C.ink; ctx.stroke();
+    if (i < 5) { ctx.beginPath(); ctx.moveTo(38, -138 + i * 44); ctx.lineTo(52, -138 + i * 44); ctx.lineWidth = 3; ctx.stroke(); } }
+  if (hot > 0) for (let k = 0; k < 3; k++) { const ph = (lt * 0.8 + k / 3) % 1; ctx.save(); ctx.globalAlpha = 0.4 * hot * Math.sin(Math.PI * ph); ctx.beginPath();
+    for (let y = 0; y <= 60; y += 6) { const x = (k - 1) * 26 + 7 * Math.sin(y / 9 + lt * 5); y ? ctx.lineTo(x, -215 - ph * 60 - y) : ctx.moveTo(x, -215 - ph * 60); }
+    ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.strokeStyle = C.ember; ctx.stroke(); ctx.restore(); }
   ctx.restore();
 }
 
