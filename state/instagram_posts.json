@@ -1381,5 +1381,27 @@
    "Engadget",
    "MacRumors"
   ]
+ },
+ {
+  "date": "2026-12-03",
+  "slot": "13:43 IST",
+  "type": "single",
+  "category": "robotaxis",
+  "topic": "Motional robotaxis go fully driverless on Uber in Las Vegas (2 Dec), Hyundai IONIQ 5, no extra cost, opt-out possible",
+  "status": "published",
+  "postId": "db78c0ae-83c1-4d37-bec8-73ba142e04fb",
+  "platformPostId": "18077238893779798",
+  "permalink": "https://www.instagram.com/p/DgerUmVFRwg/",
+  "sources": [
+   "https://motional.com/news/motional-robotaxis-now-fully-driverless-uber-las-vegas",
+   "https://techcrunch.com/2026/12/02/uber-speeds-up-robotaxi-push-as-motional-goes-driverless-in-las-vegas/"
+  ],
+  "images": [
+   "Motional official photo"
+  ],
+  "test_vars": {
+   "hook": "would you ride",
+   "image": "official photo"
+  }
  }
 ]
