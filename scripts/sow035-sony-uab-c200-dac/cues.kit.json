@@ -8,13 +8,12 @@
   "a": {
    "words": "JACK'S BACK",
    "num": "$45",
-   "emotion": "tag"
+   "emotion": "arrow"
   },
   "b": {
-   "words": "WALKMAN TECH?",
-   "num": "384 kHz",
-   "emotion": "q",
-   "img": "B"
+   "words": "WHICH TECH?",
+   "num": "$45",
+   "emotion": "q"
   }
  },
  "scenes": [
@@ -85,8 +84,8 @@
     {
      "type": "priceTag",
      "x": 540,
-     "y": 1450,
-     "s": 1.3,
+     "y": 1290,
+     "s": 1.1,
      "text": "$45",
      "at": [
       "@forty",
@@ -175,10 +174,10 @@
      "dy": 170,
      "push": 0.03,
      "keep": [
-      0.55,
-      0.3,
-      0.95,
-      0.75
+      0.6,
+      0.4,
+      0.9,
+      0.7
      ]
     },
     {
@@ -322,7 +321,8 @@
      "y": 1560,
      "w": 520
     }
-   ]
+   ],
+   "xfade": true
   },
   {
    "line": 2,
@@ -431,7 +431,7 @@
      "text": "MUSIC",
      "x": 450,
      "y": 760,
-     "px": 56,
+     "px": 64,
      "col": "ember",
      "at": [
       "@music",
@@ -457,7 +457,7 @@
      "text": "POWER",
      "x": 450,
      "y": 1050,
-     "px": 56,
+     "px": 64,
      "col": "ink",
      "at": [
       "@power",
@@ -692,7 +692,7 @@
      "x": 540,
      "y": 820,
      "claim": "WALKMAN TECH*",
-     "note": "*WHICH\nFEATURES?",
+     "note": "*WHICH\nONES?",
      "zoomAt": [
       "@features",
       0,
@@ -707,7 +707,9 @@
      "y": 1560,
      "w": 460
     }
-   ]
+   ],
+   "xfade": true,
+   "transition": "objectMorph"
   },
   {
    "line": 6,
@@ -804,7 +806,12 @@
       0,
       0
      ],
-     "col": "wreck"
+     "col": "wreck",
+     "until": [
+      "@love",
+      0,
+      -0.3
+     ]
     },
     {
      "type": "dacDongle",
@@ -826,7 +833,7 @@
     {
      "type": "wiredHeadphones",
      "x": 400,
-     "y": 1130,
+     "y": 1180,
      "at": [
       "@love",
       0,
@@ -834,7 +841,7 @@
      ],
      "plug": [
       70,
-      570
+      520
      ],
      "plugAt": [
       "@wired",

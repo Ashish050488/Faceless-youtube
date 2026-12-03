@@ -109,7 +109,7 @@ function wiredHeadphones(ctx, lt, t0, { plug = [380, 420], plugAt = null, heartA
   if (lt < t0) return; const e = K.spr(lt - t0, 14, 0.6); ctx.save(); ctx.globalAlpha *= fadeIn(lt, t0); ctx.translate(0, lerp(50, 0, e));
   const pa = plugAt ?? t0 + 0.3, ins = easeOut(prog(lt, pa, pa + 0.28)), pdx = lerp(-110, 0, ins);
   const tip = [plug[0] + pdx, plug[1]], back = [tip[0] - 206, tip[1]];
-  coilCable(ctx, [-205, 150], [-230, 330], [back[0] - 260, back[1]], back, lt);
+  coilCable(ctx, [-205, 150], [-230, 330], [back[0] - 120, back[1]], back, lt);
   ctx.save(); ctx.translate(tip[0], tip[1]); jackPlug(ctx); ctx.restore();
   if (plugAt != null && lt >= plugAt + 0.28) K.burst(ctx, lt, plugAt + 0.28, { n: 8, r0: 20, r1: 80, size: 7, col: C.mari, seed: 3 });
   // headband
