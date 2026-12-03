@@ -671,5 +671,19 @@
   "reel": "requested 2026-12-02T13:07Z",
   "handoff_commit": "251b5bd",
   "seconds": 49.57
+ },
+ {
+  "slug": "sow034-apple-studio-display-xdr",
+  "slot": "1",
+  "for_date": "2026-12-03",
+  "scripted_at": "2026-12-03T00:26Z",
+  "status": "scripted",
+  "format": "short",
+  "category": "Price shock / guess the price",
+  "subniche": "desk/PC",
+  "price": "₹3,99,900",
+  "title": "Apple's 27-Inch Monitor Costs Almost ₹4 LAKH 💸",
+  "verdict": "SPEC 66",
+  "publish_at": "2026-12-03T07:30:00Z"
  }
 ]

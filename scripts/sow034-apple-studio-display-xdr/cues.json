@@ -1,0 +1,172 @@
+{
+ "id": "sow034-apple-studio-display-xdr",
+ "format": "short",
+ "export": "PRODUCTION_SPEC §6 (1080×1920, ≤ 20 MB)",
+ "rules": "PRODUCTION_SPEC §1/§3/§9 + §10 Motion v2 + safe space; flat backgrounds; Apple official images (credit 'Images: Apple'); our own 1–3 words only; NEVER use audio_hero (third-party TV show on screen) or the people photos; a detailed 2-D object in every shot; every number on screen when said; watermark below content; logo end card; audio LOCKED. Target 45–55 s, HARD CAP 58 s. Price stays hidden ('₹ ? ? ?') until scene 9. Don't show 'brightest monitor' or SDR full-screen numbers.",
+ "category": "Price shock / guess the price",
+ "subniche": "desk/PC",
+ "numbers_shown": [
+  "27\"",
+  "2,000 nits",
+  "1,991 nits",
+  "2,304 zones",
+  "140 W",
+  "₹3,99,900",
+  "₹1,89,900",
+  "120 Hz",
+  "60 Hz",
+  "66/100"
+ ],
+ "official_clips": "none (Apple page stills only; Apple's videos are not reused)",
+ "palette_for_this_video": "night for the guess + brightness beats (screen glow pops on dark); sky for zones; paper for cable/subscribe; mint for price + SPEC; blush for THE CATCH",
+ "assets": "assets_sources.md (A1–A7, 1384–2520 px)",
+ "new_objects": "laptopOutline (open MacBook-style laptop line drawing, screen + keyboard deck, charging bolt slot) — add to render/kit/OBJECTS.md. Reuse: priceTag, questionStamp, progressPips, gauge, lightBeam, counter, reviewCard, miniLedStack, pixelGrid, usbPort, connector, battery, billStack, bars, monitorOutline, frameStrip, chipDie, finePrint, crossMark, scoreTable, colorSwatchRow, fingerTap, speechBubble, arrowPointer, ruler.",
+ "scenes": [
+  {
+   "n": 1,
+   "anchor": "Can you guess the price of this twenty-seven-inch Apple monitor?",
+   "bg": "night",
+   "image": "A1 hero (hero_endframe) cut out, big centre, slow push-in",
+   "object": "priceTag with '₹ ? ? ?' digits rolling + ruler along the diagonal '27\"'",
+   "text": "GUESS THE PRICE",
+   "sfx": "tick-roll",
+   "note": "frame 0 = poster A: A1 big, HUGE '₹ ? ? ?' tag, 'GUESS?' — no real price on frame 0"
+  },
+  {
+   "n": 2,
+   "anchor": "Spec… or wreck?",
+   "bg": "night",
+   "image": "A1 hero centre",
+   "object": "questionStamp 'SPEC OR WRECK?' + k logo wobble",
+   "text": "SPEC OR WRECK?",
+   "sfx": "stamp"
+  },
+  {
+   "n": 3,
+   "anchor": "Three features, one catch, then the price.",
+   "bg": "paper",
+   "image": "A4 (camera_hero, blank screen) small right",
+   "object": "progressPips: 3 feature pips + 1 catch pip + price-lock pip (stay on screen, fill as each beat lands)",
+   "text": "3 + 1",
+   "sfx": "pop x3"
+  },
+  {
+   "n": 4,
+   "anchor": "Get this. It's rated for two thousand nits.",
+   "bg": "night",
+   "image": "A2 (highlights_brightness) framed card, screen glow",
+   "object": "gauge sweeping 0→2,000 nits + lightBeam rays from the screen; counter '2,000 nits'",
+   "text": "2,000 NITS",
+   "sfx": "whoosh-up",
+   "note": "most surprising fact lands at ~5–8 s"
+  },
+  {
+   "n": 5,
+   "anchor": "One review measured nineteen ninety-one!",
+   "bg": "night",
+   "image": "A2 card stays, dims slightly",
+   "object": "reviewCard 'Engadget test' + counter rolling to '1,991 nits' + small check; tiny caption 'Engadget, 25% window'",
+   "text": "1,991 MEASURED",
+   "sfx": "ding",
+   "note": "pip 1 fills"
+  },
+  {
+   "n": 6,
+   "anchor": "Behind the glass? Two thousand three hundred and four dimming zones.",
+   "bg": "sky",
+   "image": "A5 (performance_backlight, mini-LED edge) framed card",
+   "object": "miniLedStack exploding layers + pixelGrid lighting zone by zone; counter '2,304 zones'",
+   "text": "2,304 ZONES",
+   "sfx": "shimmer",
+   "note": "pip 2 fills"
+  },
+  {
+   "n": 7,
+   "anchor": "And one cable charges your MacBook, at a hundred and forty watts.",
+   "bg": "paper",
+   "image": "A6 (design_ports) crop to the ports",
+   "object": "usbPort/connector cable from monitor to NEW laptopOutline; battery filling; counter '140 W'",
+   "text": "140 W",
+   "sfx": "plug-click",
+   "note": "pip 3 fills; small 'Thunderbolt 5' label"
+  },
+  {
+   "n": 8,
+   "anchor": "Quick, follow for one honest verdict a day.",
+   "bg": "paper",
+   "image": "A1 small left",
+   "object": "fingerTap on a follow button (our own UI, not YouTube's logo)",
+   "text": "FOLLOW",
+   "sfx": "tap"
+  },
+  {
+   "n": 9,
+   "anchor": "Three lakh, ninety-nine thousand, nine hundred rupees.",
+   "bg": "mint",
+   "image": "A1 hero centre",
+   "object": "priceTag digits slam from '? ? ?' to '₹3,99,900'; billStack piling up; caption 'apple.com/in, 3 Dec, with stand'",
+   "text": "₹3,99,900",
+   "sfx": "cash-register",
+   "note": "price pip fills; hold the number on screen ≥ 1.5 s"
+  },
+  {
+   "n": 10,
+   "anchor": "That's more than double Apple's regular Studio Display!",
+   "bg": "mint",
+   "image": "A1 big vs small Studio Display outline (monitorOutline, grey)",
+   "object": "bars: '₹1,89,900' short vs '₹3,99,900' tall + '2×+' badge",
+   "text": "MORE THAN 2×",
+   "sfx": "boing"
+  },
+  {
+   "n": 11,
+   "anchor": "Here's the catch. It's a hundred and twenty hertz screen.",
+   "bg": "blush",
+   "image": "A3 (performance_120hz) framed card",
+   "object": "frameStrip running fast '120 Hz'",
+   "text": "THE CATCH",
+   "sfx": "record-scratch",
+   "note": "catch pip turns red"
+  },
+  {
+   "n": 12,
+   "anchor": "But every M1 Mac, plus base M2 and M3, gets just sixty.",
+   "bg": "blush",
+   "image": "none (objects only)",
+   "object": "chipDie badges 'M1 · M2 · M3' + frameStrip slowing to '60 Hz' + finePrint 'Apple specs'; crossMark on 120",
+   "text": "60 Hz ONLY",
+   "sfx": "buzz",
+   "note": "tiny caption 'M2/M3 Pro, Max, Ultra get 120 Hz'"
+  },
+  {
+   "n": 13,
+   "anchor": "By our score? Sixty-six out of a hundred. It's a spec.",
+   "bg": "mint",
+   "image": "A1 hero right",
+   "object": "scoreTable 6 rows filling to 66 + SPEC stamp, k snaps upright",
+   "text": "SPEC SCORE 66",
+   "sfx": "stamp"
+  },
+  {
+   "n": 14,
+   "anchor": "Colour-grading on a newer Mac? It's for you.",
+   "bg": "mint",
+   "image": "A7 (design_pf) framed card",
+   "object": "colorSwatchRow P3 / Adobe RGB + laptopOutline with check",
+   "text": "FOR COLOURISTS",
+   "sfx": "pop"
+  },
+  {
+   "n": 15,
+   "anchor": "Send this to the friend who thinks their monitor's bright.",
+   "bg": "paper",
+   "image": "A1 small",
+   "object": "speechBubble + arrowPointer to share icon; logo end card",
+   "text": "SEND IT",
+   "sfx": "whoosh",
+   "note": "end card: logo + 'SPEC SCORE 66'"
+  }
+ ],
+ "thumbnail": "1280×720: A1 monitor cut out right, 80 % height, glowing art on screen; left HUGE '₹ ? ? ?' with small 'GUESS' (title gives ₹4 LAKH, thumbnail keeps the guess); emotion object: priceTag swinging with question marks; flat night bg with mint accent; readable at 168×94. Poster B: '2,000 NITS' + A2 crop.",
+ "credits": "Images: Apple (official site). Review figure: Engadget. Not sponsored."
+}
