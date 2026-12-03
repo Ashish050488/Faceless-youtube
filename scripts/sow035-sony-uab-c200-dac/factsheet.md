@@ -1,6 +1,6 @@
 # sow035 — Sony UAB-C200 USB DAC ("inherited from Walkman") — factsheet
 
-Researched 2026-12-03 ~05:20–05:50 UTC. Announced by Sony on Wed 2 Dec 2026 (Engadget 18:26 UTC → ~11 h old, inside the
+Researched 2026-12-03 ~05:18–05:22 UTC. Announced by Sony on Wed 2 Dec 2026 (Engadget 18:26 UTC → ~11 h old, inside the
 12 h window). Different from Short 1 (sow034 Apple Studio Display XDR). Brand: Sony (international; previous slot 2 = NVIDIA,
 Short 1 = Apple). Not a GPU story (GPU test = Short 1's slot). Evidence of demand: YouTube API, last 3 months —
 "He Put a Headphone Jack Back in an iPhone! 🎧" 713K, "People still miss 3.5mm headphone jack" 705K.
