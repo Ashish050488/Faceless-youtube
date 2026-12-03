@@ -1,0 +1,152 @@
+{
+ "id": "sow035-sony-uab-c200-dac",
+ "format": "short",
+ "export": "PRODUCTION_SPEC §6 (1080×1920, ≤ 20 MB)",
+ "rules": "PRODUCTION_SPEC §1/§3/§9; brand palette (state/brand.md); 1–3 words on screen; a detailed 2-D object in every shot; watermark below content; logo end card; audio LOCKED. Length 45–55 s, HARD CAP 58 s. Draw no Sony or Walkman logos (text names only). Never call it 'a Walkman' on screen — it's Walkman TECH in a DAC. Never write 'FIRST'. No rival products or prices on screen.",
+ "numbers_shown": [
+  "$45",
+  "3 + 1",
+  "384 kHz",
+  "32-BIT",
+  "JANUARY",
+  "€35",
+  "50/100"
+ ],
+ "official_clips": "none (Sony press page blocks automation; no product clip found)",
+ "palette_for_this_video": "sky for hook/question/score; paper for specs; ink (darkest brand bg, never pure black) for the WALKMAN TECH beat; blush for THE CATCH + WRECK",
+ "assets": "assets_sources.md (A: official Sony product shot 3000×3000; B: DAC plugged into a phone 3000×2000). Crop for 1080×1920 without stretching.",
+ "new_objects": "dacDongle (USB-C plug + short cable + small cylindrical housing with a 3.5 mm socket; options: socketGlowAt, mode 'split' = cable cut-away with two lanes (signal waves vs power bolt) drifting apart; reusable for any adapter/dongle/DAC story), wiredHeadphones (over-ear headphones with a coiled cable ending in a 3.5 mm plug; plugAt slides plug into a socket; reusable for audio stories) — add to render/kit (e.g. ports.js or new audio.js) and to render/kit/OBJECTS.md. Reuse: phoneOutline, audioJack, plugC, waves, priceTag, progressPips, counter, bigWord, calendar, questionStamp, finePrint, scoreTable, speechBubble, fingerTap, pill, label.",
+ "scenes": [
+  {
+   "anchor": "Your phone dropped the headphone jack?",
+   "bg": "sky",
+   "image": "B full-bleed, slow push-in on the phone's bottom edge",
+   "object": "phoneOutline (no image layer over it): bottom edge zooms; audioJack red cross draws on at crossAt (missing port)",
+   "text": "NO JACK?",
+   "sfx": "whoosh + pop",
+   "n": 1,
+   "note": "frame 1 = poster A layout (A hero + 'JACK'S BACK' + '$45' priceTag)"
+  },
+  {
+   "anchor": "Sony just brought it back, for forty-five dollars!",
+   "bg": "paper",
+   "image": "A (hero product) centre, 70% width, pops in",
+   "object": "dacDongle (NEW) slides up beside A, 3.5 mm socket glows; priceTag swings in reading $45",
+   "text": "$45",
+   "sfx": "cash ding",
+   "n": 2
+  },
+  {
+   "anchor": "Three tricks inside, and one catch.",
+   "bg": "sky",
+   "image": "A small (35%) top",
+   "object": "progressPips 3 marigold + 1 red pip ('catch'); pips stay pinned top through beats 4–7",
+   "text": "3 + 1",
+   "sfx": "tick ×4",
+   "n": 3
+  },
+  {
+   "anchor": "Get this. It's got Walkman audio tech.",
+   "bg": "ink",
+   "image": "A 50% right, rim light",
+   "object": "bigWord 'WALKMAN TECH' with waves (sound bars) pulsing out of the dongle; text only, no Walkman logo",
+   "text": "WALKMAN TECH",
+   "sfx": "whoosh",
+   "n": 4
+  },
+  {
+   "anchor": "One, hi-res sound, up to three hundred eighty-four kilohertz.",
+   "bg": "paper",
+   "image": "none",
+   "object": "counter rolls 0→384 'kHz' inside a pill; waves get denser as it rolls; label '32-BIT' pops at end; pip 1 fills",
+   "text": "384 kHz",
+   "sfx": "tick roll",
+   "n": 5
+  },
+  {
+   "anchor": "Two, a gold-plated plug.",
+   "bg": "paper",
+   "image": "A crop on the USB-C plug, 120% scale, left",
+   "object": "plugC (charge.js) close-up drawn in gold (#C9A227-ish from palette marigold), glint sweep across at goldAt; pip 2 fills",
+   "text": "GOLD PLUG",
+   "sfx": "shine",
+   "n": 6
+  },
+  {
+   "anchor": "Three, the cable keeps your music apart from the power.",
+   "bg": "sky",
+   "image": "none",
+   "object": "dacDongle mode 'split': cable cut-away shows two lanes — music (marigold waves) and power (ink bolt) running apart; pip 3 fills",
+   "text": "MUSIC ≠ POWER",
+   "sfx": "click",
+   "n": 7
+  },
+  {
+   "anchor": "Follow for one honest verdict a day.",
+   "bg": "paper",
+   "image": "none",
+   "object": "speechBubble 'follow' + fingerTap on a subscribe-style pill (own drawing, no YouTube UI)",
+   "text": "FOLLOW",
+   "sfx": "pop",
+   "n": 8
+  },
+  {
+   "anchor": "It's the UAB-C200. In the US, it ships in January.",
+   "bg": "paper",
+   "image": "B 80% centre (DAC in phone)",
+   "object": "calendar flips to JAN; pill 'UAB-C200'; small pill 'PREORDER' + '€35 EU' label under it",
+   "text": "JANUARY",
+   "sfx": "page flip",
+   "n": 9,
+   "note": "show '€35 in Europe' only as a small label (fact 4)"
+  },
+  {
+   "anchor": "Here's the catch.",
+   "bg": "blush",
+   "image": "none",
+   "object": "questionStamp slams; red pip (catch) blinks",
+   "text": "THE CATCH",
+   "sfx": "stamp",
+   "n": 10
+  },
+  {
+   "anchor": "Sony hasn't said which Walkman features made it in.",
+   "bg": "blush",
+   "image": "A 40% centre",
+   "object": "finePrint: blurred list of '???' feature lines under 'WALKMAN TECH' with a magnifier; question marks pop",
+   "text": "WHICH ONES?",
+   "sfx": "hmm",
+   "n": 11
+  },
+  {
+   "anchor": "Fifty out of a hundred.",
+   "bg": "sky",
+   "image": "A small (35%) top",
+   "object": "scoreTable 6 rows (12/10/8/7/8/5), total rolls to 50",
+   "text": "50/100",
+   "sfx": "tick roll",
+   "n": 12
+  },
+  {
+   "anchor": "It's a wreck. Get it only if you love your wired headphones.",
+   "bg": "blush",
+   "image": "none",
+   "object": "k falls (WRECK end-card motion); wiredHeadphones (NEW) with cable plugged into dacDongle, small heart above them",
+   "text": "WRECK",
+   "sfx": "fall thud",
+   "n": 13
+  },
+  {
+   "anchor": "Would you plug in a dongle, for better sound?",
+   "bg": "sky",
+   "image": "B full-bleed exactly as frame 1",
+   "object": "speechBubble 'would you?' next to the phone; ends on frame-1 layout",
+   "text": "WOULD YOU?",
+   "sfx": "riser tail",
+   "n": 14,
+   "note": "match frame 1 (seamless loop)"
+  }
+ ],
+ "thumbnail": "1280×720: A (product shot) right half, enlarged; left: 'JACK'S BACK' HUGE (title says 'Headphone JACK for $45', thumb adds the payoff feeling); accent: priceTag '$45'; emotion object: audioJack with the red cross being wiped off / a check; readable at 168×94. Poster B: B (DAC in phone) + 'WALKMAN TECH?' + questionStamp.",
+ "credits": "Image: Sony (press images). Reporting: Engadget, Notebookcheck, GadgetBond. Not affiliated with Sony."
+}
