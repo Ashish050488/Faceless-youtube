@@ -1341,5 +1341,29 @@
    "The Next Web",
    "The Neuron"
   ]
+ },
+ {
+  "date": "2026-12-03",
+  "slot": "10:17 IST",
+  "type": "carousel",
+  "category": "culture & AI language",
+  "topic": "Oxford Word of the Year 2026: slopaganda (AI propaganda), usage +1,300%, beat doomerism/microdrama/post-literate",
+  "status": "published",
+  "postId": "6d916002-7c16-4aab-a263-5cae9ba383f1",
+  "platformPostId": "18117209333232621",
+  "permalink": "https://www.instagram.com/p/DgeT_0rjeg-/",
+  "sources": [
+   "https://corp.oup.com/news/slopaganda-is-the-oxford-word-of-the-year-2026/",
+   "https://corp.oup.com/word-of-the-year/",
+   "https://www.theregister.com/ai-and-ml/2026/12/02/oxford-university-press-crowns-slopaganda-its-2026-word-of-the-year/5313688"
+  ],
+  "images": [
+   "OUP official artwork + usage chart"
+  ],
+  "test_vars": {
+   "slides": 7,
+   "hook": "word reveal",
+   "image": "official artwork"
+  }
  }
 ]
