@@ -2,7 +2,8 @@
 // render.js places them with x, y, s. frameStrip (film strip of frames scrolling at a speed set by `hz`, each cell
 // stamped with `label`), pixelGrid (high-res grid vs low-res grid of the same area: 1 big pixel = 4 small, RGB
 // subpixels, "¼" badge), monitorOutline (generic unbranded flat monitor on a stand, `label` under it),
-// phoneOutline (generic unbranded slab phone: punch-hole, side buttons, `size` text on screen, `label` under it).
+// phoneOutline (generic unbranded slab phone: punch-hole, side buttons, `size` text on screen, `label` under it),
+// laptopOutline (generic unbranded open laptop: lid, deck with keys, USB-C port, cable + charge / grading screen).
 const L = require('../../lib');
 const { C, clamp, lerp, easeOut, prog, rr, font } = L;
 module.exports = (K) => {
@@ -10,22 +11,32 @@ const fadeIn = (lt, t0, d = 0.15) => clamp((lt - t0) / d);
 const txt = (ctx, t, x, y, px, col, a = 1) => { ctx.save(); ctx.globalAlpha *= a; font(ctx, px, 'head'); ctx.fillStyle = col; ctx.textAlign = 'center'; ctx.fillText(t, x, y); ctx.restore(); }; // local (K.label's side-margin fit assumes page coords)
 const SUB = ['#E5484D', '#30A46C', '#3E63DD'];
 
-function frameStrip(ctx, lt, t0, { w = 900, hz = 1100, label = '', n = 4 } = {}) { // strip centred at (0,0), 250 px tall
-  if (lt < t0) return; const e = K.spr(lt - t0, 14, 0.62), h = 250, cw = (w - 40) / n, speed = hz * 0.32; // px/s grows with hz
+function frameStrip(ctx, lt, t0, { w = 900, hz = 1100, label = '', n = 4, k = 0.32, hzTo = null, slowAt = null, labelTo = null } = {}) { // strip centred at (0,0), 250 px tall
+  // v2 (sow034): `k` px/s per Hz (0.32 suits 1,000+ Hz; ~3 for 60–120 Hz); `slowAt` + `hzTo`: the strip brakes to the new
+  // rate over 0.5 s (position integrates the speed, no jump), cells stutter (2 steps per cell), the frame turns wreck red
+  // and `labelTo` replaces the label with a squash-bounce; motion streaks behind cells while fast.
+  if (lt < t0) return; const e = K.spr(lt - t0, 14, 0.62), h = 250, cw = (w - 40) / n, s1 = hz * k, s2 = (hzTo ?? hz) * k, D = 0.5;
+  const tau = lt - t0, ts = slowAt === null ? 1e9 : slowAt - t0, u = tau - ts;
+  const pos = u <= 0 ? s1 * tau : u < D ? s1 * ts + s1 * u - (s1 - s2) * u * u / (2 * D) : s1 * ts + s1 * D - (s1 - s2) * D / 2 + s2 * (u - D);
+  const slow = slowAt !== null && lt >= slowAt, sp = u <= 0 ? s1 : u < D ? lerp(s1, s2, u / D) : s2;
+  if (slow && labelTo !== null) label = labelTo;
   ctx.save(); ctx.globalAlpha = fadeIn(lt, t0); ctx.scale(lerp(0.9, 1, clamp(e)), lerp(0.9, 1, clamp(e)));
   ctx.shadowColor = 'rgba(21,19,18,0.18)'; ctx.shadowBlur = 26; ctx.shadowOffsetY = 10;
   rr(ctx, -w / 2, -h / 2, w, h, 22); ctx.fillStyle = C.ink; ctx.fill(); ctx.shadowColor = 'transparent';
   ctx.save(); rr(ctx, -w / 2, -h / 2, w, h, 22); ctx.clip();
-  const off = ((lt - t0) * speed) % cw;
-  for (let k = -1; k <= n + 1; k++) { const x = -w / 2 + 20 + k * cw - off; // sprocket holes, then the frame cell
+  const step = slow && u >= D ? Math.floor(pos / (cw / 2)) * (cw / 2) : pos; // stutter: low rate = visible steps
+  const off = step % cw;
+  for (let kk = -1; kk <= n + 1; kk++) { const x = -w / 2 + 20 + kk * cw - off; // sprocket holes, then the frame cell
     for (const yy of [-h / 2 + 14, h / 2 - 34]) for (let j = 0; j < 3; j++) { rr(ctx, x + 14 + j * (cw / 3), yy, cw / 3 - 26, 20, 5); ctx.fillStyle = C.paper; ctx.fill(); }
-    rr(ctx, x + 8, -h / 2 + 50, cw - 16, h - 100, 10); ctx.fillStyle = k % 2 ? '#FFE2A8' : C.mari; ctx.fill();
+    if (!slow && sp > 150) { ctx.save(); ctx.globalAlpha *= Math.min(0.35, sp / 1500); rr(ctx, x + 8 + 26, -h / 2 + 58, cw - 16, h - 116, 10); ctx.fillStyle = C.mari; ctx.fill(); ctx.restore(); } // motion streak
+    rr(ctx, x + 8, -h / 2 + 50, cw - 16, h - 100, 10); ctx.fillStyle = kk % 2 ? '#FFE2A8' : C.mari; ctx.fill();
     ctx.lineWidth = 4; ctx.strokeStyle = C.ink; ctx.stroke();
     if (label) { font(ctx, 44, 'head'); const tw = ctx.measureText(label).width / 2 + 4, lx = x + cw / 2; if (lx - tw < -w / 2 || lx + tw > w / 2) continue; // only labels fully inside the strip (clip would hide the rest)
-      ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(label, x + cw / 2, 2); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; }
+      const lb = slow && labelTo !== null ? 1 + 0.25 * Math.exp(-(lt - slowAt) * 7) * Math.cos((lt - slowAt) * 16) : 1; ctx.save(); ctx.translate(x + cw / 2, 2); ctx.scale(lb, 2 - lb); ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(label, 0, 0); ctx.restore(); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; }
   }
   ctx.restore();
   rr(ctx, -w / 2, -h / 2, w, h, 22); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
+  if (slow) { ctx.save(); ctx.globalAlpha *= easeOut(prog(lt, slowAt, slowAt + 0.3)); rr(ctx, -w / 2 - 10, -h / 2 - 10, w + 20, h + 20, 28); ctx.lineWidth = 8; ctx.strokeStyle = C.wreck; ctx.stroke(); ctx.restore(); }
   ctx.restore();
 }
 
@@ -110,5 +121,63 @@ function phoneOutline(ctx, lt, t0, { h = 560, label = '', size = '', screen = ''
   if (label) txt(ctx, label, 0, h / 2 * f + 80, 52, C.ink, fadeIn(lt, t0 + 0.1, 0.25));
 }
 
-Object.assign(K, { frameStrip, pixelGrid, monitorOutline, phoneOutline });
+function laptopOutline(ctx, lt, t0, { w = 560, label = '', screen = '', chargeAt = null, cable = null, mark = '', markAt = null } = {}) {
+  // (sow034) generic unbranded open laptop, front view: lid (bezel, notch-free camera dot, screen) centred at (0,0),
+  // hinge, deck in perspective (3 key rows, trackpad, USB-C port on the left edge), `label` under it.
+  // screen '' (grey + light sweep) | 'charge' (battery glyph; at chargeAt the level fills marigold, bolt pulses) |
+  // 'grade' (colour-grading app: footage frame, RGB curves drawing on, 3 colour wheels with rotating pucks).
+  // cable [dx, dy]: a cable arrives from that point (relative to the centre) into the left port; marigold current dots
+  // flow along it from chargeAt. mark 'tick' | 'x' badge slams in at markAt (top-right of the lid).
+  const f = K.pop(lt, t0); if (!f) return; const h = w * 0.62, dk = w * 0.13, bw = w * 1.16, lw = Math.max(6, w / 70);
+  ctx.save(); ctx.globalAlpha = fadeIn(lt, t0); ctx.scale(f, f); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  const px = -bw / 2 + 8, py = h / 2 + dk * 0.55; // USB-C port on the deck's left edge
+  if (cable) { const [cx, cy] = cable, path = () => { ctx.beginPath(); ctx.moveTo(cx, cy); ctx.bezierCurveTo(cx, cy + 260, px - 200, py, px - 34, py); };
+    ctx.save(); path(); ctx.lineWidth = 22; ctx.strokeStyle = C.ink; ctx.stroke(); path(); ctx.lineWidth = 12; ctx.strokeStyle = '#E9E4DE'; ctx.stroke(); ctx.restore();
+    if (chargeAt !== null && lt >= chargeAt) { for (let k = 0; k < 7; k++) { const u = ((lt - chargeAt) * 0.9 + k / 7) % 1, a = 1 - u, b = u; // point on the bezier
+        const P = (p0, p1, p2, p3) => a * a * a * p0 + 3 * a * a * b * p1 + 3 * a * b * b * p2 + b * b * b * p3;
+        const qx = P(cx, cx, px - 200, px - 34), qy = P(cy, cy + 260, py, py);
+        ctx.save(); ctx.globalAlpha *= clamp((lt - chargeAt) / 0.2) * (0.4 + 0.6 * Math.sin(u * Math.PI)); ctx.beginPath(); ctx.arc(qx, qy, 9, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = C.mari; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.restore(); } }
+    rr(ctx, px - 70, py - 17, 46, 34, 8); ctx.fillStyle = '#E9E4DE'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = C.ink; ctx.stroke(); // plug boot
+    rr(ctx, px - 28, py - 9, 26, 18, 6); ctx.fillStyle = '#B9B2AA'; ctx.fill(); ctx.stroke(); }
+  ctx.save(); ctx.shadowColor = 'rgba(21,19,18,0.18)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 14; // deck (perspective trapezoid)
+  const deck = () => { ctx.beginPath(); ctx.moveTo(-w / 2, h / 2); ctx.lineTo(w / 2, h / 2); ctx.lineTo(bw / 2, h / 2 + dk); ctx.lineTo(-bw / 2, h / 2 + dk); ctx.closePath(); };
+  deck(); ctx.fillStyle = '#DAD5CF'; ctx.fill(); ctx.restore(); K.hilite(ctx, deck, -bw / 2, h / 2, bw, dk, { top: 0.35, a: 0.25, shade: 0.12 });
+  for (let r = 0; r < 3; r++) { const yy = h / 2 + 8 + r * dk * 0.2, ww = lerp(w, bw, (r * 0.2 + 0.1)) * 0.86, nk = 12; // key rows
+    for (let k = 0; k < nk; k++) { const kx = -ww / 2 + k * ww / nk; rr(ctx, kx + 2, yy, ww / nk - 4, dk * 0.15, 3); ctx.fillStyle = '#6E6862'; ctx.fill(); } }
+  rr(ctx, -w * 0.17, h / 2 + dk * 0.7, w * 0.34, dk * 0.24, 5); ctx.fillStyle = '#C9C3BC'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(21,19,18,0.35)'; ctx.stroke(); // trackpad
+  deck(); ctx.lineWidth = lw; ctx.strokeStyle = C.ink; ctx.stroke();
+  rr(ctx, px - 2, py - 7, 12, 14, 5); ctx.fillStyle = C.ink; ctx.fill(); // port slot
+  rr(ctx, -w * 0.12, h / 2 - 6, w * 0.24, 12, 6); ctx.fillStyle = '#8C847C'; ctx.fill(); // hinge
+  const lid = () => rr(ctx, -w / 2, -h / 2, w, h, w * 0.035);
+  lid(); ctx.fillStyle = '#2B2826'; ctx.fill(); ctx.lineWidth = lw; ctx.strokeStyle = C.ink; ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, -h / 2 + w * 0.02, 4, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = '#6E6862'; ctx.fill(); // camera dot
+  const sx = -w / 2 + w * 0.035, sy = -h / 2 + w * 0.045, sw = w - w * 0.07, sh = h - w * 0.08;
+  ctx.save(); rr(ctx, sx, sy, sw, sh, w * 0.012); ctx.clip();
+  ctx.fillStyle = screen === 'charge' ? '#2B3140' : screen === 'grade' ? '#1F2228' : '#4A4F5A'; ctx.fillRect(sx, sy, sw, sh);
+  if (screen === 'charge') { const on = chargeAt !== null && lt >= chargeAt, lv = on ? lerp(0.1, 0.95, easeOut(prog(lt, chargeAt + 0.15, chargeAt + 1.5))) : 0.1;
+    const gw = sh * 0.9, gh = sh * 0.5, gx = -gw / 2, gy = -gh / 2 + sy + sh / 2 + h / 2 - h / 2 - (sy + sh / 2) + (sy + sh / 2) - 0; // battery glyph centred on the screen
+    const cyy = sy + sh / 2; rr(ctx, gw / 2, cyy - gh * 0.18, 16, gh * 0.36, 6); ctx.fillStyle = C.paper; ctx.fill();
+    rr(ctx, gx, cyy - gh / 2, gw, gh, 16); ctx.lineWidth = 8; ctx.strokeStyle = C.paper; ctx.stroke();
+    const iw = (gw - 24) * lv; rr(ctx, gx + 12, cyy - gh / 2 + 12, iw, gh - 24, 10); ctx.fillStyle = on && lv > 0.25 ? C.mari : C.wreck; ctx.fill();
+    if (on) { const pu = 1 + 0.08 * Math.sin((lt - chargeAt) * 9); ctx.save(); ctx.translate(0, cyy); ctx.scale(pu * gh / 150, pu * gh / 150); ctx.beginPath(); ctx.moveTo(10, -60); ctx.lineTo(-32, 8); ctx.lineTo(-2, 8); ctx.lineTo(-12, 60); ctx.lineTo(32, -8); ctx.lineTo(2, -8); ctx.closePath(); ctx.fillStyle = C.paper; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.restore(); } }
+  if (screen === 'grade') { const fx = sx + sw * 0.05, fy = sy + sh * 0.07, fw = sw * 0.56, fh = sh * 0.5; // footage frame: sky, sun, hills
+    ctx.fillStyle = '#F4B183'; ctx.fillRect(fx, fy, fw, fh * 0.6); ctx.fillStyle = '#FFE2A8'; ctx.beginPath(); ctx.arc(fx + fw * 0.7, fy + fh * 0.45, fh * 0.16, 0, 2 * Math.PI - 1e-4); ctx.fill();
+    ctx.fillStyle = '#5B7F6B'; ctx.beginPath(); ctx.moveTo(fx, fy + fh); ctx.lineTo(fx, fy + fh * 0.62); ctx.quadraticCurveTo(fx + fw * 0.3, fy + fh * 0.4, fx + fw * 0.55, fy + fh * 0.62); ctx.quadraticCurveTo(fx + fw * 0.8, fy + fh * 0.5, fx + fw, fy + fh * 0.6); ctx.lineTo(fx + fw, fy + fh); ctx.closePath(); ctx.fill();
+    const cxp = sx + sw * 0.66, cyp = fy, cw2 = sw * 0.29, ch2 = fh, dr = easeOut(prog(lt, t0 + 0.2, t0 + 1.0)); // RGB curves panel
+    ctx.strokeStyle = 'rgba(250,248,245,0.25)'; ctx.lineWidth = 2; ctx.strokeRect(cxp, cyp, cw2, ch2);
+    SUB.forEach((c, i) => { ctx.save(); ctx.beginPath(); ctx.rect(cxp, cyp - 4, cw2 * dr, ch2 + 8); ctx.clip(); ctx.beginPath(); ctx.moveTo(cxp, cyp + ch2); const b = 0.18 * Math.sin(lt * 1.3 + i * 2); ctx.bezierCurveTo(cxp + cw2 * 0.3, cyp + ch2 * (0.75 - b - i * 0.05), cxp + cw2 * 0.6, cyp + ch2 * (0.3 - b * 0.5 + i * 0.05), cxp + cw2, cyp); ctx.lineWidth = 4; ctx.strokeStyle = c; ctx.stroke(); ctx.restore(); });
+    const wy = sy + sh * 0.78, wr = sh * 0.14; SUB.forEach((c, i) => { const wx = sx + sw * (0.2 + i * 0.3), a = lt * 0.8 + i * 2.1, pe = clamp((lt - t0 - 0.3 - i * 0.12) / 0.25); if (pe <= 0) return; // colour wheels
+      ctx.save(); ctx.globalAlpha *= pe; ctx.beginPath(); ctx.arc(wx, wy, wr, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = '#3A3E47'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = c; ctx.stroke();
+      ctx.beginPath(); ctx.arc(wx + Math.cos(a) * wr * 0.45, wy + Math.sin(a) * wr * 0.45, wr * 0.18, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = C.paper; ctx.fill(); ctx.restore(); }); }
+  const sw2 = ((lt - t0) * 0.45) % 1.8 - 0.4; ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.beginPath(); ctx.moveTo(sx + sw2 * sw, sy); ctx.lineTo(sx + sw2 * sw + 80, sy); ctx.lineTo(sx + sw2 * sw - 60, sy + sh); ctx.lineTo(sx + sw2 * sw - 140, sy + sh); ctx.closePath(); ctx.fill(); // light sweep
+  ctx.restore();
+  if (mark && markAt !== null && lt >= markAt) { const me = K.spr(lt - markAt, 16, 0.5), mr = w * 0.09; ctx.save(); ctx.translate(w / 2 - mr * 0.4, -h / 2 + mr * 0.4); ctx.scale(lerp(1.6, 1, clamp(me)), lerp(1.6, 1, clamp(me)));
+    ctx.beginPath(); ctx.arc(0, 0, mr, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = mark === 'x' ? C.wreck : '#30A46C'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke();
+    ctx.lineWidth = mr * 0.22; ctx.strokeStyle = C.paper; ctx.beginPath(); if (mark === 'x') { ctx.moveTo(-mr * 0.4, -mr * 0.4); ctx.lineTo(mr * 0.4, mr * 0.4); ctx.moveTo(mr * 0.4, -mr * 0.4); ctx.lineTo(-mr * 0.4, mr * 0.4); } else { ctx.moveTo(-mr * 0.45, 0); ctx.lineTo(-mr * 0.1, mr * 0.35); ctx.lineTo(mr * 0.45, -mr * 0.35); } ctx.stroke(); ctx.restore();
+    K.burst(ctx, lt, markAt, { n: 9, r0: mr * 1.2, r1: mr * 2.4, size: 8, col: C.ink, seed: 3 }); }
+  ctx.restore();
+  if (label) txt(ctx, label, 0, h / 2 + dk + 80, 52, C.ink, fadeIn(lt, t0 + 0.1, 0.25));
+}
+
+Object.assign(K, { frameStrip, pixelGrid, monitorOutline, phoneOutline, laptopOutline });
 };

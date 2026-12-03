@@ -59,7 +59,7 @@ function counter(ctx, value, from, lt, t0, x, y, px, col, { prefix = '', unit = 
   const dur = 0.33, p = easeOut(prog(lt, t0, t0 + dur)), v = from + (value - from) * p;
   font(ctx, px, 'head'); const cw = ctx.measureText('0').width;
   const target = Math.round(value), digits = Math.max(String(target).length, String(Math.round(from)).length);
-  const fmt = n => dec > 0 ? n.toFixed(dec) : (comma ? Math.round(n).toLocaleString('en-US') : String(Math.round(n)));
+  const fmt = n => dec > 0 ? n.toFixed(dec) : (comma ? Math.round(n).toLocaleString(comma === 'in' ? 'en-IN' : 'en-US') : String(Math.round(n)));
   const str = fmt(v), fin = fmt(value);
   const shown = prefix + (p >= 1 ? fin : str);
   font(ctx, px, 'head'); const twNow = ctx.measureText(shown).width;

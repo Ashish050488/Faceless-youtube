@@ -15,9 +15,13 @@ function sun(ctx, cx, cy, r, lt, t0, grow, { dark = true } = {}) { dark = false;
   if (lt >= t0 + DRAW) { ctx.beginPath(); ctx.arc(0, 0, r - 5, 0, 7); ctx.fillStyle = C.mari; ctx.fill(); }
   ctx.restore();
 }
-function priceTag(ctx, ax, ay, lt, t0, text, { dark = true } = {}) { dark = false; // v2: hangs from (ax, ay) on a curved string that lags the swing; eyelet ring, folded corner, dashed inner rule, sheen
+function priceTag(ctx, ax, ay, lt, t0, text, { dark = true, reveal = null, revealAt = null, swing = 1 } = {}) { dark = false; // v2: hangs from (ax, ay) on a curved string that lags the swing; eyelet ring, folded corner, dashed inner rule, sheen
+  // v3 (sow034): `reveal` + `revealAt` = guess-the-price: until revealAt the "?" marks bob one after another; at revealAt the
+  // digits spin like a slot machine for 0.35 s, land on `reveal` with a squash-bounce, a burst and a second swing kick.
+  // `swing` scales the swing amplitude (0.5 = calmer, keeps a big tag clear of its neighbours).
   const e = clamp((lt - t0) / 0.25); if (e <= 0) return;
-  const sw = (lt - t0) < 0 ? 0 : 0.5 * Math.exp(-(lt - t0) * 1.6) * Math.sin((lt - t0) * 6.5) + 0.03 * Math.sin(lt * 1.3), lag = (lt - t0) < 0 ? 0 : 0.5 * Math.exp(-(lt - t0 - 0.08) * 1.6) * Math.sin((lt - t0 - 0.08) * 6.5);
+  const kick = revealAt !== null && lt >= revealAt ? 0.22 * Math.exp(-(lt - revealAt) * 2.4) * Math.sin((lt - revealAt) * 7) : 0;
+  const sw = swing * ((lt - t0) < 0 ? 0 : 0.5 * Math.exp(-(lt - t0) * 1.6) * Math.sin((lt - t0) * 6.5) + 0.03 * Math.sin(lt * 1.3)) + swing * kick, lag = swing * ((lt - t0) < 0 ? 0 : 0.5 * Math.exp(-(lt - t0 - 0.08) * 1.6) * Math.sin((lt - t0 - 0.08) * 6.5));
   const drop = (1 - easeOut(e)) * -160;
   ctx.save(); ctx.translate(ax, ay + drop); ctx.rotate(sw);
   ctx.strokeStyle = C.ink; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(-60 * (lag - sw), 60, 0, 112); ctx.stroke();
@@ -31,7 +35,16 @@ function priceTag(ctx, ax, ay, lt, t0, text, { dark = true } = {}) { dark = fals
   tag(); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
   ctx.beginPath(); ctx.arc(0, 26, 17, 0, Math.PI * 2 - 1e-4); ctx.fillStyle = C.stone; ctx.fill(); ctx.lineWidth = 5; ctx.stroke(); // eyelet ring
   ctx.beginPath(); ctx.arc(0, 26, 9, 0, Math.PI * 2 - 1e-4); ctx.fillStyle = C.paper; ctx.fill(); ctx.lineWidth = 3; ctx.stroke();
-  font(ctx, 110, 'head'); const tw = ctx.measureText(text).width; if (tw > w - 50) font(ctx, Math.floor(110 * (w - 50) / tw), 'head'); ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 0, 128); ctx.textAlign = 'left';
+  const on = reveal !== null && revealAt !== null && lt >= revealAt, rp = on ? clamp((lt - revealAt) / 0.35) : 0;
+  font(ctx, 110, 'head'); const tw = Math.max(ctx.measureText(text).width, reveal ? ctx.measureText(reveal).width : 0), px = tw > w - 50 ? Math.floor(110 * (w - 50) / tw) : 110; font(ctx, px, 'head');
+  ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  if (!on) { if (reveal === null) ctx.fillText(text, 0, 128); else { const cw = ctx.measureText(text).width; let x = -cw / 2; ctx.textAlign = 'left'; // "?" marks bob in turn
+      [...text].forEach((ch, i) => { const b = ch === '?' ? -10 * Math.max(0, Math.sin(lt * 5 - i * 0.7)) : 0; ctx.fillStyle = C.ink; ctx.fillText(ch, x, 128 + b); x += ctx.measureText(ch).width; }); } }
+  else { const str = rp < 1 ? [...reveal].map((ch, i) => /[0-9]/.test(ch) && rp < 0.55 + i * 0.05 ? String(Math.floor(lt * 61 + i * 7) % 10) : ch).join('') : reveal;
+    const land = lt - revealAt - 0.35, sq = land >= 0 ? 1 + 0.14 * Math.exp(-land * 8) * Math.cos(land * 14) : 1;
+    ctx.save(); ctx.translate(0, 128); ctx.scale(sq, 2 - sq); ctx.beginPath(); ctx.rect(-w / 2, -px * 0.62, w, px * 1.24); ctx.clip(); ctx.fillText(str, 0, rp < 1 ? (lt * 900 % 18) - 9 : 0); ctx.restore(); }
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  if (on) K.burst(ctx, lt, revealAt + 0.35, { n: 12, r0: 190, r1: 260, size: 11, col: C.ink, seed: 5 });
   K.sheen(ctx, tag, -w / 2, 0, w, h, lt, { every: 2.7, phase: 1.5 - t0 });
   ctx.restore()
 }

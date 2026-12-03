@@ -1,0 +1,212 @@
+[
+ {
+  "cue": "price",
+  "line": 0,
+  "word": "price",
+  "offset": -0.1,
+  "sfx": "tick"
+ },
+ {
+  "cue": "twenty",
+  "line": 0,
+  "word": "twenty",
+  "offset": -0.05
+ },
+ {
+  "cue": "spec",
+  "line": 0,
+  "word": "spec",
+  "offset": -0.1
+ },
+ {
+  "cue": "three",
+  "line": 1,
+  "word": "three",
+  "offset": -0.1
+ },
+ {
+  "cue": "catch1",
+  "line": 1,
+  "word": "catch",
+  "offset": -0.1
+ },
+ {
+  "cue": "theprice",
+  "line": 1,
+  "word": "price",
+  "offset": -0.1
+ },
+ {
+  "cue": "twok",
+  "line": 2,
+  "word": "two",
+  "offset": -0.1
+ },
+ {
+  "cue": "review",
+  "line": 2,
+  "word": "review",
+  "offset": -0.1
+ },
+ {
+  "cue": "nineteen",
+  "line": 2,
+  "word": "nineteen",
+  "offset": -0.05
+ },
+ {
+  "cue": "glass",
+  "line": 2,
+  "word": "glass",
+  "offset": -0.1
+ },
+ {
+  "cue": "zones",
+  "line": 2,
+  "word": "two",
+  "offset": -0.05,
+  "nth": 1
+ },
+ {
+  "cue": "dimming",
+  "line": 2,
+  "word": "dimming",
+  "offset": -0.1,
+  "sfx": "shimmer"
+ },
+ {
+  "cue": "cable",
+  "line": 2,
+  "word": "cable",
+  "offset": -0.1
+ },
+ {
+  "cue": "macbook",
+  "line": 2,
+  "word": "macbook",
+  "offset": -0.1
+ },
+ {
+  "cue": "forty",
+  "line": 2,
+  "word": "forty",
+  "offset": -0.1
+ },
+ {
+  "cue": "follow",
+  "line": 3,
+  "word": "follow",
+  "offset": -0.1
+ },
+ {
+  "cue": "three4",
+  "line": 4,
+  "word": "three",
+  "offset": 0.4
+ },
+ {
+  "cue": "rupees",
+  "line": 4,
+  "word": "rupees",
+  "offset": -0.1
+ },
+ {
+  "cue": "double",
+  "line": 4,
+  "word": "double",
+  "offset": -0.1
+ },
+ {
+  "cue": "catch",
+  "line": 5,
+  "word": "catch",
+  "offset": -0.1
+ },
+ {
+  "cue": "hundred5",
+  "line": 5,
+  "word": "hundred",
+  "offset": -0.1
+ },
+ {
+  "cue": "hertz",
+  "line": 5,
+  "word": "hertz",
+  "offset": -0.1
+ },
+ {
+  "cue": "m1",
+  "line": 5,
+  "word": "m1",
+  "offset": -0.1
+ },
+ {
+  "cue": "m2",
+  "line": 5,
+  "word": "m2",
+  "offset": -0.1
+ },
+ {
+  "cue": "m3",
+  "line": 5,
+  "word": "m3",
+  "offset": -0.1
+ },
+ {
+  "cue": "sixty",
+  "line": 5,
+  "word": "sixty",
+  "offset": -0.1,
+  "sfx": "thud"
+ },
+ {
+  "cue": "score",
+  "line": 6,
+  "word": "score",
+  "offset": -0.1
+ },
+ {
+  "cue": "sixty6",
+  "line": 6,
+  "word": "sixty",
+  "offset": -0.1
+ },
+ {
+  "cue": "spec6",
+  "line": 6,
+  "word": "spec",
+  "offset": -0.1
+ },
+ {
+  "cue": "colour",
+  "line": 6,
+  "word": "colour",
+  "offset": -0.1
+ },
+ {
+  "cue": "you",
+  "line": 6,
+  "word": "you",
+  "offset": -0.1,
+  "sfx": "pop"
+ },
+ {
+  "cue": "send",
+  "line": 7,
+  "word": "send",
+  "offset": -0.1
+ },
+ {
+  "cue": "thinks",
+  "line": 7,
+  "word": "thinks",
+  "offset": -0.1,
+  "sfx": "pop"
+ },
+ {
+  "cue": "just",
+  "line": 5,
+  "word": "just",
+  "offset": -0.1
+ }
+]

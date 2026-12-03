@@ -29,7 +29,7 @@ Every object is drawn once, saved here, and reused by every future video. Before
 | `emotion.js` | poster/scene emotion objects: crossMark, questionStamp, arrowPointer |
 | `media.js` | discs, game cases, downloads: disc, gameCase, dvdStack, downloadBar |
 | `tracker.js` | keychains and item trackers: keyRing, trackerPing, filmSlide, coinCell, trackerDisc, photoStack |
-| `display.js` | refresh rate + resolution: frameStrip, pixelGrid, monitorOutline, phoneOutline |
+| `display.js` | refresh rate + resolution: frameStrip, pixelGrid, monitorOutline, phoneOutline, laptopOutline |
 | `outdoor.js` | watches, lights, mountains: watchOutline, lightBeam, mountainSunrise, rotorSpin, serialPlate |
 | `ai.js` | AI hardware explainers: ventGrid, paramCloud |
 | `cooling.js` | extreme cooling: ln2Pot |
@@ -43,6 +43,11 @@ Every object is drawn once, saved here, and reused by every future video. Before
 | `ports.js` (add) | usbPort (A/C), audioJack, ethernetPort, hdmiPort |
 
 ## Upgrade log (PRODUCTION_SPEC §10: each video upgrades ≥ 2 objects; newest first)
+- 2026-12-03 sow034: `priceTag` — `reveal` + `revealAt` (guess the price: "?" marks bob in turn, then the digits spin like a slot
+  machine for 0.35 s and land on the real price with a squash-bounce, burst and a swing kick + thud), `s` scale, `swing` amplitude ·
+  `frameStrip` — `k` speed per Hz (≈ 3 for 60–120 Hz), `slowAt` + `hzTo` brake smoothly (integrated position, no jump), low rate
+  stutters in half-cell steps, `labelTo` swaps the cell label with a squash-bounce, wreck-red frame, motion streaks while fast ·
+  `number` — `comma: "in"` = Indian grouping (₹3,99,900) · `progressPips` — waiting digits warm grey #5E5750 (≥ 4.5:1 on paper). New: `laptopOutline`.
 - 2026-12-02 sow033: `thermometer` — glass highlight, minor ticks, meniscus, liquid turns ember when hot (> 0.7) and wobbles, bulb glint,
   sheen, heat shimmer above a hot tube · `callout` — echo ring pulses out every 1.6 s after the draw-on (alpha ≤ 0.42) ·
   intro: `fullbleed` `posterTarget` (true or {"padTop": px}) lets the poster photo grow into scene 0's full-bleed photo when there is no product cut-out.
@@ -70,7 +75,7 @@ Every object is drawn once, saved here, and reused by every future video. Before
 | Name | File | Shows | Animate (`t`) | Use for |
 |---|---|---|---|---|
 | sun | objects.js | sun with rays | rays grow | brightness, nits |
-| priceTag | objects.js | tag with string + hole | swings, value rolls | price |
+| priceTag | objects.js | tag with string + hole (`s` scale, `swing` amplitude) | swings; `reveal` + `revealAt`: "?" bob → slot-roll onto the real price | price, guess-the-price |
 | calipers | objects.js | calipers with scale | jaw slides | thickness, mm |
 | scale | objects.js | balance scale (`weight` = text on the weight, default "25"; "" for none; `s` = size) | tips, levels at `levelAt` | weight, g/kg, "X for Y" trade-offs |
 | waterDrop | objects.js | drop + ripples | ripples | water rating |
@@ -130,10 +135,11 @@ Every object is drawn once, saved here, and reused by every future video. Before
 | coinCell | tracker.js | battery socket, coin cell with "+" and `label` (e.g. CR2032), twist cover with slot | cover twists open at `at`+0.25 and lifts; old cell slides out, new drops in at `swapAt` | replaceable coin-cell batteries |
 | trackerDisc | tracker.js | generic round tracker (metal rim, white face, no logo), r 140 | pops in, floats | rival tracker without its image (label it with text) |
 | photoStack | tracker.js | `n` mini photo cards fanned into a pile | cards land one by one (0.07 s apart) | photo counts, galleries, storage in photos |
-| frameStrip | display.js | film strip (sprocket holes) of frame cells scrolling left, each stamped `label`; `w`, `n` cells | scroll speed ∝ `hz` (0.32 px/s per Hz) | refresh rate, frame time, fps |
+| frameStrip | display.js | film strip (sprocket holes) of frame cells scrolling left, each stamped `label`; `w`, `n` cells | scroll speed ∝ `hz` (`k` px/s per Hz, 0.32); `slowAt` + `hzTo` brake to a lower rate (stutter, red frame, `labelTo`) | refresh rate, frame time, fps |
 | pixelGrid | display.js | two same-size grids: 4×4 vs 2×2 pixels with RGB subpixels, `labels` under each; `size`, `gap` | pixels fill in sequence; `quarterAt` rings one big pixel + dashed lines = 4 small | resolution modes, "a quarter of the pixels", 4K vs 1080p |
 | monitorOutline | display.js | generic unbranded flat monitor (bezel, screen sweep, neck, base, LED), `label` under it; `w` | pops in, light sweep | rival monitor without its image (name as text only) |
 | phoneOutline | display.js | generic unbranded slab phone (punch-hole, side buttons, screen sweep), `size` text on screen, `label` under it; `h` | pops in, light sweep | rival/older phone without its image (name as text only), screen-size compare |
+| laptopOutline | display.js | generic unbranded open laptop, front view: lid (bezel, camera dot, screen), hinge, deck in perspective (3 key rows, trackpad), USB-C port on the left edge, `label` under it; `w` = lid width (deck 1.16 w, total ≈ 0.75 w tall) | pops in; `screen` 'charge': battery glyph fills marigold from `chargeAt` + pulsing bolt; 'grade': colour-grading app (footage, RGB curves draw on, colour wheels turn); `cable` [dx, dy] = cable from that point into the port, current dots flow from `chargeAt`; `mark` 'tick'/'x' badge at `markAt` | laptop charging from a monitor/dock, "works with your MacBook", pro apps / colour grading, rival laptop without its image |
 | watchOutline | outdoor.js | generic unbranded round watch: case, bezel with 60 ticks, 4 buttons, strap stubs, `screen` text, `label` under it; `size` = case Ø | pops in, light sweep on the screen | rival/older watch without its image (name as text only) |
 | lightBeam | outdoor.js | small LED + warm marigold cone (3 nested cones, alpha < 0.5 so it never counts as an overlap); `angle` rad (0 = right), `len`, `spread`, `level` 1–3 | switches on at `at`; `steps` [times] raise the level; `flickerAt` blinks off once | flashlights, torches, headlights, projectors |
 | mountainSunrise | outdoor.js | flat 3-peak ridge with snow caps, sun behind (ridge base centred at x, y; `w`) | `riseAt` + `dur`: sun rises, peaks go dark → dawn | outdoor/expedition gear, early starts, "before sunrise" |

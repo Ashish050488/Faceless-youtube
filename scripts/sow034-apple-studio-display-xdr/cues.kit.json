@@ -1,0 +1,918 @@
+{
+ "slug": "sow034-apple-studio-display-xdr",
+ "plan": "plan.json",
+ "palette": {
+  "night": "#0B1020"
+ },
+ "thumb": {
+  "img": "A1",
+  "bg": "sky",
+  "tilt": -4,
+  "a": {
+   "words": "GUESS THE PRICE",
+   "num": "₹???",
+   "emotion": "q"
+  },
+  "b": {
+   "words": "60 Hz ONLY?",
+   "num": "120 Hz",
+   "emotion": "x",
+   "img": "A3"
+  }
+ },
+ "scenes": [
+  {
+   "line": 0,
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "poster",
+     "overlap": true
+    },
+    {
+     "type": "product",
+     "img": "A1",
+     "x": 540,
+     "y": 760,
+     "w": 820,
+     "id": "hero"
+    },
+    {
+     "type": "headline",
+     "text": "GUESS THE PRICE",
+     "at": 0.05,
+     "until": [
+      "@spec",
+      0,
+      -0.15
+     ]
+    },
+    {
+     "type": "priceTag",
+     "x": 540,
+     "y": 1290,
+     "text": "₹ ? ? ?",
+     "reveal": "₹ ? ? ?",
+     "revealAt": 99,
+     "at": "@price",
+     "swing": 0.6
+    },
+    {
+     "type": "number",
+     "value": 27,
+     "unit": "INCH",
+     "x": 540,
+     "y": 1760,
+     "px": 120,
+     "at": "@twenty",
+     "col": "ink"
+    }
+   ]
+  },
+  {
+   "line": 0,
+   "from": "spec",
+   "xfade": true,
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "A1",
+     "x": 540,
+     "y": 760,
+     "w": 760
+    },
+    {
+     "type": "questionStamp",
+     "x": 540,
+     "y": 1450,
+     "s": 1.2,
+     "at": "@spec"
+    },
+    {
+     "type": "headline",
+     "text": "SPEC OR WRECK?",
+     "at": 0.05,
+     "acc": [
+      "WRECK?"
+     ]
+    }
+   ],
+   "transition": "matchCut"
+  },
+  {
+   "line": 1,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "A4",
+     "x": 540,
+     "y": 780,
+     "w": 620
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1460,
+     "s": 1,
+     "n": 5,
+     "r": 56,
+     "gap": 170,
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "!",
+      "₹"
+     ],
+     "last": "₹",
+     "at": "@three",
+     "fills": [
+      [
+       "@three",
+       0,
+       0.2
+      ],
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "3 FEATURES",
+     "at": 0.05,
+     "until": [
+      "@catch1",
+      0,
+      -0.1
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "1 CATCH",
+     "at": [
+      "@catch1",
+      0,
+      0
+     ],
+     "until": [
+      "@theprice",
+      0,
+      -0.1
+     ],
+     "col": "wreck"
+    },
+    {
+     "type": "headline",
+     "text": "THEN THE PRICE",
+     "at": [
+      "@theprice",
+      0,
+      0
+     ],
+     "col": "ember"
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "bg": "night",
+   "real": true,
+   "layers": [
+    {
+     "type": "lightBeam",
+     "x": 300,
+     "y": 760,
+     "angle": -2.4,
+     "len": 420,
+     "at": "@twok",
+     "overlap": true
+    },
+    {
+     "type": "lightBeam",
+     "x": 780,
+     "y": 760,
+     "angle": -0.74,
+     "len": 420,
+     "at": "@twok",
+     "overlap": true
+    },
+    {
+     "type": "product",
+     "img": "A3",
+     "x": 540,
+     "y": 860,
+     "w": 700
+    },
+    {
+     "type": "gauge",
+     "x": 540,
+     "y": 1560,
+     "s": 1.5,
+     "value": 2000,
+     "max": 2000,
+     "at": "@twok",
+     "col": "mari"
+    },
+    {
+     "type": "headline",
+     "text": "GET THIS",
+     "at": 0.05,
+     "col": "#FAF8F5",
+     "until": [
+      "@twok",
+      0,
+      -0.15
+     ]
+    },
+    {
+     "type": "number",
+     "value": 2000,
+     "unit": "NITS",
+     "x": 540,
+     "y": 330,
+     "px": 150,
+     "at": "@twok",
+     "col": "mari"
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": "one",
+   "xfade": true,
+   "bg": "night",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "A3",
+     "x": 540,
+     "y": 1420,
+     "w": 460
+    },
+    {
+     "type": "reviewCard",
+     "x": 540,
+     "y": 900,
+     "s": 1.9,
+     "at": 0.05,
+     "tickAt": [
+      "@nineteen",
+      0,
+      0.45
+     ]
+    },
+    {
+     "type": "label",
+     "text": "ENGADGET TEST · 25% WINDOW",
+     "x": 540,
+     "y": 470,
+     "px": 42,
+     "col": "#FAF8F5",
+     "at": [
+      "@review",
+      0,
+      0
+     ]
+    },
+    {
+     "type": "number",
+     "value": 1991,
+     "unit": "NITS",
+     "x": 540,
+     "y": 330,
+     "px": 150,
+     "at": "@nineteen",
+     "col": "mari"
+    }
+   ],
+   "transition": "matchCut"
+  },
+  {
+   "line": 2,
+   "from": "behind",
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "fullbleed",
+     "img": "F5",
+     "fit": "width",
+     "anchor": "top",
+     "dy": 170,
+     "push": 0.03
+    },
+    {
+     "type": "headline",
+     "text": "BEHIND THE GLASS?",
+     "at": 0.05,
+     "until": [
+      "@zones",
+      0,
+      -0.15
+     ],
+     "y": 1150
+    },
+    {
+     "type": "number",
+     "value": 2304,
+     "unit": "ZONES",
+     "x": 540,
+     "y": 1200,
+     "px": 150,
+     "at": "@zones",
+     "col": "ember"
+    },
+    {
+     "type": "miniLedStack",
+     "x": 470,
+     "y": 1560,
+     "w": 640,
+     "at": "@glass",
+     "litAt": "@dimming"
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": [
+    "and",
+    1
+   ],
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "fullbleed",
+     "img": "F6",
+     "fit": "width",
+     "anchor": "top",
+     "dy": 170,
+     "push": 0.03
+    },
+    {
+     "type": "number",
+     "value": 140,
+     "unit": "W",
+     "x": 540,
+     "y": 900,
+     "px": 150,
+     "at": [
+      "@forty",
+      0,
+      -0.35
+     ],
+     "col": "ember"
+    },
+    {
+     "type": "headline",
+     "text": "ONE CABLE",
+     "at": 0.05,
+     "y": 900,
+     "until": [
+      "@forty",
+      0,
+      -0.15
+     ]
+    },
+    {
+     "type": "laptopOutline",
+     "x": 470,
+     "y": 1330,
+     "w": 520,
+     "at": "@cable",
+     "screen": "charge",
+     "chargeAt": "@macbook",
+     "cable": [
+      -300,
+      -330
+     ],
+     "label": "THUNDERBOLT 5"
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1800,
+     "s": 0.6,
+     "n": 5,
+     "r": 56,
+     "gap": 170,
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "!",
+      "₹"
+     ],
+     "last": "₹",
+     "at": -1,
+     "fills": [
+      -3,
+      -2,
+      [
+       "@forty",
+       0,
+       0.3
+      ],
+      null,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "pill",
+     "text": "FOLLOW",
+     "x": 540,
+     "y": 960,
+     "w": 660,
+     "h": 150,
+     "at": "@follow",
+     "fill": "ink",
+     "col": "mari",
+     "px": 84
+    },
+    {
+     "type": "fingerTap",
+     "x": 700,
+     "y": 1030,
+     "at": [
+      "@follow",
+      0,
+      0.1
+     ],
+     "tapAt": [
+      "@follow",
+      0,
+      0.45
+     ],
+     "overlap": true
+    },
+    {
+     "type": "product",
+     "img": "A1",
+     "x": 500,
+     "y": 1480,
+     "w": 440
+    },
+    {
+     "type": "headline",
+     "text": "1 VERDICT A DAY",
+     "at": [
+      "honest",
+      0,
+      -0.1
+     ]
+    }
+   ],
+   "from": "follow",
+   "xfade": true,
+   "transition": "objectMorph"
+  },
+  {
+   "line": 4,
+   "bg": "mint",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "A1",
+     "x": 540,
+     "y": 660,
+     "w": 500
+    },
+    {
+     "type": "headline",
+     "text": "THE PRICE",
+     "at": 0.05,
+     "until": [
+      "@three4",
+      0,
+      -0.1
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "WITH STAND",
+     "at": [
+      "@rupees",
+      0,
+      0
+     ],
+     "col": "ember"
+    },
+    {
+     "type": "priceTag",
+     "x": 450,
+     "y": 1130,
+     "s": 1.45,
+     "text": "₹ ? ? ?",
+     "reveal": "₹3,99,900",
+     "revealAt": "@three4",
+     "at": 0.05,
+     "swing": 0.4
+    },
+    {
+     "type": "label",
+     "text": "apple.com/in · 3 Dec 2026",
+     "x": 540,
+     "y": 1700,
+     "px": 40,
+     "col": "ink",
+     "at": [
+      "@rupees",
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "from": "that's",
+   "xfade": true,
+   "bg": "mint",
+   "layers": [
+    {
+     "type": "bars",
+     "base": 1450,
+     "h": 680,
+     "items": [
+      {
+       "value": 189900,
+       "label": "₹1,89,900",
+       "sub": "REGULAR",
+       "col": "stone",
+       "at": 0.1
+      },
+      {
+       "value": 399900,
+       "label": "₹3,99,900",
+       "sub": "XDR",
+       "col": "ember",
+       "at": [
+        "@double",
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "MORE THAN 2×",
+     "at": [
+      "@double",
+      0,
+      0
+     ],
+     "acc": [
+      "2×"
+     ]
+    }
+   ],
+   "transition": "objectMorph"
+  },
+  {
+   "line": 5,
+   "bg": "blush",
+   "real": true,
+   "shake": [
+    "@catch",
+    0,
+    -0.2
+   ],
+   "layers": [
+    {
+     "type": "fullbleed",
+     "img": "F3",
+     "fit": "width",
+     "anchor": "top",
+     "dy": 600,
+     "push": 0.03,
+     "keep": [
+      0.1,
+      0.08,
+      0.9,
+      0.92
+     ],
+     "scrim": false
+    },
+    {
+     "type": "stamp",
+     "text": "THE CATCH",
+     "y": 520,
+     "px": 104,
+     "at": [
+      "@catch",
+      0,
+      -0.2
+     ],
+     "hide": [
+      "@hundred5",
+      0,
+      -0.1
+     ]
+    },
+    {
+     "type": "number",
+     "value": 120,
+     "unit": "HZ",
+     "x": 540,
+     "y": 1590,
+     "px": 150,
+     "at": "@hundred5",
+     "col": "ember"
+    },
+    {
+     "type": "frameStrip",
+     "x": 540,
+     "y": 1735,
+     "w": 860,
+     "hz": 120,
+     "k": 3,
+     "label": "120",
+     "at": "@hertz"
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "from": "but",
+   "xfade": true,
+   "bg": "blush",
+   "layers": [
+    {
+     "type": "headline",
+     "text": "OLDER MACS?",
+     "at": "@m1",
+     "until": [
+      "@just",
+      0,
+      -0.15
+     ]
+    },
+    {
+     "type": "number",
+     "value": 60,
+     "unit": "HZ",
+     "x": 540,
+     "y": 330,
+     "px": 150,
+     "at": "@just",
+     "col": "wreck"
+    },
+    {
+     "type": "pill",
+     "text": "M1",
+     "x": 540,
+     "y": 620,
+     "w": 520,
+     "h": 110,
+     "at": "@m1",
+     "fill": "ink",
+     "col": "mari"
+    },
+    {
+     "type": "pill",
+     "text": "BASE M2",
+     "x": 540,
+     "y": 770,
+     "w": 520,
+     "h": 110,
+     "at": "@m2",
+     "fill": "ink",
+     "col": "mari"
+    },
+    {
+     "type": "pill",
+     "text": "BASE M3",
+     "x": 540,
+     "y": 920,
+     "w": 520,
+     "h": 110,
+     "at": "@m3",
+     "fill": "ink",
+     "col": "mari"
+    },
+    {
+     "type": "frameStrip",
+     "x": 540,
+     "y": 1500,
+     "w": 860,
+     "hz": 120,
+     "k": 3,
+     "label": "120",
+     "at": 0.05,
+     "hzTo": 60,
+     "slowAt": "@sixty",
+     "labelTo": "60"
+    },
+    {
+     "type": "label",
+     "text": "PRO / MAX / ULTRA CHIPS GET 120 HZ",
+     "x": 540,
+     "y": 1760,
+     "px": 36,
+     "col": "ink",
+     "at": [
+      "@sixty",
+      0,
+      0.4
+     ]
+    }
+   ],
+   "transition": "objectMorph"
+  },
+  {
+   "line": 6,
+   "xfade": true,
+   "bg": "paper",
+   "layers": [
+    {
+     "type": "scoreTable",
+     "x": 540,
+     "y": 480,
+     "w": 940,
+     "total": "66/100",
+     "totalAt": "@sixty6",
+     "rows": [
+      {
+       "label": "PRICE",
+       "score": 12.5,
+       "max": 25,
+       "at": 0.2
+      },
+      {
+       "label": "CLAIM",
+       "score": 20,
+       "max": 20,
+       "at": 0.35
+      },
+      {
+       "label": "NEW",
+       "score": 8,
+       "max": 15,
+       "at": 0.5
+      },
+      {
+       "label": "LASTS",
+       "score": 7.5,
+       "max": 15,
+       "at": 0.65
+      },
+      {
+       "label": "CATCH",
+       "score": 8,
+       "max": 15,
+       "at": 0.8
+      },
+      {
+       "label": "BUY",
+       "score": 10,
+       "max": 10,
+       "at": 0.95
+      }
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "OUR SCORE",
+     "at": 0.05,
+     "until": [
+      "@sixty6",
+      0,
+      -0.15
+     ]
+    }
+   ],
+   "from": "our",
+   "transition": "matchCut"
+  },
+  {
+   "line": 6,
+   "from": "it's",
+   "xfade": true,
+   "bg": "mint",
+   "real": true,
+   "layers": [
+    {
+     "type": "wordmark",
+     "y": 620,
+     "score": 66,
+     "scoreAt": 0.1,
+     "snapAt": [
+      "@spec6",
+      0,
+      -0.05
+     ],
+     "px": 125
+    },
+    {
+     "type": "headline",
+     "text": "SPEC",
+     "at": [
+      "@spec6",
+      0,
+      0
+     ],
+     "col": "ember",
+     "y": 300
+    },
+    {
+     "type": "product",
+     "img": "A1",
+     "x": 470,
+     "y": 1460,
+     "w": 540
+    }
+   ],
+   "transition": "objectMorph"
+  },
+  {
+   "line": 6,
+   "from": "colour",
+   "bg": "mint",
+   "real": true,
+   "layers": [
+    {
+     "type": "fullbleed",
+     "img": "F7",
+     "fit": "width",
+     "anchor": "top",
+     "dy": 170,
+     "push": 0.03
+    },
+    {
+     "type": "headline",
+     "text": "FOR COLOURISTS",
+     "at": 0.05,
+     "y": 880
+    },
+    {
+     "type": "laptopOutline",
+     "x": 470,
+     "y": 1280,
+     "w": 540,
+     "at": 0.1,
+     "screen": "grade",
+     "mark": "tick",
+     "markAt": "@you",
+     "label": "ON A NEWER MAC"
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "A1",
+     "x": 540,
+     "y": 820,
+     "w": 760
+    },
+    {
+     "type": "headline",
+     "text": "SEND THIS",
+     "at": 0.05
+    },
+    {
+     "type": "speechBubble",
+     "x": 540,
+     "y": 1560,
+     "w": 700,
+     "h": 180,
+     "text": "MINE'S BRIGHTER!",
+     "at": "@thinks"
+    }
+   ]
+  },
+  {
+   "endcard": true,
+   "bg": "paper",
+   "layers": [
+    {
+     "type": "wordmark",
+     "y": 900,
+     "score": 66,
+     "snapAt": 0.7
+    }
+   ]
+  }
+ ]
+}
