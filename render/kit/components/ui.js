@@ -9,17 +9,24 @@ const { pop, stroked } = K;
 function speechBubble(ctx, lt, t0, { text = '', wavy = false, w = 520, h = 200, tail = 'left', fill = C.paper } = {}) {
   const f = pop(lt, t0); if (!f) return;
   ctx.save(); ctx.scale(f, f);
-  ctx.beginPath(); rr(ctx, -w / 2, -h / 2, w, h, 48);
   const tx = tail === 'right' ? w / 2 - 110 : -w / 2 + 70;
+  ctx.save(); ctx.fillStyle = 'rgba(21,19,18,0.12)'; ctx.beginPath(); rr(ctx, -w / 2 + 10, -h / 2 + 14, w, h, 48); ctx.fill(); ctx.restore(); // v2: flat drop shadow
+  ctx.beginPath(); rr(ctx, -w / 2, -h / 2, w, h, 48);
   ctx.moveTo(tx, h / 2 - 2); ctx.lineTo(tx + (tail === 'right' ? 70 : -10), h / 2 + 70); ctx.lineTo(tx + 60, h / 2 - 2);
   ctx.fillStyle = fill; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = C.ink; ctx.lineJoin = 'round'; ctx.stroke();
   ctx.beginPath(); rr(ctx, -w / 2 + 6, -h / 2 + 6, w - 12, h - 12, 44); ctx.fillStyle = fill; ctx.fill(); // hide the tail seam
   if (wavy) { // three lines of "speech" drawing on, the last shorter
     for (let i = 0; i < 3; i++) { const y = -h / 2 + 52 + i * 48, x0 = -w / 2 + 50, x1 = w / 2 - (i === 2 ? 180 : 50), p = easeOut(prog(lt, t0 + 0.15 + i * 0.12, t0 + 0.45 + i * 0.12));
       stroked(ctx, () => { ctx.moveTo(x0, y); for (let x = x0; x <= x1; x += 8) ctx.lineTo(x, y + 7 * Math.sin((x - x0) / 22 + i)); }, (x1 - x0) * 1.15, p, { lw: 10, col: i === 0 ? C.ember : C.stone }); }
-  } else if (text) {
-    let px = 84; font(ctx, px, 'head'); while (ctx.measureText(text).width > w - 70 && px > 30) { px -= 4; font(ctx, px, 'head'); }
-    ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 0, 4);
+  } else if (text) { // v2: typing dots for 0.22 s, then the words spring in one by one (60 ms stagger)
+    const body = () => { ctx.beginPath(); rr(ctx, -w / 2 + 6, -h / 2 + 6, w - 12, h - 12, 44); };
+    K.hilite(ctx, body, -w / 2, -h / 2, w, h, { a: 0.5, shade: 0.05 });
+    const td = lt - t0; if (td < 0.22) { for (let i = 0; i < 3; i++) { const b = Math.max(0, Math.sin(td * 28 - i * 1.1)); ctx.beginPath(); ctx.arc((i - 1) * 46, 4 - b * 10, 13, 0, Math.PI * 2 - 1e-4); ctx.fillStyle = C.stone; ctx.fill(); } }
+    else { let px = 84; font(ctx, px, 'head'); while (ctx.measureText(text).width > w - 70 && px > 30) { px -= 4; font(ctx, px, 'head'); }
+      const words = text.split(' '), sp = ctx.measureText(' ').width, tot = ctx.measureText(text).width; let x = -tot / 2;
+      ctx.fillStyle = C.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      words.forEach((wd, i) => { const ww = ctx.measureText(wd).width, e = K.spr(td - 0.22 - i * 0.06, 18, 0.55); if (e > 0) { ctx.save(); ctx.translate(x + ww / 2, 4 + (1 - e) * 18); ctx.scale(lerp(0.6, 1, e), lerp(0.6, 1, e)); ctx.globalAlpha *= clamp(e * 1.6); ctx.fillText(wd, -ww / 2, 0); ctx.restore(); } x += ww + sp; }); }
+    K.sheen(ctx, body, -w / 2, -h / 2, w, h, lt, { every: 3.4, a: 0.35 });
   }
   ctx.restore();
 }

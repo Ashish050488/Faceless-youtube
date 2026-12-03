@@ -1,0 +1,175 @@
+[
+ {
+  "cue": "jack",
+  "line": 0,
+  "word": "jack",
+  "offset": -0.1
+ },
+ {
+  "cue": "sony",
+  "line": 0,
+  "word": "sony",
+  "offset": -0.1
+ },
+ {
+  "cue": "forty",
+  "line": 0,
+  "word": "forty",
+  "offset": -0.1,
+  "sfx": "tick"
+ },
+ {
+  "cue": "three",
+  "line": 1,
+  "word": "three",
+  "offset": -0.1
+ },
+ {
+  "cue": "catch1",
+  "line": 1,
+  "word": "catch",
+  "offset": -0.1
+ },
+ {
+  "cue": "walkman",
+  "line": 2,
+  "word": "walkman",
+  "offset": -0.1,
+  "sfx": "shimmer"
+ },
+ {
+  "cue": "one",
+  "line": 2,
+  "word": "one",
+  "offset": -0.1
+ },
+ {
+  "cue": "hires",
+  "line": 2,
+  "word": "hi",
+  "offset": -0.05
+ },
+ {
+  "cue": "kilo",
+  "line": 2,
+  "word": "kilohertz",
+  "offset": -0.1
+ },
+ {
+  "cue": "two",
+  "line": 2,
+  "word": "two",
+  "offset": -0.1
+ },
+ {
+  "cue": "gold",
+  "line": 2,
+  "word": "gold",
+  "offset": -0.1
+ },
+ {
+  "cue": "three2",
+  "line": 2,
+  "word": "three",
+  "offset": -0.1,
+  "nth": 1
+ },
+ {
+  "cue": "music",
+  "line": 2,
+  "word": "music",
+  "offset": -0.1
+ },
+ {
+  "cue": "apart",
+  "line": 2,
+  "word": "apart",
+  "offset": -0.1
+ },
+ {
+  "cue": "power",
+  "line": 2,
+  "word": "power",
+  "offset": -0.1
+ },
+ {
+  "cue": "follow",
+  "line": 3,
+  "word": "follow",
+  "offset": -0.1
+ },
+ {
+  "cue": "honest",
+  "line": 3,
+  "word": "honest",
+  "offset": -0.1
+ },
+ {
+  "cue": "us",
+  "line": 4,
+  "word": "us",
+  "offset": -0.1
+ },
+ {
+  "cue": "january",
+  "line": 4,
+  "word": "january",
+  "offset": -0.1
+ },
+ {
+  "cue": "catch",
+  "line": 5,
+  "word": "catch",
+  "offset": -0.1
+ },
+ {
+  "cue": "which",
+  "line": 5,
+  "word": "which",
+  "offset": -0.1
+ },
+ {
+  "cue": "features",
+  "line": 5,
+  "word": "features",
+  "offset": -0.1
+ },
+ {
+  "cue": "fifty",
+  "line": 6,
+  "word": "fifty",
+  "offset": -0.1
+ },
+ {
+  "cue": "wreck",
+  "line": 6,
+  "word": "wreck",
+  "offset": -0.1
+ },
+ {
+  "cue": "love",
+  "line": 6,
+  "word": "love",
+  "offset": -0.1,
+  "sfx": "pop"
+ },
+ {
+  "cue": "wired",
+  "line": 6,
+  "word": "wired",
+  "offset": -0.1
+ },
+ {
+  "cue": "would",
+  "line": 7,
+  "word": "would",
+  "offset": -0.1
+ },
+ {
+  "cue": "sound",
+  "line": 7,
+  "word": "sound",
+  "offset": -0.1,
+  "sfx": "pop"
+ }
+]

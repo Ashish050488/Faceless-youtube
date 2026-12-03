@@ -41,8 +41,12 @@ Every object is drawn once, saved here, and reused by every future video. Before
 | `car.js` | cars and tyres: tyreGauge, carSocket, tyreNail |
 | `space.js` | satellites, orbital compute, space cooling: satelliteOrbit, serverRack, radiatorUnfold |
 | `ports.js` (add) | usbPort (A/C), audioJack, ethernetPort, hdmiPort |
+| `audio.js` | dongles, DACs, headphones: dacDongle, wiredHeadphones, jackPlug (helper) |
 
 ## Upgrade log (PRODUCTION_SPEC §10: each video upgrades ≥ 2 objects; newest first)
+- 2026-12-03 sow035: `audioJack` / `usbPort` — flat drop shadow, panel hilite + sheen, 4 corner screws, metal collar + glint in the
+  3.5 mm socket, wreck-red splatter when the cross lands · `speechBubble` — flat drop shadow, typing dots for 0.22 s, then the words
+  spring in one by one (60 ms stagger), hilite + sheen. New: `dacDongle`, `wiredHeadphones` (audio.js).
 - 2026-12-03 sow034: `priceTag` — `reveal` + `revealAt` (guess the price: "?" marks bob in turn, then the digits spin like a slot
   machine for 0.35 s and land on the real price with a squash-bounce, burst and a swing kick + thud), `s` scale, `swing` amplitude ·
   `frameStrip` — `k` speed per Hz (≈ 3 for 60–120 Hz), `slowAt` + `hzTo` brake smoothly (integrated position, no jump), low rate
@@ -101,6 +105,8 @@ Every object is drawn once, saved here, and reused by every future video. Before
 | fan | compute.js | square fan, 7 blades | spins up | cooling, watts, noise |
 | miniPc | compute.js | generic unbranded mini PC box | pops in | rival product without its image |
 | usbPort / audioJack | ports.js | USB-A socket / 3.5 mm jack on a panel | red cross draws on at `crossAt` | missing ports |
+| dacDongle | audio.js | generic USB-C DAC dongle, side view (~900×140 at `s` 1): USB-C plug (left) + short S cable + dark housing with a 3.5 mm socket (right), no logo; `label` under it; `flip` = mirrored (socket on the left at x −384) | springs in; `gold` + `goldAt`: plug shell turns gold, star glint + fast sheen; `glowAt`: marigold rings pulse round the socket; `wavesAt` (+ `dense`): sound arcs out of the socket; `mode: "split"` + `splitAt`: the cable becomes a cut-away tube, ember music wave (top) and ink power bolts (bottom) drift apart with a dashed shield between | USB DACs, adapters, dongles, "signal vs power", hi-res audio |
+| wiredHeadphones | audio.js | generic over-ear headphones (band with marigold padding, metal sliders, cups with cushions), coiled cable from the left cup to a 3.5 mm plug (tip at `plug` [dx, dy], pointing +x) | springs in; `plugAt`: plug slides 110 px into the socket + burst, then music notes float from the cups; `heartAt`: red heart springs in above the band and beats | wired audio, "plug in your headphones", headphone jack stories |
 | ruler | measure.js | ruler with cm ticks (`n`, major every 5) | slides up | size, cm |
 | gauge | measure.js | semicircle dial, 21 ticks | needle sweeps to `value`/`max`; optional red `mark` | watts, scores, % |
 | thermometer | measure.js | bulb + tube | liquid settles at `level` 0–1 | temperature, runs cool/hot |

@@ -1,0 +1,901 @@
+{
+ "slug": "sow035-sony-uab-c200-dac",
+ "plan": "plan.json",
+ "thumb": {
+  "img": "A",
+  "bg": "sky",
+  "tilt": -4,
+  "a": {
+   "words": "JACK'S BACK",
+   "num": "$45",
+   "emotion": "tag"
+  },
+  "b": {
+   "words": "WALKMAN TECH?",
+   "num": "384 kHz",
+   "emotion": "q",
+   "img": "B"
+  }
+ },
+ "scenes": [
+  {
+   "line": 0,
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "poster",
+     "overlap": true
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 760,
+     "w": 780,
+     "id": "hero"
+    },
+    {
+     "type": "headline",
+     "text": "NO JACK?",
+     "at": 0.05,
+     "until": [
+      "@sony",
+      0,
+      -0.15
+     ]
+    },
+    {
+     "type": "audioJack",
+     "x": 540,
+     "y": 1480,
+     "s": 1.3,
+     "at": 0.3,
+     "crossAt": [
+      "@jack",
+      0,
+      0.1
+     ]
+    }
+   ]
+  },
+  {
+   "line": 0,
+   "from": "sony",
+   "xfade": true,
+   "bg": "sky",
+   "real": true,
+   "transition": "matchCut",
+   "layers": [
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 720,
+     "w": 700
+    },
+    {
+     "type": "headline",
+     "text": "IT'S BACK",
+     "at": 0.05,
+     "acc": [
+      "BACK"
+     ]
+    },
+    {
+     "type": "priceTag",
+     "x": 540,
+     "y": 1450,
+     "s": 1.3,
+     "text": "$45",
+     "at": [
+      "@forty",
+      0,
+      -0.05
+     ],
+     "swing": 0.6
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "D",
+     "x": 540,
+     "y": 800,
+     "w": 640
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1440,
+     "s": 1,
+     "n": 4,
+     "r": 56,
+     "gap": 170,
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "?"
+     ],
+     "last": "?",
+     "at": [
+      "@three",
+      0,
+      0
+     ],
+     "fills": [
+      [
+       "@three",
+       0,
+       0.2
+      ],
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "3 TRICKS",
+     "at": 0.05,
+     "until": [
+      "@catch1",
+      0,
+      -0.1
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "1 CATCH",
+     "at": [
+      "@catch1",
+      0,
+      0
+     ],
+     "col": "wreck"
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "bg": "lav",
+   "real": true,
+   "layers": [
+    {
+     "type": "fullbleed",
+     "img": "E",
+     "fit": "width",
+     "anchor": "top",
+     "dy": 170,
+     "push": 0.03,
+     "keep": [
+      0.55,
+      0.3,
+      0.95,
+      0.75
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "WALKMAN TECH",
+     "at": [
+      "@walkman",
+      0,
+      0
+     ],
+     "y": 900,
+     "acc": [
+      "WALKMAN"
+     ]
+    },
+    {
+     "type": "label",
+     "text": "GET THIS",
+     "x": 540,
+     "y": 900,
+     "px": 80,
+     "col": "ink",
+     "at": 0.05,
+     "hide": [
+      "@walkman",
+      0,
+      -0.1
+     ]
+    },
+    {
+     "type": "dacDongle",
+     "x": 540,
+     "y": 1500,
+     "s": 0.95,
+     "at": 0.1,
+     "wavesAt": [
+      "@walkman",
+      0,
+      0
+     ],
+     "glowAt": [
+      "@walkman",
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": "one",
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "number",
+     "value": 384,
+     "unit": "kHz",
+     "x": 540,
+     "y": 330,
+     "px": 150,
+     "at": [
+      "@kilo",
+      0,
+      -0.5
+     ],
+     "col": "ember"
+    },
+    {
+     "type": "headline",
+     "text": "HI-RES",
+     "at": 0.05,
+     "until": [
+      "@kilo",
+      0,
+      -0.6
+     ]
+    },
+    {
+     "type": "dacDongle",
+     "x": 540,
+     "y": 650,
+     "s": 0.95,
+     "at": 0.05,
+     "wavesAt": [
+      "@hires",
+      0,
+      0
+     ],
+     "dense": 2.2,
+     "glowAt": [
+      "@hires",
+      0,
+      0
+     ]
+    },
+    {
+     "type": "label",
+     "text": "32-BIT",
+     "x": 540,
+     "y": 860,
+     "px": 72,
+     "col": "ink",
+     "at": [
+      "@kilo",
+      0,
+      0.3
+     ]
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1100,
+     "s": 0.7,
+     "n": 4,
+     "r": 56,
+     "gap": 170,
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "?"
+     ],
+     "last": "?",
+     "at": -1,
+     "fills": [
+      [
+       "@one",
+       0,
+       0.1
+      ],
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 500,
+     "y": 1560,
+     "w": 520
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": "two",
+   "xfade": true,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 700,
+     "w": 760,
+     "id": "hero"
+    },
+    {
+     "type": "callout",
+     "of": "hero",
+     "u": 0.53,
+     "v": 0.86,
+     "r": 110,
+     "at": [
+      "@gold",
+      0,
+      0
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "GOLD PLUG",
+     "at": [
+      "@gold",
+      0,
+      0
+     ],
+     "acc": [
+      "GOLD"
+     ]
+    },
+    {
+     "type": "dacDongle",
+     "x": 540,
+     "y": 1470,
+     "s": 0.9,
+     "at": 0.1,
+     "gold": true,
+     "goldAt": [
+      "@gold",
+      0,
+      0.1
+     ]
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1760,
+     "s": 0.6,
+     "n": 4,
+     "r": 56,
+     "gap": 170,
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "?"
+     ],
+     "last": "?",
+     "at": -1,
+     "fills": [
+      -3,
+      [
+       "@two",
+       0,
+       0.1
+      ],
+      null,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": [
+    "three",
+    1
+   ],
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "headline",
+     "text": "KEPT APART",
+     "at": [
+      "@apart",
+      0,
+      0
+     ],
+     "acc": [
+      "APART"
+     ]
+    },
+    {
+     "type": "label",
+     "text": "MUSIC",
+     "x": 450,
+     "y": 760,
+     "px": 56,
+     "col": "ember",
+     "at": [
+      "@music",
+      0,
+      0
+     ]
+    },
+    {
+     "type": "dacDongle",
+     "x": 540,
+     "y": 900,
+     "s": 1.0,
+     "at": 0.05,
+     "mode": "split",
+     "splitAt": [
+      "@apart",
+      0,
+      0
+     ]
+    },
+    {
+     "type": "label",
+     "text": "POWER",
+     "x": 450,
+     "y": 1050,
+     "px": 56,
+     "col": "ink",
+     "at": [
+      "@power",
+      0,
+      0
+     ]
+    },
+    {
+     "type": "product",
+     "img": "B",
+     "x": 450,
+     "y": 1440,
+     "w": 560
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1790,
+     "s": 0.6,
+     "n": 4,
+     "r": 56,
+     "gap": 170,
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "?"
+     ],
+     "last": "?",
+     "at": -1,
+     "fills": [
+      -3,
+      -2,
+      [
+       "@three2",
+       0,
+       0.1
+      ],
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "from": "follow",
+   "xfade": true,
+   "transition": "objectMorph",
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "pill",
+     "text": "FOLLOW",
+     "x": 540,
+     "y": 960,
+     "w": 660,
+     "h": 150,
+     "at": [
+      "@follow",
+      0,
+      0
+     ],
+     "fill": "ink",
+     "col": "mari",
+     "px": 84
+    },
+    {
+     "type": "fingerTap",
+     "x": 700,
+     "y": 1030,
+     "at": [
+      "@follow",
+      0,
+      0.1
+     ],
+     "tapAt": [
+      "@follow",
+      0,
+      0.45
+     ],
+     "overlap": true
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 500,
+     "y": 1500,
+     "w": 440
+    },
+    {
+     "type": "headline",
+     "text": "1 VERDICT A DAY",
+     "at": [
+      "@honest",
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "B",
+     "x": 540,
+     "y": 700,
+     "w": 860
+    },
+    {
+     "type": "headline",
+     "text": "UAB-C200",
+     "at": 0.05,
+     "until": [
+      "@us",
+      0,
+      -0.15
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "US: JANUARY",
+     "at": [
+      "@us",
+      0,
+      0
+     ],
+     "acc": [
+      "JANUARY"
+     ]
+    },
+    {
+     "type": "calendar",
+     "x": 400,
+     "y": 1370,
+     "s": 1,
+     "at": [
+      "@january",
+      0,
+      -0.2
+     ],
+     "month": "JAN",
+     "year": "2027",
+     "from": [
+      "DEC",
+      "2026"
+     ]
+    },
+    {
+     "type": "label",
+     "text": "EU: €35, DECEMBER",
+     "x": 540,
+     "y": 1780,
+     "px": 48,
+     "col": "ink",
+     "at": [
+      "@january",
+      0,
+      0.3
+     ]
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "bg": "blush",
+   "real": true,
+   "shake": [
+    "@catch",
+    0,
+    -0.2
+   ],
+   "layers": [
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 1000,
+     "w": 640
+    },
+    {
+     "type": "stamp",
+     "text": "THE CATCH",
+     "y": 520,
+     "px": 104,
+     "at": [
+      "@catch",
+      0,
+      -0.2
+     ]
+    },
+    {
+     "type": "questionStamp",
+     "x": 540,
+     "y": 1560,
+     "s": 1.1,
+     "at": [
+      "@catch",
+      0,
+      0.25
+     ]
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "from": [
+    "sony",
+    0
+   ],
+   "bg": "blush",
+   "real": true,
+   "layers": [
+    {
+     "type": "headline",
+     "text": "WHICH ONES?",
+     "at": [
+      "@which",
+      0,
+      0
+     ],
+     "acc": [
+      "WHICH"
+     ]
+    },
+    {
+     "type": "finePrint",
+     "x": 540,
+     "y": 820,
+     "claim": "WALKMAN TECH*",
+     "note": "*WHICH\nFEATURES?",
+     "zoomAt": [
+      "@features",
+      0,
+      -0.2
+     ],
+     "at": 0.05
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 460,
+     "y": 1560,
+     "w": 460
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "xfade": true,
+   "transition": "matchCut",
+   "bg": "paper",
+   "layers": [
+    {
+     "type": "scoreTable",
+     "x": 540,
+     "y": 480,
+     "w": 940,
+     "total": "50/100",
+     "totalAt": [
+      "@fifty",
+      0,
+      0
+     ],
+     "rows": [
+      {
+       "label": "PRICE",
+       "score": 12,
+       "max": 25,
+       "at": 0.2
+      },
+      {
+       "label": "CLAIM",
+       "score": 10,
+       "max": 20,
+       "at": 0.35
+      },
+      {
+       "label": "NEW",
+       "score": 8,
+       "max": 15,
+       "at": 0.5
+      },
+      {
+       "label": "LASTS",
+       "score": 7,
+       "max": 15,
+       "at": 0.65
+      },
+      {
+       "label": "CATCH",
+       "score": 8,
+       "max": 15,
+       "at": 0.8
+      },
+      {
+       "label": "BUY",
+       "score": 5,
+       "max": 10,
+       "at": 0.95
+      }
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "OUR SCORE",
+     "at": 0.05,
+     "until": [
+      "@fifty",
+      0,
+      -0.15
+     ]
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "from": "it's",
+   "xfade": true,
+   "transition": "objectMorph",
+   "bg": "blush",
+   "layers": [
+    {
+     "type": "wordmark",
+     "y": 560,
+     "score": 50,
+     "scoreAt": 0.1,
+     "snapAt": [
+      "@wreck",
+      0,
+      -0.05
+     ],
+     "px": 125
+    },
+    {
+     "type": "headline",
+     "text": "WRECK",
+     "at": [
+      "@wreck",
+      0,
+      0
+     ],
+     "col": "wreck"
+    },
+    {
+     "type": "dacDongle",
+     "x": 690,
+     "y": 1700,
+     "s": 0.6,
+     "at": [
+      "@wired",
+      0,
+      -0.3
+     ],
+     "flip": true,
+     "glowAt": [
+      "@wired",
+      0,
+      0.2
+     ]
+    },
+    {
+     "type": "wiredHeadphones",
+     "x": 400,
+     "y": 1130,
+     "at": [
+      "@love",
+      0,
+      -0.3
+     ],
+     "plug": [
+      70,
+      570
+     ],
+     "plugAt": [
+      "@wired",
+      0,
+      0.1
+     ],
+     "heartAt": [
+      "@love",
+      0,
+      0
+     ],
+     "overlap": true
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 760,
+     "w": 780
+    },
+    {
+     "type": "headline",
+     "text": "WOULD YOU?",
+     "at": 0.05,
+     "acc": [
+      "YOU?"
+     ]
+    },
+    {
+     "type": "speechBubble",
+     "x": 540,
+     "y": 1500,
+     "w": 700,
+     "h": 180,
+     "text": "FOR BETTER SOUND?",
+     "at": [
+      "@sound",
+      0,
+      -0.3
+     ]
+    }
+   ]
+  },
+  {
+   "endcard": true,
+   "bg": "paper",
+   "layers": [
+    {
+     "type": "wordmark",
+     "y": 900,
+     "score": 50,
+     "snapAt": 0.7
+    }
+   ]
+  }
+ ]
+}
