@@ -695,7 +695,7 @@
   "slot": "2",
   "for_date": "2026-12-03",
   "scripted_at": "2026-12-03T05:22Z",
-  "status": "scripted",
+  "status": "uploaded",
   "format": "short",
   "brand": "Sony",
   "subniche": "audio",
@@ -703,6 +703,13 @@
   "title": "Sony Just Brought Back the Headphone JACK for $45 \ud83c\udfa7",
   "verdict": "WRECK 50",
   "publish_at": "2026-12-03T13:00:00Z",
-  "video_session": "session_01L2u12EbsisD1GAMV91CpiG"
+  "video_session": "session_01L2u12EbsisD1GAMV91CpiG",
+  "id": "3XTb0IeF0F4",
+  "privacy": "private",
+  "uploaded_at": "2026-12-03T05:41Z",
+  "size_mb": 11.0,
+  "seconds": 47.03,
+  "handoff_commit": "aebebb8",
+  "pinned_comment": "pending (post after public)"
  }
 ]
