@@ -748,7 +748,7 @@
   "slot": "2",
   "for_date": "2026-12-04",
   "scripted_at": "2026-12-04T05:20Z",
-  "status": "scheduled",
+  "status": "live",
   "format": "short",
   "brand": "Sony",
   "title": "Sony Is Taking Pre-Orders for USED PS5s 😳",
@@ -756,12 +756,17 @@
   "publish_at": "2026-12-04T13:00:00Z",
   "hypothesis": "GTA 6 + PS5 shortage search demand; 103 words, target ≤ 55 s.",
   "id": "ov6dotFe-DM",
-  "privacy": "private→public at 2026-12-04T13:00:00Z",
+  "privacy": "public",
   "uploaded_at": "2026-12-04T05:43:20Z",
   "size_mb": 8.7,
   "video_session": "session_01L2u12EqsbMjzZQXoo1PouX",
   "seconds": 49.6,
   "handoff_commit": "cbfbc39",
-  "comment": "pending (403 while private; follow-up 13:05 UTC)"
+  "url": "https://youtube.com/shorts/ov6dotFe-DM",
+  "published_at": "2026-12-04T13:00:00Z",
+  "comment_id": "UgxXFghov-jUBX2NUkl4AaABAg",
+  "instagram": {
+   "reel": "requested 2026-12-04T13:06Z via Instagram session"
+  }
  }
 ]
