@@ -41,9 +41,13 @@ Every object is drawn once, saved here, and reused by every future video. Before
 | `car.js` | cars and tyres: tyreGauge, carSocket, tyreNail |
 | `space.js` | satellites, orbital compute, space cooling: satelliteOrbit, serverRack, radiatorUnfold |
 | `ports.js` (add) | usbPort (A/C), audioJack, ethernetPort, hdmiPort |
-| `audio.js` | dongles, DACs, headphones: dacDongle, wiredHeadphones, jackPlug (helper) |
+| `audio.js` | dongles, DACs, headphones, TWS earbuds: dacDongle, wiredHeadphones, jackPlug (helper), earbudsCase, bud (helper), dbMeter |
 
 ## Upgrade log (PRODUCTION_SPEC §10: each video upgrades ≥ 2 objects; newest first)
+- 2026-12-04 sow036: `toggle` v2 — drop shadow, track hilite + sheen, shaded knob with glint, state `words` [off, on] on the free side
+  of the track, `label` above (e.g. "ANC"), burst + knob squash on the flip, soft marigold glow pulses while on, `s` scale ·
+  `battery` v3 — drained cells leave red dashed ghosts + a falling drop, `labelTo` swaps the label at `drainAt` with a squash-bounce
+  (wreck red, e.g. "60 H" → "~40 H"). New: `earbudsCase`, `dbMeter` (audio.js).
 - 2026-12-03 sow035: `audioJack` / `usbPort` — flat drop shadow, panel hilite + sheen, 4 corner screws, metal collar + glint in the
   3.5 mm socket, wreck-red splatter when the cross lands · `speechBubble` — flat drop shadow, typing dots for 0.22 s, then the words
   spring in one by one (60 ms stagger), hilite + sheen. New: `dacDongle`, `wiredHeadphones` (audio.js).
@@ -89,8 +93,8 @@ Every object is drawn once, saved here, and reused by every future video. Before
 | bars | measure.js | bar chart to scale | bars rise | comparisons |
 | calendar | measure.js | calendar page | flips | dates |
 | slider | measure.js | slider | knob slides | ranges |
-| battery | health.js | battery with cells + % ticks | fills | battery, Wh |
-| toggle | health.js | switch | flips | on/off features |
+| battery | health.js | battery with cells + % ticks (v3: `labelTo` swap at `drainAt`, drained cells leave ghosts) | fills; `drainTo` + `drainAt` drain | battery, Wh |
+| toggle | health.js | switch (v2: `label` above, `words` [off, on] in the track, `s`) | flips at `flipAt` (burst, glow while on) | on/off features |
 | ecg | health.js | pulse line | draws | heart rate, health |
 | globe | health.js | simple globe | spins | worldwide |
 | hourglass | health.js | hourglass | sand falls | waiting, delays |
@@ -107,6 +111,8 @@ Every object is drawn once, saved here, and reused by every future video. Before
 | usbPort / audioJack | ports.js | USB-A socket / 3.5 mm jack on a panel | red cross draws on at `crossAt` | missing ports |
 | dacDongle | audio.js | generic USB-C DAC dongle, side view (~900×140 at `s` 1): USB-C plug (left) + short S cable + dark housing with a 3.5 mm socket (right), no logo; `label` under it; `flip` = mirrored (socket on the left at x −384) | springs in; `gold` + `goldAt`: plug shell turns gold, star glint + fast sheen; `glowAt`: marigold rings pulse round the socket; `wavesAt` (+ `dense`): sound arcs out of the socket; `mode: "split"` + `splitAt`: the cable becomes a cut-away tube, ember music wave (top) and ink power bolts (bottom) drift apart with a dashed shield between | USB DACs, adapters, dongles, "signal vs power", hi-res audio |
 | wiredHeadphones | audio.js | generic over-ear headphones (band with marigold padding, metal sliders, cups with cushions), coiled cable from the left cup to a 3.5 mm plug (tip at `plug` [dx, dy], pointing +x) | springs in; `plugAt`: plug slides 110 px into the socket + burst, then music notes float from the cups; `heartAt`: red heart springs in above the band and beats | wired audio, "plug in your headphones", headphone jack stories |
+| earbudsCase | audio.js | generic open TWS case, front view, no logo (~520×560 at `s` 1, (0,0) = case centre): shell with hilite + sheen, hinged lid, two stem buds (ear tips, touch pad, gold contacts) in cradles, status LED; `dark` = black case, `col` body colour, `label` under it | `openAt` lid swings open; `liftAt` buds spring up and float; `mics` 1 → 2 mic holes per bud light marigold one by one from `micsAt` + "n MICS" pill | TWS earbuds, cases, mic counts, "buds" without a brand image |
+| dbMeter | audio.js | noise-cancelling meter (~880×300 at `s` 1, (0,0) = bar centre): ear with red noise waves on the left, bar 0..`max` dB (40) with ticks every 5, numbers every 10, `ghost` dashed marker, `label` | `fillAt` fills to `value` (0.6 s) with a rolling "n dB" bubble riding the edge, waves shrink ("shh"); `toAt` → `toValue`; `cross` + `crossAt` = red strike + "0 dB" (no ANC) | ANC dB, noise reduction, loudness comparisons |
 | ruler | measure.js | ruler with cm ticks (`n`, major every 5) | slides up | size, cm |
 | gauge | measure.js | semicircle dial, 21 ticks | needle sweeps to `value`/`max`; optional red `mark` | watts, scores, % |
 | thermometer | measure.js | bulb + tube | liquid settles at `level` 0–1 | temperature, runs cool/hot |

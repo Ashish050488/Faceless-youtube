@@ -1,0 +1,260 @@
+[
+ {
+  "cue": "three0",
+  "line": 0,
+  "word": "three",
+  "offset": -0.1
+ },
+ {
+  "cue": "rupees",
+  "line": 0,
+  "word": "rupees",
+  "offset": -0.15,
+  "sfx": "thud"
+ },
+ {
+  "cue": "spec0",
+  "line": 0,
+  "word": "spec",
+  "offset": -0.1
+ },
+ {
+  "cue": "best",
+  "line": 0,
+  "word": "best",
+  "offset": -0.1
+ },
+ {
+  "cue": "last",
+  "line": 0,
+  "word": "last",
+  "offset": -0.1,
+  "sfx": "pop"
+ },
+ {
+  "cue": "one1",
+  "line": 1,
+  "word": "number",
+  "offset": -0.1
+ },
+ {
+  "cue": "p899",
+  "line": 1,
+  "word": "eight",
+  "offset": -0.1,
+  "sfx": "tick"
+ },
+ {
+  "cue": "fifty",
+  "line": 1,
+  "word": "fifty",
+  "offset": -0.1
+ },
+ {
+  "cue": "boat",
+  "line": 1,
+  "word": "boat",
+  "offset": -0.1
+ },
+ {
+  "cue": "no1",
+  "line": 1,
+  "word": "no",
+  "offset": -0.1
+ },
+ {
+  "cue": "for1",
+  "line": 1,
+  "word": "for",
+  "offset": -0.1
+ },
+ {
+  "cue": "spec1",
+  "line": 1,
+  "word": "spec",
+  "offset": -0.1
+ },
+ {
+  "cue": "two",
+  "line": 2,
+  "word": "number",
+  "offset": -0.1
+ },
+ {
+  "cue": "noise2",
+  "line": 2,
+  "word": "noise",
+  "offset": -0.1
+ },
+ {
+  "cue": "p1499",
+  "line": 2,
+  "word": "fourteen",
+  "offset": -0.1,
+  "sfx": "tick"
+ },
+ {
+  "cue": "tw25",
+  "line": 2,
+  "word": "twenty",
+  "offset": -0.1
+ },
+ {
+  "cue": "sounds",
+  "line": 2,
+  "word": "sounds",
+  "offset": -0.1
+ },
+ {
+  "cue": "hundred",
+  "line": 2,
+  "word": "hundred",
+  "offset": -0.1
+ },
+ {
+  "cue": "better",
+  "line": 2,
+  "word": "better",
+  "offset": -0.1,
+  "sfx": "pop"
+ },
+ {
+  "cue": "wreck2",
+  "line": 2,
+  "word": "wreck",
+  "offset": -0.1
+ },
+ {
+  "cue": "follow",
+  "line": 3,
+  "word": "follow",
+  "offset": -0.1
+ },
+ {
+  "cue": "verdict",
+  "line": 3,
+  "word": "verdict",
+  "offset": -0.1
+ },
+ {
+  "cue": "three4",
+  "line": 4,
+  "word": "number",
+  "offset": -0.1
+ },
+ {
+  "cue": "buds",
+  "line": 4,
+  "word": "buds",
+  "offset": -0.1
+ },
+ {
+  "cue": "p1599",
+  "line": 4,
+  "word": "fifteen",
+  "offset": -0.1,
+  "sfx": "tick"
+ },
+ {
+  "cue": "th32",
+  "line": 4,
+  "word": "thirty",
+  "offset": -0.1
+ },
+ {
+  "cue": "four",
+  "line": 4,
+  "word": "four",
+  "offset": -0.1
+ },
+ {
+  "cue": "sixty4",
+  "line": 4,
+  "word": "sixty",
+  "offset": -0.1
+ },
+ {
+  "cue": "catch",
+  "line": 5,
+  "word": "catch",
+  "offset": 0
+ },
+ {
+  "cue": "off",
+  "line": 5,
+  "word": "off",
+  "offset": -0.1
+ },
+ {
+  "cue": "turn",
+  "line": 5,
+  "word": "turn",
+  "offset": -0.1
+ },
+ {
+  "cue": "on5",
+  "line": 5,
+  "word": "on",
+  "offset": -0.05
+ },
+ {
+  "cue": "review",
+  "line": 5,
+  "word": "review",
+  "offset": -0.1
+ },
+ {
+  "cue": "forty",
+  "line": 5,
+  "word": "forty",
+  "offset": -0.1
+ },
+ {
+  "cue": "score",
+  "line": 6,
+  "word": "score",
+  "offset": -0.1
+ },
+ {
+  "cue": "f58",
+  "line": 6,
+  "word": "fifty",
+  "offset": -0.05
+ },
+ {
+  "cue": "spec6",
+  "line": 6,
+  "word": "spec",
+  "offset": -0.05
+ },
+ {
+  "cue": "want",
+  "line": 6,
+  "word": "want",
+  "offset": -0.1
+ },
+ {
+  "cue": "foryou",
+  "line": 6,
+  "word": "for",
+  "offset": -0.1
+ },
+ {
+  "cue": "send",
+  "line": 7,
+  "word": "send",
+  "offset": -0.1
+ },
+ {
+  "cue": "friend",
+  "line": 7,
+  "word": "friend",
+  "offset": -0.1
+ },
+ {
+  "cue": "earbuds7",
+  "line": 7,
+  "word": "earbuds",
+  "offset": -0.1
+ }
+]

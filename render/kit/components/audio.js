@@ -129,5 +129,88 @@ function wiredHeadphones(ctx, lt, t0, { plug = [380, 420], plugAt = null, heartA
   if (label) txt(ctx, label, 0, 280, 54, C.ink, fadeIn(lt, t0 + 0.2));
   ctx.restore();
 }
-Object.assign(K, { dacDongle, wiredHeadphones, jackPlug });
+
+// ---- sow036: earbudsCase + dbMeter ----
+// one stem-style earbud (generic, no logo), drawn upright: head (ear tip + body) at top, stem down; (0,0) = head centre.
+// mics: n mic holes on the stem that light marigold from micsAt (0.12 s apart), with a pulsing glow ring.
+function bud(ctx, lt, { mirror = false, mics = 0, micsAt = null, micOff = 0, col = '#F4F1EC' } = {}) {
+  ctx.save(); if (mirror) ctx.scale(-1, 1);
+  const stem = () => { ctx.beginPath(); rr(ctx, -10, 20, 52, 190, 26); }, head = () => { ctx.beginPath(); ctx.ellipse(0, 0, 74, 66, -0.25, 0, Math.PI * 2 - 1e-4); };
+  fillStroke(ctx, stem, col, 6); K.hilite(ctx, stem, -10, 20, 52, 190, { a: 0.3, shade: 0.12 });
+  ctx.fillStyle = METAL; rr(ctx, -4, 176, 40, 26, 12); ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = C.ink; ctx.stroke(); // charge contacts cap
+  ctx.fillStyle = GOLD; ctx.beginPath(); ctx.arc(8, 190, 5, 0, Math.PI * 2 - 1e-4); ctx.arc(24, 190, 5, 0, Math.PI * 2 - 1e-4); ctx.fill();
+  // ear tip (silicone) peeking left
+  ctx.save(); ctx.beginPath(); ctx.ellipse(-66, -14, 34, 42, -0.3, 0, Math.PI * 2 - 1e-4); ctx.fillStyle = '#B9B2AA'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(-78, -16, 10, 16, -0.3, 0, Math.PI * 2 - 1e-4); ctx.fillStyle = '#6E6760'; ctx.fill(); ctx.restore();
+  fillStroke(ctx, head, col, 6); K.hilite(ctx, head, -74, -66, 148, 132, { a: 0.35, shade: 0.14 });
+  ctx.fillStyle = 'rgba(21,19,18,0.18)'; rr(ctx, 14, -30, 34, 12, 6); ctx.fill(); // touch pad slot
+  for (let i = 0; i < mics; i++) { const my = 70 + i * 48, on = micsAt != null && lt >= micsAt + (micOff + i) * 0.12, q = on ? lt - micsAt - (micOff + i) * 0.12 : 0;
+    if (on) { const rp = 14 + ((q * 40) % 26); ctx.save(); ctx.globalAlpha *= 0.45 * (1 - (rp - 14) / 26); ctx.strokeStyle = C.mari; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(16, my, rp, 0, Math.PI * 2 - 1e-4); ctx.stroke(); ctx.restore(); }
+    const pp = on ? 1 + 0.5 * Math.max(0, 1 - q / 0.2) : 1; ctx.beginPath(); ctx.arc(16, my, 9 * pp, 0, Math.PI * 2 - 1e-4); ctx.fillStyle = on ? C.mari : C.ink; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = C.ink; ctx.stroke(); }
+  ctx.restore();
+}
+// earbudsCase: generic open TWS case, front view, no logo (~520 × 560 at s 1; (0,0) = case centre). Lid closed at `at`, swings
+// open at `openAt` (inner lid + magnets show), buds lift out at `liftAt` and float; `mics` 2 per bud light up from `micsAt`
+// (left bud first) with a count readout "n MICS"; status LED blinks; `label` under it. col: body colour (white default).
+function earbudsCase(ctx, lt, t0, { openAt = null, liftAt = null, micsAt = null, mics = 0, label = '', col = '#FFFFFF', dark = false } = {}) {
+  if (lt < t0) return; const e = K.spr(lt - t0, 14, 0.6); ctx.save(); ctx.globalAlpha *= fadeIn(lt, t0); ctx.translate(0, lerp(50, 0, e)); ctx.lineJoin = 'round';
+  const body = dark ? BODY : col, inner = dark ? '#1C1918' : '#E6E0D8', bcol = dark ? '#3A3633' : '#F4F1EC';
+  const op = openAt == null ? 0 : easeInOut(prog(lt, openAt, openAt + 0.45)), lift = liftAt == null ? 0 : K.spr(lt - liftAt, 12, 0.55), fl = Math.sin(lt * 2.4) * 4 * clamp(lift);
+  shadow(ctx, 0, 250, 270, 22, 0.16);
+  const W2 = 250, base = () => { ctx.beginPath(); ctx.moveTo(-W2, -40); ctx.lineTo(W2, -40); ctx.lineTo(W2, 120); ctx.bezierCurveTo(W2, 230, 150, 240, 0, 240); ctx.bezierCurveTo(-150, 240, -W2, 230, -W2, 120); ctx.closePath(); };
+  // lid: closed = dome on top of base (y −40 up to −170); open = flipped up behind (inner face visible, y −40 → −300)
+  const lidH = lerp(-130, -260, op), lid = () => { ctx.beginPath(); ctx.moveTo(-W2, -40); ctx.lineTo(-W2, -40 + lidH * 0.55); ctx.bezierCurveTo(-W2, -40 + lidH, -150, -40 + lidH * 1.05, 0, -40 + lidH * 1.05); ctx.bezierCurveTo(150, -40 + lidH * 1.05, W2, -40 + lidH, W2, -40 + lidH * 0.55); ctx.lineTo(W2, -40); ctx.closePath(); };
+  if (op > 0.02) { fillStroke(ctx, lid, op > 0.5 ? inner : body, 7); if (op > 0.5) { ctx.fillStyle = 'rgba(21,19,18,0.12)'; rr(ctx, -150, -40 + lidH * 0.62, 300, 26, 13); ctx.fill();
+      ctx.fillStyle = METAL_D; for (const mx of [-90, 90]) { ctx.beginPath(); ctx.arc(mx, -40 + lidH * 0.35, 12, 0, Math.PI * 2 - 1e-4); ctx.fill(); } } }
+  // cradles + buds (drawn before the front of the base so the stems sink in)
+  if (op > 0.3) { for (const sd of [-1, 1]) { ctx.save(); ctx.translate(sd * 110, -60 - lerp(0, 150, clamp(lift)) + fl); ctx.rotate(sd * 0.12);
+      bud(ctx, lt, { mirror: sd > 0, mics: mics ? 2 : 0, micsAt, micOff: sd < 0 ? 0 : 2, col: bcol }); ctx.restore(); } }
+  fillStroke(ctx, base, body, 7); K.hilite(ctx, base, -W2, -40, 2 * W2, 280, { a: 0.22, shade: 0.12 }); K.sheen(ctx, base, -W2, -40, 2 * W2, 280, lt - t0, { every: 3.0, a: 0.3 });
+  // front lip of the cradles (inner well) so the buds look seated
+  if (op > 0.3) { ctx.fillStyle = inner; ctx.beginPath(); ctx.ellipse(0, -40, W2 - 18, 22, 0, 0, Math.PI); ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = C.ink; ctx.beginPath(); ctx.moveTo(-W2, -40); ctx.lineTo(W2, -40); ctx.stroke(); }
+  if (op <= 0.02) { fillStroke(ctx, lid, body, 7); ctx.fillStyle = 'rgba(255,255,255,0.18)'; rr(ctx, -150, -150, 300, 18, 9); ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = C.ink; ctx.beginPath(); ctx.moveTo(-W2, -40); ctx.lineTo(W2, -40); ctx.stroke(); }
+  // hinge seam + status LED
+  const blink = (Math.floor(lt * 2) % 2 === 0) ? 1 : 0.35; ctx.save(); ctx.globalAlpha *= blink; ctx.fillStyle = op > 0.5 ? C.mari : '#C9C1B8'; ctx.beginPath(); ctx.arc(0, 150, 10, 0, Math.PI * 2 - 1e-4); ctx.fill(); ctx.restore();
+  ctx.lineWidth = 4; ctx.strokeStyle = C.ink; ctx.beginPath(); ctx.arc(0, 150, 10, 0, Math.PI * 2 - 1e-4); ctx.stroke();
+  if (mics && micsAt != null && lt >= micsAt) { const k = Math.min(4, 1 + Math.floor((lt - micsAt) / 0.12)), b = K.spr(lt - micsAt, 16, 0.5);
+    ctx.save(); ctx.translate(0, 60); ctx.scale(b, b); ctx.fillStyle = C.ink; rr(ctx, -120, -40, 240, 80, 40); ctx.fill(); txt(ctx, `${k} MICS`, 0, 2, 46, '#FFFFFF'); ctx.restore(); }
+  if (label) txt(ctx, label, 0, 330, 54, C.ink, fadeIn(lt, t0 + 0.2));
+  ctx.restore();
+}
+// dbMeter: horizontal noise-cancelling meter 0..max dB (~880 × 300 at s 1; (0,0) = bar centre). Left: ear with noise waves
+// that shrink + fade as the bar fills (quieter). Bar: ticks every 5 dB, numbers every 10, marigold fill with a rolling
+// readout "n dB" that rides the fill edge. fillAt → value over 0.6 s; toAt → toValue (second step, e.g. 25 → 32).
+// ghost: dashed marker at another value (comparison); cross: wreck-red strike over the meter at crossAt (no ANC); label under.
+function dbMeter(ctx, lt, t0, { value = 0, max = 40, fillAt = null, toValue = null, toAt = null, ghost = null, ghostAt = null, cross = false, crossAt = null, label = '', unit = 'dB' } = {}) {
+  if (lt < t0) return; const e = K.spr(lt - t0, 14, 0.6); ctx.save(); ctx.globalAlpha *= fadeIn(lt, t0); ctx.translate(0, lerp(50, 0, e)); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  let v = fillAt == null ? 0 : value * easeOut(prog(lt, fillAt, fillAt + 0.6));
+  if (toValue != null && toAt != null && lt > toAt) v = lerp(value, toValue, easeOut(prog(lt, toAt, toAt + 0.5)));
+  const x0 = -230, x1 = 430, bw = x1 - x0, bh = 84, fx = x0 + bw * clamp(v / max), quiet = clamp(v / max);
+  // ear (simple side view) with noise waves on its left
+  ctx.save(); ctx.translate(-360, 0); const ear = () => { ctx.beginPath(); ctx.moveTo(-20, 70); ctx.bezierCurveTo(-70, 60, -70, -10, -50, -40); ctx.bezierCurveTo(-30, -90, 40, -100, 60, -50); ctx.bezierCurveTo(80, -10, 50, 20, 30, 40); ctx.bezierCurveTo(15, 60, 20, 90, -20, 70); ctx.closePath(); };
+  fillStroke(ctx, ear, '#F6D8C8', 6); ctx.beginPath(); ctx.moveTo(-20, -40); ctx.bezierCurveTo(0, -70, 40, -50, 30, -15); ctx.bezierCurveTo(20, 10, 0, 0, 0, 20); ctx.lineWidth = 5; ctx.strokeStyle = C.ink; ctx.stroke();
+  for (let i = 0; i < 3; i++) { const ph = ((lt * 1.4) + i / 3) % 1, a = (1 - quiet * 0.85) * (1 - ph) * 0.9, amp = lerp(14, 3, quiet); ctx.save(); ctx.globalAlpha *= a; ctx.strokeStyle = C.wreck; ctx.lineWidth = 7; ctx.beginPath();
+    const xx = -100 - ph * 70; for (let y = -60; y <= 60; y += 6) { const x = xx + Math.sin(y / 9 + lt * 10 + i) * amp; y === -60 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } ctx.stroke(); ctx.restore(); }
+  if (quiet > 0.5) { ctx.save(); ctx.globalAlpha *= clamp((quiet - 0.5) * 3); txt(ctx, 'shh', 70, -96, 34, C.stone); ctx.restore(); }
+  ctx.restore();
+  // bar
+  const bar = shape(ctx, x0, -bh / 2, bw, bh, bh / 2);
+  ctx.save(); ctx.shadowColor = 'rgba(21,19,18,0.14)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 8; bar(); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.restore();
+  ctx.save(); bar(); ctx.clip(); if (fx > x0 + 2) { ctx.fillStyle = C.mari; ctx.fillRect(x0, -bh / 2, fx - x0, bh);
+    ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fillRect(x0, -bh / 2 + 10, fx - x0, 12); // glass highlight
+    ctx.strokeStyle = 'rgba(194,65,12,0.35)'; ctx.lineWidth = 6; for (let sx = x0 - 60 + (lt * 80) % 40; sx < fx; sx += 40) { ctx.beginPath(); ctx.moveTo(sx, bh / 2); ctx.lineTo(sx + 40, -bh / 2); ctx.stroke(); } } // moving stripes
+  ctx.restore(); bar(); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke(); K.sheen(ctx, bar, x0, -bh / 2, bw, bh, lt - t0, { every: 2.6, a: 0.3 });
+  for (let d = 0; d <= max; d += 5) { const tx = x0 + bw * d / max, maj = d % 10 === 0; ctx.strokeStyle = C.ink; ctx.lineWidth = maj ? 6 : 4; ctx.beginPath(); ctx.moveTo(tx, bh / 2 + 10); ctx.lineTo(tx, bh / 2 + (maj ? 34 : 24)); ctx.stroke();
+    if (maj) txt(ctx, String(d), tx, bh / 2 + 66, 38, '#5E5750'); }
+  if (ghost != null && (ghostAt == null || lt >= ghostAt)) { const gx = x0 + bw * ghost / max; ctx.save(); ctx.globalAlpha *= clamp((lt - (ghostAt ?? t0)) / 0.2); ctx.setLineDash([10, 9]); ctx.lineWidth = 6; ctx.strokeStyle = C.ember; ctx.beginPath(); ctx.moveTo(gx, -bh / 2 - 26); ctx.lineTo(gx, bh / 2 + 4); ctx.stroke(); ctx.restore(); }
+  // readout bubble riding the fill edge
+  if (fillAt != null && lt >= fillAt) { const shown = Math.round(v), bx = clamp(fx, x0 + 80, x1 - 80), b = K.spr(lt - fillAt, 16, 0.5);
+    ctx.save(); ctx.translate(bx, -bh / 2 - 62); ctx.scale(b, b); ctx.fillStyle = C.ink; rr(ctx, -92, -40, 184, 80, 26); ctx.fill(); ctx.beginPath(); ctx.moveTo(-14, 38); ctx.lineTo(0, 58); ctx.lineTo(14, 38); ctx.fill();
+    txt(ctx, `${shown} ${unit}`, 0, 2, 46, '#FFFFFF'); ctx.restore(); }
+  if (cross && crossAt != null && lt >= crossAt) { const q = easeOut(prog(lt, crossAt, crossAt + 0.25)); ctx.save(); ctx.strokeStyle = C.wreck; ctx.lineWidth = 18; ctx.beginPath(); ctx.moveTo(x0 - 20, 40); ctx.lineTo(lerp(x0 - 20, x1 + 20, q), lerp(40, -40, q)); ctx.stroke(); ctx.restore();
+    txt(ctx, `0 ${unit}`, x0 + 90, -bh / 2 - 60, 46, C.wreck, clamp((lt - crossAt) / 0.2)); }
+  if (label) txt(ctx, label, 100, bh / 2 + 140, 54, C.ink, fadeIn(lt, t0 + 0.2));
+  ctx.restore();
+}
+Object.assign(K, { dacDongle, wiredHeadphones, jackPlug, earbudsCase, dbMeter });
 };

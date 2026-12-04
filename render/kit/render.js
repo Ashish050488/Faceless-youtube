@@ -76,6 +76,7 @@ Object.assign(SFX_DEFAULT, { focusFrame: [['at', 'beep', 0.45]], viewfinderPhone
 Object.assign(SFX_DEFAULT, { laptopOutline: [['at', 'pop', 0.4], ['chargeAt', 'click', 0.6], ['markAt', 'pop', 0.5]], priceTag: [['at', 'thud', 0.5], ['at+0.15', 'swing', 0.5], ['revealAt', 'thud', 0.9]] });
 Object.assign(SFX_DEFAULT, { progressPips: [['at', 'pop', 0.3], ['fills', 'click', 0.45]], rankBadge: [['at', 'pop', 0.5]], retractCable: [['at', 'pop', 0.35], ['pullAt', 'zip', 0.55], ['backAt', 'swish', 0.55]], aaCell: [['at', 'pop', 0.35], ['plugAt', 'click', 0.7], ['fillAt', 'shimmer', 0.4]], phoneOutline: [['at', 'pop', 0.35], ['alertAt', 'beep', 0.55], ['markAt', 'thud', 0.6]] });
 Object.assign(SFX_DEFAULT, { dacDongle: [['at', 'pop', 0.35], ['goldAt', 'shimmer', 0.5], ['glowAt', 'blip', 0.35], ['splitAt', 'zip', 0.5]], wiredHeadphones: [['at', 'pop', 0.35], ['plugAt', 'click', 0.8], ['heartAt', 'pop', 0.5]] });
+Object.assign(SFX_DEFAULT, { earbudsCase: [['at', 'pop', 0.35], ['openAt', 'click', 0.7], ['liftAt', 'swish', 0.45], ['micsAt', 'blip', 0.4]], dbMeter: [['at', 'pop', 0.3], ['fillAt', 'zip', 0.5], ['toAt', 'zip', 0.5], ['crossAt', 'thud', 0.6]] });
 const DRAWERS = {
   product(ctx, l, lt, sc, R) {
     const im = IMG[l.img]; if (!im) throw new Error('missing asset ' + l.img);
@@ -108,7 +109,7 @@ const DRAWERS = {
   },
   priceTag(ctx, l, lt, sc) { ctx.save(); ctx.translate(l.x, l.y); ctx.scale(l.s || 1, l.s || 1); K.priceTag(ctx, 0, 0, lt, tref(sc, l.at), l.text, { dark: false, reveal: l.reveal || null, revealAt: l.revealAt !== undefined ? tref(sc, l.revealAt) : null, swing: l.swing ?? 1 }); ctx.restore(); },
   callout(ctx, l, lt, sc, R) { const t0 = tref(sc, l.at); const [x, y] = anchorXY(l, R); K.stroked(ctx, () => ctx.arc(x, y, l.r || 70, -Math.PI / 2, Math.PI * 1.5 - 1e-4), 2 * Math.PI * (l.r || 70), prog(lt, t0, t0 + K.DRAW), { lw: 9, col: col(l.col || 'ember') }); if (lt > t0 + K.DRAW) { const ph = ((lt - t0 - K.DRAW) % 1.6) / 1.6, r = (l.r || 70) * (1 + 0.4 * ph); ctx.save(); ctx.globalAlpha = 0.42 * (1 - ph); ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI - 1e-4); ctx.lineWidth = 6; ctx.strokeStyle = col(l.col || 'ember'); ctx.stroke(); ctx.restore(); } }, // v2 (sow033): echo ring pulses out every 1.6 s after the draw-on
-  battery(ctx, l, lt, sc) { ctx.save(); ctx.translate(l.x, l.y); ctx.scale(l.scale || 1, l.scale || 1); K.battery(ctx, 0, 0, lt, l.segs ?? l.max ?? 7, l.at !== undefined ? tref(sc, l.at) : -9, false, { max: l.max || 7, drainTo: l.drainTo ?? -1, tDrain: l.drainAt !== undefined ? tref(sc, l.drainAt) : 1e9, bolt: !!l.bolt, label: l.label || '', dots: l.dots !== false && !l.label }); ctx.restore(); },
+  battery(ctx, l, lt, sc) { ctx.save(); ctx.translate(l.x, l.y); ctx.scale(l.scale || 1, l.scale || 1); K.battery(ctx, 0, 0, lt, l.segs ?? l.max ?? 7, l.at !== undefined ? tref(sc, l.at) : -9, false, { max: l.max || 7, drainTo: l.drainTo ?? -1, tDrain: l.drainAt !== undefined ? tref(sc, l.drainAt) : 1e9, bolt: !!l.bolt, label: l.label || '', labelTo: l.labelTo || '', dots: l.dots !== false && !l.label }); ctx.restore(); },
   calipers(ctx, l, lt, sc) { K.calipers(ctx, l.xL, l.xR, l.y, lt, tref(sc, l.at, 0.05), false); if (l.label && lt > tref(sc, l.at, 0.05) + 0.5) K.label(ctx, l.label, (l.xL + l.xR) / 2, l.y - 300, 64, C.ember); },
   calipersV(ctx, l, lt, sc, R) { // vertical clamp on a product's thickness: { of: productId, u: 0..1 along width, label }
     const r = R[l.of], t0 = tref(sc, l.at, 0.05), xr = r.x0 + r.w * (l.u ?? 0.86), top = r.y0, bot = r.y0 + r.h;
@@ -127,7 +128,7 @@ const DRAWERS = {
   stamp(ctx, l, lt, sc) { const t0 = tref(sc, l.at, 0.1); K.stamp(ctx, l.text, l.x ?? CX, l.y ?? 600, prog(lt, t0, t0 + 0.22), col(l.col || 'wreck'), l.px || 112, { since: lt >= t0 + 0.22 ? lt - t0 - 0.22 : -1 }); if (l.flash !== false && !CHECK && lt >= t0 + 0.22 && lt < t0 + 0.22 + FR) { ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.fillRect(0, 0, W, H); } },
   clock(ctx, l, lt, sc) { K.clockRing(ctx, l.x, l.y, l.r || 86, lt, tref(sc, l.at, 0), l.hours); },
   hourglass(ctx, l, lt, sc) { K.hourglass(ctx, l.x, l.y, lt, tref(sc, l.at, 0.05), tref(sc, l.flipAt), false); },
-  toggle(ctx, l, lt, sc) { K.toggle(ctx, l.x, l.y, lt, tref(sc, l.flipAt), false); },
+  toggle(ctx, l, lt, sc) { K.toggle(ctx, l.x, l.y, lt, tref(sc, l.flipAt), false, { label: l.label || '', words: l.words || null, s: l.s || 1 }); },
   ecg(ctx, l, lt, sc) { K.ecg(ctx, l.x, l.y, lt, tref(sc, l.at, 0.05), false); },
   waterDrop(ctx, l, lt, sc) { K.waterDrop(ctx, l.x, l.y, lt, tref(sc, l.at), false); },
   waves(ctx, l, lt, sc) { if (lt > tref(sc, l.at) - 0.1) K.waves(ctx, l.x, l.y, lt, tref(sc, l.at), false); },
@@ -225,6 +226,8 @@ const DRAWERS = {
   rankBadge(ctx, l, lt, sc) { sc_(ctx, l, () => K.rankBadge(ctx, lt, tref(sc, l.at, 0.05), { n: l.n ?? 1, r: l.r || 90, gold: l.gold !== false, pulseAt: l.pulseAt !== undefined ? tref(sc, l.pulseAt) : null, dim: !!l.dim })); },
   retractCable(ctx, l, lt, sc) { const o = k => l[k] !== undefined ? tref(sc, l[k]) : null; sc_(ctx, l, () => K.retractCable(ctx, lt, tref(sc, l.at, 0.05), { pullAt: o('pullAt'), backAt: o('backAt'), len: l.len || 400, cm: l.cm ?? 100, scale: l.scale !== false, label: l.label || '' })); },
   dacDongle(ctx, l, lt, sc) { const o = k => l[k] !== undefined ? tref(sc, l[k]) : null; sc_(ctx, l, () => K.dacDongle(ctx, lt, tref(sc, l.at, 0.05), { gold: !!l.gold, goldAt: o('goldAt'), glowAt: o('glowAt'), wavesAt: o('wavesAt'), dense: l.dense || 1, mode: l.mode || '', splitAt: o('splitAt'), label: l.label || '', flip: !!l.flip })); },
+  earbudsCase(ctx, l, lt, sc) { const o = k => l[k] !== undefined ? tref(sc, l[k]) : null; sc_(ctx, l, () => K.earbudsCase(ctx, lt, tref(sc, l.at, 0.05), { openAt: o('openAt'), liftAt: o('liftAt'), micsAt: o('micsAt'), mics: l.mics || 0, label: l.label || '', col: l.col || '#FFFFFF', dark: !!l.dark })); },
+  dbMeter(ctx, l, lt, sc) { const o = k => l[k] !== undefined ? tref(sc, l[k]) : null; sc_(ctx, l, () => K.dbMeter(ctx, lt, tref(sc, l.at, 0.05), { value: l.value || 0, max: l.max || 40, fillAt: o('fillAt'), toValue: l.toValue ?? null, toAt: o('toAt'), ghost: l.ghost ?? null, ghostAt: o('ghostAt'), cross: !!l.cross, crossAt: o('crossAt'), label: l.label || '', unit: l.unit || 'dB' })); },
   wiredHeadphones(ctx, l, lt, sc) { const o = k => l[k] !== undefined ? tref(sc, l[k]) : null; sc_(ctx, l, () => K.wiredHeadphones(ctx, lt, tref(sc, l.at, 0.05), { plug: l.plug || [380, 420], plugAt: o('plugAt'), heartAt: o('heartAt'), label: l.label || '' })); },
   aaCell(ctx, l, lt, sc) { const o = k => l[k] !== undefined ? tref(sc, l[k]) : null; sc_(ctx, l, () => K.aaCell(ctx, lt, tref(sc, l.at, 0.05), { plugAt: o('plugAt'), fillAt: o('fillAt'), to: l.to ?? 1, label: l.label || '', pct: l.pct !== false })); },
   appTile(ctx, l, lt, sc) { sc_(ctx, l, () => K.appTile(ctx, lt, tref(sc, l.at, 0.05), { label: l.label || '' })); },
