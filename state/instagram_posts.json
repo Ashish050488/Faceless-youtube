@@ -1419,5 +1419,28 @@
    "Notebookcheck",
    "GadgetBond"
   ]
+ },
+ {
+  "date": "2026-12-04",
+  "slot": "10:17 IST",
+  "type": "carousel",
+  "category": "AI startups & money",
+  "topic": "Cognition (Devin) raises $3B+ at $78B valuation, up from $48B in Sept; run rate $1.4B (company figure)",
+  "status": "published",
+  "postId": "ccdc6db3-5a4e-48ff-8531-344529d8d417",
+  "platformPostId": "18116552219610300",
+  "permalink": "https://www.instagram.com/p/Dgg4sPLlipU/",
+  "sources": [
+   "https://cognition.com/blog/cognition-at-78b",
+   "https://techcrunch.com/2026/12/03/cognition-reaches-78b-valuation-just-3-months-after-hitting-48b/"
+  ],
+  "images": [
+   "Cognition official announcement cover"
+  ],
+  "test_vars": {
+   "slides": 7,
+   "hook": "big valuation number",
+   "image": "official cover"
+  }
  }
 ]
