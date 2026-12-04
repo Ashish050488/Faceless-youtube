@@ -1458,5 +1458,27 @@
    "FoneArena",
    "Digit"
   ]
+ },
+ {
+  "date": "2026-12-04",
+  "slot": "13:43 IST",
+  "type": "single",
+  "category": "movies & merch",
+  "topic": "IMAX Dune: Part Three projector-shaped popcorn bucket, $50, light-up lens, doesn't project, limited, ships Jan 2027",
+  "status": "published",
+  "postId": "5c7a6f9a-891f-4f44-bd8d-15bd8eda48c0",
+  "platformPostId": "18063470051563085",
+  "permalink": "https://www.instagram.com/p/DghQML3lcjk/",
+  "sources": [
+   "https://store.imax.com/collections/filmed-for-imax/products/dune-part-three-x-imax-film-projector-popcorn-bucket",
+   "https://www.engadget.com/2335582/dune-3-is-getting-an-imax-projector-shaped-popcorn-bucket/"
+  ],
+  "images": [
+   "IMAX store official product photo"
+  ],
+  "test_vars": {
+   "hook": "weird price question",
+   "image": "official product photo"
+  }
  }
 ]
