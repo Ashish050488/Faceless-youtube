@@ -58,3 +58,6 @@ Kokoro fallback added to config/pronunciations.json: Airdopes, boAt.
 
 Said as: "By our score? Fifty-eight out of a hundred. It's a spec. Want cancelling on a budget? It's for you."
 Not for: people who want neutral/detailed sound or an app with EQ (DG cons).
+
+## On-screen scales (video session)
+- dbMeter scale 0–40 dB (ticks 0, 10, 20, 30, 40); Airdopes 311 Pro has no ANC → shown as 0 dB (fact 3).

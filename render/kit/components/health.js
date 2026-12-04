@@ -36,7 +36,7 @@ function battery(ctx, cx, cy, lt, segs, tFill, dark, { max = 7, drainTo = -1, tD
   if (bolt && n >= segs && lt > tFill) { const tb = tFill + segs * 0.11, be = K.spr(lt - tb, 16, 0.5), pu = 1 + 0.06 * Math.sin((lt - tb) * 8); ctx.save(); ctx.translate(cx, cy); ctx.scale(be * pu, be * pu);
     ctx.beginPath(); ctx.moveTo(14, -88); ctx.lineTo(-46, 10); ctx.lineTo(-4, 10); ctx.lineTo(-16, 88); ctx.lineTo(46, -10); ctx.lineTo(4, -10); ctx.closePath(); ctx.fillStyle = C.paper; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.restore(); }
   if (label) { const sw2 = labelTo && lt > tDrain, b = sw2 ? 1 + 0.18 * Math.sin(clamp((lt - tDrain) / 0.3) * Math.PI) : 1; // v3: labelTo swaps with a squash-bounce at drainAt
-    ctx.save(); ctx.translate(cx, cy + h / 2 + 70); ctx.scale(b, 1 / b); L.font(ctx, 60, 'head'); ctx.fillStyle = sw2 ? C.wreck : col; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(sw2 ? labelTo : label, 0, 0); ctx.restore(); }
+    ctx.save(); ctx.translate(cx, cy + h / 2 + 70); ctx.scale(b, 1 / b); L.font(ctx, 60, 'head'); ctx.fillStyle = sw2 ? '#B42318' : col; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(sw2 ? labelTo : label, 0, 0); ctx.restore(); }
   if (dots) for (let i = 0; i < max; i++) { ctx.beginPath(); ctx.arc(cx - w / 2 + 24 + i * (sw + 10) + sw / 2, cy + h / 2 + 50, 13, 0, 7); ctx.fillStyle = i < n ? col : (dark ? '#3A3633' : '#D9D3CC'); ctx.fill(); }
   ctx.restore();
 }

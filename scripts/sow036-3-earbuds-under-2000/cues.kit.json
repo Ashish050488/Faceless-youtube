@@ -15,7 +15,8 @@
    "num": "₹1,499",
    "emotion": "x",
    "img": "B1"
-  }
+  },
+  "thumbImg": "C3"
  },
  "scenes": [
   {
@@ -201,19 +202,14 @@
     {
      "type": "rankBadge",
      "n": 1,
-     "x": 160,
-     "y": 300,
-     "r": 70,
-     "at": 0.05
-    },
-    {
-     "type": "headline",
-     "text": "NUMBER 1",
+     "x": 540,
+     "y": 320,
+     "r": 90,
      "at": 0.05,
-     "until": [
+     "hide": [
       "@p899",
       0,
-      -0.2
+      -0.15
      ]
     },
     {
@@ -386,19 +382,14 @@
     {
      "type": "rankBadge",
      "n": 2,
-     "x": 160,
-     "y": 300,
-     "r": 70,
-     "at": 0.05
-    },
-    {
-     "type": "headline",
-     "text": "NUMBER 2",
+     "x": 540,
+     "y": 320,
+     "r": 90,
      "at": 0.05,
-     "until": [
+     "hide": [
       "@p1499",
       0,
-      -0.2
+      -0.15
      ]
     },
     {
@@ -438,7 +429,7 @@
   },
   {
    "line": 2,
-   "from": "with",
+   "from": "decibel",
    "xfade": true,
    "bg": "sky",
    "real": true,
@@ -449,7 +440,7 @@
      "y": 700,
      "at": 0.05,
      "value": 25,
-     "fillAt": "@tw25"
+     "fillAt": 0.05
     },
     {
      "type": "product",
@@ -463,11 +454,7 @@
     {
      "type": "headline",
      "text": "25 dB ANC",
-     "at": [
-      "@tw25",
-      0,
-      0
-     ],
+     "at": 0.05,
      "acc": [
       "25"
      ]
@@ -584,22 +571,6 @@
       0,
       -0.05
      ]
-    },
-    {
-     "type": "progressPips",
-     "x": 540,
-     "y": 1720,
-     "n": 3,
-     "last": "?",
-     "at": 0.05,
-     "fills": [
-      0.05,
-      [
-       "@wreck2",
-       0,
-       0.1
-      ]
-     ]
     }
    ]
   },
@@ -655,19 +626,14 @@
     {
      "type": "rankBadge",
      "n": 3,
-     "x": 160,
-     "y": 300,
-     "r": 70,
-     "at": 0.05
-    },
-    {
-     "type": "headline",
-     "text": "NUMBER 3",
+     "x": 540,
+     "y": 320,
+     "r": 90,
      "at": 0.05,
-     "until": [
+     "hide": [
       "@p1599",
       0,
-      -0.2
+      -0.15
      ]
     },
     {
@@ -707,7 +673,7 @@
   },
   {
    "line": 4,
-   "from": "thirty",
+   "from": "decibels",
    "bg": "cool",
    "layers": [
     {

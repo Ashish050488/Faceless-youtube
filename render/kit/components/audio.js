@@ -191,7 +191,7 @@ function dbMeter(ctx, lt, t0, { value = 0, max = 40, fillAt = null, toValue = nu
   fillStroke(ctx, ear, '#F6D8C8', 6); ctx.beginPath(); ctx.moveTo(-20, -40); ctx.bezierCurveTo(0, -70, 40, -50, 30, -15); ctx.bezierCurveTo(20, 10, 0, 0, 0, 20); ctx.lineWidth = 5; ctx.strokeStyle = C.ink; ctx.stroke();
   for (let i = 0; i < 3; i++) { const ph = ((lt * 1.4) + i / 3) % 1, a = (1 - quiet * 0.85) * (1 - ph) * 0.9, amp = lerp(14, 3, quiet); ctx.save(); ctx.globalAlpha *= a; ctx.strokeStyle = C.wreck; ctx.lineWidth = 7; ctx.beginPath();
     const xx = -100 - ph * 70; for (let y = -60; y <= 60; y += 6) { const x = xx + Math.sin(y / 9 + lt * 10 + i) * amp; y === -60 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } ctx.stroke(); ctx.restore(); }
-  if (quiet > 0.5) { ctx.save(); ctx.globalAlpha *= clamp((quiet - 0.5) * 3); txt(ctx, 'shh', 70, -96, 34, C.stone); ctx.restore(); }
+  if (quiet > 0.5) { ctx.save(); ctx.globalAlpha *= clamp((quiet - 0.5) * 3); txt(ctx, 'shh', 70, -96, 34, '#5E5750'); ctx.restore(); }
   ctx.restore();
   // bar
   const bar = shape(ctx, x0, -bh / 2, bw, bh, bh / 2);
@@ -208,7 +208,7 @@ function dbMeter(ctx, lt, t0, { value = 0, max = 40, fillAt = null, toValue = nu
     ctx.save(); ctx.translate(bx, -bh / 2 - 62); ctx.scale(b, b); ctx.fillStyle = C.ink; rr(ctx, -92, -40, 184, 80, 26); ctx.fill(); ctx.beginPath(); ctx.moveTo(-14, 38); ctx.lineTo(0, 58); ctx.lineTo(14, 38); ctx.fill();
     txt(ctx, `${shown} ${unit}`, 0, 2, 46, '#FFFFFF'); ctx.restore(); }
   if (cross && crossAt != null && lt >= crossAt) { const q = easeOut(prog(lt, crossAt, crossAt + 0.25)); ctx.save(); ctx.strokeStyle = C.wreck; ctx.lineWidth = 18; ctx.beginPath(); ctx.moveTo(x0 - 20, 40); ctx.lineTo(lerp(x0 - 20, x1 + 20, q), lerp(40, -40, q)); ctx.stroke(); ctx.restore();
-    txt(ctx, `0 ${unit}`, x0 + 90, -bh / 2 - 60, 46, C.wreck, clamp((lt - crossAt) / 0.2)); }
+    txt(ctx, `0 ${unit}`, x0 + 90, -bh / 2 - 60, 46, C.ink, clamp((lt - crossAt) / 0.2)); }
   if (label) txt(ctx, label, 100, bh / 2 + 140, 54, C.ink, fadeIn(lt, t0 + 0.2));
   ctx.restore();
 }
