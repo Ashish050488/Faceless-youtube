@@ -723,7 +723,7 @@
   "slot": "1",
   "for_date": "2026-12-04",
   "scripted_at": "2026-12-04T00:40Z",
-  "status": "scheduled",
+  "status": "live",
   "format": "short",
   "category": "3 audio / desk picks",
   "subniche": "audio (TWS earbuds)",
@@ -734,11 +734,14 @@
   "hypothesis": "First Friday category Short (audio, ₹2,000 cap); first list with a WRECK in the middle — compare with sow030.",
   "video_session": "session_01L2u12DJddB5Vi7hrtduT4D",
   "id": "woy7zeFS6_k",
-  "privacy": "private→public at 2026-12-04T07:30:00Z",
+  "privacy": "public",
   "uploaded_at": "2026-12-04T00:53Z",
   "size_mb": 10.2,
   "seconds": 57.43,
-  "handoff_commit": "4461051"
+  "handoff_commit": "4461051",
+  "live_at": "2026-12-04T07:30:00Z",
+  "comment_posted": true,
+  "reel_requested": "2026-12-04T07:36Z"
  },
  {
   "slug": "sow037-sony-ps5-refurbished-preorder",
