@@ -113,6 +113,7 @@ measure, map, screen. core.js loads them in that order.
 | laptopOutline (x, y, s, w, at, screen ''/charge/grade, chargeAt, cable [dx,dy], mark, markAt, label) · priceTag v3 (s, swing, reveal, revealAt) · frameStrip v2 (k, hzTo, slowAt, labelTo) · number `comma: "in"` (₹3,99,900) | display.js / objects.js (sow034) |
 | dacDongle (x, y, s, at, gold, goldAt, glowAt, wavesAt, dense, mode 'split', splitAt, flip, label) · wiredHeadphones (x, y, s, at, plug [dx,dy], plugAt, heartAt, label) | audio.js (sow035) |
 | earbudsCase (x, y, s, at, openAt, liftAt, mics, micsAt, dark, col, label) · dbMeter (x, y, s, at, value, max, fillAt, toValue, toAt, ghost, ghostAt, cross, crossAt, label) · toggle v2 (label, words [off,on], s) · battery v3 (labelTo) | audio.js / health.js (sow036) |
+| gamepad (x, y, s, at, col white/red/black/token/hex, pressAt, label) · soldOutShelf (x, y, s, at, n, w, emptyAt, every, soldAt, label) · clock v2 (ticks) · gameCase v2 | gaming.js / measure.js / media.js (sow037) |
 | billStack (x, y = bottom centre, n, label, at, every, plus, plusAt) · finePrint (x, y, claim, note, at, zoomAt) | money.js |
 | loupe, motionLines, screenDim, playIcon | of (a product id); the screen layers use `screen` |
 | clip | name (folder in `<work>/clips/`), at (plays from here; holds frame 0 before, last frame after), rate; default = full-bleed (same keys as fullbleed: fit, anchor, focus, keep, push, scrim); `mode: "cutout"` = PNG frames with alpha drawn like a product (x, y, w, spring + float + shadow) |

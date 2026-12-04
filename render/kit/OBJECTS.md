@@ -42,8 +42,12 @@ Every object is drawn once, saved here, and reused by every future video. Before
 | `space.js` | satellites, orbital compute, space cooling: satelliteOrbit, serverRack, radiatorUnfold |
 | `ports.js` (add) | usbPort (A/C), audioJack, ethernetPort, hdmiPort |
 | `audio.js` | dongles, DACs, headphones, TWS earbuds: dacDongle, wiredHeadphones, jackPlug (helper), earbudsCase, bud (helper), dbMeter |
+| `gaming.js` | controllers, store shelves, sell-outs: gamepad, soldOutShelf |
 
 ## Upgrade log (PRODUCTION_SPEC §10: each video upgrades ≥ 2 objects; newest first)
+- 2026-12-04 sow037: `gameCase` v2 — drop shadow, hilite + sheen, blank top banner strip, spine grip ridges, landing wobble · `clock`
+  (clockRing) v2 — full circles now draw (1e-4 fix: the track and rim were invisible before), drop shadow, `ticks` n marks light as the
+  sweep passes (12 = months), white end knob with marigold glint, echo pulse when the ring is full. New: `gamepad`, `soldOutShelf` (gaming.js).
 - 2026-12-04 sow036: `toggle` v2 — drop shadow, track hilite + sheen, shaded knob with glint, state `words` [off, on] on the free side
   of the track, `label` above (e.g. "ANC"), burst + knob squash on the flip, soft marigold glow pulses while on, `s` scale ·
   `battery` v3 — drained cells leave red dashed ghosts + a falling drop, `labelTo` swaps the label at `drainAt` with a squash-bounce
@@ -113,6 +117,8 @@ Every object is drawn once, saved here, and reused by every future video. Before
 | wiredHeadphones | audio.js | generic over-ear headphones (band with marigold padding, metal sliders, cups with cushions), coiled cable from the left cup to a 3.5 mm plug (tip at `plug` [dx, dy], pointing +x) | springs in; `plugAt`: plug slides 110 px into the socket + burst, then music notes float from the cups; `heartAt`: red heart springs in above the band and beats | wired audio, "plug in your headphones", headphone jack stories |
 | earbudsCase | audio.js | generic open TWS case, front view, no logo (~520×560 at `s` 1, (0,0) = case centre): shell with hilite + sheen, hinged lid, two stem buds (ear tips, touch pad, gold contacts) in cradles, status LED; `dark` = black case, `col` body colour, `label` under it | `openAt` lid swings open; `liftAt` buds spring up and float; `mics` 1 → 2 mic holes per bud light marigold one by one from `micsAt` + "n MICS" pill | TWS earbuds, cases, mic counts, "buds" without a brand image |
 | dbMeter | audio.js | noise-cancelling meter (~880×300 at `s` 1, (0,0) = bar centre): ear with red noise waves on the left, bar 0..`max` dB (40) with ticks every 5, numbers every 10, `ghost` dashed marker, `label` | `fillAt` fills to `value` (0.6 s) with a rolling "n dB" bubble riding the edge, waves shrink ("shh"); `toAt` → `toValue`; `cross` + `crossAt` = red strike + "0 dB" (no ANC) | ANC dB, noise reduction, loudness comparisons |
+| gamepad | gaming.js | generic unbranded twin-grip controller, front view (~560×380 at `s` 1, (0,0) = body centre): bumpers, touchpad + marigold light bar, d-pad, 4 plain dot face buttons (NO console symbols), 2 sticks, centre buttons, hilite + sheen; `col` white / red / black / palette token / hex | pops in; `pressAt`: face buttons blink in turn, sticks nudge, pad wiggles once + marigold burst | console bundles (controller colour), gaming, "comes with a controller" |
+| soldOutShelf | gaming.js | store shelf unit (~840×640 at `s` 1, (0,0) = centre; tag hangs inside the top row): pegboard back, 2 shelves × `n` (4) boxed consoles (own drawing), price strips on the shelf edges | `emptyAt` boxes lift + vanish one by one (`every` s) leaving dashed empty spots + red price strips; `soldAt` a red "SOLD OUT" tag (`label`) drops and swings on two strings | sell-outs, shortages, stock, "hard to find", pre-orders |
 | ruler | measure.js | ruler with cm ticks (`n`, major every 5) | slides up | size, cm |
 | gauge | measure.js | semicircle dial, 21 ticks | needle sweeps to `value`/`max`; optional red `mark` | watts, scores, % |
 | thermometer | measure.js | bulb + tube | liquid settles at `level` 0–1 | temperature, runs cool/hot |

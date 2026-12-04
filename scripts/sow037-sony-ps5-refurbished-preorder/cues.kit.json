@@ -1,0 +1,982 @@
+{
+ "slug": "sow037-sony-ps5-refurbished-preorder",
+ "plan": "plan.json",
+ "thumb": {
+  "img": "A",
+  "bg": "sky",
+  "tilt": -4,
+  "a": {
+   "words": "PRE-ORDER USED?",
+   "num": "$499",
+   "emotion": "q"
+  },
+  "b": {
+   "words": "WAIT?!",
+   "num": "$549",
+   "emotion": "arrow",
+   "img": "B"
+  }
+ },
+ "scenes": [
+  {
+   "line": 0,
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "poster",
+     "overlap": true
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 780,
+     "w": 740,
+     "id": "hero"
+    },
+    {
+     "type": "headline",
+     "text": "USED PS5?",
+     "at": 0.05,
+     "until": [
+      "@you2",
+      0,
+      -0.15
+     ],
+     "acc": [
+      "USED"
+     ]
+    },
+    {
+     "type": "soldOutShelf",
+     "x": 540,
+     "y": 1600,
+     "s": 0.56,
+     "at": 0.3,
+     "soldAt": [
+      "@used",
+      0,
+      0.05
+     ],
+     "emptyAt": 0.35,
+     "every": 0.06
+    }
+   ]
+  },
+  {
+   "line": 0,
+   "from": [
+    "you",
+    1
+   ],
+   "xfade": true,
+   "transition": "matchCut",
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 820,
+     "w": 680
+    },
+    {
+     "type": "headline",
+     "text": "REFURBISHED",
+     "at": 0.05
+    },
+    {
+     "type": "stamp",
+     "text": "PRE-ORDER",
+     "y": 1490,
+     "px": 104,
+     "at": [
+      "@pre",
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 780,
+     "w": 560
+    },
+    {
+     "type": "headline",
+     "text": "2 PRICES",
+     "at": 0.05,
+     "until": [
+      "@date",
+      0,
+      -0.1
+     ],
+     "acc": [
+      "2"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "1 DATE",
+     "at": [
+      "@date",
+      0,
+      0
+     ],
+     "until": [
+      "@catch1",
+      0,
+      -0.1
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "1 CATCH",
+     "at": [
+      "@catch1",
+      0,
+      0
+     ],
+     "col": "wreck"
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1460,
+     "s": 1,
+     "n": 4,
+     "r": 56,
+     "gap": 170,
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "?"
+     ],
+     "last": "?",
+     "at": [
+      "@two",
+      0,
+      -0.2
+     ],
+     "fills": [
+      [
+       "@two",
+       0,
+       0.1
+      ],
+      [
+       "@two",
+       0,
+       0.3
+      ],
+      [
+       "@date",
+       0,
+       0.1
+      ],
+      [
+       "@catch1",
+       0,
+       0.1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "bg": "lav",
+   "layers": [
+    {
+     "type": "speechBubble",
+     "x": 540,
+     "y": 700,
+     "w": 560,
+     "h": 190,
+     "text": "WAIT, WHY?",
+     "at": 0.05
+    },
+    {
+     "type": "headline",
+     "text": "GTA 6",
+     "at": [
+      "@blame",
+      0,
+      0
+     ],
+     "y": 1000,
+     "acc": [
+      "6"
+     ]
+    },
+    {
+     "type": "gameCase",
+     "x": 540,
+     "y": 1420,
+     "s": 1.0,
+     "at": [
+      "@blame",
+      0,
+      0.1
+     ]
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": "keep",
+   "bg": "cool",
+   "real": true,
+   "layers": [
+    {
+     "type": "headline",
+     "text": "SELLING OUT",
+     "at": 0.05,
+     "acc": [
+      "OUT"
+     ]
+    },
+    {
+     "type": "soldOutShelf",
+     "x": 540,
+     "y": 920,
+     "s": 0.85,
+     "at": 0.05,
+     "emptyAt": 0.2,
+     "every": 0.08,
+     "soldAt": [
+      "@out",
+      0,
+      0.1
+     ]
+    },
+    {
+     "type": "product",
+     "img": "AL",
+     "x": 540,
+     "y": 1580,
+     "w": 180
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": "sony",
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "headline",
+     "text": "DIGITAL",
+     "at": 0.05
+    },
+    {
+     "type": "product",
+     "img": "AL",
+     "x": 300,
+     "y": 930,
+     "w": 290,
+     "id": "dig"
+    },
+    {
+     "type": "priceTag",
+     "x": 760,
+     "y": 640,
+     "s": 0.95,
+     "text": "$499",
+     "at": [
+      "@four",
+      0,
+      -0.1
+     ],
+     "reveal": "$???",
+     "revealAt": [
+      "@four",
+      0,
+      0.15
+     ]
+    },
+    {
+     "type": "gamepad",
+     "x": 740,
+     "y": 1110,
+     "s": 0.55,
+     "col": "red",
+     "at": [
+      "@red",
+      0,
+      -0.1
+     ],
+     "pressAt": [
+      "@red",
+      0,
+      0.3
+     ]
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1720,
+     "s": 0.6,
+     "n": 4,
+     "r": 56,
+     "gap": 170,
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "?"
+     ],
+     "last": "?",
+     "at": -1,
+     "fills": [
+      -3,
+      null,
+      null,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": "disc",
+   "xfade": true,
+   "transition": "matchCut",
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "headline",
+     "text": "DISC",
+     "at": 0.05
+    },
+    {
+     "type": "product",
+     "img": "BR",
+     "x": 760,
+     "y": 880,
+     "w": 270
+    },
+    {
+     "type": "priceTag",
+     "x": 320,
+     "y": 620,
+     "s": 0.95,
+     "text": "$549",
+     "at": [
+      "@five",
+      0,
+      -0.1
+     ],
+     "reveal": "$???",
+     "revealAt": [
+      "@five",
+      0,
+      0.15
+     ]
+    },
+    {
+     "type": "product",
+     "img": "D",
+     "x": 320,
+     "y": 1110,
+     "w": 170
+    },
+    {
+     "type": "gamepad",
+     "x": 540,
+     "y": 1560,
+     "s": 0.55,
+     "col": "black",
+     "at": 0.2,
+     "pressAt": [
+      "@five",
+      0,
+      0.4
+     ]
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1800,
+     "s": 0.6,
+     "n": 4,
+     "r": 56,
+     "gap": 170,
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "?"
+     ],
+     "last": "?",
+     "at": -1,
+     "fills": [
+      -3,
+      [
+       "@five",
+       0,
+       0.3
+      ],
+      null,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": "and",
+   "xfade": true,
+   "transition": "objectMorph",
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "headline",
+     "text": "WARRANTY",
+     "at": [
+      "@warranty",
+      0,
+      0
+     ],
+     "acc": [
+      "WARRANTY"
+     ]
+    },
+    {
+     "type": "label",
+     "text": "BOTH",
+     "x": 540,
+     "y": 330,
+     "px": 96,
+     "col": "ink",
+     "at": 0.05,
+     "hide": [
+      "@warranty",
+      0,
+      -0.1
+     ]
+    },
+    {
+     "type": "product",
+     "img": "AL",
+     "x": 290,
+     "y": 800,
+     "w": 220
+    },
+    {
+     "type": "product",
+     "img": "BR",
+     "x": 790,
+     "y": 800,
+     "w": 220
+    },
+    {
+     "type": "clock",
+     "x": 540,
+     "y": 1420,
+     "r": 140,
+     "at": [
+      "@twelve",
+      0,
+      0
+     ],
+     "hours": 30,
+    "ticks": 12
+    },
+    {
+     "type": "number",
+     "value": 12,
+     "x": 540,
+     "y": 1420,
+     "px": 120,
+     "at": [
+      "@twelve",
+      0,
+      -0.3
+     ],
+     "col": "ember",
+     "overlap": true
+    },
+    {
+     "type": "label",
+     "text": "MONTHS",
+     "x": 540,
+     "y": 1680,
+     "px": 64,
+     "col": "ink",
+     "at": [
+      "@twelve",
+      0,
+      0.2
+     ]
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "xfade": true,
+   "transition": "objectMorph",
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "fullbleed",
+     "img": "C",
+     "fit": "width",
+     "anchor": "top",
+     "dy": 170,
+     "push": 0.03
+    },
+    {
+     "type": "pill",
+     "text": "FOLLOW",
+     "x": 540,
+     "y": 1000,
+     "w": 660,
+     "h": 150,
+     "at": [
+      "@follow",
+      0,
+      0
+     ],
+     "fill": "ink",
+     "col": "mari",
+     "px": 84
+    },
+    {
+     "type": "fingerTap",
+     "x": 700,
+     "y": 1070,
+     "at": [
+      "@follow",
+      0,
+      0.1
+     ],
+     "tapAt": [
+      "@follow",
+      0,
+      0.45
+     ],
+     "overlap": true
+    },
+    {
+     "type": "headline",
+     "text": "1 VERDICT A DAY",
+     "at": [
+      "@honest",
+      0,
+      0
+     ],
+     "y": 800
+    },
+    {
+     "type": "product",
+     "img": "AR",
+     "x": 500,
+     "y": 1560,
+     "w": 440
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "headline",
+     "text": "SHIPS DEC 18",
+     "at": 0.05,
+     "acc": [
+      "18"
+     ]
+    },
+    {
+     "type": "bundleBox",
+     "x": 540,
+     "y": 830,
+     "w": 600,
+     "h": 560,
+     "items": [
+      "A"
+     ],
+     "label": "PRE-ORDER",
+     "at": 0.05,
+     "closeAt": [
+      "@eighteen",
+      0,
+      0
+     ]
+    },
+    {
+     "type": "calendar",
+     "x": 400,
+     "y": 1460,
+     "s": 1,
+     "at": [
+      "@eighteen",
+      0,
+      -0.2
+     ],
+     "month": "18",
+     "year": "DECEMBER",
+     "from": [
+      "??",
+      "DECEMBER"
+     ]
+    },
+    {
+     "type": "label",
+     "text": "7 DAYS",
+     "x": 400,
+     "y": 1720,
+     "px": 56,
+     "col": "ember",
+     "at": [
+      "@week",
+      0,
+      0
+     ]
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1820,
+     "s": 0.5,
+     "n": 4,
+     "r": 56,
+     "gap": 170,
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "?"
+     ],
+     "last": "?",
+     "at": -1,
+     "fills": [
+      -3,
+      -2,
+      [
+       "@eighteen",
+       0,
+       0.2
+      ],
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "bg": "blush",
+   "real": true,
+   "shake": [
+    "@catch",
+    0,
+    -0.2
+   ],
+   "layers": [
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 1000,
+     "w": 640
+    },
+    {
+     "type": "stamp",
+     "text": "THE CATCH",
+     "y": 520,
+     "px": 104,
+     "at": [
+      "@catch",
+      0,
+      -0.2
+     ]
+    },
+    {
+     "type": "questionStamp",
+     "x": 540,
+     "y": 1560,
+     "s": 1.1,
+     "at": [
+      "@catch",
+      0,
+      0.25
+     ]
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "from": [
+    "sony",
+    0
+   ],
+   "xfade": true,
+   "transition": "objectMorph",
+   "bg": "blush",
+   "real": true,
+   "layers": [
+    {
+     "type": "headline",
+     "text": "SCUFFS?",
+     "at": [
+      "@small",
+      0,
+      0
+     ],
+     "acc": [
+      "SCUFFS?"
+     ]
+    },
+    {
+     "type": "product",
+     "img": "AL",
+     "x": 540,
+     "y": 850,
+     "w": 280,
+     "id": "hero"
+    },
+    {
+     "type": "focusFrame",
+     "x": 540,
+     "y": 720,
+     "size": 200,
+     "at": [
+      "@small",
+      0,
+      0
+     ],
+     "moveAt": [
+      "@flaws",
+      0,
+      0
+     ],
+     "dx": 0,
+     "dy": 180,
+     "exposure": false,
+     "overlap": true
+    },
+    {
+     "type": "finePrint",
+     "x": 540,
+     "y": 1610,
+     "claim": "REFURBISHED*",
+     "note": "*MAY HAVE\nSCUFFS",
+     "zoomAt": [
+      "@flaws",
+      0,
+      0
+     ],
+     "at": 0.05,
+     "w": 760,
+     "h": 440
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "xfade": true,
+   "transition": "matchCut",
+   "bg": "paper",
+   "layers": [
+    {
+     "type": "scoreTable",
+     "x": 540,
+     "y": 480,
+     "w": 940,
+     "total": "49/100",
+     "totalAt": [
+      "@fortynine",
+      0,
+      0
+     ],
+     "rows": [
+      {
+       "label": "PRICE",
+       "score": 12,
+       "max": 25,
+       "at": 0.2
+      },
+      {
+       "label": "CLAIM",
+       "score": 10,
+       "max": 20,
+       "at": 0.35
+      },
+      {
+       "label": "NEW",
+       "score": 0,
+       "max": 15,
+       "at": 0.5
+      },
+      {
+       "label": "LASTS",
+       "score": 7,
+       "max": 15,
+       "at": 0.65
+      },
+      {
+       "label": "CATCH",
+       "score": 15,
+       "max": 15,
+       "at": 0.8
+      },
+      {
+       "label": "BUY",
+       "score": 5,
+       "max": 10,
+       "at": 0.95
+      }
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "OUR SCORE",
+     "at": 0.05,
+     "until": [
+      "@fortynine",
+      0,
+      -0.15
+     ]
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "from": "it's",
+   "xfade": true,
+   "transition": "objectMorph",
+   "bg": "blush",
+   "real": true,
+   "layers": [
+    {
+     "type": "wordmark",
+     "y": 560,
+     "score": 49,
+     "scoreAt": 0.1,
+     "snapAt": [
+      "@wreck",
+      0,
+      -0.05
+     ],
+     "px": 125
+    },
+    {
+     "type": "headline",
+     "text": "WRECK",
+     "at": [
+      "@wreck",
+      0,
+      0
+     ],
+     "col": "wreck",
+     "until": [
+      "@need",
+      0,
+      -0.2
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "ONLY IF RUSHED",
+     "at": [
+      "@need",
+      0,
+      0
+     ],
+     "acc": [
+      "RUSHED"
+     ]
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 470,
+     "y": 1360,
+     "w": 440
+    },
+    {
+     "type": "gamepad",
+     "x": 540,
+     "y": 1760,
+     "s": 0.4,
+     "col": "red",
+     "at": [
+      "@need",
+      0,
+      0.1
+     ],
+     "pressAt": [
+      "@christmas2",
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 780,
+     "w": 740
+    },
+    {
+     "type": "headline",
+     "text": "WOULD YOU?",
+     "at": 0.05,
+     "acc": [
+      "YOU?"
+     ]
+    },
+    {
+     "type": "speechBubble",
+     "x": 540,
+     "y": 1520,
+     "w": 720,
+     "h": 180,
+     "text": "PRE-ORDER USED?",
+     "at": [
+      "@used2",
+      0,
+      -0.3
+     ]
+    }
+   ]
+  },
+  {
+   "endcard": true,
+   "bg": "paper",
+   "layers": [
+    {
+     "type": "wordmark",
+     "y": 900,
+     "score": 49,
+     "snapAt": 0.7
+    }
+   ]
+  }
+ ]
+}

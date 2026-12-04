@@ -1,0 +1,215 @@
+[
+ {
+  "cue": "used",
+  "line": 0,
+  "word": "used",
+  "offset": -0.1,
+  "sfx": "thud"
+ },
+ {
+  "cue": "you2",
+  "line": 0,
+  "word": "you",
+  "offset": -0.1,
+  "nth": 1
+ },
+ {
+  "cue": "pre",
+  "line": 0,
+  "word": "pre",
+  "offset": -0.1
+ },
+ {
+  "cue": "two",
+  "line": 1,
+  "word": "two",
+  "offset": -0.1,
+  "sfx": "tick"
+ },
+ {
+  "cue": "date",
+  "line": 1,
+  "word": "date",
+  "offset": -0.1,
+  "sfx": "tick"
+ },
+ {
+  "cue": "catch1",
+  "line": 1,
+  "word": "catch",
+  "offset": -0.1
+ },
+ {
+  "cue": "why",
+  "line": 2,
+  "word": "why",
+  "offset": -0.1
+ },
+ {
+  "cue": "blame",
+  "line": 2,
+  "word": "blame",
+  "offset": -0.1,
+  "sfx": "thud"
+ },
+ {
+  "cue": "keep",
+  "line": 2,
+  "word": "keep",
+  "offset": -0.1
+ },
+ {
+  "cue": "out",
+  "line": 2,
+  "word": "out",
+  "offset": -0.15
+ },
+ {
+  "cue": "sony",
+  "line": 2,
+  "word": "sony",
+  "offset": -0.1
+ },
+ {
+  "cue": "four",
+  "line": 2,
+  "word": "four",
+  "offset": -0.1
+ },
+ {
+  "cue": "red",
+  "line": 2,
+  "word": "red",
+  "offset": -0.1
+ },
+ {
+  "cue": "disc",
+  "line": 2,
+  "word": "disc",
+  "offset": -0.1
+ },
+ {
+  "cue": "five",
+  "line": 2,
+  "word": "five",
+  "offset": -0.1
+ },
+ {
+  "cue": "both",
+  "line": 2,
+  "word": "both",
+  "offset": -0.1
+ },
+ {
+  "cue": "twelve",
+  "line": 2,
+  "word": "twelve",
+  "offset": -0.1
+ },
+ {
+  "cue": "warranty",
+  "line": 2,
+  "word": "warranty",
+  "offset": -0.1
+ },
+ {
+  "cue": "follow",
+  "line": 3,
+  "word": "follow",
+  "offset": -0.1
+ },
+ {
+  "cue": "honest",
+  "line": 3,
+  "word": "honest",
+  "offset": -0.1
+ },
+ {
+  "cue": "ship",
+  "line": 4,
+  "word": "ship",
+  "offset": -0.1
+ },
+ {
+  "cue": "eighteen",
+  "line": 4,
+  "word": "eighteenth",
+  "offset": -0.1,
+  "sfx": "pop"
+ },
+ {
+  "cue": "week",
+  "line": 4,
+  "word": "week",
+  "offset": -0.1
+ },
+ {
+  "cue": "christmas",
+  "line": 4,
+  "word": "christmas",
+  "offset": -0.1,
+  "sfx": "shimmer"
+ },
+ {
+  "cue": "catch",
+  "line": 5,
+  "word": "catch",
+  "offset": -0.1
+ },
+ {
+  "cue": "sony2",
+  "line": 5,
+  "word": "sony",
+  "offset": -0.1
+ },
+ {
+  "cue": "small",
+  "line": 5,
+  "word": "small",
+  "offset": -0.1
+ },
+ {
+  "cue": "flaws",
+  "line": 5,
+  "word": "flaws",
+  "offset": -0.1,
+  "sfx": "pop"
+ },
+ {
+  "cue": "fortynine",
+  "line": 6,
+  "word": "forty",
+  "offset": -0.1
+ },
+ {
+  "cue": "wreck",
+  "line": 6,
+  "word": "wreck",
+  "offset": -0.1
+ },
+ {
+  "cue": "need",
+  "line": 6,
+  "word": "need",
+  "offset": -0.1
+ },
+ {
+  "cue": "christmas2",
+  "line": 6,
+  "word": "christmas",
+  "offset": -0.1
+ },
+ {
+  "cue": "would",
+  "line": 7,
+  "word": "would",
+  "offset": -0.1
+ },
+ {
+  "cue": "used2",
+  "line": 7,
+  "word": "used",
+  "offset": -0.1,
+  "sfx": "pop"
+ }
+]

@@ -18,14 +18,20 @@ function disc(ctx, lt, t0, r = 130) { // silver disc, faint sheen arc, clear hub
   ring(ctx, r * 0.3, C.paperSoft, 6); ring(ctx, r * 0.12, C.paper, 5);
   ctx.restore();
 }
-function gameCase(ctx, lt, t0, openAt, cover) { // 300×380 case; cover image inset; at openAt it opens: left = blank code slip, right = empty hub
+function gameCase(ctx, lt, t0, openAt, cover) { // v2 (sow037): drop shadow, hilite + sheen, blank top strip, spine ridges, landing wobble. 300×380 case; cover image inset; at openAt it opens: left = blank code slip, right = empty hub
   ctx.save(); if (!enter(ctx, lt, t0)) { ctx.restore(); return; }
   const W = 300, H = 380, o = easeInOut(prog(lt, openAt, openAt + 0.45));
+  ctx.rotate(Math.sin((lt - t0) * 16) * 0.06 * Math.exp(-(lt - t0) * 5)); // landing wobble
   if (o < 0.5) { // closed, front squashes toward the spine as it starts to open
     const sx = 1 - o * 2 * 0.9; ctx.save(); ctx.translate(-W / 2, 0); ctx.scale(sx, 1);
+    ctx.save(); ctx.shadowColor = 'rgba(21,19,18,0.24)'; ctx.shadowBlur = 26; ctx.shadowOffsetY = 12; box(ctx, 0, -H / 2, W, H, 16, '#1E3A8A', 0); ctx.restore(); // v2 (sow037): drop shadow
     box(ctx, 0, -H / 2, W, H, 16, '#1E3A8A', 9);
+    K.hilite(ctx, () => rr(ctx, 0, -H / 2, W, H, 16), 0, -H / 2, W, H, { a: 0.18 });
+    ctx.fillStyle = 'rgba(255,255,255,0.85)'; rr(ctx, 26, -H / 2 + 12, W - 52, 14, 7); ctx.fill(); // top banner strip (blank)
+    for (let i = 0; i < 6; i++) { ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.fillRect(16 + i * 2, -H / 2 + 40 + i * 52, 4, 30); } // spine grip ridges
     if (cover) { ctx.save(); ctx.beginPath(); rr(ctx, 16, -H / 2 + 34, W - 30, H - 50, 6); ctx.clip(); const cw = W - 30, ch = H - 50, k = Math.max(cw / cover.width, ch / cover.height); ctx.drawImage(cover, 16 + (cw - cover.width * k) / 2, -H / 2 + 34 + (ch - cover.height * k) / 2, cover.width * k, cover.height * k); ctx.restore(); }
     ctx.fillStyle = 'rgba(255,255,255,0.18)'; ctx.fillRect(4, -H / 2 + 6, 8, H - 12);
+    K.sheen(ctx, () => rr(ctx, 0, -H / 2, W, H, 16), 0, -H / 2, W, H, lt, { every: 2.8, a: 0.35, phase: 1.3 - t0 });
     ctx.restore();
   } else { // open: two inner halves side by side
     const a = clamp((o - 0.5) * 2), sh = lerp(-W / 2, 0, a);

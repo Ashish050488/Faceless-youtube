@@ -23,12 +23,18 @@ function dialScale(ctx, cx, top, w, lt, t0, value, { kg = 1000 } = {}) { // plat
   ctx.restore();
   return dy + r;
 }
-function clockRing(ctx, cx, cy, r, lt, t0, hours, { col = C.mari } = {}) { // ring sweeps to N hours (of 30)
-  const p = easeOut(prog(lt, t0, t0 + 0.5)), sweep = (hours / 30) * Math.PI * 2 * p;
+function clockRing(ctx, cx, cy, r, lt, t0, hours, { col = C.mari, ticks = 0 } = {}) { // ring sweeps to N hours (of 30). v2 (sow037): full circles drawn (1e-4 fix), drop shadow, `ticks` = n marks that light marigold as the sweep passes (12 = months), end knob with glint, echo pulse when full
+  const p = easeOut(prog(lt, t0, t0 + 0.5)), sweep = (hours / 30) * Math.PI * 2 * p, TAU = Math.PI * 2 - 1e-4;
   ctx.save(); ctx.lineCap = 'round';
-  ctx.strokeStyle = '#D9D3CC'; ctx.lineWidth = 22; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
-  ctx.strokeStyle = col; ctx.beginPath(); ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.max(0.001, sweep)); ctx.stroke();
-  ctx.strokeStyle = C.ink; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(cx, cy, r + 14, 0, Math.PI * 2); ctx.stroke();
+  ctx.save(); ctx.shadowColor = 'rgba(21,19,18,0.18)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6; ctx.strokeStyle = '#D9D3CC'; ctx.lineWidth = 22; ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU); ctx.stroke(); ctx.restore();
+  ctx.strokeStyle = col; ctx.lineWidth = 22; ctx.beginPath(); ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.max(0.001, Math.min(sweep, TAU))); ctx.stroke();
+  ctx.strokeStyle = C.ink; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(cx, cy, r + 14, 0, TAU); ctx.stroke();
+  for (let i = 0; i < ticks; i++) { const a = -Math.PI / 2 + (i / ticks) * Math.PI * 2, lit = sweep >= (i / ticks) * Math.PI * 2 - 1e-3 && p > 0;
+    ctx.strokeStyle = lit ? C.ink : '#B9B2AA'; ctx.lineWidth = lit ? 6 : 4; ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * (r + 24), cy + Math.sin(a) * (r + 24)); ctx.lineTo(cx + Math.cos(a) * (r + 42), cy + Math.sin(a) * (r + 42)); ctx.stroke(); }
+  if (p > 0) { const a = -Math.PI / 2 + Math.min(sweep, TAU), kx = cx + Math.cos(a) * r, ky = cy + Math.sin(a) * r;
+    ctx.beginPath(); ctx.arc(kx, ky, 17, 0, TAU); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = C.ink; ctx.stroke();
+    ctx.beginPath(); ctx.arc(kx - 5, ky - 5, 5, 0, TAU); ctx.fillStyle = C.mari; ctx.fill(); }
+  if (p >= 1 && hours >= 30) { const ph = ((lt - t0 - 0.5) % 1.6) / 1.6; ctx.save(); ctx.globalAlpha = 0.4 * (1 - ph); ctx.strokeStyle = col; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(cx, cy, (r + 14) * (1 + 0.25 * ph), 0, TAU); ctx.stroke(); ctx.restore(); }
   ctx.restore();
 }
 function bars(ctx, cx, base, lt, items, Hmax = 520) { // to scale: heights proportional to value (real data). v2: spring growth (exact after 0.9 s), axis + ticks, highlight, shadow, sheen, label pops
