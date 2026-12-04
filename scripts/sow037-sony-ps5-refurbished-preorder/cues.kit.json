@@ -4,17 +4,16 @@
  "thumb": {
   "img": "A",
   "bg": "sky",
-  "tilt": -4,
+  "tilt": -3,
   "a": {
-   "words": "PRE-ORDER USED?",
+   "words": "WAIT?!",
    "num": "$499",
    "emotion": "q"
   },
   "b": {
-   "words": "WAIT?!",
+   "words": "NO STOCK?",
    "num": "$549",
-   "emotion": "arrow",
-   "img": "B"
+   "emotion": "arrow"
   }
  },
  "scenes": [
@@ -31,8 +30,8 @@
      "type": "product",
      "img": "A",
      "x": 540,
-     "y": 780,
-     "w": 740,
+     "y": 850,
+     "w": 690,
      "id": "hero"
     },
     {
@@ -279,7 +278,24 @@
     {
      "type": "headline",
      "text": "DIGITAL",
-     "at": 0.05
+     "at": 0.05,
+     "until": [
+      "@red",
+      0,
+      -0.15
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "+ RED PAD",
+     "at": [
+      "@red",
+      0,
+      0
+     ],
+     "acc": [
+      "RED"
+     ]
     },
     {
      "type": "product",
@@ -495,7 +511,7 @@
       0
      ],
      "hours": 30,
-    "ticks": 12
+     "ticks": 12
     },
     {
      "type": "number",
@@ -529,7 +545,7 @@
   {
    "line": 3,
    "xfade": true,
-   "transition": "objectMorph",
+   "transition": "matchCut",
    "bg": "paper",
    "real": true,
    "layers": [
@@ -603,14 +619,31 @@
      "at": 0.05,
      "acc": [
       "18"
+     ],
+     "until": [
+      "@week",
+      0,
+      -0.15
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "WEEK BEFORE XMAS",
+     "at": [
+      "@week",
+      0,
+      0
+     ],
+     "acc": [
+      "XMAS"
      ]
     },
     {
      "type": "bundleBox",
      "x": 540,
-     "y": 830,
-     "w": 600,
-     "h": 560,
+     "y": 930,
+     "w": 560,
+     "h": 520,
      "items": [
       "A"
      ],
@@ -694,9 +727,9 @@
     {
      "type": "product",
      "img": "A",
-     "x": 540,
+     "x": 470,
      "y": 1000,
-     "w": 640
+     "w": 540
     },
     {
      "type": "stamp",
@@ -712,7 +745,7 @@
     {
      "type": "questionStamp",
      "x": 540,
-     "y": 1560,
+     "y": 1570,
      "s": 1.1,
      "at": [
       "@catch",
@@ -735,28 +768,28 @@
    "layers": [
     {
      "type": "headline",
-     "text": "SCUFFS?",
+     "text": "SMALL FLAWS",
      "at": [
       "@small",
       0,
       0
      ],
      "acc": [
-      "SCUFFS?"
+      "FLAWS"
      ]
     },
     {
      "type": "product",
      "img": "AL",
      "x": 540,
-     "y": 850,
-     "w": 280,
+     "y": 820,
+     "w": 260,
      "id": "hero"
     },
     {
      "type": "focusFrame",
      "x": 540,
-     "y": 720,
+     "y": 700,
      "size": 200,
      "at": [
       "@small",
@@ -775,18 +808,18 @@
     },
     {
      "type": "finePrint",
-     "x": 540,
-     "y": 1610,
+     "x": 430,
+     "y": 1380,
      "claim": "REFURBISHED*",
-     "note": "*MAY HAVE\nSCUFFS",
+     "note": "*SCUFFS?",
      "zoomAt": [
       "@flaws",
       0,
       0
      ],
      "at": 0.05,
-     "w": 760,
-     "h": 440
+     "w": 620,
+     "h": 340
     }
    ]
   },
@@ -940,8 +973,8 @@
      "type": "product",
      "img": "A",
      "x": 540,
-     "y": 780,
-     "w": 740
+     "y": 850,
+     "w": 690
     },
     {
      "type": "headline",

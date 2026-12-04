@@ -103,7 +103,7 @@ function soldOutShelf(ctx, lt, t0, { n = 4, w = 840, emptyAt = null, every = 0.1
     hilite(ctx, () => rr(ctx, -tw / 2, -th / 2, tw, th, 14), -tw / 2, -th / 2, tw, th, { a: 0.2 });
     rr(ctx, -tw / 2, -th / 2, tw, th, 14); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
     for (const s of [-1, 1]) { ctx.beginPath(); ctx.arc(s * tw * 0.3, -th / 2 + 14, 7, 0, Math.PI * 2 - 1e-4); ctx.fillStyle = C.ink; ctx.fill(); }
-    ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(label, 0, 6); ctx.textAlign = 'left';
+    ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(label, 0, 6); ctx.textAlign = 'left';
     sheen(ctx, () => rr(ctx, -tw / 2, -th / 2, tw, th, 14), -tw / 2, -th / 2, tw, th, lt, { every: 2.4, a: 0.35 });
     ctx.restore();
     ctx.save(); ctx.translate(0, y0 + 70 + th / 2); burst(ctx, lt, soldAt + 0.25, { n: 10, r0: tw * 0.4, r1: tw * 0.6, size: 8, col: C.wreck }); ctx.restore();
