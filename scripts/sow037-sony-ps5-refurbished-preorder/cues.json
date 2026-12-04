@@ -1,0 +1,160 @@
+{
+ "id": "sow037-sony-ps5-refurbished-preorder",
+ "format": "short",
+ "export": "PRODUCTION_SPEC §6 (1080×1920, ≤ 20 MB)",
+ "rules": "PRODUCTION_SPEC §1/§3/§9; brand palette (state/brand.md); 1–3 words on screen; a detailed 2-D object in every shot; watermark below content; logo end card; audio LOCKED. Length 45–55 s, HARD CAP 58 s. Draw no PlayStation/PS logos, PS button symbols or GTA logos/art (text names only). Never show a NEW-PS5 price, '$100 OFF' or 'US ONLY' (not 2-sourced). Don't recolour Sony's photos: the red/black controllers are our own gamepad object.",
+ "numbers_shown": [
+  "PRE-ORDER",
+  "2 + 1 + 1",
+  "$499",
+  "$549",
+  "12 MONTHS",
+  "DEC 18",
+  "49/100"
+ ],
+ "official_clips": "none (PlayStation Direct page has no product clip)",
+ "palette_for_this_video": "sky for hook/question/score; paper for prices; ink (darkest brand bg, never pure black) for the GTA 6 sell-out beat; blush for THE CATCH + WRECK",
+ "assets": "assets_sources.md (A: PS5 Slim Digital + controller, transparent PNG 2400 px; B: PS5 Slim disc + controller; C: blue console backdrop 4000 px; D: disc drive close-up). Crop for 1080×1920 without stretching.",
+ "new_objects": "gamepad (generic unbranded twin-grip game controller, front view: two sticks, d-pad, four plain face buttons (dots, NO PS symbols), touchpad, light bar; options colour (any palette colour + 'red'/'black'), pressAt = buttons blink, wiggle; reusable for any console/gaming story) and soldOutShelf (store shelf with empty spots + price-strip labels, a 'SOLD OUT' tag swings down at soldAt, boxes vanish one by one at emptyAt; reusable for shortages/sell-outs) — add to render/kit (compute.js or new gaming.js / retail.js) and to render/kit/OBJECTS.md. Reuse: consoleTower, bundleBox, priceTag, progressPips, counter, bigWord, stamp, calendar, questionStamp, finePrint, focusFrame, scoreTable, speechBubble, fingerTap, pill, label, crossMark.",
+ "scenes": [
+  {
+   "anchor": "You can't just buy a used PS5 right now.",
+   "bg": "sky",
+   "image": "C full-bleed, slow push-in; A pops in centre 80% width",
+   "object": "soldOutShelf (NEW): empty shelf behind A, 'SOLD OUT' tag swings down",
+   "text": "USED PS5?",
+   "sfx": "whoosh + pop",
+   "n": 1,
+   "note": "frame 1 = poster A layout (A hero + 'PRE-ORDER... USED?' + '$499' priceTag)"
+  },
+  {
+   "anchor": "You have to pre-order it!",
+   "bg": "paper",
+   "image": "A 70% centre",
+   "object": "stamp 'PRE-ORDER' slams across A diagonally; small label 'certified refurbished' under it",
+   "text": "PRE-ORDER",
+   "sfx": "stamp",
+   "n": 2
+  },
+  {
+   "anchor": "Two prices, one date, one catch.",
+   "bg": "sky",
+   "image": "A small (35%) top",
+   "object": "progressPips 2 marigold (prices) + 1 sky (date) + 1 red (catch); pips stay pinned top through beats 4–11",
+   "text": "2 + 1 + 1",
+   "sfx": "tick ×4",
+   "n": 3
+  },
+  {
+   "anchor": "Wait, why? Blame GTA 6.",
+   "bg": "ink",
+   "image": "none",
+   "object": "bigWord 'GTA 6' (plain type, no game logo/art) with a game-case outline (gameCase, blank cover) bouncing; speechBubble 'why?'",
+   "text": "GTA 6",
+   "sfx": "bass hit",
+   "n": 4
+  },
+  {
+   "anchor": "PS5s keep selling out.",
+   "bg": "ink",
+   "image": "none",
+   "object": "soldOutShelf: boxes vanish one by one (emptyAt), consoleTower silhouettes pop off the shelf; crossMark on the last slot",
+   "text": "SELLING OUT",
+   "sfx": "pop ×3",
+   "n": 5
+  },
+  {
+   "anchor": "Sony's refurbished digital model is four ninety-nine, with a red controller.",
+   "bg": "paper",
+   "image": "A 60% left",
+   "object": "priceTag reveal → $499 (slot roll) swings on A; gamepad (NEW) colour 'red' slides in bottom-right, buttons blink; pip 1 fills",
+   "text": "$499",
+   "sfx": "cash ding",
+   "n": 6
+  },
+  {
+   "anchor": "The disc model's five forty-nine.",
+   "bg": "paper",
+   "image": "B 60% right; D close-up inset (disc slot) 30% top-left",
+   "object": "priceTag → $549; gamepad colour 'black' slides in bottom-left; pip 2 fills",
+   "text": "$549",
+   "sfx": "cash ding",
+   "n": 7
+  },
+  {
+   "anchor": "And both get a twelve-month warranty.",
+   "bg": "sky",
+   "image": "A + B side by side 45% each",
+   "object": "calendar flips 12 pages fast; pill '12-MONTH WARRANTY' (shield badge drawn in pill)",
+   "text": "12 MONTHS",
+   "sfx": "page flips",
+   "n": 8
+  },
+  {
+   "anchor": "Follow for one honest verdict a day.",
+   "bg": "paper",
+   "image": "none",
+   "object": "speechBubble 'follow' + fingerTap on a subscribe-style pill (own drawing, no YouTube UI)",
+   "text": "FOLLOW",
+   "sfx": "pop",
+   "n": 9
+  },
+  {
+   "anchor": "They ship December eighteenth, a week before Christmas.",
+   "bg": "paper",
+   "image": "A 50% centre inside bundleBox (box opens)",
+   "object": "calendar flips to DEC 18; small counter '7 DAYS' to Dec 25 (plain star/snowflake doodle, no brand art); pip 3 fills",
+   "text": "DEC 18",
+   "sfx": "page flip + bell",
+   "n": 10
+  },
+  {
+   "anchor": "Here's the catch.",
+   "bg": "blush",
+   "image": "none",
+   "object": "questionStamp slams; red pip (catch) blinks",
+   "text": "THE CATCH",
+   "sfx": "stamp",
+   "n": 11
+  },
+  {
+   "anchor": "Sony says they may have small cosmetic flaws.",
+   "bg": "blush",
+   "image": "A 60% centre",
+   "object": "focusFrame/magnifier sweeps over A; 2–3 tiny drawn scuff marks appear on our overlay (clearly stylised, labelled 'MAY HAVE'); finePrint line 'minor cosmetic imperfections'",
+   "text": "SCUFFS?",
+   "sfx": "hmm",
+   "n": 12
+  },
+  {
+   "anchor": "Forty-nine out of a hundred.",
+   "bg": "sky",
+   "image": "A small (35%) top",
+   "object": "scoreTable 6 rows (12/10/0/7/15/5), total rolls to 49",
+   "text": "49/100",
+   "sfx": "tick roll",
+   "n": 13
+  },
+  {
+   "anchor": "It's a wreck. Get one only if you need a PS5 before Christmas.",
+   "bg": "blush",
+   "image": "A 40% bottom",
+   "object": "k falls (WRECK end-card motion); calendar DEC 18 + gift-box outline (bundleBox) beside A",
+   "text": "WRECK",
+   "sfx": "fall thud",
+   "n": 14
+  },
+  {
+   "anchor": "Be honest. Would you pre-order a used console?",
+   "bg": "sky",
+   "image": "C full-bleed + A exactly as frame 1",
+   "object": "speechBubble 'would you?' next to A; ends on frame-1 layout",
+   "text": "WOULD YOU?",
+   "sfx": "riser tail",
+   "n": 15,
+   "note": "match frame 1 (seamless loop)"
+  }
+ ],
+ "thumbnail": "1280×720: A (PS5 Slim + controller) right half, enlarged; left: 'USED... PRE-ORDER?!' HUGE in two lines (title says 'Pre-Orders for USED PS5s', thumb adds the disbelief); accent: priceTag '$499'; emotion object: questionStamp or soldOutShelf tag 'SOLD OUT' behind the console; readable at 168×94. Poster B: B (disc model) + 'DEC 18' calendar + '$549' + 'WAIT?!' .",
+ "credits": "Images: Sony Interactive Entertainment (playstation.com). Reporting: The Verge, Notebookcheck, Engadget. Not affiliated with Sony."
+}
