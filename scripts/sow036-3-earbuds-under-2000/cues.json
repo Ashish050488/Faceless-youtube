@@ -1,0 +1,177 @@
+{
+ "id": "sow036-3-earbuds-under-2000",
+ "format": "short",
+ "export": "PRODUCTION_SPEC §6 (1080×1920, ≤ 20 MB)",
+ "rules": "PRODUCTION_SPEC §1/§3/§9 + §10 Motion v2 + safe space; flat LIGHT backgrounds; boAt + Noise store images (credit 'Images: boAt, Noise'); crop away baked-in marketing text, show our own 1–3 words; a detailed 2-D object in every shot; every price on screen when said with small caption 'brand store, 4 Dec'; progress pips 1/2/3 from the open loop on; each item gets its SPEC/WRECK stamp the moment its verdict is said; watermark below content; logo end card; audio LOCKED. Length 45–55 s target, HARD CAP 58 s. Never show MRP or a discount %. No sound-quality claims on screen.",
+ "category": "3 audio / desk picks",
+ "subniche": "audio (TWS earbuds)",
+ "numbers_shown": [
+  "₹2,000",
+  "₹899",
+  "50 h (with case)",
+  "50 ms (small)",
+  "₹1,499",
+  "25 dB",
+  "45 h",
+  "₹1,599",
+  "+₹100",
+  "32 dB",
+  "4 mics",
+  "60 h",
+  "~40 h (ANC on)",
+  "58/100"
+ ],
+ "official_clips": "none (store stills only)",
+ "palette_for_this_video": "paper main; sky for feature beats; blush for WRECK stamp and THE CATCH; mint for SPEC",
+ "assets": "assets_sources.md (A1–A3 boAt Airdopes 311 Pro, B1–B2 Noise VS104 Max, C1–C3 Noise N1 Pro)",
+ "new_objects": "Anything missing from render/kit/OBJECTS.md: earbudsCase (generic open TWS case with two buds, no logo; lid opens) and dbMeter (horizontal noise bar 0–40 dB that fills to a value with a mute/ear icon) — add to the library. Reuse: rankBadge (sow030), progress pips, priceTag, battery (fill + hours label), questionStamp, crossMark, specStamp/wreckStamp, scoreTable, speechBubble, versusSplit if it exists.",
+ "scenes": [
+  {
+   "n": 1,
+   "anchor": "Three earbuds under two thousand rupees.",
+   "bg": "paper",
+   "image": "A1, B1, C1 cut out, three small heroes in a row (30% width each), pop in left→right",
+   "object": "rankBadge 1/2/3 under each + priceTag '< ₹2,000' slams top",
+   "text": "UNDER ₹2,000",
+   "sfx": "pop x3",
+   "note": "frame 0 = poster A: C1 big right, A1+B1 small left, '3 UNDER ₹2,000'"
+  },
+  {
+   "n": 2,
+   "anchor": "Spec… or wreck? Best one's last.",
+   "bg": "paper",
+   "image": "A1, B1 slide off left; slot 3 (C1) hidden behind questionStamp",
+   "object": "SPEC/WRECK stamps flicker over slot 3; progress pips ●○○ appear top (stay all video)",
+   "text": "SPEC OR WRECK?",
+   "sfx": "whoosh"
+  },
+  {
+   "n": 3,
+   "anchor": "Number one's eight ninety-nine, and claims fifty hours with the case!",
+   "bg": "sky",
+   "image": "A1 cut out 70% centred, slow push-in",
+   "object": "rankBadge '1'; priceTag '₹899' swings in; battery object fills 0→50 h with small pill 'incl. case · claimed'; caption 'boAt store, 4 Dec'",
+   "text": "₹899 · 50 H",
+   "sfx": "cash ding"
+  },
+  {
+   "n": 4,
+   "anchor": "Boat Airdopes three-eleven Pro. No cancelling, though.",
+   "bg": "sky",
+   "image": "A2 cut out 55% left",
+   "object": "name pill 'boAt Airdopes 311 Pro'; dbMeter (NEW) stays at 0 with crossMark 'ANC'; small chips '50 ms game mode' and '10 min = 150 min'",
+   "text": "NO ANC",
+   "sfx": "buzz soft"
+  },
+  {
+   "n": 5,
+   "anchor": "For that price? It's a spec.",
+   "bg": "mint",
+   "image": "A1 cut out 50%",
+   "object": "SPEC stamp slams on item 1; pip 1 fills",
+   "text": "SPEC",
+   "sfx": "stamp"
+  },
+  {
+   "n": 6,
+   "anchor": "Number two. Noise V S one-oh-four Max, fourteen ninety-nine, with twenty-five decibel cancelling.",
+   "bg": "sky",
+   "image": "B1 cut out 70% centred",
+   "object": "rankBadge '2'; priceTag '₹1,499'; dbMeter fills to 25 dB; caption 'Noise store, 4 Dec'",
+   "text": "₹1,499 · 25 dB",
+   "sfx": "cash ding"
+  },
+  {
+   "n": 7,
+   "anchor": "Sounds great, right? A hundred more gets you better.",
+   "bg": "paper",
+   "image": "B1 left 40% vs C1 right 40% (C1 silhouette/blurred, still a tease)",
+   "object": "versus split: two rows that count up — ANC 25 dB vs 32 dB, battery 45 h vs 60 h; priceTag '+₹100' bounces between",
+   "text": "+₹100",
+   "sfx": "tick-tick"
+  },
+  {
+   "n": 8,
+   "anchor": "It's a wreck.",
+   "bg": "blush",
+   "image": "B1 cut out 50%",
+   "object": "WRECK stamp slams on item 2; pip 2 fills",
+   "text": "WRECK",
+   "sfx": "stamp thud"
+  },
+  {
+   "n": 9,
+   "anchor": "Follow for one honest verdict a day.",
+   "bg": "paper",
+   "image": "none (logo k centred)",
+   "object": "k logo + subscribe-bell pill; pip 3 pulses",
+   "text": "FOLLOW",
+   "sfx": "bell"
+  },
+  {
+   "n": 10,
+   "anchor": "Number three. Noise Buds N one Pro, fifteen ninety-nine.",
+   "bg": "sky",
+   "image": "C1 cut out 80% centred, questionStamp shatters off",
+   "object": "rankBadge '3' gold; priceTag '₹1,599'; caption 'Noise store, 4 Dec'",
+   "text": "₹1,599",
+   "sfx": "reveal riser"
+  },
+  {
+   "n": 11,
+   "anchor": "Thirty-two decibels of cancelling, four mics, and sixty hours!",
+   "bg": "sky",
+   "image": "C3 framed card 60% top (crop baked text) + C1 small bottom-right",
+   "object": "dbMeter fills to 32 dB; 4 mic dots light on a drawn earbud outline; battery fills to 60 h",
+   "text": "32 dB · 60 H",
+   "sfx": "pop x3"
+  },
+  {
+   "n": 12,
+   "anchor": "Here's the catch. Sixty is with cancelling off.",
+   "bg": "blush",
+   "image": "C1 cut out 45% left",
+   "object": "battery at 60 h with toggle 'ANC OFF'; toggle flips ON",
+   "text": "THE CATCH",
+   "sfx": "record scratch"
+  },
+  {
+   "n": 13,
+   "anchor": "Turn it on? A review got about forty.",
+   "bg": "blush",
+   "image": "C1 45% left",
+   "object": "battery drains 60→~40 h; small source pill 'Digit review'",
+   "text": "~40 H",
+   "sfx": "drain whoosh"
+  },
+  {
+   "n": 14,
+   "anchor": "By our score? Fifty-eight out of a hundred.",
+   "bg": "paper",
+   "image": "C1 cut out 50% right",
+   "object": "scoreTable counts up to 58/100, rows: price 12.5, claim 12, new 8, fix 7.5, catch 8, buy 10",
+   "text": "SPEC SCORE 58",
+   "sfx": "tick-up"
+  },
+  {
+   "n": 15,
+   "anchor": "It's a spec. Want cancelling on a budget? It's for you.",
+   "bg": "mint",
+   "image": "C1 cut out 60%",
+   "object": "k snaps upright (SPEC end-card motion); SPEC stamp on item 3; pip 3 fills; pill 'ANC on a budget'",
+   "text": "SPEC",
+   "sfx": "snap"
+  },
+  {
+   "n": 16,
+   "anchor": "Send this to the friend who asks which earbuds to buy.",
+   "bg": "paper",
+   "image": "A1, B1, C1 exactly as frame 1 (with their stamps SPEC/WRECK/SPEC)",
+   "object": "speechBubble 'which earbuds?' with paper-plane arrow; ends on frame-1 layout (loop)",
+   "text": "SEND IT",
+   "sfx": "whoosh tail"
+  }
+ ],
+ "thumbnail": "1280×720: C1 (N1 Pro) cut out right, 80% height; left HUGE '₹1,599 = 60 H?' with a small '~40' drain on the battery icon (title says '3 Earbuds Under ₹2,000', thumbnail gives the number twist); emotion object: battery draining + gold rankBadge '3'; A1 + B1 small bottom-left at 25% with tiny SPEC/WRECK stamps; flat paper bg; readable at 168×94. Poster B: 'ONE IS A WRECK' + WRECK stamp over B1 + A1/C1 small.",
+ "credits": "Images: boAt, Noise (official stores). Not sponsored. Narration AI-generated."
+}
