@@ -1528,5 +1528,29 @@
    "hook": "are you affected",
    "image": "logo"
   }
+ },
+ {
+  "date": "2026-12-06",
+  "slot": "13:43 IST",
+  "type": "single",
+  "category": "AI apps",
+  "topic": "OpenAI brings Dots (always-on agents with own cloud computer) to ChatGPT Plus; Dot tab in redesigned app (2 Dec)",
+  "status": "published",
+  "postId": "cd5b7bd2-baed-4a85-85d0-4569f7718341",
+  "platformPostId": "18486037570113437",
+  "permalink": "https://www.instagram.com/p/DgmZ1zlId_e/",
+  "sources": [
+   "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
+   "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+   "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/",
+   "https://www.engadget.com/2335533/how-to-access-redesigned-chatgpt-app/"
+  ],
+  "images": [
+   "OpenAI official Activity view image"
+  ],
+  "test_vars": {
+   "hook": "new feature you get",
+   "image": "official product screenshot"
+  }
  }
 ]
