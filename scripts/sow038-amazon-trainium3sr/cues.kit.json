@@ -200,22 +200,13 @@
      "id": "p"
     },
     {
-     "type": "number",
-     "value": 2200,
-     "x": 1300,
-     "y": 420,
-     "px": 180,
-     "unit": " tokens/s",
-     "at": "twenty"
-    },
-    {
      "type": "gauge",
      "x": 1300,
-     "y": 840,
-     "s": 0.9,
+     "y": 600,
+     "s": 1.1,
      "value": 2200,
      "max": 2400,
-     "at": "twenty"
+     "at": 0.05
     },
     {
      "type": "headline",
@@ -1438,11 +1429,7 @@
      "text": "HBM = THE FRIDGE",
      "at": 0.05,
      "y": 64,
-     "until": [
-      "high",
-      0,
-      -0.1
-     ],
+     "until": 3.8,
      "acc": [
       "HBM"
      ]
@@ -3358,7 +3345,8 @@
       "2027"
      ]
     }
-   ]
+   ],
+   "xfade": true
   },
   {
    "line": 79,
@@ -3456,7 +3444,8 @@
       "CAN'T"
      ]
     }
-   ]
+   ],
+   "xfade": true
   },
   {
    "line": 82,
@@ -3615,7 +3604,8 @@
      "y": 500,
      "px": 170,
      "unit": " tokens/s",
-     "at": 0.2
+     "at": 0.02,
+     "dur": 0.5
     },
     {
      "type": "label",
@@ -3954,9 +3944,9 @@
      "at": "clever",
      "y": 64,
      "until": [
-      "price",
+      "clever",
       0,
-      -0.1
+      3.7
      ]
     },
     {
