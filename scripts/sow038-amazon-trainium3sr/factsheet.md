@@ -47,7 +47,7 @@ Brand: Amazon (international, on WORKFLOW list). Format: "how it actually works"
 | 4 | Lasts / can be fixed | Data-centre service, no iFixit/parts data → half | 7.5 / 15 |
 | 5 | The catch | Moderate: big claim needs fine print + limited preview | 8 / 15 |
 | 6 | Can people buy it | Limited preview only, "next few months", no date | 0 / 10 |
-| | **Total** | | **47.5 → shown 48 → WRECK** |
+| | **Total** | | **47.5 / 100 → shown 48 / 100 → WRECK** |
 Who it's for: worth watching if you build AI agents on AWS; not for anyone wanting faster AI answers today.
 
 ## Sources

@@ -31,7 +31,7 @@ Every object is drawn once, saved here, and reused by every future video. Before
 | `tracker.js` | keychains and item trackers: keyRing, trackerPing, filmSlide, coinCell, trackerDisc, photoStack |
 | `display.js` | refresh rate + resolution: frameStrip, pixelGrid, monitorOutline, phoneOutline, laptopOutline |
 | `outdoor.js` | watches, lights, mountains: watchOutline, lightBeam, mountainSunrise, rotorSpin, serialPlate |
-| `ai.js` | AI hardware explainers: ventGrid, paramCloud |
+| `ai.js` | AI hardware explainers: ventGrid, paramCloud, tokenStream, hbmPipe, chefFridge, prefillDecodeSplit |
 | `cooling.js` | extreme cooling: ln2Pot |
 | `money.js` | price multiples, fine print: billStack, finePrint |
 | `camera.js` | camera UI: focusFrame, viewfinderPhone |
@@ -45,6 +45,7 @@ Every object is drawn once, saved here, and reused by every future video. Before
 | `gaming.js` | controllers, store shelves, sell-outs: gamepad, soldOutShelf |
 
 ## Upgrade log (PRODUCTION_SPEC §10: each video upgrades ≥ 2 objects; newest first)
+- 2026-12-06 sow038 (long): new `tokenStream`, `hbmPipe`, `chefFridge`, `prefillDecodeSplit` (ai.js); no existing object upgraded (speed run).
 - 2026-12-04 sow037: `gameCase` v2 — drop shadow, hilite + sheen, blank top banner strip, spine grip ridges, landing wobble · `clock`
   (clockRing) v2 — full circles now draw (1e-4 fix: the track and rim were invisible before), drop shadow, `ticks` n marks light as the
   sweep passes (12 = months), white end knob with marigold glint, echo pulse when the ring is full. New: `gamepad`, `soldOutShelf` (gaming.js).
@@ -183,3 +184,7 @@ Every object is drawn once, saved here, and reused by every future video. Before
 | satelliteOrbit | space.js | generic unbranded satellite: gold-foil body with crinkles, dish, 2 solar wings of 3 hinged cell panels; dashed marigold orbit arc with travelling dots; optional `globe` cap below (ocean, land, city lights), `chip` (GPU chip on the body), `label`, `dark` (paper label); ~800 px wide at `s` 1 | pops in, bobs; `deployAt` wings unfold panel by panel; `sunAt` wings glint + energy dots run into the body; `parked` = wings folded on a ground pad (not launched) | satellites, space computing, solar power in orbit, "not launched yet" |
 | serverRack | space.js | data-centre rack: frame, header display, `trays` compute trays (vents, marigold handles, blinking LEDs), `h`×`w` (860×340), `labels` | `shrinkAt`: a copy flies right and shrinks to `shrinkTo` (1/3) next to a dashed ghost of the full size + size bracket; `cables` + `cutAt`: front cables snap, fall, fade; `midplaneAt`: green PCB midplane slides in | servers, AI racks, "a third the size", cableless designs, data centres |
 | radiatorUnfold | space.js | dark compute module + marigold liquid loop to `n` radiator panels per side (fins), `label`, `dark`; ~730 px wide (+heat waves) | `unfoldAt`: panels fan out from edge-on; `flowAt`: flow dots out along the top, back along the bottom; `heatAt`: panels tint hot→cool, red heat waves radiate (alpha ≤ 0.45) | cooling, radiators, space thermal design, liquid cooling loops |
+| tokenStream | ai.js | chat window (title bar dots, grey prompt pill), word chips land one at a time + blinking ember cursor, `label` under it; `w`×`h` 860×330 at `s` 1 | `startAt` + `every` s per token (chips spring in, newest marigold); `prompt: false` hides the prompt pill | LLM output, "types one token at a time", tokens, decode speed |
+| hbmPipe | ai.js | AI die (busy cells) ← pipe ← 2×2 HBM stacks, labelled packets (`labels`) crawl to the die; `stackLabel`, `label` under the pipe; ~1080×520 at `s` 1, die centre at x −470 | `width` px pipe; `widenAt`→`widenTo` (packets speed up), `narrowAt`→`narrowTo`; `hlAt` lights + rings the stacks | memory bandwidth, memory-bound, HBM vs SRAM |
+| chefFridge | ai.js | flat chef (hat, buttons) at a stove + steaming pot (CHIP), fridge (MEMORY) `dist` px right, dashed path, floor line; ~1440×770 at `s` 1 | `walkAt`: walks to the fridge and back every `trip` s with a TRIP n counter; `moveAt`: fridge slides next to the stove, steam speeds up; `waitAt`: chef taps a foot | memory-bound metaphor, "the fridge moved" (SRAM / on-chip memory), latency |
+| prefillDecodeSplit | ai.js | two chips with pins: PREFILL (lavender, big cells) + DECODE (mint, SRAM cells), `names` under them, link with moving packets, `sdk` pill under the link; ~1440×570 at `s` 1, centre between the chips | `linkAt` link draws; `promptAt` prompt card flies into chip 1; `handAt` ember hand-off arc 1 → 2; `tokensAt` token chips stream out of chip 2 (`every`) | prefill/decode split, disaggregated inference, two-chip systems |

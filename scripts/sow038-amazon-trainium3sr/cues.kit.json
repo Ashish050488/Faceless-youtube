@@ -1,0 +1,4214 @@
+{
+ "slug": "sow038-amazon-trainium3sr",
+ "format": "long",
+ "plan": "plan.json",
+ "thumb": {
+  "img": "cut_4",
+  "thumbImg": "cut_1",
+  "bg": "mari",
+  "tilt": -6,
+  "a": {
+   "words": "SPLIT IN 2?",
+   "num": "5\u00d7",
+   "emotion": "arrow"
+  },
+  "b": {
+   "words": "AI TYPES SLOW?",
+   "num": "2,200/s",
+   "emotion": "q",
+   "img": "cut_2"
+  }
+ },
+ "scenes": [
+  {
+   "line": 0,
+   "bg": "mari",
+   "real": true,
+   "layers": [
+    {
+     "type": "poster",
+     "overlap": true
+    },
+    {
+     "type": "product",
+     "img": "cut_2",
+     "x": 560,
+     "y": 600,
+     "w": 620,
+     "id": "p"
+    },
+    {
+     "type": "speechBubble",
+     "x": 1380,
+     "y": 540,
+     "s": 1.3,
+     "w": 520,
+     "h": 220,
+     "wavy": true,
+     "at": "question"
+    },
+    {
+     "type": "headline",
+     "text": "YOU ASK AI",
+     "at": 0.05,
+     "y": 64,
+     "until": [
+      "wait",
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "line": 0,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_2",
+     "x": 400,
+     "y": 600,
+     "w": 460,
+     "id": "p"
+    },
+    {
+     "type": "tokenStream",
+     "x": 1340,
+     "y": 560,
+     "s": 1.0,
+     "words": [
+      "The",
+      "chip",
+      "is",
+      "fast",
+      "\u2014"
+     ],
+     "every": 0.45,
+     "startAt": "types",
+     "at": 0.1
+    },
+    {
+     "type": "headline",
+     "text": "PIECE BY PIECE",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "PIECE"
+     ]
+    }
+   ],
+   "from": "while",
+   "xfade": true
+  },
+  {
+   "line": 1,
+   "bg": "mari",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_2",
+     "x": 560,
+     "y": 600,
+     "w": 600,
+     "id": "p"
+    },
+    {
+     "type": "questionStamp",
+     "x": 1380,
+     "y": 560,
+     "s": 1.5,
+     "at": 0.1
+    },
+    {
+     "type": "headline",
+     "text": "WHY?",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "bg": "lav",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_4",
+     "x": 560,
+     "y": 600,
+     "w": 330,
+     "id": "p"
+    },
+    {
+     "type": "callout",
+     "of": "p",
+     "u": 0.5,
+     "v": 0.35,
+     "r": 90,
+     "at": "chip"
+    },
+    {
+     "type": "pill",
+     "text": "NEW CHIP",
+     "x": 1300,
+     "y": 380,
+     "w": 460,
+     "h": 110,
+     "px": 58,
+     "fill": "paper",
+     "col": "ink",
+     "at": "chip"
+    },
+    {
+     "type": "label",
+     "text": "TRAINIUM3SR",
+     "x": 1300,
+     "y": 640,
+     "at": "trainium",
+     "px": 110,
+     "col": "ember"
+    },
+    {
+     "type": "headline",
+     "text": "AMAZON'S NEW CHIP",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "NEW"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_4",
+     "x": 420,
+     "y": 600,
+     "w": 300,
+     "id": "p"
+    },
+    {
+     "type": "number",
+     "value": 2200,
+     "x": 1300,
+     "y": 420,
+     "px": 180,
+     "unit": " tokens/s",
+     "at": "twenty"
+    },
+    {
+     "type": "gauge",
+     "x": 1300,
+     "y": 840,
+     "s": 0.9,
+     "value": 2200,
+     "max": 2400,
+     "at": "twenty"
+    },
+    {
+     "type": "headline",
+     "text": "UP TO 2,200/s",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "2,200/s"
+     ]
+    }
+   ],
+   "xfade": true
+  },
+  {
+   "line": 4,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_1",
+     "x": 520,
+     "y": 560,
+     "w": 700,
+     "id": "p"
+    },
+    {
+     "type": "bars",
+     "x": 1380,
+     "base": 930,
+     "h": 620,
+     "items": [
+      {
+       "value": 400,
+       "label": "BEFORE",
+       "col": "stone",
+       "at": 0.1
+      },
+      {
+       "value": 2200,
+       "label": "NOW",
+       "col": "ember",
+       "at": "five"
+      }
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "~5\u00d7 FASTER",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "~5\u00d7"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_1",
+     "x": 520,
+     "y": 560,
+     "w": 760,
+     "id": "p"
+    },
+    {
+     "type": "questionStamp",
+     "x": 1440,
+     "y": 440,
+     "s": 1.2,
+     "at": "how"
+    },
+    {
+     "type": "progressPips",
+     "x": 1440,
+     "y": 860,
+     "n": 3,
+     "last": "?",
+     "labels": [
+      "HOW",
+      "SPLIT",
+      "REAL?"
+     ],
+     "at": "how",
+     "fills": [
+      "how"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "HOW?",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_4",
+     "x": 400,
+     "y": 600,
+     "w": 300,
+     "id": "p"
+    },
+    {
+     "type": "prefillDecodeSplit",
+     "x": 1190,
+     "y": 520,
+     "s": 0.55,
+     "at": "split",
+     "linkAt": [
+      "split",
+      0,
+      0.4
+     ]
+    },
+    {
+     "type": "progressPips",
+     "x": 1250,
+     "y": 940,
+     "n": 3,
+     "last": "?",
+     "labels": [
+      "HOW",
+      "SPLIT",
+      "REAL?"
+     ],
+     "at": 0,
+     "fills": [
+      0,
+      "split"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "SPLIT IN 2?",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "2?"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_4",
+     "x": 420,
+     "y": 600,
+     "w": 300,
+     "id": "p"
+    },
+    {
+     "type": "scale",
+     "x": 1300,
+     "y": 560,
+     "s": 1.2,
+     "weight": "",
+     "at": "real",
+     "levelAt": "wreck"
+    },
+    {
+     "type": "progressPips",
+     "x": 1300,
+     "y": 950,
+     "n": 3,
+     "last": "?",
+     "labels": [
+      "HOW",
+      "SPLIT",
+      "REAL?"
+     ],
+     "at": 0,
+     "fills": [
+      0,
+      0,
+      "real"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "SPEC OR WRECK?",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "WRECK?"
+     ]
+    }
+   ],
+   "xfade": true
+  },
+  {
+   "line": 8,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_2",
+     "x": 760,
+     "y": 580,
+     "w": 640,
+     "id": "p"
+    },
+    {
+     "type": "arrowPointer",
+     "x": 1500,
+     "y": 560,
+     "s": 1.2,
+     "angle": 3.14,
+     "at": 0.1
+    },
+    {
+     "type": "headline",
+     "text": "LET'S GO",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8
+    }
+   ]
+  },
+  {
+   "line": 9,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "chapterCard",
+     "n": 2,
+     "title": "Two jobs inside every answer",
+     "x": 960,
+     "y": 540,
+     "at": 0.05,
+     "hold": 1.5
+    },
+    {
+     "type": "product",
+     "img": "cut_2",
+     "x": 440,
+     "y": 620,
+     "w": 500,
+     "id": "p",
+     "show": 1.95
+    },
+    {
+     "type": "pill",
+     "text": "READ",
+     "x": 1200,
+     "y": 420,
+     "w": 340,
+     "h": 110,
+     "px": 58,
+     "fill": "paper",
+     "col": "ink",
+     "at": "two"
+    },
+    {
+     "type": "pill",
+     "text": "WRITE",
+     "x": 1620,
+     "y": 420,
+     "w": 340,
+     "h": 110,
+     "px": 58,
+     "fill": "paper",
+     "col": "ink",
+     "at": "jobs"
+    },
+    {
+     "type": "paramCloud",
+     "x": 1200,
+     "y": 700,
+     "s": 0.5,
+     "n": 40,
+     "r": 260,
+     "at": "jobs"
+    },
+    {
+     "type": "tokenStream",
+     "x": 1620,
+     "y": 720,
+     "s": 0.42,
+     "words": [
+      "The",
+      "chip"
+     ],
+     "at": "jobs"
+    },
+    {
+     "type": "headline",
+     "text": "2 JOBS",
+     "at": "two",
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "2"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 10,
+   "bg": "lav",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_2",
+     "x": 420,
+     "y": 600,
+     "w": 480,
+     "id": "p"
+    },
+    {
+     "type": "paramCloud",
+     "x": 1340,
+     "y": 520,
+     "n": 70,
+     "r": 290,
+     "label": "PREFILL",
+     "at": "reading"
+    },
+    {
+     "type": "headline",
+     "text": "JOB 1: READ",
+     "at": 0.05,
+     "y": 64,
+     "until": [
+      "prefill",
+      0,
+      -0.1
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "PREFILL",
+     "at": "prefill",
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "PREFILL"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "bg": "lav",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_2",
+     "x": 420,
+     "y": 600,
+     "w": 480,
+     "id": "p"
+    },
+    {
+     "type": "paramCloud",
+     "x": 1340,
+     "y": 520,
+     "n": 90,
+     "r": 290,
+     "label": "WHOLE PROMPT",
+     "at": "once",
+     "dur": 0.3
+    },
+    {
+     "type": "headline",
+     "text": "ALL AT ONCE",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8
+    }
+   ],
+   "xfade": true
+  },
+  {
+   "line": 12,
+   "bg": "lav",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_1",
+     "x": 460,
+     "y": 560,
+     "w": 620,
+     "id": "p"
+    },
+    {
+     "type": "photoStack",
+     "x": 1380,
+     "y": 560,
+     "s": 1.6,
+     "n": 8,
+     "at": "file"
+    },
+    {
+     "type": "headline",
+     "text": "EVERY FILE",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "FILE"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 13,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_1",
+     "x": 460,
+     "y": 560,
+     "w": 620,
+     "id": "p"
+    },
+    {
+     "type": "coreGrid",
+     "x": 1380,
+     "y": 560,
+     "cols": 16,
+     "rows": 10,
+     "w": 640,
+     "h": 400,
+     "at": 0.1,
+     "fillAt": "one"
+    },
+    {
+     "type": "headline",
+     "text": "ONE BIG GO",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8
+    }
+   ],
+   "xfade": true
+  },
+  {
+   "line": 14,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_1",
+     "x": 500,
+     "y": 560,
+     "w": 700,
+     "id": "p"
+    },
+    {
+     "type": "chipDie",
+     "x": 1400,
+     "y": 540,
+     "s": 1.2,
+     "mode": "gpu",
+     "at": 0.1,
+     "fillAt": "parallel"
+    },
+    {
+     "type": "headline",
+     "text": "IN PARALLEL",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "PARALLEL"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 15,
+   "bg": "blush",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_1",
+     "x": 460,
+     "y": 560,
+     "w": 620,
+     "id": "p"
+    },
+    {
+     "type": "tokenStream",
+     "x": 1360,
+     "y": 520,
+     "words": [
+      "Hello",
+      "there",
+      "friend"
+     ],
+     "every": 0.5,
+     "startAt": "decode",
+     "label": "DECODE",
+     "at": 0.1
+    },
+    {
+     "type": "headline",
+     "text": "JOB 2: WRITE",
+     "at": 0.05,
+     "y": 64,
+     "until": [
+      "decode",
+      0,
+      -0.1
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "DECODE",
+     "at": "decode",
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "DECODE"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 16,
+   "bg": "blush",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_1",
+     "x": 460,
+     "y": 560,
+     "w": 620,
+     "id": "p"
+    },
+    {
+     "type": "tokenStream",
+     "x": 1360,
+     "y": 520,
+     "words": [
+      "one",
+      "token",
+      "at",
+      "a",
+      "time"
+     ],
+     "every": 0.6,
+     "startAt": "one",
+     "at": 0.1
+    },
+    {
+     "type": "headline",
+     "text": "ONE AT A TIME",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8
+    }
+   ],
+   "xfade": true
+  },
+  {
+   "line": 17,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_1",
+     "x": 420,
+     "y": 560,
+     "w": 560,
+     "id": "p"
+    },
+    {
+     "type": "label",
+     "text": "unbelievable",
+     "x": 1360,
+     "y": 330,
+     "at": "word",
+     "px": 80,
+     "col": "ink"
+    },
+    {
+     "type": "tokenStream",
+     "x": 1360,
+     "y": 600,
+     "s": 0.9,
+     "words": [
+      "un",
+      "believ",
+      "able"
+     ],
+     "every": 0.35,
+     "startAt": "part",
+     "prompt": false,
+     "h": 220,
+     "label": "example",
+     "at": "word"
+    },
+    {
+     "type": "headline",
+     "text": "TOKEN = CHUNK",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "CHUNK"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 18,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_1",
+     "x": 420,
+     "y": 560,
+     "w": 560,
+     "id": "p"
+    },
+    {
+     "type": "tokenStream",
+     "x": 1360,
+     "y": 540,
+     "words": [
+      "token",
+      "token",
+      "token"
+     ],
+     "every": 0.9,
+     "startAt": "one",
+     "prompt": false,
+     "h": 220,
+     "at": 0.05
+    },
+    {
+     "type": "headline",
+     "text": "IN ORDER",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8
+    }
+   ],
+   "xfade": true
+  },
+  {
+   "line": 19,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_2",
+     "x": 420,
+     "y": 600,
+     "w": 460,
+     "id": "p"
+    },
+    {
+     "type": "tokenStream",
+     "x": 1360,
+     "y": 480,
+     "words": [
+      "The",
+      "chip",
+      "is"
+     ],
+     "every": 0.5,
+     "prompt": false,
+     "h": 220,
+     "at": 0.05
+    },
+    {
+     "type": "arrowPointer",
+     "x": 1360,
+     "y": 800,
+     "s": 0.8,
+     "angle": 3.14,
+     "at": "before"
+    },
+    {
+     "type": "headline",
+     "text": "DEPENDS ON LAST",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "LAST"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 20,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_2",
+     "x": 330,
+     "y": 600,
+     "w": 380,
+     "id": "p"
+    },
+    {
+     "type": "tokenStream",
+     "x": 900,
+     "y": 560,
+     "s": 0.6,
+     "words": [
+      "wait",
+      "wait",
+      "wait",
+      "wait"
+     ],
+     "every": 0.6,
+     "startAt": "wait",
+     "at": 0.1
+    },
+    {
+     "type": "hourglass",
+     "x": 1580,
+     "y": 560,
+     "at": 0.2,
+     "flipAt": "wait"
+    },
+    {
+     "type": "headline",
+     "text": "WAIT IN LINE",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "LINE"
+     ]
+    }
+   ],
+   "xfade": true
+  },
+  {
+   "line": 21,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_2",
+     "x": 420,
+     "y": 600,
+     "w": 460,
+     "id": "p"
+    },
+    {
+     "type": "tokenStream",
+     "x": 1360,
+     "y": 560,
+     "words": [
+      "That",
+      "is",
+      "why",
+      "you",
+      "see",
+      "it",
+      "bit",
+      "by",
+      "bit"
+     ],
+     "every": 0.28,
+     "startAt": "answer",
+     "at": 0.05
+    },
+    {
+     "type": "headline",
+     "text": "BIT BY BIT",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8
+    }
+   ]
+  },
+  {
+   "line": 22,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_2",
+     "x": 420,
+     "y": 600,
+     "w": 460,
+     "id": "p"
+    },
+    {
+     "type": "crossMark",
+     "x": 1360,
+     "y": 480,
+     "s": 1.2,
+     "at": "fancy"
+    },
+    {
+     "type": "label",
+     "text": "ANIMATION",
+     "x": 1360,
+     "y": 820,
+     "at": "animation",
+     "px": 80,
+     "col": "ink"
+    },
+    {
+     "type": "headline",
+     "text": "NOT A TRICK",
+     "at": 0.05,
+     "y": 64,
+     "until": [
+      "really",
+      0,
+      -0.1
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "REALLY WRITTEN",
+     "at": "really",
+     "y": 64,
+     "until": 3.8
+    }
+   ],
+   "xfade": true
+  },
+  {
+   "line": 23,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "chapterCard",
+     "n": 3,
+     "title": "The real bottleneck: memory",
+     "x": 960,
+     "y": 540,
+     "at": 0.05,
+     "hold": 1.5
+    },
+    {
+     "type": "product",
+     "img": "cut_1",
+     "x": 520,
+     "y": 560,
+     "w": 700,
+     "id": "p",
+     "show": 1.95
+    },
+    {
+     "type": "coreGrid",
+     "x": 1400,
+     "y": 560,
+     "cols": 20,
+     "rows": 12,
+     "w": 600,
+     "h": 360,
+     "at": 1.95,
+     "fillAt": 1.95
+    },
+    {
+     "type": "headline",
+     "text": "MATH?",
+     "at": 1.95,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "MATH?"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 24,
+   "bg": "blush",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_1",
+     "x": 520,
+     "y": 560,
+     "w": 700,
+     "id": "p"
+    },
+    {
+     "type": "crossMark",
+     "x": 1400,
+     "y": 480,
+     "s": 1.3,
+     "at": 0.1
+    },
+    {
+     "type": "label",
+     "text": "MATH",
+     "x": 1400,
+     "y": 860,
+     "at": 0.1,
+     "px": 90,
+     "col": "ink"
+    },
+    {
+     "type": "headline",
+     "text": "NOT MATH",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "NOT"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 25,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_1",
+     "x": 320,
+     "y": 560,
+     "w": 420,
+     "id": "p"
+    },
+    {
+     "type": "hbmPipe",
+     "x": 1200,
+     "y": 520,
+     "s": 1.0,
+     "at": 0.1
+    },
+    {
+     "type": "headline",
+     "text": "FROM MEMORY",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "MEMORY"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 26,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_1",
+     "x": 320,
+     "y": 560,
+     "w": 420,
+     "id": "p"
+    },
+    {
+     "type": "hbmPipe",
+     "x": 1200,
+     "y": 520,
+     "s": 1.0,
+     "at": 0,
+     "hlAt": "again"
+    },
+    {
+     "type": "headline",
+     "text": "AGAIN & AGAIN",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8
+    }
+   ],
+   "xfade": true
+  },
+  {
+   "line": 27,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_2",
+     "x": 420,
+     "y": 600,
+     "w": 460,
+     "id": "p"
+    },
+    {
+     "type": "speechBubble",
+     "x": 1360,
+     "y": 540,
+     "s": 1.3,
+     "w": 560,
+     "h": 220,
+     "wavy": true,
+     "at": "engineers"
+    },
+    {
+     "type": "headline",
+     "text": "NVIDIA'S ENGINEERS",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "NVIDIA'S"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 28,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_1",
+     "x": 320,
+     "y": 560,
+     "w": 420,
+     "id": "p"
+    },
+    {
+     "type": "hbmPipe",
+     "x": 1200,
+     "y": 520,
+     "s": 1.0,
+     "at": 0.1,
+     "narrowAt": "speed",
+     "narrowTo": 34
+    },
+    {
+     "type": "headline",
+     "text": "MEMORY SETS SPEED",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "SPEED"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 29,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_1",
+     "x": 320,
+     "y": 560,
+     "w": 420,
+     "id": "p"
+    },
+    {
+     "type": "hbmPipe",
+     "x": 1200,
+     "y": 520,
+     "s": 1.0,
+     "at": 0,
+     "width": 34,
+     "label": "memory-bound"
+    },
+    {
+     "type": "headline",
+     "text": "MEMORY-BOUND",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "MEMORY-BOUND"
+     ]
+    }
+   ],
+   "xfade": true
+  },
+  {
+   "line": 30,
+   "bg": "mari",
+   "real": false,
+   "layers": [
+    {
+     "type": "chefFridge",
+     "x": 960,
+     "y": 640,
+     "s": 1.0,
+     "at": "chef"
+    },
+    {
+     "type": "headline",
+     "text": "THE CHEF",
+     "at": 0.05,
+     "y": 64,
+     "until": [
+      "fridge",
+      0,
+      -0.1
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "FRIDGE FAR AWAY",
+     "at": "fridge",
+     "y": 64,
+     "until": 3.8
+    }
+   ]
+  },
+  {
+   "line": 31,
+   "bg": "mari",
+   "real": false,
+   "layers": [
+    {
+     "type": "chefFridge",
+     "x": 960,
+     "y": 640,
+     "s": 1.0,
+     "at": 0,
+     "walkAt": "walks",
+     "trip": 1.6
+    },
+    {
+     "type": "headline",
+     "text": "EVERY TRIP",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8
+    }
+   ],
+   "xfade": true
+  },
+  {
+   "line": 32,
+   "bg": "mari",
+   "real": false,
+   "layers": [
+    {
+     "type": "chefFridge",
+     "x": 960,
+     "y": 640,
+     "s": 1.0,
+     "at": 0,
+     "walkAt": 0,
+     "trip": 1.6
+    },
+    {
+     "type": "headline",
+     "text": "THAT'S DECODE",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8
+    }
+   ],
+   "xfade": true
+  },
+  {
+   "line": 33,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_2",
+     "x": 480,
+     "y": 600,
+     "w": 600,
+     "id": "p"
+    },
+    {
+     "type": "hbmPipe",
+     "x": 1360,
+     "y": 500,
+     "s": 0.68,
+     "at": 0.1,
+     "hlAt": "h"
+    },
+    {
+     "type": "headline",
+     "text": "HBM = THE FRIDGE",
+     "at": 0.05,
+     "y": 64,
+     "until": [
+      "high",
+      0,
+      -0.1
+     ],
+     "acc": [
+      "HBM"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "HIGH-BANDWIDTH MEMORY",
+     "at": "high",
+     "y": 64,
+     "until": 3.8
+    }
+   ]
+  },
+  {
+   "line": 34,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_2",
+     "x": 480,
+     "y": 600,
+     "w": 600,
+     "id": "p"
+    },
+    {
+     "type": "number",
+     "value": 144,
+     "x": 1360,
+     "y": 330,
+     "px": 160,
+     "unit": " GB",
+     "at": "hundred"
+    },
+    {
+     "type": "ramStick",
+     "x": 1360,
+     "y": 720,
+     "s": 1.0,
+     "n": 4,
+     "at": "hundred"
+    },
+    {
+     "type": "headline",
+     "text": "144 GB",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "144"
+     ]
+    }
+   ],
+   "xfade": true
+  },
+  {
+   "line": 35,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_2",
+     "x": 480,
+     "y": 600,
+     "w": 600,
+     "id": "p"
+    },
+    {
+     "type": "gauge",
+     "x": 1360,
+     "y": 620,
+     "s": 1.0,
+     "value": 4.9,
+     "max": 6,
+     "at": "four"
+    },
+    {
+     "type": "number",
+     "value": 4.9,
+     "dec": 1,
+     "x": 1360,
+     "y": 930,
+     "px": 110,
+     "unit": " TB/s",
+     "at": "four"
+    },
+    {
+     "type": "headline",
+     "text": "4.9 TB/s",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "4.9"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 36,
+   "bg": "blush",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_2",
+     "x": 380,
+     "y": 600,
+     "w": 440,
+     "id": "p"
+    },
+    {
+     "type": "hbmPipe",
+     "x": 1260,
+     "y": 500,
+     "s": 0.8,
+     "at": 0.1,
+     "width": 70,
+     "narrowAt": "bottleneck",
+     "narrowTo": 30
+    },
+    {
+     "type": "headline",
+     "text": "STILL THE BOTTLENECK",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "BOTTLENECK"
+     ]
+    }
+   ],
+   "xfade": true
+  },
+  {
+   "line": 37,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "fullbleed",
+     "img": "ph_3",
+     "fit": "cover",
+     "push": 0.025
+    },
+    {
+     "type": "pill",
+     "text": "AMAZON SAYS SO",
+     "x": 960,
+     "y": 930,
+     "w": 640,
+     "h": 110,
+     "px": 58,
+     "fill": "paper",
+     "col": "ink",
+     "at": 0.1
+    },
+    {
+     "type": "headline",
+     "text": "IN ITS OWN WORDS",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8
+    }
+   ]
+  },
+  {
+   "line": 38,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_1",
+     "x": 960,
+     "y": 580,
+     "w": 1080,
+     "id": "p"
+    },
+    {
+     "type": "callout",
+     "of": "p",
+     "u": 0.5,
+     "v": 0.5,
+     "r": 150,
+     "at": 0.3
+    },
+    {
+     "type": "headline",
+     "text": "NOT SMALL",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "SMALL"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 39,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_5",
+     "x": 520,
+     "y": 600,
+     "w": 540,
+     "id": "p"
+    },
+    {
+     "type": "coreGrid",
+     "x": 1380,
+     "y": 520,
+     "cols": 12,
+     "rows": 12,
+     "w": 460,
+     "h": 460,
+     "at": 0.1,
+     "fillAt": "hundred"
+    },
+    {
+     "type": "label",
+     "text": "144 CHIPS",
+     "x": 1380,
+     "y": 880,
+     "at": "hundred",
+     "px": 90,
+     "col": "ember"
+    },
+    {
+     "type": "headline",
+     "text": "144 CHIPS",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "144"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 40,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_5",
+     "x": 520,
+     "y": 600,
+     "w": 540,
+     "id": "p"
+    },
+    {
+     "type": "number",
+     "value": 362,
+     "x": 1380,
+     "y": 380,
+     "px": 180,
+     "unit": " PF",
+     "at": "three"
+    },
+    {
+     "type": "gauge",
+     "x": 1380,
+     "y": 780,
+     "s": 0.85,
+     "value": 362,
+     "max": 400,
+     "at": "three"
+    },
+    {
+     "type": "headline",
+     "text": "362 PETAFLOPS",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "362"
+     ]
+    }
+   ],
+   "xfade": true
+  },
+  {
+   "line": 41,
+   "bg": "lav",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_5",
+     "x": 420,
+     "y": 600,
+     "w": 460,
+     "id": "p"
+    },
+    {
+     "type": "pill",
+     "text": "FP8 = 8-BIT NUMBERS",
+     "x": 1330,
+     "y": 380,
+     "w": 800,
+     "h": 110,
+     "px": 58,
+     "fill": "paper",
+     "col": "ink",
+     "at": "f"
+    },
+    {
+     "type": "coreGrid",
+     "x": 1330,
+     "y": 650,
+     "cols": 8,
+     "rows": 1,
+     "w": 640,
+     "h": 90,
+     "at": "f",
+     "fillAt": "eight"
+    },
+    {
+     "type": "label",
+     "text": "low precision",
+     "x": 1330,
+     "y": 860,
+     "at": "low",
+     "px": 70,
+     "col": "ink"
+    },
+    {
+     "type": "headline",
+     "text": "FP8",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8
+    }
+   ]
+  },
+  {
+   "line": 42,
+   "bg": "mari",
+   "real": false,
+   "layers": [
+    {
+     "type": "chefFridge",
+     "x": 960,
+     "y": 640,
+     "s": 1.0,
+     "at": 0.1,
+     "waitAt": 0.3
+    },
+    {
+     "type": "headline",
+     "text": "STILL WAITING",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8
+    }
+   ]
+  },
+  {
+   "line": 43,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "chapterCard",
+     "n": 4,
+     "title": "Split the answer in two",
+     "x": 960,
+     "y": 540,
+     "at": 0.05,
+     "hold": 1.5
+    },
+    {
+     "type": "product",
+     "img": "cut_4",
+     "x": 400,
+     "y": 600,
+     "w": 300,
+     "id": "p",
+     "show": 1.95
+    },
+    {
+     "type": "prefillDecodeSplit",
+     "x": 1200,
+     "y": 560,
+     "s": 0.6,
+     "at": "split"
+    },
+    {
+     "type": "headline",
+     "text": "SPLIT IN 2",
+     "at": "split",
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "2"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 44,
+   "bg": "paper",
+   "real": false,
+   "layers": [
+    {
+     "type": "prefillDecodeSplit",
+     "x": 860,
+     "y": 560,
+     "s": 0.85,
+     "at": 0.05,
+     "linkAt": "network",
+     "sdk": "ONE SDK"
+    },
+    {
+     "type": "headline",
+     "text": "2 CHIPS \u00b7 1 LINK",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "1"
+     ]
+    }
+   ],
+   "xfade": true
+  },
+  {
+   "line": 45,
+   "bg": "lav",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_1",
+     "x": 520,
+     "y": 560,
+     "w": 700,
+     "id": "p"
+    },
+    {
+     "type": "chipDie",
+     "x": 1400,
+     "y": 520,
+     "s": 1.1,
+     "at": 0.1,
+     "fillAt": 0.4
+    },
+    {
+     "type": "label",
+     "text": "TRAINIUM3",
+     "x": 1400,
+     "y": 880,
+     "at": 0.2,
+     "px": 80,
+     "col": "ember"
+    },
+    {
+     "type": "headline",
+     "text": "CHIP 1",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8
+    }
+   ]
+  },
+  {
+   "line": 46,
+   "bg": "lav",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_1",
+     "x": 520,
+     "y": 560,
+     "w": 700,
+     "id": "p"
+    },
+    {
+     "type": "chipDie",
+     "x": 1400,
+     "y": 520,
+     "s": 1.1,
+     "at": 0,
+     "fillAt": "prefill"
+    },
+    {
+     "type": "label",
+     "text": "PREFILL",
+     "x": 1400,
+     "y": 880,
+     "at": "prefill",
+     "px": 80,
+     "col": "ember"
+    },
+    {
+     "type": "headline",
+     "text": "THE HEAVY LIFTER",
+     "at": 0.05,
+     "y": 64,
+     "until": [
+      "prefill",
+      0,
+      -0.1
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "PREFILL CHIP",
+     "at": "prefill",
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "PREFILL"
+     ]
+    }
+   ],
+   "xfade": true
+  },
+  {
+   "line": 47,
+   "bg": "mint",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_4",
+     "x": 460,
+     "y": 600,
+     "w": 320,
+     "id": "p"
+    },
+    {
+     "type": "coreGrid",
+     "x": 1360,
+     "y": 520,
+     "cols": 10,
+     "rows": 10,
+     "w": 440,
+     "h": 440,
+     "at": "new",
+     "fillAt": "ram",
+     "col": "#3FB37F"
+    },
+    {
+     "type": "label",
+     "text": "SRAM",
+     "x": 1360,
+     "y": 860,
+     "at": "ram",
+     "px": 90,
+     "col": "ember"
+    },
+    {
+     "type": "headline",
+     "text": "CHIP 2: SRAM",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "SRAM"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 48,
+   "bg": "mint",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_4",
+     "x": 360,
+     "y": 600,
+     "w": 280,
+     "id": "p"
+    },
+    {
+     "type": "hbmPipe",
+     "x": 1260,
+     "y": 500,
+     "s": 0.78,
+     "at": 0.1,
+     "width": 180,
+     "stackLabel": "SRAM"
+    },
+    {
+     "type": "headline",
+     "text": "FASTER MEMORY",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "FASTER"
+     ]
+    }
+   ],
+   "xfade": true
+  },
+  {
+   "line": 49,
+   "bg": "mint",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_4",
+     "x": 400,
+     "y": 600,
+     "w": 300,
+     "id": "p"
+    },
+    {
+     "type": "tokenStream",
+     "x": 1300,
+     "y": 540,
+     "words": [
+      "The",
+      "SRAM",
+      "chip",
+      "types",
+      "the",
+      "answer",
+      "out",
+      "fast",
+      "\u2014",
+      "token",
+      "after",
+      "token"
+     ],
+     "every": 0.14,
+     "startAt": "decode",
+     "at": 0.1
+    },
+    {
+     "type": "headline",
+     "text": "DECODE CHIP",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "DECODE"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 50,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_4",
+     "x": 330,
+     "y": 600,
+     "w": 260,
+     "id": "p"
+    },
+    {
+     "type": "hbmPipe",
+     "x": 1230,
+     "y": 500,
+     "s": 0.8,
+     "at": 0.1,
+     "width": 34,
+     "widenAt": "removes",
+     "widenTo": 200
+    },
+    {
+     "type": "headline",
+     "text": "AMAZON SAYS",
+     "at": 0.05,
+     "y": 64,
+     "until": [
+      "bottleneck",
+      0,
+      0
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "BOTTLENECK GONE?",
+     "at": "bottleneck",
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "GONE?"
+     ]
+    }
+   ],
+   "xfade": true
+  },
+  {
+   "line": 51,
+   "bg": "paper",
+   "real": false,
+   "layers": [
+    {
+     "type": "prefillDecodeSplit",
+     "x": 880,
+     "y": 580,
+     "s": 0.85,
+     "at": 0.05,
+     "linkAt": 0.2,
+     "promptAt": "prompt"
+    },
+    {
+     "type": "headline",
+     "text": "PROMPT IN",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "IN"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 52,
+   "bg": "paper",
+   "real": false,
+   "layers": [
+    {
+     "type": "prefillDecodeSplit",
+     "x": 880,
+     "y": 580,
+     "s": 0.85,
+     "at": 0,
+     "linkAt": 0,
+     "handAt": "handed",
+     "tokensAt": "types"
+    },
+    {
+     "type": "headline",
+     "text": "HAND-OFF",
+     "at": 0.05,
+     "y": 64,
+     "until": [
+      "types",
+      0,
+      -0.1
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "SRAM CHIP TYPES",
+     "at": "types",
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "TYPES"
+     ]
+    }
+   ],
+   "xfade": true
+  },
+  {
+   "line": 53,
+   "bg": "mari",
+   "real": false,
+   "layers": [
+    {
+     "type": "chefFridge",
+     "x": 960,
+     "y": 640,
+     "s": 1.0,
+     "at": 0.1,
+     "moveAt": "moved"
+    },
+    {
+     "type": "headline",
+     "text": "FRIDGE MOVED",
+     "at": "moved",
+     "y": 64,
+     "until": 3.8
+    }
+   ]
+  },
+  {
+   "line": 54,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_4",
+     "x": 820,
+     "y": 600,
+     "w": 360,
+     "id": "p"
+    },
+    {
+     "type": "questionStamp",
+     "x": 1380,
+     "y": 560,
+     "s": 1.2,
+     "at": "new"
+    },
+    {
+     "type": "headline",
+     "text": "WHAT'S NEW?",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8
+    }
+   ]
+  },
+  {
+   "line": 55,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_4",
+     "x": 460,
+     "y": 600,
+     "w": 330,
+     "id": "p"
+    },
+    {
+     "type": "stamp",
+     "text": "DECODE ONLY",
+     "x": 1340,
+     "y": 420,
+     "px": 96,
+     "col": "ember",
+     "at": "only"
+    },
+    {
+     "type": "tokenStream",
+     "x": 1340,
+     "y": 780,
+     "s": 0.62,
+     "words": [
+      "writing",
+      "part"
+     ],
+     "every": 0.3,
+     "at": "separate",
+     "prompt": false,
+     "h": 220
+    },
+    {
+     "type": "headline",
+     "text": "A WHOLE NEW CHIP",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "NEW"
+     ]
+    }
+   ],
+   "xfade": true
+  },
+  {
+   "line": 56,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "chapterCard",
+     "n": 5,
+     "title": "The numbers",
+     "x": 960,
+     "y": 540,
+     "at": 0.05,
+     "hold": 1.5
+    },
+    {
+     "type": "product",
+     "img": "cut_2",
+     "x": 480,
+     "y": 600,
+     "w": 560,
+     "id": "p",
+     "show": 1.95
+    },
+    {
+     "type": "ruler",
+     "x": 1360,
+     "y": 560,
+     "at": 1.95
+    },
+    {
+     "type": "headline",
+     "text": "BE PRECISE",
+     "at": 1.95,
+     "y": 64,
+     "until": 3.8
+    }
+   ]
+  },
+  {
+   "line": 57,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "fullbleed",
+     "img": "ph_8",
+     "fit": "cover",
+     "push": 0.025
+    },
+    {
+     "type": "headline",
+     "text": "AMAZON'S OWN MODEL",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8
+    }
+   ]
+  },
+  {
+   "line": 58,
+   "bg": "lav",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_1",
+     "x": 450,
+     "y": 560,
+     "w": 600,
+     "id": "p"
+    },
+    {
+     "type": "paramCloud",
+     "x": 1360,
+     "y": 480,
+     "n": 110,
+     "r": 280,
+     "label": "",
+     "at": "huge"
+    },
+    {
+     "type": "label",
+     "text": "~1 TRILLION",
+     "x": 1360,
+     "y": 880,
+     "at": "trillion",
+     "px": 90,
+     "col": "ember"
+    },
+    {
+     "type": "headline",
+     "text": "~1 TRILLION",
+     "at": "trillion",
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "TRILLION"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 59,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_1",
+     "x": 420,
+     "y": 560,
+     "w": 560,
+     "id": "p"
+    },
+    {
+     "type": "bars",
+     "x": 1360,
+     "base": 940,
+     "h": 600,
+     "items": [
+      {
+       "value": 400,
+       "label": "TRAINIUM3",
+       "col": "stone",
+       "at": "four"
+      },
+      {
+       "value": 2200,
+       "label": "+ SRAM CHIP",
+       "col": "ember",
+       "at": 99
+      }
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "400+ /s",
+     "at": "four",
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "400+"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 60,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_4",
+     "x": 380,
+     "y": 600,
+     "w": 280,
+     "id": "p"
+    },
+    {
+     "type": "bars",
+     "x": 1360,
+     "base": 940,
+     "h": 600,
+     "items": [
+      {
+       "value": 400,
+       "label": "TRAINIUM3",
+       "col": "stone",
+       "at": 0
+      },
+      {
+       "value": 2200,
+       "label": "+ SRAM CHIP",
+       "col": "ember",
+       "at": 99
+      }
+     ]
+    },
+    {
+     "type": "questionStamp",
+     "x": 1550,
+     "y": 380,
+     "s": 0.8,
+     "at": "new"
+    },
+    {
+     "type": "headline",
+     "text": "+ SRAM CHIP?",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8
+    }
+   ],
+   "xfade": true
+  },
+  {
+   "line": 61,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_4",
+     "x": 380,
+     "y": 600,
+     "w": 280,
+     "id": "p"
+    },
+    {
+     "type": "bars",
+     "x": 1360,
+     "base": 940,
+     "h": 600,
+     "items": [
+      {
+       "value": 400,
+       "label": "TRAINIUM3",
+       "col": "stone",
+       "at": 0
+      },
+      {
+       "value": 2200,
+       "label": "+ SRAM CHIP",
+       "col": "ember",
+       "at": "twenty"
+      }
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "2,200 /s",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "2,200"
+     ]
+    }
+   ],
+   "xfade": true
+  },
+  {
+   "line": 62,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_4",
+     "x": 380,
+     "y": 600,
+     "w": 280,
+     "id": "p"
+    },
+    {
+     "type": "bars",
+     "x": 1360,
+     "base": 940,
+     "h": 600,
+     "items": [
+      {
+       "value": 400,
+       "label": "TRAINIUM3",
+       "col": "stone",
+       "at": 0
+      },
+      {
+       "value": 2200,
+       "label": "+ SRAM CHIP",
+       "col": "ember",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "type": "pill",
+     "text": "~5\u00d7",
+     "x": 1180,
+     "y": 330,
+     "w": 200,
+     "h": 110,
+     "px": 58,
+     "fill": "mari",
+     "col": "ink",
+     "at": "five"
+    },
+    {
+     "type": "headline",
+     "text": "~5\u00d7 FASTER",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "~5\u00d7"
+     ]
+    }
+   ],
+   "xfade": true
+  },
+  {
+   "line": 63,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_2",
+     "x": 480,
+     "y": 600,
+     "w": 560,
+     "id": "p"
+    },
+    {
+     "type": "questionStamp",
+     "x": 1360,
+     "y": 560,
+     "s": 1.3,
+     "at": "care"
+    },
+    {
+     "type": "headline",
+     "text": "WHY CARE?",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8
+    }
+   ]
+  },
+  {
+   "line": 64,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_4",
+     "x": 360,
+     "y": 600,
+     "w": 280,
+     "id": "p"
+    },
+    {
+     "type": "speechBubble",
+     "x": 1000,
+     "y": 380,
+     "s": 0.9,
+     "w": 420,
+     "h": 170,
+     "wavy": true,
+     "at": "agents"
+    },
+    {
+     "type": "speechBubble",
+     "x": 1500,
+     "y": 560,
+     "s": 0.9,
+     "w": 420,
+     "h": 170,
+     "wavy": true,
+     "tail": "right",
+     "at": "hundreds"
+    },
+    {
+     "type": "speechBubble",
+     "x": 1000,
+     "y": 800,
+     "s": 0.9,
+     "w": 420,
+     "h": 170,
+     "wavy": true,
+     "at": [
+      "hundreds",
+      0,
+      0.25
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "AI AGENTS",
+     "at": 0.05,
+     "y": 64,
+     "until": [
+      "hundreds",
+      0,
+      -0.1
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "HUNDREDS OF CALLS",
+     "at": "hundreds",
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "HUNDREDS"
+     ]
+    }
+   ],
+   "xfade": true
+  },
+  {
+   "line": 65,
+   "bg": "paper",
+   "real": false,
+   "layers": [
+    {
+     "type": "pill",
+     "text": "PLAN",
+     "x": 330,
+     "y": 560,
+     "w": 280,
+     "h": 110,
+     "px": 58,
+     "fill": "mari",
+     "col": "ink",
+     "at": "plans"
+    },
+    {
+     "type": "pill",
+     "text": "CALL",
+     "x": 760,
+     "y": 560,
+     "w": 280,
+     "h": 110,
+     "px": 58,
+     "fill": "paper",
+     "col": "ink",
+     "at": "calls"
+    },
+    {
+     "type": "pill",
+     "text": "READ",
+     "x": 1170,
+     "y": 560,
+     "w": 280,
+     "h": 110,
+     "px": 58,
+     "fill": "mari",
+     "col": "ink",
+     "at": "reads"
+    },
+    {
+     "type": "pill",
+     "text": "CALL",
+     "x": 1590,
+     "y": 560,
+     "w": 280,
+     "h": 110,
+     "px": 58,
+     "fill": "paper",
+     "col": "ink",
+     "at": [
+      "calls",
+      1,
+      0
+     ]
+    },
+    {
+     "type": "arrowPointer",
+     "x": 960,
+     "y": 820,
+     "s": 0.8,
+     "angle": 3.14,
+     "at": [
+      "calls",
+      1,
+      0
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "AGENT LOOP",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "LOOP"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 66,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_1",
+     "x": 500,
+     "y": 560,
+     "w": 680,
+     "id": "p"
+    },
+    {
+     "type": "hourglass",
+     "x": 1420,
+     "y": 560,
+     "at": 0.1,
+     "flipAt": "waits"
+    },
+    {
+     "type": "headline",
+     "text": "WAITS ON DECODE",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "DECODE"
+     ]
+    }
+   ],
+   "xfade": true
+  },
+  {
+   "line": 67,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_4",
+     "x": 400,
+     "y": 600,
+     "w": 300,
+     "id": "p"
+    },
+    {
+     "type": "photoStack",
+     "x": 1340,
+     "y": 560,
+     "s": 1.6,
+     "n": 14,
+     "at": "stacks"
+    },
+    {
+     "type": "headline",
+     "text": "5\u00d7 FASTER TYPING",
+     "at": 0.05,
+     "y": 64,
+     "until": [
+      "stacks",
+      0,
+      -0.1
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "IT STACKS UP",
+     "at": "stacks",
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "STACKS"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 68,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_4",
+     "x": 400,
+     "y": 600,
+     "w": 300,
+     "id": "p"
+    },
+    {
+     "type": "tokenStream",
+     "x": 1320,
+     "y": 540,
+     "words": [
+      "fast",
+      "fast",
+      "fast",
+      "fast",
+      "fast",
+      "fast",
+      "fast",
+      "fast"
+     ],
+     "every": 0.15,
+     "at": 0.05
+    },
+    {
+     "type": "headline",
+     "text": "ADDS UP",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8
+    }
+   ],
+   "xfade": true
+  },
+  {
+   "line": 69,
+   "bg": "mari",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_2",
+     "x": 520,
+     "y": 600,
+     "w": 600,
+     "id": "p"
+    },
+    {
+     "type": "pill",
+     "text": "SUBSCRIBE",
+     "x": 1380,
+     "y": 440,
+     "w": 560,
+     "h": 130,
+     "px": 66,
+     "fill": "paper",
+     "col": "ink",
+     "at": "subscribe"
+    },
+    {
+     "type": "fingerTap",
+     "x": 1380,
+     "y": 470,
+     "s": 1.0,
+     "at": "subscribe",
+     "tapAt": [
+      "subscribe",
+      0,
+      0.4
+     ],
+     "overlap": true
+    },
+    {
+     "type": "label",
+     "text": "one honest verdict",
+     "x": 1380,
+     "y": 820,
+     "at": "honest",
+     "px": 64,
+     "col": "ink"
+    },
+    {
+     "type": "headline",
+     "text": "QUICK ONE",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8
+    }
+   ]
+  },
+  {
+   "line": 70,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "chapterCard",
+     "n": 6,
+     "title": "Who runs on Trainium",
+     "x": 960,
+     "y": 540,
+     "at": 0.05,
+     "hold": 1.5
+    },
+    {
+     "type": "fullbleed",
+     "img": "ph_6",
+     "fit": "cover",
+     "push": 0.025,
+     "show": 1.95
+    },
+    {
+     "type": "questionStamp",
+     "x": 1560,
+     "y": 760,
+     "s": 1.0,
+     "at": 1.95
+    },
+    {
+     "type": "headline",
+     "text": "WHO USES IT?",
+     "at": 1.95,
+     "y": 64,
+     "until": 3.8
+    }
+   ]
+  },
+  {
+   "line": 71,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "fullbleed",
+     "img": "ph_9",
+     "fit": "cover",
+     "push": 0.025
+    },
+    {
+     "type": "headline",
+     "text": "CUSTOMERS",
+     "at": 0.05,
+     "y": 64,
+     "until": [
+      "openai",
+      0,
+      -0.05
+     ]
+    }
+   ]
+  },
+  {
+   "line": 71,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "fullbleed",
+     "img": "ph_10",
+     "fit": "cover",
+     "push": 0.025
+    },
+    {
+     "type": "headline",
+     "text": "CUSTOMERS",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8
+    }
+   ],
+   "from": "openai"
+  },
+  {
+   "line": 72,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_5",
+     "x": 460,
+     "y": 600,
+     "w": 520,
+     "id": "p"
+    },
+    {
+     "type": "number",
+     "value": 2,
+     "x": 1380,
+     "y": 330,
+     "px": 160,
+     "unit": " GW",
+     "prefix": "~",
+     "at": "two"
+    },
+    {
+     "type": "battery",
+     "x": 1300,
+     "y": 720,
+     "scale": 1.3,
+     "at": "two",
+     "bolt": true
+    },
+    {
+     "type": "headline",
+     "text": "~2 GIGAWATTS",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "~2"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 73,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_5",
+     "x": 960,
+     "y": 580,
+     "w": 600,
+     "id": "p"
+    },
+    {
+     "type": "callout",
+     "of": "p",
+     "u": 0.5,
+     "v": 0.4,
+     "r": 120,
+     "at": "more"
+    },
+    {
+     "type": "headline",
+     "text": "MORE COMING",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "MORE"
+     ]
+    }
+   ],
+   "xfade": true
+  },
+  {
+   "line": 74,
+   "bg": "lav",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_5",
+     "x": 460,
+     "y": 600,
+     "w": 500,
+     "id": "p"
+    },
+    {
+     "type": "bars",
+     "x": 1380,
+     "base": 940,
+     "h": 560,
+     "items": [
+      {
+       "value": 1,
+       "label": "TRN3",
+       "col": "stone",
+       "at": 0.2
+      },
+      {
+       "value": 6,
+       "label": "6\u00d7",
+       "col": "mari",
+       "at": "six"
+      }
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "6\u00d7 PROMISED",
+     "at": "six",
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "6\u00d7"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 75,
+   "bg": "lav",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_5",
+     "x": 460,
+     "y": 600,
+     "w": 500,
+     "id": "p"
+    },
+    {
+     "type": "bars",
+     "x": 1380,
+     "base": 940,
+     "h": 600,
+     "items": [
+      {
+       "value": 1,
+       "label": "TRN3",
+       "col": "stone",
+       "at": 0
+      },
+      {
+       "value": 6,
+       "label": "6\u00d7",
+       "col": "stone",
+       "at": 0
+      },
+      {
+       "value": 10,
+       "label": "10\u00d7",
+       "col": "ember",
+       "at": "ten"
+      }
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "NOW 10\u00d7",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "10\u00d7"
+     ]
+    }
+   ],
+   "xfade": true
+  },
+  {
+   "line": 76,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_5",
+     "x": 460,
+     "y": 600,
+     "w": 500,
+     "id": "p"
+    },
+    {
+     "type": "calendar",
+     "x": 1380,
+     "y": 560,
+     "s": 1.3,
+     "at": "year",
+     "month": "DEC",
+     "year": "2026",
+     "from": [
+      "DEC",
+      "2025"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "IN 1 YEAR",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "1"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 77,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_5",
+     "x": 300,
+     "y": 600,
+     "w": 320,
+     "id": "p"
+    },
+    {
+     "type": "hbmPipe",
+     "x": 1080,
+     "y": 470,
+     "s": 0.58,
+     "at": 0.1,
+     "width": 40,
+     "widenAt": "five",
+     "widenTo": 190
+    },
+    {
+     "type": "label",
+     "text": "5\u00d7 BANDWIDTH",
+     "x": 1030,
+     "y": 820,
+     "at": "five",
+     "px": 64,
+     "col": "ember"
+    },
+    {
+     "type": "ramStick",
+     "x": 1630,
+     "y": 520,
+     "s": 0.75,
+     "n": 2,
+     "at": "twice"
+    },
+    {
+     "type": "label",
+     "text": "2\u00d7 MEMORY",
+     "x": 1630,
+     "y": 820,
+     "at": "twice",
+     "px": 64,
+     "col": "ember"
+    },
+    {
+     "type": "headline",
+     "text": "5\u00d7 \u00b7 2\u00d7",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "5\u00d7"
+     ]
+    }
+   ],
+   "xfade": true
+  },
+  {
+   "line": 78,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_5",
+     "x": 460,
+     "y": 600,
+     "w": 500,
+     "id": "p"
+    },
+    {
+     "type": "calendar",
+     "x": 1380,
+     "y": 560,
+     "s": 1.3,
+     "at": "second",
+     "month": "H2",
+     "year": "2027",
+     "from": [
+      "DEC",
+      "2026"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "H2 2027",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "2027"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 79,
+   "bg": "blush",
+   "real": true,
+   "layers": [
+    {
+     "type": "chapterCard",
+     "n": 7,
+     "title": "Here's the catch",
+     "x": 960,
+     "y": 540,
+     "at": 0.05,
+     "hold": 1.5
+    },
+    {
+     "type": "product",
+     "img": "cut_4",
+     "x": 960,
+     "y": 600,
+     "w": 340,
+     "id": "p",
+     "show": 1.95
+    },
+    {
+     "type": "headline",
+     "text": "SOUNDS GREAT?",
+     "at": 1.95,
+     "y": 64,
+     "until": 3.8
+    }
+   ]
+  },
+  {
+   "line": 80,
+   "bg": "blush",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_4",
+     "x": 420,
+     "y": 600,
+     "w": 300,
+     "id": "p"
+    },
+    {
+     "type": "stamp",
+     "text": "THE CATCH",
+     "x": 1340,
+     "y": 540,
+     "at": 0.1
+    }
+   ]
+  },
+  {
+   "line": 81,
+   "bg": "blush",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_4",
+     "x": 420,
+     "y": 600,
+     "w": 300,
+     "id": "p"
+    },
+    {
+     "type": "crossMark",
+     "x": 1340,
+     "y": 460,
+     "s": 1.2,
+     "at": "buy"
+    },
+    {
+     "type": "pill",
+     "text": "BUY",
+     "x": 1340,
+     "y": 820,
+     "w": 300,
+     "h": 110,
+     "px": 58,
+     "fill": "paper",
+     "col": "ink",
+     "at": "buy"
+    },
+    {
+     "type": "headline",
+     "text": "CAN'T BUY IT",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "CAN'T"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 82,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "fullbleed",
+     "img": "ph_7",
+     "fit": "cover",
+     "push": 0.025
+    },
+    {
+     "type": "pill",
+     "text": "RENT ONLY",
+     "x": 960,
+     "y": 930,
+     "w": 460,
+     "h": 110,
+     "px": 58,
+     "fill": "paper",
+     "col": "ink",
+     "at": "rent"
+    },
+    {
+     "type": "headline",
+     "text": "IN AMAZON'S CLOUD",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8
+    }
+   ]
+  },
+  {
+   "line": 83,
+   "bg": "blush",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_4",
+     "x": 420,
+     "y": 600,
+     "w": 300,
+     "id": "p"
+    },
+    {
+     "type": "stamp",
+     "text": "LIMITED PREVIEW",
+     "x": 1320,
+     "y": 540,
+     "px": 86,
+     "at": "limited"
+    },
+    {
+     "type": "headline",
+     "text": "PREVIEW ONLY",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "PREVIEW"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 84,
+   "bg": "blush",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_4",
+     "x": 420,
+     "y": 600,
+     "w": 300,
+     "id": "p"
+    },
+    {
+     "type": "calendar",
+     "x": 1250,
+     "y": 560,
+     "s": 1.2,
+     "at": "months",
+     "month": "SOON",
+     "year": "NO DATE",
+     "from": [
+      "DEC",
+      "2026"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "NO FIRM DATE",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "NO"
+     ]
+    }
+   ],
+   "xfade": true
+  },
+  {
+   "line": 85,
+   "bg": "blush",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_4",
+     "x": 420,
+     "y": 600,
+     "w": 300,
+     "id": "p"
+    },
+    {
+     "type": "priceTag",
+     "x": 1340,
+     "y": 400,
+     "s": 1.4,
+     "text": "$ ?",
+     "at": "price"
+    },
+    {
+     "type": "headline",
+     "text": "NO PRICE",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "NO"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 86,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_4",
+     "x": 420,
+     "y": 600,
+     "w": 300,
+     "id": "p"
+    },
+    {
+     "type": "number",
+     "value": 2200,
+     "x": 1340,
+     "y": 500,
+     "px": 170,
+     "unit": " tokens/s",
+     "at": 0.2
+    },
+    {
+     "type": "label",
+     "text": "the big number",
+     "x": 1340,
+     "y": 760,
+     "at": "big",
+     "px": 70,
+     "col": "ink"
+    },
+    {
+     "type": "headline",
+     "text": "THAT NUMBER",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8
+    }
+   ],
+   "xfade": true
+  },
+  {
+   "line": 87,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "finePrint",
+     "x": 960,
+     "y": 520,
+     "s": 1.0,
+     "claim": "2,200/s*",
+     "note": "*UP TO",
+     "at": 0.1,
+     "zoomAt": "up"
+    },
+    {
+     "type": "headline",
+     "text": "\"UP TO\"",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "\"UP"
+     ]
+    },
+    {
+     "type": "product",
+     "img": "cut_4",
+     "x": 280,
+     "y": 600,
+     "w": 220,
+     "id": "p"
+    }
+   ]
+  },
+  {
+   "line": 88,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "finePrint",
+     "x": 960,
+     "y": 520,
+     "s": 1.0,
+     "claim": "2,200/s*",
+     "note": "*AMAZON",
+     "at": 0,
+     "zoomAt": "measured"
+    },
+    {
+     "type": "headline",
+     "text": "AMAZON'S OWN TEST",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8
+    },
+    {
+     "type": "product",
+     "img": "cut_4",
+     "x": 280,
+     "y": 600,
+     "w": 220,
+     "id": "p"
+    }
+   ],
+   "xfade": true
+  },
+  {
+   "line": 89,
+   "bg": "blush",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_4",
+     "x": 420,
+     "y": 600,
+     "w": 300,
+     "id": "p"
+    },
+    {
+     "type": "reviewCard",
+     "x": 1300,
+     "y": 560,
+     "s": 1.2,
+     "at": 0.1,
+     "tickAt": 99
+    },
+    {
+     "type": "headline",
+     "text": "NO INDEPENDENT TEST",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "NO"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 90,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_4",
+     "x": 420,
+     "y": 600,
+     "w": 300,
+     "id": "p"
+    },
+    {
+     "type": "toggle",
+     "x": 1340,
+     "y": 560,
+     "s": 1.6,
+     "flipAt": 99,
+     "words": [
+      "PROMISE",
+      "PROVEN"
+     ],
+     "label": "FOR NOW"
+    },
+    {
+     "type": "headline",
+     "text": "A PROMISE",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "PROMISE"
+     ]
+    }
+   ],
+   "xfade": true
+  },
+  {
+   "line": 91,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_2",
+     "x": 420,
+     "y": 600,
+     "w": 460,
+     "id": "p"
+    },
+    {
+     "type": "appTile",
+     "x": 1050,
+     "y": 520,
+     "s": 1.0,
+     "at": "other"
+    },
+    {
+     "type": "appTile",
+     "x": 1370,
+     "y": 520,
+     "s": 1.0,
+     "at": "models"
+    },
+    {
+     "type": "appTile",
+     "x": 1690,
+     "y": 520,
+     "s": 1.0,
+     "at": "same"
+    },
+    {
+     "type": "questionStamp",
+     "x": 1370,
+     "y": 850,
+     "s": 0.7,
+     "at": "boost"
+    },
+    {
+     "type": "headline",
+     "text": "OTHER MODELS?",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8
+    }
+   ]
+  },
+  {
+   "line": 92,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "fullbleed",
+     "img": "ph_11",
+     "fit": "cover",
+     "push": 0.025
+    },
+    {
+     "type": "headline",
+     "text": "MORE MODELS COMING",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8
+    }
+   ]
+  },
+  {
+   "line": 93,
+   "bg": "blush",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_1",
+     "x": 500,
+     "y": 560,
+     "w": 680,
+     "id": "p"
+    },
+    {
+     "type": "questionStamp",
+     "x": 1400,
+     "y": 540,
+     "s": 1.4,
+     "at": "numbers"
+    },
+    {
+     "type": "headline",
+     "text": "NO NUMBERS YET",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "NO"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 94,
+   "bg": "paper",
+   "real": false,
+   "layers": [
+    {
+     "type": "chapterCard",
+     "n": 8,
+     "title": "Verdict: spec or wreck?",
+     "x": 960,
+     "y": 540,
+     "at": 0.05,
+     "hold": 1.5
+    },
+    {
+     "type": "scoreTable",
+     "x": 960,
+     "y": 270,
+     "w": 1300,
+     "rows": [
+      {
+       "label": "Price",
+       "score": 12.5,
+       "max": 25,
+       "at": 1.95
+      },
+      {
+       "label": "Claim",
+       "score": 12,
+       "max": 20,
+       "at": 2.25
+      },
+      {
+       "label": "New",
+       "score": 7.5,
+       "max": 15,
+       "at": 2.55
+      },
+      {
+       "label": "Lasts",
+       "score": 7.5,
+       "max": 15,
+       "at": 2.85
+      },
+      {
+       "label": "Catch",
+       "score": 8,
+       "max": 15,
+       "at": 3.15
+      },
+      {
+       "label": "Buy",
+       "score": 0,
+       "max": 10,
+       "at": 3.45
+      }
+     ],
+     "total": "47.5",
+     "totalAt": 3.95
+    },
+    {
+     "type": "headline",
+     "text": "THE SCORE",
+     "at": 1.95,
+     "y": 64,
+     "until": [
+      "clever",
+      0,
+      -0.1
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "CLEVER IDEA",
+     "at": "clever",
+     "y": 64,
+     "until": [
+      "price",
+      0,
+      -0.1
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "NO PRICE \u00b7 NO TEST",
+     "at": "price",
+     "y": 64,
+     "until": 3.8
+    }
+   ]
+  },
+  {
+   "line": 97,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_4",
+     "x": 420,
+     "y": 600,
+     "w": 300,
+     "id": "p"
+    },
+    {
+     "type": "number",
+     "value": 48,
+     "x": 1340,
+     "y": 380,
+     "px": 200,
+     "unit": "/100",
+     "at": "forty"
+    },
+    {
+     "type": "gauge",
+     "x": 1340,
+     "y": 800,
+     "s": 0.85,
+     "value": 48,
+     "max": 100,
+     "at": "forty"
+    },
+    {
+     "type": "headline",
+     "text": "48 / 100",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "48"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 98,
+   "bg": "blush",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_4",
+     "x": 420,
+     "y": 600,
+     "w": 300,
+     "id": "p"
+    },
+    {
+     "type": "stamp",
+     "text": "WRECK",
+     "x": 1340,
+     "y": 480,
+     "at": "wreck"
+    },
+    {
+     "type": "label",
+     "text": "for now",
+     "x": 1340,
+     "y": 780,
+     "at": "now",
+     "px": 90,
+     "col": "ink"
+    },
+    {
+     "type": "headline",
+     "text": "WRECK \u2014 FOR NOW",
+     "at": "wreck",
+     "y": 64,
+     "until": 3.8
+    }
+   ]
+  },
+  {
+   "line": 99,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "fullbleed",
+     "img": "ph_6",
+     "fit": "cover",
+     "push": 0.025
+    },
+    {
+     "type": "pill",
+     "text": "AGENT BUILDERS: WATCH IT",
+     "x": 960,
+     "y": 930,
+     "w": 900,
+     "h": 110,
+     "px": 58,
+     "fill": "paper",
+     "col": "ink",
+     "at": "agents"
+    },
+    {
+     "type": "headline",
+     "text": "WORTH WATCHING",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8
+    }
+   ]
+  },
+  {
+   "line": 100,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_2",
+     "x": 480,
+     "y": 600,
+     "w": 560,
+     "id": "p"
+    },
+    {
+     "type": "crossMark",
+     "x": 1360,
+     "y": 480,
+     "s": 1.2,
+     "at": "not"
+    },
+    {
+     "type": "label",
+     "text": "NOT YET",
+     "x": 1360,
+     "y": 840,
+     "at": "yet",
+     "px": 90,
+     "col": "ember"
+    },
+    {
+     "type": "headline",
+     "text": "NOT FOR YOU YET",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8,
+     "acc": [
+      "YET"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 101,
+   "bg": "mari",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_2",
+     "x": 440,
+     "y": 600,
+     "w": 500,
+     "id": "p"
+    },
+    {
+     "type": "tokenStream",
+     "x": 1340,
+     "y": 540,
+     "words": [
+      "would",
+      "you",
+      "even",
+      "notice",
+      "five",
+      "times",
+      "faster",
+      "typing",
+      "?"
+     ],
+     "every": 0.13,
+     "startAt": "notice",
+     "at": 0.1
+    },
+    {
+     "type": "headline",
+     "text": "5\u00d7 FASTER?",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8
+    }
+   ]
+  },
+  {
+   "line": 102,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "cut_2",
+     "x": 480,
+     "y": 600,
+     "w": 560,
+     "id": "p"
+    },
+    {
+     "type": "speechBubble",
+     "x": 1360,
+     "y": 540,
+     "s": 1.3,
+     "w": 560,
+     "h": 220,
+     "wavy": true,
+     "at": "comments"
+    },
+    {
+     "type": "headline",
+     "text": "TELL ME BELOW",
+     "at": 0.05,
+     "y": 64,
+     "until": 3.8
+    }
+   ],
+   "xfade": true
+  },
+  {
+   "endcard": true,
+   "bg": "paper",
+   "layers": [
+    {
+     "type": "wordmark",
+     "x": 960,
+     "y": 420,
+     "px": 110,
+     "snapAt": 0.6,
+     "score": 48
+    }
+   ]
+  }
+ ]
+}
