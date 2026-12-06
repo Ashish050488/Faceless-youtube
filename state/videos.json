@@ -774,13 +774,24 @@
   "title": "Amazon Split AI Across TWO Chips to Make It 5x Faster? ⚡",
   "brand": "Amazon",
   "format": "long",
-  "status": "scripted",
+  "status": "live",
   "slot": "long",
   "date": "2026-12-06",
   "for_date": "2026-12-06",
   "scripted_at": "2026-12-06T02:40Z",
   "publish": "public as soon as ready (owner)",
   "verdict": "WRECK 47.5 (shown 48)",
-  "hypothesis": "Third long video: AI-hardware priority topic from a new top brand (Amazon) in our 'how it actually works' format with an everyday hook (why AI types slowly); tests whether a concept explainer + WRECK verdict holds watch time vs sow015/sow027."
+  "hypothesis": "Third long video: AI-hardware priority topic from a new top brand (Amazon) in our 'how it actually works' format with an everyday hook (why AI types slowly); tests whether a concept explainer + WRECK verdict holds watch time vs sow015/sow027.",
+  "id": "AlCWyx0xmPk",
+  "privacy": "public",
+  "uploaded_at": "2026-12-06T04:19:01Z",
+  "size_mb": 65.9,
+  "url": "https://youtu.be/AlCWyx0xmPk",
+  "duration_s": 399.9,
+  "builder_session": "session_01L2u12EJqJ7XiGGsPPbmgYy",
+  "handoff_commit": "6dd687a",
+  "comment_posted": true,
+  "reel": "none (long video)",
+  "published": "public on upload"
  }
 ]
