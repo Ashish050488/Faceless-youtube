@@ -1,5 +1,25 @@
 # Learnings (newest first; only what still changes decisions — older notes are in git history)
 
+## 2026-12-06 — weekly analytics (state/analytics/2026-12-06.json; Analytics 17 Nov–3 Dec, data ≥ 72 h old)
+- MEASURED: 148 subs (+14 / −3 since 17 Nov). 13,392 views, 2,625 watch min, 43.5 % avg viewed. Shorts views since
+  17 Nov 13,313. Analytics 90-day Shorts views 117,850, but 104,540 are from before 17 Nov (videos no longer on the channel).
+  Traffic: Shorts feed 9,000 (67 %), search 3,765 (28 %), subscribers 243. Countries: US 2,123, India 1,831, DE 632, UK 525.
+  Subs gained per day fell to 0 on 1–3 Dec while views rose (924 → 1,507/day).
+- MEASURED: 45–60 s Shorts (n=18) 42.8 % viewed, 21 s avg, median 292 views; 61–68 s (n=10) 39.9 %, 25 s, median 468;
+  82–99 s (n=2) 34.6 %. INFERRED: shorter = higher %, not more views; length is not the lever, topic is. Keep the 58 s cap.
+- MEASURED: CAPS+emoji (n=27) 42 % / median 423 vs plain (n=3) 34 % / 182 — still confounded (2 plain are the old 82–99 s).
+  No further test without A/B.
+- MEASURED: GPU test PASSED — 6 GPU Shorts median 786 views vs 283 (24 others) = 2.8×, 45 % vs 40 % viewed, 6 vs 8 subs.
+- MEASURED: category Shorts lose so far — lifetime 162 / 73 / 141 / 115 vs same-day core 442 / 631 / 1,354 / 1,042;
+  watch ratio at 20 %: 0.58 / 0.44 / 0.48 vs core 0.62 / 0.57 / 0.70. Week 1 of 2 losing (CATEGORIES rule: decide 9 Dec).
+- MEASURED (progressPips, n=2): watch ratio at 20 % sow034 0.48, sow035 0.70 vs 0.44–0.86 before. INFERRED: no clear lift yet.
+- Competitors (last 20): MT GADGET "Top 3" 20.8× / 11.3×; Venom "Jensen Huang QUITS NVIDIA" 11×; Neural Stack 12 s
+  "Ryzen 9850X3D split in half 😱" 8.8× (411K); Techy or Not odd designs 8–9× (MateBook Fold, 3-lens phone, Xiaomi speaker);
+  MSquare "Top 10 best selling phones in India" 10.6×. INFERRED: NVIDIA/PC-chip + odd designs + Top-N lists keep winning.
+- CHANGED: WORKFLOW.md step 1 — GPU test became a rule and moved to Short 2 (core), since Short 1 is now the category.
+  TEST: GPU core Shorts ≥ 2× other core Shorts' median over the next 4; else drop.
+- WATCH NEXT: 9 Dec category decision (week 2); subs/day (0 on 1–3 Dec); progressPips 20 % ratio once n ≥ 5.
+
 ## 2026-12-02 — weekly improvement (state/analytics/2026-12-02.json; Analytics 25 Nov–2 Dec, data only to 29 Nov)
 - MEASURED: 3,602 views, +7 / −0 subs, 782 watch min. Best: Microsoft $6,000 NVIDIA box 1,053 views, 55.5 % viewed, +2;
   AMD $300 GPU 1,015, 55.9 %, +1. Weakest: Motorola Signature 121 (43 %), Samsung Watch 194 (42 %).

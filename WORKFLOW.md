@@ -5,10 +5,10 @@ monetisation guidance regularly (state/policy_notes.md) and follow it; nothing r
 
 1. **Script session** (this one)
    - Find the hottest physical-tech news from the last 1–12 h (RSS feeds of major tech sites, then web search).
-   - TEST (analytics 2026-11-29, until 12 Dec): if a fresh, verifiable GPU/PC-chip story (NVIDIA, AMD, Intel GPUs/chips)
-     exists, Short 1 takes it — max 1 per day, other rules unchanged. Hypothesis: our 4 GPU Shorts got median ~1,030
-     views vs ~270 for the rest (lifetime), and competitor outliers are NVIDIA too → GPU Shorts keep ≥ 2× the other Shorts' median.
-     If they don't over 6 GPU Shorts, drop this line.
+   - GPU RULE (analytics 2026-12-06; GPU test passed: 6 GPU Shorts median 786 views vs 283 for 24 others = 2.8×,
+     45 % vs 40 % viewed, 6 vs 8 subs): if a fresh, verifiable GPU/PC-chip story (NVIDIA, AMD, Intel GPUs/chips) exists,
+     **Short 2 (core)** takes it — max 1 per day. Short 1 stays the CATEGORIES.md category. Hypothesis: GPU Shorts in the
+     core slot keep ≥ 2× the other core Shorts' median views (checked weekly); if not over the next 4 GPU Shorts, drop this line.
    - BRAND RULE (owner 2026-11-17): INTERNATIONAL brands sold worldwide (Apple, Samsung, Google, Sony, HP, Dell,
      Lenovo, Microsoft, Logitech, Bose, Amazon, Meta, Nothing, Garmin, DJI, GoPro, Razer, Anker, Sonos, Nintendo,
      Xbox, Canon, Fujifilm…). Must be available (or officially coming) in the US/EU/India.

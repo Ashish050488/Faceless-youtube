@@ -1,0 +1,844 @@
+{
+ "checked_at": "2026-12-06",
+ "window": "Analytics 2026-11-17..12-03 (≥72 h old); Data API lifetime 2026-12-06; competitors last 20 uploads",
+ "channel": {
+  "subs_now": 148,
+  "views": 13392,
+  "watch_min": 2625,
+  "avp": 43.5,
+  "subs_gained": 14,
+  "subs_lost": 3,
+  "shorts_views_90d_analytics": 117850,
+  "shorts_views_since_17nov": 13313,
+  "note_90d": "104,540 of the 90-day views are from before 17 Nov (videos no longer on the channel)"
+ },
+ "traffic": {
+  "SHORTS": 9000,
+  "YT_SEARCH": 3765,
+  "YT_OTHER_PAGE": 300,
+  "SUBSCRIBER": 243,
+  "YT_CHANNEL": 33
+ },
+ "country": {
+  "US": 2123,
+  "IN": 1831,
+  "DE": 632,
+  "GB": 525,
+  "CA": 240,
+  "ID": 222,
+  "IT": 199,
+  "NL": 182,
+  "AU": 132,
+  "PH": 131
+ },
+ "daily": {
+  "11-26": [
+   1091,
+   3
+  ],
+  "11-27": [
+   1345,
+   2
+  ],
+  "11-28": [
+   295,
+   0
+  ],
+  "11-29": [
+   137,
+   1
+  ],
+  "11-30": [
+   607,
+   1
+  ],
+  "12-01": [
+   924,
+   0
+  ],
+  "12-02": [
+   798,
+   0
+  ],
+  "12-03": [
+   1507,
+   0
+  ]
+ },
+ "videos": [
+  {
+   "slug": "sow002-oppo-watch-5",
+   "fmt": "short",
+   "cat": "-",
+   "date": "2026-11-17",
+   "sec": 99,
+   "life": 185,
+   "an_views": 182,
+   "avp": 41.9,
+   "avd": 41,
+   "subs": 0,
+   "caps_emoji": false
+  },
+  {
+   "slug": "sow004-lenovo-thinkbook-14x",
+   "fmt": "short",
+   "cat": "-",
+   "date": "2026-11-17",
+   "sec": 82,
+   "life": 374,
+   "an_views": 372,
+   "avp": 27.3,
+   "avd": 22,
+   "subs": 1,
+   "caps_emoji": false
+  },
+  {
+   "slug": "sow005-apple-homeview-teardown",
+   "fmt": "short",
+   "cat": "-",
+   "date": "2026-11-18",
+   "sec": 61,
+   "life": 216,
+   "an_views": 216,
+   "avp": 39.6,
+   "avd": 24,
+   "subs": 0,
+   "caps_emoji": true
+  },
+  {
+   "slug": "sow006-iphone-duo-999-screen",
+   "fmt": "short",
+   "cat": "-",
+   "date": "2026-11-18",
+   "sec": 62,
+   "life": 707,
+   "an_views": 707,
+   "avp": 50.1,
+   "avd": 31,
+   "subs": 2,
+   "caps_emoji": true
+  },
+  {
+   "slug": "sow007-asus-proart-gr1x",
+   "fmt": "short",
+   "cat": "-",
+   "date": "2026-11-19",
+   "sec": 65,
+   "life": 475,
+   "an_views": 469,
+   "avp": 40.5,
+   "avd": 26,
+   "subs": 0,
+   "caps_emoji": true
+  },
+  {
+   "slug": "sow008-razer-carbon-fiber-mice",
+   "fmt": "short",
+   "cat": "-",
+   "date": "2026-11-19",
+   "sec": 62,
+   "life": 636,
+   "an_views": 635,
+   "avp": 34.9,
+   "avd": 21,
+   "subs": 0,
+   "caps_emoji": true
+  },
+  {
+   "slug": "sow009-gta-6-launch",
+   "fmt": "short",
+   "cat": "-",
+   "date": "2026-11-19",
+   "sec": 63,
+   "life": 466,
+   "an_views": 466,
+   "avp": 44.4,
+   "avd": 27,
+   "subs": 0,
+   "caps_emoji": true
+  },
+  {
+   "slug": "sow010-valve-steam-machine-out",
+   "fmt": "short",
+   "cat": "-",
+   "date": "2026-11-20",
+   "sec": 61,
+   "life": 288,
+   "an_views": 288,
+   "avp": 41.5,
+   "avd": 25,
+   "subs": 1,
+   "caps_emoji": true
+  },
+  {
+   "slug": "sow011-honor-watch-6-pro",
+   "fmt": "short",
+   "cat": "-",
+   "date": "2026-11-20",
+   "sec": 62,
+   "life": 345,
+   "an_views": 337,
+   "avp": 33.3,
+   "avd": 20,
+   "subs": 0,
+   "caps_emoji": true
+  },
+  {
+   "slug": "sow012-google-assistant-nest-g",
+   "fmt": "short",
+   "cat": "-",
+   "date": "2026-11-21",
+   "sec": 67,
+   "life": 280,
+   "an_views": 278,
+   "avp": 36.3,
+   "avd": 24,
+   "subs": 0,
+   "caps_emoji": true
+  },
+  {
+   "slug": "sow013-casio-lf-40w",
+   "fmt": "short",
+   "cat": "-",
+   "date": "2026-11-22",
+   "sec": 61,
+   "life": 646,
+   "an_views": 621,
+   "avp": 41.3,
+   "avd": 25,
+   "subs": 2,
+   "caps_emoji": true
+  },
+  {
+   "slug": "sow014-nvidia-rubin-hpc",
+   "fmt": "short",
+   "cat": "-",
+   "date": "2026-11-22",
+   "sec": 68,
+   "life": 1234,
+   "an_views": 1231,
+   "avp": 37.1,
+   "avd": 25,
+   "subs": 3,
+   "caps_emoji": true
+  },
+  {
+   "slug": "sow015-apple-macbook-pro-prole",
+   "fmt": "long",
+   "cat": "-",
+   "date": "2026-11-22",
+   "sec": 568,
+   "life": 42,
+   "an_views": 42,
+   "avp": 17.1,
+   "avd": 96,
+   "subs": 0,
+   "caps_emoji": true
+  },
+  {
+   "slug": "sow016-lenovo-ideapad-slim-5-u",
+   "fmt": "short",
+   "cat": "-",
+   "date": "2026-11-23",
+   "sec": 51,
+   "life": 233,
+   "an_views": 233,
+   "avp": 31.1,
+   "avd": 15,
+   "subs": 0,
+   "caps_emoji": true
+  },
+  {
+   "slug": "sow017-kodak-slidetag",
+   "fmt": "short",
+   "cat": "-",
+   "date": "2026-11-23",
+   "sec": 51,
+   "life": 623,
+   "an_views": 612,
+   "avp": 60.9,
+   "avd": 31,
+   "subs": 0,
+   "caps_emoji": true
+  },
+  {
+   "slug": "sow018-samsung-odyssey-g6-1100",
+   "fmt": "short",
+   "cat": "-",
+   "date": "2026-11-24",
+   "sec": 57,
+   "life": 60,
+   "an_views": 60,
+   "avp": 32.0,
+   "avd": 18,
+   "subs": 0,
+   "caps_emoji": false
+  },
+  {
+   "slug": "sow019-motorola-edge-70-neo",
+   "fmt": "short",
+   "cat": "-",
+   "date": "2026-11-24",
+   "sec": 55,
+   "life": 22,
+   "an_views": 22,
+   "avp": 31.6,
+   "avd": 17,
+   "subs": 0,
+   "caps_emoji": true
+  },
+  {
+   "slug": "sow020-coros-vertix-4",
+   "fmt": "short",
+   "cat": "-",
+   "date": "2026-11-25",
+   "sec": 49,
+   "life": 280,
+   "an_views": 278,
+   "avp": 54.6,
+   "avd": 26,
+   "subs": 1,
+   "caps_emoji": true
+  },
+  {
+   "slug": "sow021-microsoft-surface-rtx-s",
+   "fmt": "short",
+   "cat": "-",
+   "date": "2026-11-25",
+   "sec": 50,
+   "life": 1076,
+   "an_views": 1075,
+   "avp": 55.4,
+   "avd": 27,
+   "subs": 2,
+   "caps_emoji": true
+  },
+  {
+   "slug": "sow022-motorola-signature-27",
+   "fmt": "short",
+   "cat": "-",
+   "date": "2026-11-26",
+   "sec": 49,
+   "life": 129,
+   "an_views": 129,
+   "avp": 42.2,
+   "avd": 20,
+   "subs": 0,
+   "caps_emoji": true
+  },
+  {
+   "slug": "sow023-fossil-avengers-doomsda",
+   "fmt": "short",
+   "cat": "-",
+   "date": "2026-11-26",
+   "sec": 46,
+   "life": 485,
+   "an_views": 423,
+   "avp": 42.8,
+   "avd": 19,
+   "subs": 0,
+   "caps_emoji": true
+  },
+  {
+   "slug": "sow024-amd-rx-9060-xt-gpu-cloc",
+   "fmt": "short",
+   "cat": "-",
+   "date": "2026-11-27",
+   "sec": 49,
+   "life": 1020,
+   "an_views": 1020,
+   "avp": 55.9,
+   "avd": 27,
+   "subs": 1,
+   "caps_emoji": true
+  },
+  {
+   "slug": "sow025-samsung-galaxy-watch8-o",
+   "fmt": "short",
+   "cat": "-",
+   "date": "2026-11-27",
+   "sec": 50,
+   "life": 199,
+   "an_views": 197,
+   "avp": 42.5,
+   "avd": 21,
+   "subs": 0,
+   "caps_emoji": true
+  },
+  {
+   "slug": "sow027-nvidia-rtx-spark-superc",
+   "fmt": "long",
+   "cat": "-",
+   "date": "2026-11-29",
+   "sec": 465,
+   "life": 48,
+   "an_views": 34,
+   "avp": 24.6,
+   "avd": 114,
+   "subs": 0,
+   "caps_emoji": true
+  },
+  {
+   "slug": "sow028-nvidia-rtx-5090-price-3",
+   "fmt": "short",
+   "cat": "-",
+   "date": "2026-11-30",
+   "sec": 54,
+   "life": 307,
+   "an_views": 307,
+   "avp": 40.8,
+   "avd": 22,
+   "subs": 0,
+   "caps_emoji": true
+  },
+  {
+   "slug": "sow029-samsung-galaxy-s25-us-b",
+   "fmt": "short",
+   "cat": "-",
+   "date": "2026-11-30",
+   "sec": 46,
+   "life": 842,
+   "an_views": 840,
+   "avp": 59.2,
+   "avd": 27,
+   "subs": 1,
+   "caps_emoji": true
+  },
+  {
+   "slug": "sow030-portronics-3-gadgets-un",
+   "fmt": "short",
+   "cat": "3 under ₹X",
+   "date": "2026-12-01",
+   "sec": 58,
+   "life": 162,
+   "an_views": 162,
+   "avp": 38.5,
+   "avd": 22,
+   "subs": 0,
+   "caps_emoji": true
+  },
+  {
+   "slug": "sow031-apple-red-collection",
+   "fmt": "short",
+   "cat": "-",
+   "date": "2026-12-01",
+   "sec": 49,
+   "life": 442,
+   "an_views": 442,
+   "avp": 34.4,
+   "avd": 16,
+   "subs": 0,
+   "caps_emoji": true
+  },
+  {
+   "slug": "sow032-qubo-tyre-inflator-max",
+   "fmt": "short",
+   "cat": "Everyday pro",
+   "date": "2026-12-02",
+   "sec": 56,
+   "life": 73,
+   "an_views": 71,
+   "avp": 31.0,
+   "avd": 17,
+   "subs": 0,
+   "caps_emoji": true
+  },
+  {
+   "slug": "sow033-nvidia-spacex-kyber-gal",
+   "fmt": "short",
+   "cat": "-",
+   "date": "2026-12-02",
+   "sec": 50,
+   "life": 631,
+   "an_views": 552,
+   "avp": 39.4,
+   "avd": 19,
+   "subs": 0,
+   "caps_emoji": true
+  },
+  {
+   "slug": "sow034-apple-studio-display-xd",
+   "fmt": "short",
+   "cat": "Price shock ",
+   "date": "2026-12-03",
+   "sec": 58,
+   "life": 141,
+   "an_views": 91,
+   "avp": 34.9,
+   "avd": 20,
+   "subs": 0,
+   "caps_emoji": true
+  },
+  {
+   "slug": "sow035-sony-uab-c200-dac",
+   "fmt": "short",
+   "cat": "-",
+   "date": "2026-12-03",
+   "sec": 48,
+   "life": 1354,
+   "an_views": 1000,
+   "avp": 43.5,
+   "avd": 20,
+   "subs": 0,
+   "caps_emoji": true
+  },
+  {
+   "slug": "sow036-3-earbuds-under-2000",
+   "fmt": "short",
+   "cat": "3 audio / de",
+   "date": "2026-12-04",
+   "sec": 58,
+   "life": 115,
+   "an_views": 0,
+   "avp": 0,
+   "avd": 0,
+   "subs": 0,
+   "caps_emoji": true
+  },
+  {
+   "slug": "sow037-sony-ps5-refurbished-pr",
+   "fmt": "short",
+   "cat": "-",
+   "date": "2026-12-04",
+   "sec": 50,
+   "life": 1042,
+   "an_views": 0,
+   "avp": 0,
+   "avd": 0,
+   "subs": 0,
+   "caps_emoji": true
+  },
+  {
+   "slug": "sow038-amazon-trainium3sr",
+   "fmt": "long",
+   "cat": "-",
+   "date": "2026-12-06",
+   "sec": 400,
+   "life": 4,
+   "an_views": 0,
+   "avp": 0,
+   "avd": 0,
+   "subs": 0,
+   "caps_emoji": true
+  }
+ ],
+ "compare": {
+  "len_45_60": {
+   "n": 18,
+   "avp": 42.8,
+   "avd": 21.3,
+   "med_views": 292
+  },
+  "len_61_68": {
+   "n": 10,
+   "avp": 39.9,
+   "avd": 24.8,
+   "med_views": 468
+  },
+  "len_82_99": {
+   "n": 2,
+   "avp": 34.6,
+   "avd": 31.5,
+   "med_views": 277
+  },
+  "caps_emoji": {
+   "n": 27,
+   "avp": 42.1,
+   "med_views": 423
+  },
+  "plain": {
+   "n": 3,
+   "avp": 33.7,
+   "med_views": 182
+  },
+  "gpu": {
+   "n": 6,
+   "avp": 44.9,
+   "med_views": 786,
+   "subs": 6
+  },
+  "non_gpu": {
+   "n": 24,
+   "avp": 40.4,
+   "med_views": 283,
+   "subs": 8
+  },
+  "category_life": {
+   "sow030": 162,
+   "sow032": 73,
+   "sow034": 141,
+   "sow036": 115
+  },
+  "core_same_day_life": {
+   "sow031": 442,
+   "sow033": 631,
+   "sow035": 1354,
+   "sow037": 1042
+  }
+ },
+ "retention_watch_ratio_at_20pct": {
+  "sow028": 0.6,
+  "sow029": 0.86,
+  "sow030": 0.58,
+  "sow031": 0.62,
+  "sow032": 0.44,
+  "sow033": 0.57,
+  "sow034_pips": 0.48,
+  "sow035_pips": 0.7
+ },
+ "competitors": {
+  "Techy or Not": {
+   "id": "UC5lOPAwhZ6buYsbWK257YJg",
+   "subs": 24500,
+   "n": 20,
+   "median_views": 9583,
+   "median_len_s": 99,
+   "newest": "2026-12-06T12:58",
+   "outliers": [
+    [
+     84419,
+     105,
+     "2026-11-24T19:48",
+     "Folds Like a Book and Has an Extra Screen? - Meet Huawei's MateBook Fold S",
+     8.8
+    ],
+    [
+     82065,
+     91,
+     "2026-12-03T15:37",
+     "Three Lenses, One Sensor - Is This the Future of Phone Cameras?",
+     8.6
+    ],
+    [
+     77335,
+     103,
+     "2026-11-29T05:00",
+     "Xiaomi Built a Speaker With an Infinite Tunnel of Lights",
+     8.1
+    ]
+   ]
+  },
+  "Neural Stack": {
+   "id": "UCToFxQ5_N2Rr-m5xbhcet6w",
+   "subs": 77800,
+   "n": 20,
+   "median_views": 46829,
+   "median_len_s": 12,
+   "newest": "2026-12-06T12:30",
+   "outliers": [
+    [
+     410794,
+     12,
+     "2026-12-05T05:00",
+     "Client's Ryzen 9850X3D Split in Half! 😱",
+     8.8
+    ],
+    [
+     150174,
+     44,
+     "2026-12-03T05:00",
+     "Faster Than the Entire Internet: Nvidia NVLink",
+     3.2
+    ]
+   ]
+  },
+  "Venom's Tech Shorts": {
+   "id": "UCPjTlVpRM98uyVKLDJKpRrQ",
+   "subs": 231000,
+   "n": 20,
+   "median_views": 43384,
+   "median_len_s": 78,
+   "newest": "2026-12-05T14:08",
+   "outliers": [
+    [
+     475815,
+     171,
+     "2026-11-13T15:05",
+     "Jensen Huang QUITS NVIDIA… Is This the End of an AI Empire?",
+     11.0
+    ],
+    [
+     223496,
+     165,
+     "2026-11-25T14:23",
+     "Samsung S26 Ultra vs iPhone 18 Pro: The Truth!",
+     5.2
+    ],
+    [
+     149025,
+     41,
+     "2026-11-23T14:14",
+     "Your Internet Is MUCH Faster Than You Think!",
+     3.4
+    ]
+   ]
+  },
+  "Techno Ruhez": {
+   "id": "UC8vlDm5xvbxOrCvdu9UNOiA",
+   "subs": 4350000,
+   "n": 20,
+   "median_views": 221973,
+   "median_len_s": 147,
+   "newest": "2026-12-06T06:30",
+   "outliers": [
+    [
+     691682,
+     157,
+     "2026-11-29T06:30",
+     "₹100 Mein Apple Airpods Max ! WTF 🤯 #shorts",
+     3.1
+    ],
+    [
+     685109,
+     697,
+     "2026-11-30T14:30",
+     "The Ultimate Phone Under ₹30,000 🤯",
+     3.1
+    ]
+   ]
+  },
+  "MSquare Tech": {
+   "id": "UCejs-rXRR0Qnj8L-X28CDRA",
+   "subs": 76100,
+   "n": 20,
+   "median_views": 122764,
+   "median_len_s": 40,
+   "newest": "2026-12-06T12:32",
+   "outliers": [
+    [
+     1299487,
+     50,
+     "2026-11-03T10:45",
+     "Top 10 Best Selling Phones in India #tech #technology #shorts",
+     10.6
+    ],
+    [
+     613900,
+     43,
+     "2026-11-29T13:25",
+     "3 secret HomeButton Features #facts #factshorts #shorts",
+     5.0
+    ]
+   ]
+  },
+  "Sillycorns": {
+   "id": "UCKk9JCBLDy6bOp5cUAQYrUQ",
+   "subs": 797000,
+   "n": 20,
+   "median_views": 280706,
+   "median_len_s": 53,
+   "newest": "2026-12-06T04:57",
+   "outliers": [
+    [
+     859178,
+     670,
+     "2026-11-19T14:45",
+     "Samsung is Cooking!",
+     3.1
+    ]
+   ]
+  },
+  "TechWiser": {
+   "id": "UCdp6GUwjKscp5ST4M4WgIpw",
+   "subs": 2600000,
+   "n": 20,
+   "median_views": 299378,
+   "median_len_s": 649,
+   "newest": "2026-12-06T08:02",
+   "outliers": []
+  },
+  "Classy Dash": {
+   "id": "UCB8x3bK08r9wRGJ1PD7vVrg",
+   "subs": 872000,
+   "n": 20,
+   "median_views": 3273710,
+   "median_len_s": 13,
+   "newest": "2026-12-06T14:00",
+   "outliers": [
+    [
+     30403313,
+     16,
+     "2026-11-27T15:00",
+     "Ghar Baithe Cinema Hall! #shorts #shortvideo #viral #trending #ytshorts #fyp #pr",
+     9.3
+    ],
+    [
+     19667783,
+     11,
+     "2026-12-03T04:30",
+     "Magical Christmas Lights! #shorts #shortvideo #viral #trending #ytshorts #fyp #c",
+     6.0
+    ],
+    [
+     10986554,
+     16,
+     "2026-11-30T14:00",
+     "Your Own Mini Cinema! #shorts #shortvideo #viral #trending #ytshorts #projector ",
+     3.4
+    ]
+   ]
+  },
+  "MT GADGET": {
+   "id": "UCxSg2iryonaSrspGIgtSuxw",
+   "subs": 615000,
+   "n": 20,
+   "median_views": 47702,
+   "median_len_s": 45,
+   "newest": "2026-11-30T13:20",
+   "outliers": [
+    [
+     993239,
+     48,
+     "2026-11-27T13:10",
+     "🔥Top 3 Realistic RC Gadgets | AmazonGadgets #shorts #gadgets #youtubeshorts",
+     20.8
+    ],
+    [
+     536662,
+     45,
+     "2026-11-30T13:20",
+     "🔥Top 3 Must-Have Gadgets You Need in 2026! | AmazonGadgets #shorts #gadgets #you",
+     11.3
+    ],
+    [
+     346041,
+     58,
+     "2026-11-13T15:05",
+     "🔥Top 3 Powerful Self Defence Gadgets | AmazonGadgets #shorts #gadgets #youtubesh",
+     7.3
+    ]
+   ]
+  },
+  "Dere Forge": {
+   "id": "UCFX2PkSINXlxrH_y_Ti5VEA",
+   "subs": 475000,
+   "n": 14,
+   "median_views": 31956,
+   "median_len_s": 49,
+   "newest": "2026-11-27T05:35",
+   "outliers": [
+    [
+     7094292,
+     49,
+     "2026-10-02T05:12",
+     "Introducing the \"VitaWear SmartBand,\" a next-generation wearablegadget #shorts #",
+     222.0
+    ],
+    [
+     1625860,
+     46,
+     "2026-09-28T17:56",
+     "Introducing the \"VitaWear SmartBand,\" a next-generation wearablegadget #shorts #",
+     50.9
+    ],
+    [
+     474726,
+     59,
+     "2026-10-06T05:08",
+     "Introducing the \"VitaWear SmartBand,\" a next-generation wearablegadget #shorts #",
+     14.9
+    ]
+   ]
+  }
+ }
+}
