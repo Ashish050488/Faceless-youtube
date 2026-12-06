@@ -768,5 +768,19 @@
   "instagram": {
    "reel": "requested 2026-12-04T13:06Z via Instagram session"
   }
+ },
+ {
+  "slug": "sow038-amazon-trainium3sr",
+  "title": "Amazon Split AI Across TWO Chips to Make It 5x Faster? ⚡",
+  "brand": "Amazon",
+  "format": "long",
+  "status": "scripted",
+  "slot": "long",
+  "date": "2026-12-06",
+  "for_date": "2026-12-06",
+  "scripted_at": "2026-12-06T02:40Z",
+  "publish": "public as soon as ready (owner)",
+  "verdict": "WRECK 47.5 (shown 48)",
+  "hypothesis": "Third long video: AI-hardware priority topic from a new top brand (Amazon) in our 'how it actually works' format with an everyday hook (why AI types slowly); tests whether a concept explainer + WRECK verdict holds watch time vs sow015/sow027."
  }
 ]

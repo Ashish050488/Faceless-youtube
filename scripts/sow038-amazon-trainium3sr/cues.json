@@ -1,0 +1,723 @@
+{
+ "id": "sow038-amazon-trainium3sr",
+ "format": "long",
+ "slot": "long",
+ "export": "1920×1080 30 fps, H.264 High, CRF 23, maxrate 6 Mbps (bufsize 12M), AAC 160 k, +faststart; watermark top-left x 48 y 40 h 56 on every frame except the end card (state/brand.md)",
+ "rules": "Same long mode as sow015/sow027: PRODUCTION_SPEC §1/§3/§9 scaled to 16:9 — real images ≥ 60 % of runtime, ≥ 12 distinct real images (AZ-1…AZ-12), a detailed 2-D object in every scene, every number shown. Chapter cards at each chapter start (1.5 s). Flat light backgrounds only. Chips/racks are dark/silver → cut-outs on light backgrounds (rembg), full-bleed only for AZ-6/AZ-7/AZ-8. Draw NO Amazon/AWS/NVIDIA logos ourselves (text names only); logos inside official cards AZ-8–AZ-11 stay as published. Token example 'unbelievable' is illustrative and labelled 'example'.",
+ "numbers_shown": [
+  "2,200 tokens/s",
+  "~5×",
+  "400+ tokens/s",
+  "144 GB",
+  "4.9 TB/s",
+  "144 chips",
+  "362 PF FP8",
+  "~1 trillion parameters",
+  "2 GW",
+  "6×",
+  "10×",
+  "5× bandwidth",
+  "2× memory",
+  "H2 2027",
+  "48/100"
+ ],
+ "official_clips": "None (Amazon pages show stills only). Do not use keynote video.",
+ "palette_for_this_video": "paper #FAF8F5 main; lavender = prefill/how it works; mint = SRAM decode chip; blush = bottleneck + the catch; marigold = questions + metaphor; ember accent for every number",
+ "assets": "assets_sources.md (AZ-1…AZ-12, all from aboutamazon.com newsroom, ≥ 1596 px)",
+ "new_objects": "tokenStream (chat box, word-chips land one at a time + cursor; `speed`), hbmPipe (die + 4 HBM stacks, packets labelled crawl through a pipe whose width animates: `width`, `labels`), chefFridge (flat chef + stove left, fridge at `dist`; chef walks there and back; `dist` animates to 0 for 'fridge moved'), prefillDecodeSplit (two chips 'prefill' / 'decode' joined by a link with moving packets; prompt card in, hand-off arrow, token chips out) → ai.js / compute.js; add all to render/kit/OBJECTS.md. Reuse everything else.",
+ "chapters": "Chapter starts in script.md headers are estimates (~140 wpm). Write the real start of each [CHn]/[VERDICT] in qa.md 'chapters:' so the description is corrected before upload.",
+ "thumbnail": {
+  "words": "SPLIT IN 2?",
+  "number": "5× FASTER",
+  "emotion_object": "arrowPointer (red curved arrow) pointing at the hand-off between the two chips — no verdict shown",
+  "image": "AZ-4 Trainium3SR rack cut-out, tilted ~-6°, ≥ 55 % width (rack + AZ-1 chip inset), strong drop shadow, on marigold block",
+  "variant_B": "words 'AI TYPES SLOW?', number '2,200/s', object questionStamp, image AZ-2 Trainium3 chip photo",
+  "size": "thumbnail.jpg 1280×720 per PRODUCTION_SPEC §9 (phone test 168×94 in check.py); frame 0 = poster A"
+ },
+ "scenes": [
+  {
+   "n": 1,
+   "chapter": 1,
+   "anchor": "You ask an AI a question.",
+   "bg": "paper",
+   "image": "AZ-2 Trainium3 chip photo cut-out, centred 62% width, tilted -6°",
+   "object": "speechBubble (right of chip) with 3 wavy lines typing in one by one",
+   "text": "WHY SO SLOW?",
+   "sfx": "whoosh-up",
+   "note": "frame 1 = thumbnail poster A look"
+  },
+  {
+   "n": 2,
+   "chapter": 1,
+   "anchor": "while it types, piece by piece.",
+   "bg": "paper",
+   "image": "AZ-2 chip shrinks to 40% left",
+   "object": "tokenStream (NEW): chat box, word-chips 'The' 'chip' 'is' 'fast' land one at a time, blinking cursor",
+   "text": "1 BY 1",
+   "sfx": "tick"
+  },
+  {
+   "n": 3,
+   "chapter": 1,
+   "anchor": "Amazon just built a chip for exactly that moment.",
+   "bg": "lavender",
+   "image": "AZ-4 Trainium3SR rack cut-out, centred 55% height",
+   "object": "label 'Trainium3SR' slides up under the rack; ring callout on rack",
+   "text": "TRAINIUM3SR",
+   "sfx": "whoosh-up"
+  },
+  {
+   "n": 4,
+   "chapter": 1,
+   "anchor": "up to twenty-two hundred tokens a second.",
+   "bg": "paper",
+   "image": "AZ-4 rack small left",
+   "object": "counter rolls 0 → 2,200 + unit 'tokens/s'; dialScale needle to max",
+   "text": "2,200/s",
+   "sfx": "riser"
+  },
+  {
+   "n": 5,
+   "chapter": 1,
+   "anchor": "nearly five times faster than before.",
+   "bg": "paper",
+   "image": "AZ-1 Trainium3 render small left",
+   "object": "bars: 400 vs 2,200 to scale (ember bar 5.5× taller)",
+   "text": "~5×",
+   "sfx": "pop"
+  },
+  {
+   "n": 6,
+   "chapter": 1,
+   "anchor": "How does it actually work?",
+   "bg": "marigold",
+   "image": "AZ-1 Trainium3 render centred 50% width",
+   "object": "questionStamp slams next to chip",
+   "text": "HOW?",
+   "sfx": "stamp"
+  },
+  {
+   "n": 7,
+   "chapter": 1,
+   "anchor": "Spec, or wreck?",
+   "bg": "paper",
+   "image": "AZ-4 rack centred",
+   "object": "see-saw SPEC/WRECK wobbles (no verdict)",
+   "text": "SPEC OR WRECK?",
+   "sfx": "whoosh"
+  },
+  {
+   "n": 8,
+   "chapter": 2,
+   "anchor": "the AI does two different jobs.",
+   "bg": "paper",
+   "image": "AZ-2 chip small top-centre",
+   "object": "chapterCard 'CHAPTER 2 · Two jobs inside every answer' (1.5 s) → two pills 'READ' / 'WRITE'",
+   "text": "2 JOBS",
+   "sfx": "whoosh-up"
+  },
+  {
+   "n": 9,
+   "chapter": 2,
+   "anchor": "Engineers call it prefill.",
+   "bg": "lavender",
+   "image": "AZ-2 chip left 35%",
+   "object": "paramCloud lights ALL nodes at once (parallel), label 'prefill'",
+   "text": "PREFILL",
+   "sfx": "pop"
+  },
+  {
+   "n": 10,
+   "chapter": 2,
+   "anchor": "Every file you pasted in.",
+   "bg": "lavender",
+   "image": "AZ-2 chip left",
+   "object": "document cards (photoStack n=5) fly into the cloud together",
+   "text": "ALL AT ONCE",
+   "sfx": "whoosh"
+  },
+  {
+   "n": 11,
+   "chapter": 2,
+   "anchor": "That's called decode.",
+   "bg": "blush",
+   "image": "AZ-1 render left 35%",
+   "object": "tokenStream: one word-chip at a time, label 'decode'",
+   "text": "DECODE",
+   "sfx": "tick"
+  },
+  {
+   "n": 12,
+   "chapter": 2,
+   "anchor": "Decode makes one token at a time.",
+   "bg": "blush",
+   "image": "AZ-1 render left",
+   "object": "counter 1 → 2 → 3 with token chips chained by arrows",
+   "text": "1 TOKEN",
+   "sfx": "tick"
+  },
+  {
+   "n": 13,
+   "chapter": 2,
+   "anchor": "A token is a small chunk of text.",
+   "bg": "paper",
+   "image": "AZ-1 render small",
+   "object": "word 'unbelievable' splits into chips 'un' 'believ' 'able' (illustrative, label 'example')",
+   "text": "TOKEN",
+   "sfx": "pop"
+  },
+  {
+   "n": 14,
+   "chapter": 2,
+   "anchor": "You have to wait in line.",
+   "bg": "paper",
+   "image": "AZ-2 chip small",
+   "object": "hourglass sand falls beside a queue of 6 token chips",
+   "text": "WAIT",
+   "sfx": "tick"
+  },
+  {
+   "n": 15,
+   "chapter": 2,
+   "anchor": "It's really being written that way.",
+   "bg": "paper",
+   "image": "AZ-2 chip small",
+   "object": "speechBubble text appears chip by chip, cursor blinks",
+   "text": "REAL TYPING",
+   "sfx": "pop"
+  },
+  {
+   "n": 16,
+   "chapter": 3,
+   "anchor": "the slow part is the math, right?",
+   "bg": "paper",
+   "image": "AZ-1 render centred 45%",
+   "object": "chapterCard 'CHAPTER 3 · The real bottleneck: memory' → coreGrid on the die sweeps fast",
+   "text": "MATH?",
+   "sfx": "whoosh-up"
+  },
+  {
+   "n": 17,
+   "chapter": 3,
+   "anchor": "Not so fast.",
+   "bg": "blush",
+   "image": "AZ-1 render",
+   "object": "crossMark slams over the 'MATH?' word",
+   "text": "NOT MATH",
+   "sfx": "stamp"
+  },
+  {
+   "n": 18,
+   "chapter": 3,
+   "anchor": "the chip pulls the model's data from memory.",
+   "bg": "paper",
+   "image": "AZ-1 render left 40%",
+   "object": "hbmPipe (NEW): die + 4 HBM stacks, packets 'weights' 'keys' 'values' crawl through a narrow pipe",
+   "text": "MEMORY",
+   "sfx": "whoosh"
+  },
+  {
+   "n": 19,
+   "chapter": 3,
+   "anchor": "They call it memory-bound.",
+   "bg": "paper",
+   "image": "AZ-1 render",
+   "object": "label 'memory-bound' under the pipe; ring on the narrow pipe",
+   "text": "MEMORY-BOUND",
+   "sfx": "pop",
+   "note": "credit line under: 'NVIDIA Technical Blog'"
+  },
+  {
+   "n": 20,
+   "chapter": 3,
+   "anchor": "A super fast chef… with a fridge across the room.",
+   "bg": "marigold",
+   "image": "AZ-1 render small top-left (stays on screen)",
+   "object": "chefFridge (NEW): flat chef at stove left, fridge far right, dashed path",
+   "text": "CHEF & FRIDGE",
+   "sfx": "whoosh"
+  },
+  {
+   "n": 21,
+   "chapter": 3,
+   "anchor": "the chef walks to the fridge and back.",
+   "bg": "marigold",
+   "image": "AZ-1 render small",
+   "object": "chefFridge: chef walks to fridge and back, step counter 1,2,3…",
+   "text": "EVERY TRIP",
+   "sfx": "tick"
+  },
+  {
+   "n": 22,
+   "chapter": 3,
+   "anchor": "High-bandwidth memory.",
+   "bg": "paper",
+   "image": "AZ-2 chip photo centred 50%, ring on the HBM area",
+   "object": "hbmPipe stacks highlight, label 'HBM'",
+   "text": "HBM",
+   "sfx": "pop"
+  },
+  {
+   "n": 23,
+   "chapter": 3,
+   "anchor": "a hundred and forty-four gigabytes of it.",
+   "bg": "paper",
+   "image": "AZ-2 chip left",
+   "object": "ramStick n=4 stack + counter 0 → 144 GB",
+   "text": "144 GB",
+   "sfx": "riser"
+  },
+  {
+   "n": 24,
+   "chapter": 3,
+   "anchor": "four point nine terabytes a second.",
+   "bg": "paper",
+   "image": "AZ-2 chip left",
+   "object": "dialScale needle to 4.9 TB/s",
+   "text": "4.9 TB/s",
+   "sfx": "riser"
+  },
+  {
+   "n": 25,
+   "chapter": 3,
+   "anchor": "for decode, it's still the bottleneck.",
+   "bg": "blush",
+   "image": "AZ-2 chip",
+   "object": "hbmPipe pipe narrows, packets queue",
+   "text": "STILL SLOW",
+   "sfx": "tick"
+  },
+  {
+   "n": 26,
+   "chapter": 3,
+   "anchor": "up to a hundred and forty-four of them into one server.",
+   "bg": "paper",
+   "image": "AZ-5 racks cut-out centred 60% height",
+   "object": "coreGrid 12×12 = 144 cells fill",
+   "text": "144 CHIPS",
+   "sfx": "riser"
+  },
+  {
+   "n": 27,
+   "chapter": 3,
+   "anchor": "up to three hundred and sixty-two petaflops.",
+   "bg": "paper",
+   "image": "AZ-5 racks left",
+   "object": "counter 0 → 362 PF, small label 'FP8'",
+   "text": "362 PF",
+   "sfx": "riser"
+  },
+  {
+   "n": 28,
+   "chapter": 3,
+   "anchor": "a low-precision number format AI uses.",
+   "bg": "lavender",
+   "image": "AZ-5 racks small",
+   "object": "pill 'FP8 = 8-bit numbers' beside a bit row of 8 squares",
+   "text": "FP8",
+   "sfx": "pop"
+  },
+  {
+   "n": 29,
+   "chapter": 3,
+   "anchor": "Even all that power waits on the fridge.",
+   "bg": "marigold",
+   "image": "AZ-5 racks small",
+   "object": "chefFridge: chef waits, tapping foot, fridge far",
+   "text": "WAITING",
+   "sfx": "tick"
+  },
+  {
+   "n": 30,
+   "chapter": 4,
+   "anchor": "It split the job in two.",
+   "bg": "paper",
+   "image": "AZ-4 Trainium3SR rack centred 60% height",
+   "object": "chapterCard 'CHAPTER 4 · Split the answer in two' → prefillDecodeSplit (NEW) draws two chips",
+   "text": "SPLIT IN 2",
+   "sfx": "whoosh-up"
+  },
+  {
+   "n": 31,
+   "chapter": 4,
+   "anchor": "One fast network between them. One software kit.",
+   "bg": "paper",
+   "image": "AZ-4 rack small",
+   "object": "prefillDecodeSplit: 2 chips + link line with moving packets + SDK pill under",
+   "text": "2 CHIPS · 1 LINK",
+   "sfx": "pop"
+  },
+  {
+   "n": 32,
+   "chapter": 4,
+   "anchor": "Chip one is Trainium three.",
+   "bg": "lavender",
+   "image": "AZ-1 render left 40%",
+   "object": "chipDie labelled 'Trainium3 → prefill', cells fill all at once",
+   "text": "PREFILL CHIP",
+   "sfx": "pop"
+  },
+  {
+   "n": 33,
+   "chapter": 4,
+   "anchor": "It's built on S RAM.",
+   "bg": "mint",
+   "image": "AZ-4 rack right 40%",
+   "object": "chipDie mode sram: grid of on-die memory cells glowing, label 'SRAM'",
+   "text": "SRAM",
+   "sfx": "pop"
+  },
+  {
+   "n": 34,
+   "chapter": 4,
+   "anchor": "This chip has one job: decode.",
+   "bg": "mint",
+   "image": "AZ-4 rack",
+   "object": "tokenStream fast: chips stream out quickly",
+   "text": "DECODE CHIP",
+   "sfx": "tick"
+  },
+  {
+   "n": 35,
+   "chapter": 4,
+   "anchor": "it largely removes the memory bottleneck.",
+   "bg": "paper",
+   "image": "AZ-4 rack small",
+   "object": "hbmPipe pipe widens; slash over 'bottleneck' (Amazon's claim pill)",
+   "text": "AMAZON SAYS",
+   "sfx": "whoosh"
+  },
+  {
+   "n": 36,
+   "chapter": 4,
+   "anchor": "So your prompt goes into Trainium three.",
+   "bg": "paper",
+   "image": "AZ-1 render left, AZ-4 rack right (both small, 40% each, nothing overlaps)",
+   "object": "prefillDecodeSplit: prompt card enters chip 1, hand-off arrow to chip 2",
+   "text": "HAND-OFF",
+   "sfx": "whoosh"
+  },
+  {
+   "n": 37,
+   "chapter": 4,
+   "anchor": "The fridge just moved right next to the stove.",
+   "bg": "marigold",
+   "image": "AZ-4 rack small top-left",
+   "object": "chefFridge: fridge slides next to stove, chef cooks fast",
+   "text": "FRIDGE MOVED",
+   "sfx": "whoosh"
+  },
+  {
+   "n": 38,
+   "chapter": 4,
+   "anchor": "A whole separate chip, built only for the writing part.",
+   "bg": "paper",
+   "image": "AZ-4 rack centred 60% height",
+   "object": "stamp 'DECODE ONLY' on the rack image corner",
+   "text": "NEW CHIP",
+   "sfx": "stamp"
+  },
+  {
+   "n": 39,
+   "chapter": 5,
+   "anchor": "Now, the numbers.",
+   "bg": "paper",
+   "image": "AZ-8 Ergo card full-bleed (keep box = text block)",
+   "object": "chapterCard 'CHAPTER 5 · The numbers'",
+   "text": "THE NUMBERS",
+   "sfx": "whoosh-up"
+  },
+  {
+   "n": 40,
+   "chapter": 5,
+   "anchor": "About a trillion parameters.",
+   "bg": "lavender",
+   "image": "AZ-8 Ergo card small top",
+   "object": "paramCloud n=60 + counter '~1 trillion'",
+   "text": "~1 TRILLION",
+   "sfx": "riser"
+  },
+  {
+   "n": 41,
+   "chapter": 5,
+   "anchor": "more than four hundred tokens a second.",
+   "bg": "paper",
+   "image": "AZ-1 render left",
+   "object": "bars: first bar rises to 400 (label 'Trainium3')",
+   "text": "400+/s",
+   "sfx": "riser"
+  },
+  {
+   "n": 42,
+   "chapter": 5,
+   "anchor": "Up to twenty-two hundred tokens a second.",
+   "bg": "paper",
+   "image": "AZ-4 rack left",
+   "object": "bars: second ember bar rises to 2,200 (to scale), label 'Trainium3 + 3SR'",
+   "text": "2,200/s",
+   "sfx": "riser"
+  },
+  {
+   "n": 43,
+   "chapter": 5,
+   "anchor": "That's nearly five times faster.",
+   "bg": "paper",
+   "image": "AZ-4 rack",
+   "object": "bars stay; pill '~5×' between bars",
+   "text": "~5×",
+   "sfx": "pop"
+  },
+  {
+   "n": 44,
+   "chapter": 5,
+   "anchor": "They ask hundreds.",
+   "bg": "paper",
+   "image": "AZ-11 Bedrock card small top",
+   "object": "speechBubble ×8 stacking (agent calls)",
+   "text": "100s OF CALLS",
+   "sfx": "pop"
+  },
+  {
+   "n": 45,
+   "chapter": 5,
+   "anchor": "and calls it again.",
+   "bg": "paper",
+   "image": "AZ-11 card small",
+   "object": "loop arrow: plan → call → read → call (4 nodes)",
+   "text": "AGENT LOOP",
+   "sfx": "whoosh"
+  },
+  {
+   "n": 46,
+   "chapter": 5,
+   "anchor": "It stacks up, call after call.",
+   "bg": "paper",
+   "image": "AZ-4 rack small",
+   "object": "clockRing: 5 slow laps vs 1 fast lap side by side (illustrative, no numbers)",
+   "text": "ADDS UP",
+   "sfx": "tick"
+  },
+  {
+   "n": 47,
+   "chapter": 5,
+   "anchor": "Quick one.",
+   "bg": "marigold",
+   "image": "AZ-2 chip small",
+   "object": "pill 'SUBSCRIBE · one honest verdict' bounces",
+   "text": "SUBSCRIBE",
+   "sfx": "pop"
+  },
+  {
+   "n": 48,
+   "chapter": 6,
+   "anchor": "So who actually uses these chips?",
+   "bg": "paper",
+   "image": "AZ-6 data-centre exterior full-bleed",
+   "object": "chapterCard 'CHAPTER 6 · Who runs on Trainium'",
+   "text": "WHO USES IT?",
+   "sfx": "whoosh-up"
+  },
+  {
+   "n": 49,
+   "chapter": 6,
+   "anchor": "Amazon lists Anthropic and OpenAI as Trainium customers.",
+   "bg": "paper",
+   "image": "AZ-9 Anthropic card (left 45%) + AZ-10 OpenAI card (right 45%) stacked vertically centred",
+   "object": "label 'customers' under both",
+   "text": "CUSTOMERS",
+   "sfx": "pop",
+   "note": "stacked top/bottom, never half-and-half sideways"
+  },
+  {
+   "n": 50,
+   "chapter": 6,
+   "anchor": "about two gigawatts of Trainium capacity.",
+   "bg": "paper",
+   "image": "AZ-10 OpenAI card small top",
+   "object": "plug + bolt filling, counter 0 → 2 GW",
+   "text": "2 GW",
+   "sfx": "riser"
+  },
+  {
+   "n": 51,
+   "chapter": 6,
+   "anchor": "Trainium four was first promised at six times the compute",
+   "bg": "lavender",
+   "image": "AZ-5 racks (Trainium4 preview image) centred",
+   "object": "bars: '6×' bar",
+   "text": "6×",
+   "sfx": "pop"
+  },
+  {
+   "n": 52,
+   "chapter": 6,
+   "anchor": "Now Amazon says ten times.",
+   "bg": "lavender",
+   "image": "AZ-5 racks",
+   "object": "bars: 6× slashed, ember 10× bar rises",
+   "text": "10×",
+   "sfx": "riser"
+  },
+  {
+   "n": 53,
+   "chapter": 6,
+   "anchor": "five times the memory bandwidth, and twice the memory.",
+   "bg": "paper",
+   "image": "AZ-5 racks small",
+   "object": "hbmPipe pipe 5× wider label '5× bandwidth' + ramStick 2 stacks '2× memory'",
+   "text": "5× · 2×",
+   "sfx": "pop"
+  },
+  {
+   "n": 54,
+   "chapter": 6,
+   "anchor": "the second half of twenty twenty-seven.",
+   "bg": "paper",
+   "image": "AZ-5 racks small",
+   "object": "calendar flips to 'H2 2027'",
+   "text": "H2 2027",
+   "sfx": "flip"
+  },
+  {
+   "n": 55,
+   "chapter": 7,
+   "anchor": "Sounds great, right?",
+   "bg": "blush",
+   "image": "AZ-4 rack centred",
+   "object": "chapterCard 'CHAPTER 7 · Here's the catch'",
+   "text": "THE CATCH",
+   "sfx": "whoosh-up"
+  },
+  {
+   "n": 56,
+   "chapter": 7,
+   "anchor": "You can't buy this chip.",
+   "bg": "blush",
+   "image": "AZ-4 rack",
+   "object": "crossMark over a shopping cart pill 'BUY'",
+   "text": "CAN'T BUY",
+   "sfx": "stamp"
+  },
+  {
+   "n": 57,
+   "chapter": 7,
+   "anchor": "It lives inside Amazon's cloud, and you rent it.",
+   "bg": "paper",
+   "image": "AZ-7 data-centre interior (water cooling) full-bleed",
+   "object": "pill 'RENT ONLY' + cloud outline",
+   "text": "RENT ONLY",
+   "sfx": "pop"
+  },
+  {
+   "n": 58,
+   "chapter": 7,
+   "anchor": "only in limited preview.",
+   "bg": "blush",
+   "image": "AZ-4 rack small",
+   "object": "stamp 'LIMITED PREVIEW'",
+   "text": "PREVIEW",
+   "sfx": "stamp"
+  },
+  {
+   "n": 59,
+   "chapter": 7,
+   "anchor": "No firm date.",
+   "bg": "blush",
+   "image": "AZ-4 rack small",
+   "object": "calendar with '?' page",
+   "text": "NO DATE",
+   "sfx": "flip"
+  },
+  {
+   "n": 60,
+   "chapter": 7,
+   "anchor": "There's no public price yet, either.",
+   "bg": "blush",
+   "image": "AZ-4 rack small",
+   "object": "priceTag with '$ ?' swings",
+   "text": "NO PRICE",
+   "sfx": "pop"
+  },
+  {
+   "n": 61,
+   "chapter": 7,
+   "anchor": "Twenty-two hundred tokens a second is \"up to\".",
+   "bg": "paper",
+   "image": "AZ-8 Ergo card small top",
+   "object": "finePrint: claim '2,200 tokens/s' + fine lines 'up to' 'Amazon's Ergo' 'measured by Amazon'",
+   "text": "\"UP TO\"",
+   "sfx": "pop"
+  },
+  {
+   "n": 62,
+   "chapter": 7,
+   "anchor": "No independent test exists yet.",
+   "bg": "blush",
+   "image": "AZ-4 rack small",
+   "object": "reviewCard with NO tick + questionStamp",
+   "text": "NO TEST YET",
+   "sfx": "stamp"
+  },
+  {
+   "n": 63,
+   "chapter": 7,
+   "anchor": "including partners' models.",
+   "bg": "paper",
+   "image": "AZ-11 Bedrock card small",
+   "object": "appTile ×4 generic model tiles, ? on each",
+   "text": "MORE MODELS?",
+   "sfx": "pop"
+  },
+  {
+   "n": 64,
+   "chapter": 8,
+   "anchor": "So, by our score?",
+   "bg": "paper",
+   "image": "AZ-4 rack small top",
+   "object": "scoreTable rows: Price 12.5/25 · Claim 12/20 · New 7.5/15 · Lasts 7.5/15 · Catch 8/15 · Buy 0/10 · TOTAL 47.5",
+   "text": "SCORE",
+   "sfx": "whoosh-up",
+   "note": "chapter 'Verdict: spec or wreck?'"
+  },
+  {
+   "n": 65,
+   "chapter": 8,
+   "anchor": "Forty-eight out of a hundred.",
+   "bg": "paper",
+   "image": "AZ-4 rack centred",
+   "object": "counter rolls 0 → 48 /100",
+   "text": "48",
+   "sfx": "riser"
+  },
+  {
+   "n": 66,
+   "chapter": 8,
+   "anchor": "It's a wreck. For now.",
+   "bg": "blush",
+   "image": "AZ-4 rack centred",
+   "object": "k falls (WRECK logo animation) + stamp 'WRECK · for now'",
+   "text": "WRECK",
+   "sfx": "stamp"
+  },
+  {
+   "n": 67,
+   "chapter": 8,
+   "anchor": "If you build AI agents on Amazon's cloud",
+   "bg": "paper",
+   "image": "AZ-6 exterior small",
+   "object": "pill 'AI agent builders: watch it'",
+   "text": "WATCH IT",
+   "sfx": "pop"
+  },
+  {
+   "n": 68,
+   "chapter": 8,
+   "anchor": "Be honest.",
+   "bg": "marigold",
+   "image": "AZ-4 rack small",
+   "object": "end card: 'SPEC SCORE 48' + question 'Would you notice 5× faster AI?' (no watermark on end card)",
+   "text": "5× FASTER?",
+   "sfx": "whoosh"
+  }
+ ]
+}
