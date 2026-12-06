@@ -1496,5 +1496,37 @@
    "Notebookcheck",
    "Engadget"
   ]
+ },
+ {
+  "date": "2026-12-05",
+  "slot": "all",
+  "type": "none",
+  "status": "missed",
+  "reason": "Worker restarts; no slots ran on Sat 5 Dec. No Saturday Shorts to cross-post."
+ },
+ {
+  "date": "2026-12-06",
+  "slot": "10:17 IST",
+  "type": "carousel",
+  "category": "software end-of-life",
+  "topic": "Microsoft products killed in 2026: Publisher retired Oct 2026, Office 2021 support ended 13 Oct 2026, Windows 11 SE support ended Oct 2026",
+  "status": "published",
+  "postId": "b8a2c775-ac5c-4e28-9743-2476b99794d4",
+  "platformPostId": "18048093140839679",
+  "permalink": "https://www.instagram.com/p/DgmCXKRDYC0/",
+  "sources": [
+   "https://support.microsoft.com/en-us/office/system-requirements/end-of-support-for-office-2021",
+   "https://learn.microsoft.com/en-us/education/windows/windows-11-se-overview",
+   "https://learn.microsoft.com/en-gb/answers/questions/5898632/publisher-being-terminated-october-2026",
+   "https://www.engadget.com/2331681/microsoft-products-services-discontinued-2026/"
+  ],
+  "images": [
+   "Microsoft logo (Wikimedia Commons)"
+  ],
+  "test_vars": {
+   "slides": 6,
+   "hook": "are you affected",
+   "image": "logo"
+  }
  }
 ]
