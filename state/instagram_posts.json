@@ -1576,5 +1576,20 @@
    "posted_at": "~10:22 AM IST",
    "notes": "Pixel Tag vs SmartTag 3 dropped (Engadget only)"
   }
+ },
+ {
+  "date": "2026-12-07",
+  "slot": null,
+  "type": "reel_crosspost",
+  "category": "gadgets",
+  "topic": "Ambrane Swift Tag ₹999 tracker (YouTube Short zrgF4aS9Gzk)",
+  "status": "published",
+  "youtube_id": "zrgF4aS9Gzk",
+  "platformPostId": "18042263207903646",
+  "permalink": "https://www.instagram.com/reel/Dgo7uwxhK-J/",
+  "test_vars": {
+   "posted_at": "~1:22 PM IST",
+   "notes": "3 tries blocked by auto-mode check outage; retried after 10 min"
+  }
  }
 ]
