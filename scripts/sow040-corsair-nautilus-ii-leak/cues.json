@@ -1,0 +1,155 @@
+{
+ "id": "sow040-corsair-nautilus-ii-leak",
+ "format": "short",
+ "export": "PRODUCTION_SPEC §6 (1080×1920, ≤ 20 MB)",
+ "rules": "PRODUCTION_SPEC §1/§3/§9; brand palette (state/brand.md); 1–3 words on screen; a detailed 2-D object in every shot; watermark below content; logo end card; audio LOCKED. Length 45–55 s, HARD CAP 58 s. Images are 1200×675 originals: NEVER upscale (≤ 1.0× native, see assets_sources.md). Draw no Corsair sail logo (plain text 'CORSAIR' only). Never paint cracks/drips onto Corsair's photos — leaks are our own aioPump object. Never show 'RECALL', 'DANGER', 'FIRE' or a damage-coverage claim.",
+ "numbers_shown": [
+  "1 IN 2,000",
+  "0.05%",
+  "$89.99",
+  "SEPT 17",
+  "< 3 MONTHS",
+  "FREE",
+  "35/100"
+ ],
+ "official_clips": "none (Corsair press page has no product clip; corsair.com blocks automated fetches)",
+ "palette_for_this_video": "sky for hook/question/score; paper for numbers/price; lavender for the cause + fix; blush for THE CATCH + WRECK",
+ "assets": "assets_sources.md (A hero: two NAUTILUS II RS LCD 360 coolers, cut out; B black build; C white build; D pump on motherboard; E PC in room; F fans). All 1200×675: no upscaling, crop without stretching.",
+ "new_objects": "aioPump (NEW, reusable for any liquid-cooling story): side view of an AIO pump block on a CPU — cold plate, pump housing (round cap), two tubes rising off-frame, mounting bracket arms with 4 screws on the board; options: squeezeAt = bracket arms press down + red pressure arrows, crackAt = hairline crack zig-zags across the housing, leakAt = blue drops (reuse waterDrop) fall and pool, swapAt = old bracket slides out, new bracket (marigold outline, 'NEW' pill) slides in and the arrows turn calm green, colour black/white. Add to render/kit (compute.js or new cooling.js) and to render/kit/OBJECTS.md. Reuse: waterDrop, radiatorUnfold, fan, gpuCard, ramStick, ssd, priceTag, calendar, progressPips, counter, bigWord, stamp, questionStamp, finePrint, focusFrame, scoreTable, speechBubble, pill, label, crossMark, arrowPointer, monitorOutline.",
+ "scenes": [
+  {
+   "n": 1,
+   "anchor": "Corsair just paused its new liquid coolers.",
+   "bg": "sky",
+   "image": "A cut out, centre, 90% width (≤ native px), slow scale 1.00→1.04",
+   "object": "stamp 'PAUSED' slams diagonally across the lower third of A; small pill 'NAUTILUS II' above",
+   "text": "PAUSED",
+   "sfx": "whoosh + stamp",
+   "note": "frame 1 = poster A layout (A hero + 'LEAKING?!' + waterDrop accent)"
+  },
+  {
+   "n": 2,
+   "anchor": "Why? Some leak!",
+   "bg": "sky",
+   "image": "A 70% centre",
+   "object": "waterDrop ×3 fall from A's pump cap and splash below it; questionStamp 'why?' pops top-right",
+   "text": "SOME LEAK",
+   "sfx": "drip ×3"
+  },
+  {
+   "n": 3,
+   "anchor": "Three numbers, one fix, one catch.",
+   "bg": "sky",
+   "image": "A small (35%) top",
+   "object": "progressPips 3 marigold (numbers) + 1 green (fix) + 1 red (catch); pips stay pinned top through scenes 4–11",
+   "text": "3 + 1 + 1",
+   "sfx": "tick ×5"
+  },
+  {
+   "n": 4,
+   "anchor": "Get this. About one in two thousand leaked.",
+   "bg": "paper",
+   "image": "none",
+   "object": "counter grid: 2,000 tiny cooler icons (50×40 dots) fill in fast, ONE turns blue and drips (waterDrop); finePrint '≈ 0.05% of units sold (Corsair)'",
+   "text": "1 IN 2,000",
+   "sfx": "fill tick + drip",
+   "pip": 1
+  },
+  {
+   "n": 5,
+   "anchor": "Owners say coolant dripped onto graphics cards.",
+   "bg": "paper",
+   "image": "E 80% width top half (≤ native)",
+   "object": "gpuCard below E; waterDrop drops land on the shroud, small puddle; tiny labels 'motherboards' 'SSDs' fade in beside it (ssd + ramStick icons)",
+   "text": "ON YOUR GPU",
+   "sfx": "drip + low thud"
+  },
+  {
+   "n": 6,
+   "anchor": "They're from ninety dollars, barely three months old.",
+   "bg": "paper",
+   "image": "B 85% width centre",
+   "object": "priceTag '$89.99' swings in top-left of B; calendar flips to 'SEPT 17' then a bracket bar '< 3 MONTHS' grows to 'DEC 7'",
+   "text": "$89.99",
+   "sfx": "cash tick + page flip",
+   "pip": "2 + 3"
+  },
+  {
+   "n": 7,
+   "anchor": "The cause? The bracket can crack the pump.",
+   "bg": "lavender",
+   "image": "D 90% width top (≤ native), focusFrame on the pump block",
+   "object": "aioPump (NEW) below D: squeezeAt on 'bracket' (red pressure arrows press down), crackAt on 'crack' (hairline zig-zag), leakAt right after (2 drops)",
+   "text": "TOO MUCH PRESSURE",
+   "sfx": "creak + crack"
+  },
+  {
+   "n": 8,
+   "anchor": "Follow for one honest verdict a day.",
+   "bg": "sky",
+   "image": "A small 40% centre",
+   "object": "pill 'FOLLOW' with fingerTap; speechBubble '1 verdict / day'",
+   "text": "FOLLOW",
+   "sfx": "pop"
+  },
+  {
+   "n": 9,
+   "anchor": "The fix? If you own one, you get a free new bracket.",
+   "bg": "lavender",
+   "image": "C 85% width top (≤ native)",
+   "object": "aioPump swapAt: old bracket slides out, NEW bracket slides in, arrows turn green; priceTag '$0 · FREE' on the new bracket",
+   "text": "FREE BRACKET",
+   "sfx": "click + chime",
+   "pip": 4
+  },
+  {
+   "n": 10,
+   "anchor": "Here's the catch. A bracket can't fix a cracked pump.",
+   "bg": "blush",
+   "image": "none",
+   "object": "aioPump already cracked (crack visible), new bracket snaps on, crack stays + one drop still falls; crossMark over the crack",
+   "text": "STILL CRACKED",
+   "sfx": "error buzz",
+   "pip": 5
+  },
+  {
+   "n": 11,
+   "anchor": "See a crack on your pump? Power down. Contact Corsair.",
+   "bg": "blush",
+   "image": "B 70% width (≤ native)",
+   "object": "focusFrame magnifier sweeps the pump on B (our own lens, no painted crack); then a power-button icon (circle + line, label object) switches off — monitorOutline goes dark; pill 'Corsair support'",
+   "text": "POWER DOWN",
+   "sfx": "switch-off"
+  },
+  {
+   "n": 12,
+   "anchor": "By our score, thirty-five out of a hundred. It's a wreck.",
+   "bg": "blush",
+   "image": "A 50% top",
+   "object": "scoreTable rows fill (price 12.5, claim 10, new 7.5, fix 5, catch 0, buy 0) → total '35/100'; k falls (WRECK end mark per brand)",
+   "text": "35/100 WRECK",
+   "sfx": "tally + thud"
+  },
+  {
+   "n": 13,
+   "anchor": "Buying one? Wait for the fixed stock.",
+   "bg": "paper",
+   "image": "A 60% centre",
+   "object": "label 'WAIT' + calendar with '?' (no restart date given); new bracket icon from aioPump next to it",
+   "text": "WAIT",
+   "sfx": "soft tick"
+  },
+  {
+   "n": 14,
+   "anchor": "Be honest. Would you still trust a liquid cooler?",
+   "bg": "sky",
+   "image": "A 70% centre (loops back to frame 1 look)",
+   "object": "questionStamp + fan vs waterDrop tilt balance (air vs liquid) — use fan + waterDrop on a simple seesaw bar",
+   "text": "TRUST IT?",
+   "sfx": "pop",
+   "note": "end card: SPEC SCORE 35 · WRECK + logo"
+  }
+ ],
+ "thumbnail": "1280×720: A (two NAUTILUS II coolers) right half, enlarged only to native px; left: 'LEAKING?!' HUGE (title says 'Paused… Some LEAK', thumb adds the alarm); number: '1 IN 2,000'; emotion object: big blue waterDrop falling from the pump cap; readable at 168×94. Poster B: D (pump close-up) + aioPump crack + 'FREE FIX?'.",
+ "credits": "Images: CORSAIR (press kit). Sources: TechPowerUp, Notebookcheck, PC Games Hardware, Corsair newsroom."
+}
