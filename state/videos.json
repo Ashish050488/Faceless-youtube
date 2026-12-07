@@ -819,7 +819,7 @@
   "slug": "sow040-corsair-nautilus-ii-leak",
   "slot": "2",
   "for_date": "2026-12-07",
-  "status": "uploaded",
+  "status": "live",
   "scripted_at": "2026-12-07T05:50Z",
   "publish_at": "2026-12-07T13:00:00Z",
   "title": "Corsair Paused Its New Liquid Coolers. Some LEAK 💧",
@@ -827,8 +827,10 @@
   "price": "$89.99+",
   "verdict": "WRECK 35",
   "id": "07kD3cczlUQ",
-  "privacy": "private",
+  "privacy": "public",
   "uploaded_at": "2026-12-07T05:50:16Z",
-  "size_mb": 15.0
+  "size_mb": 15.0,
+  "comment_posted": true,
+  "reel_requested": "2026-12-07T13:08Z"
  }
 ]
