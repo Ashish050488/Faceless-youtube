@@ -1616,5 +1616,19 @@
    "posted_at": "~1:48 PM IST",
    "notes": "Bad Bunny/top-list numbers left out (single source)"
   }
+ },
+ {
+  "date": "2026-12-07",
+  "slot": null,
+  "type": "reel_crosspost",
+  "category": "PC hardware",
+  "topic": "Corsair pauses NAUTILUS II liquid coolers over leaks (YouTube Short 07kD3cczlUQ)",
+  "status": "published",
+  "youtube_id": "07kD3cczlUQ",
+  "platformPostId": "18113516036264127",
+  "permalink": "https://www.instagram.com/reel/DgpgH-dpRph/",
+  "test_vars": {
+   "posted_at": "~6:40 PM IST"
+  }
  }
 ]
