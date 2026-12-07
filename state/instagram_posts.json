@@ -1591,5 +1591,30 @@
    "posted_at": "~1:22 PM IST",
    "notes": "3 tries blocked by auto-mode check outage; retried after 10 min"
   }
+ },
+ {
+  "date": "2026-12-07",
+  "slot": "13:43 IST",
+  "type": "single",
+  "category": "music apps",
+  "topic": "Spotify Wrapped 2026 Audio Twin matches you with a stranger who shares your taste",
+  "status": "published",
+  "postId": "f5767a6c-cb0b-4262-a795-df29a49897fe",
+  "platformPostId": "18347278519276864",
+  "permalink": "https://www.instagram.com/p/Dgo-g-vlkm4/",
+  "sources": [
+   "https://newsroom.spotify.com/2026-12-02/2026-wrapped-user-experience/",
+   "https://macrumors.com/2026/12/02/spotify-wrapped-2026-now-available",
+   "https://9to5mac.com/2026/12/02/spotify-wrapped-2026/",
+   "https://gizmodo.com/spotify-wrapped-2026-rolls-out-with-some-weird-new-tricks-2000848009"
+  ],
+  "images": [
+   "Spotify newsroom Spotify_26W_EntryPoints_01_Color.jpg"
+  ],
+  "test_vars": {
+   "headline_style": "novel feature + stranger hook",
+   "posted_at": "~1:48 PM IST",
+   "notes": "Bad Bunny/top-list numbers left out (single source)"
+  }
  }
 ]
