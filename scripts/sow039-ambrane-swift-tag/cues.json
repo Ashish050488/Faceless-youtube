@@ -1,0 +1,194 @@
+{
+ "id": "sow039-ambrane-swift-tag",
+ "format": "short",
+ "export": "PRODUCTION_SPEC §6 (1080×1920, ≤ 20 MB)",
+ "rules": "PRODUCTION_SPEC §1/§3/§9 + §10 Motion v2 + safe space; flat backgrounds; Ambrane store images only (credit 'Images: Ambrane'); crop away Ambrane's baked-in listing text, our own 1–3 words only; a detailed 2-D object in every shot; every number on screen when said; watermark below content; logo end card; audio LOCKED. Target 45–55 s, HARD CAP 58 s. Never show IP64, weight or size (single-sourced). Never imply both networks at once: show 'FIND MY / FIND HUB' with an OR divider. Price caption 'Ambrane store, 7 Dec' and 'Amazon, 7 Dec' on the price beat.",
+ "category": "Under ₹X find",
+ "subniche": "travel / everyday carry",
+ "numbers_shown": [
+  "2 networks (OR)",
+  "60 dB",
+  "1 year",
+  "₹999",
+  "₹749",
+  "58/100"
+ ],
+ "official_clips": "none (store stills only)",
+ "palette_for_this_video": "paper main; night for the lost-keys hook and THE CATCH map; sky for feature beats; mint for price + SPEC",
+ "assets": "assets_sources.md (A1 black tag hero, A2 white tag, A3–A10 listing images, all 4000 px WebP)",
+ "new_objects": "none needed — reuse keyRing, trackerDisc, trackerPing, dbMeter, phoneOutline, calendar, coinCell (only as battery icon, no 'CR2032' text), worldMap, priceTag, scoreTable, progressPips, questionStamp, crossMark, speechBubble. If a 'bagLeftBehind' (bag outline + phone alert bubble) helps, add it to render/kit/OBJECTS.md.",
+ "scenes": [
+  {
+   "n": 1,
+   "anchor": "Lost your keys again?",
+   "bg": "night",
+   "image": "none (object only)",
+   "object": "keyRing falls into a sofa-cushion gap, '?' bubbles",
+   "text": "LOST KEYS?",
+   "sfx": "jingle-drop",
+   "note": "frame 0 = poster A: A1 hero big right, 'NEVER LOSE KEYS' left, trackerPing rings"
+  },
+  {
+   "n": 2,
+   "anchor": "This tiny tag finds them.",
+   "bg": "paper",
+   "image": "A1 cut-out pops in, attached to keyRing",
+   "object": "trackerDisc on keyRing + trackerPing rings",
+   "text": "TINY TAG",
+   "sfx": "pop"
+  },
+  {
+   "n": 3,
+   "anchor": "Spec… or wreck?",
+   "bg": "paper",
+   "image": "A1 centre",
+   "object": "questionStamp 'SPEC OR WRECK?' + k logo wobble",
+   "text": "SPEC OR WRECK?",
+   "sfx": "stamp"
+  },
+  {
+   "n": 4,
+   "anchor": "Three features, one catch. Watch for the price.",
+   "bg": "sky",
+   "image": "A1 small left",
+   "object": "progressPips 3 + 1 (catch pip red) + priceTag '₹ ? ? ?' locked",
+   "text": "3 + 1 CATCH",
+   "sfx": "tick"
+  },
+  {
+   "n": 5,
+   "anchor": "Wait. It works with Apple's Find My, or Google's Find Hub. iPhone or Android!",
+   "bg": "sky",
+   "image": "A2 white tag centre",
+   "object": "two phoneOutline (iPhone / Android, generic, no logos) with OR divider; map pin on each screen",
+   "text": "FIND MY / FIND HUB",
+   "sfx": "whoosh",
+   "note": "most surprising fact at ~5–10 s; generic phones, no Apple/Google logos"
+  },
+  {
+   "n": 6,
+   "anchor": "One: ring it, with a sixty-decibel beep.",
+   "bg": "paper",
+   "image": "A1 framed card",
+   "object": "dbMeter needle to 60 dB + sound waves from tag; pip 1 fills",
+   "text": "60 dB",
+   "sfx": "beep x3"
+  },
+  {
+   "n": 7,
+   "anchor": "Two: forget your bag? Your phone warns you.",
+   "bg": "sky",
+   "image": "A3–A10 crop with a bag (pick the one showing a bag/luggage, crop text)",
+   "object": "bag outline stays left, person arrow walks right, phoneOutline alert speechBubble 'LEFT BEHIND'; pip 2 fills",
+   "text": "LEFT BEHIND ALERT",
+   "sfx": "notification"
+  },
+  {
+   "n": 8,
+   "anchor": "Three: up to a year on one battery.",
+   "bg": "paper",
+   "image": "A1 small",
+   "object": "calendar flipping 12 months + battery bar draining slowly; pip 3 fills",
+   "text": "UP TO 1 YEAR",
+   "sfx": "page-flip"
+  },
+  {
+   "n": 9,
+   "anchor": "No SIM needed!",
+   "bg": "paper",
+   "image": "A2 small",
+   "object": "SIM card icon with crossMark",
+   "text": "NO SIM",
+   "sfx": "swoosh"
+  },
+  {
+   "n": 10,
+   "anchor": "Quick, follow for one honest verdict a day.",
+   "bg": "mint",
+   "image": "none",
+   "object": "subscribe bell + k logo",
+   "text": "FOLLOW",
+   "sfx": "ding"
+  },
+  {
+   "n": 11,
+   "anchor": "It's Ambrane's Swift Tag. Nine ninety-nine on Ambrane's store.",
+   "bg": "mint",
+   "image": "A1 + A2 side by side (black/white)",
+   "object": "priceTag unlocks: '₹ ? ? ?' rolls to ₹999; caption 'Ambrane store, 7 Dec'",
+   "text": "₹999",
+   "sfx": "cash"
+  },
+  {
+   "n": 12,
+   "anchor": "On Amazon? Seven forty-nine when we checked!",
+   "bg": "mint",
+   "image": "A1 small",
+   "object": "second priceTag ₹749, caption 'Amazon, 7 Dec — prices change'",
+   "text": "₹749",
+   "sfx": "pop"
+  },
+  {
+   "n": 13,
+   "anchor": "Here's the catch. No GPS inside.",
+   "bg": "night",
+   "image": "A1 small, desaturated",
+   "object": "satellite icon with crossMark; catch pip turns red",
+   "text": "NO GPS",
+   "sfx": "buzz-low"
+  },
+  {
+   "n": 14,
+   "anchor": "It updates only when a phone on that network passes by.",
+   "bg": "night",
+   "image": "none",
+   "object": "worldMap street-level: tag dot grey; a phoneOutline walks past → dot pings and updates",
+   "text": "NEEDS PHONES NEARBY",
+   "sfx": "ping"
+  },
+  {
+   "n": 15,
+   "anchor": "Somewhere empty? The map won't move.",
+   "bg": "night",
+   "image": "none",
+   "object": "same map, empty road, tag dot frozen with clock icon",
+   "text": "NO UPDATE",
+   "sfx": "silence-hit"
+  },
+  {
+   "n": 16,
+   "anchor": "By our score? Fifty-eight out of a hundred. It's a spec.",
+   "bg": "mint",
+   "image": "A1 hero",
+   "object": "scoreTable 6 rows (12.5/12/8/7.5/8/10) counting to 58; k snaps upright; SPEC stamp",
+   "text": "SPEC SCORE 58",
+   "sfx": "stamp"
+  },
+  {
+   "n": 17,
+   "anchor": "Lose keys every week? It's for you.",
+   "bg": "mint",
+   "image": "A1 on keyRing",
+   "object": "keyRing + trackerPing, check mark",
+   "text": "FOR KEY-LOSERS",
+   "sfx": "chime"
+  },
+  {
+   "n": 18,
+   "anchor": "Send this to the friend who always loses their keys.",
+   "bg": "paper",
+   "image": "A2 small",
+   "object": "share arrow → speechBubble with keyRing",
+   "text": "SEND THIS",
+   "sfx": "whoosh",
+   "note": "end card: logo + SPEC SCORE 58"
+  }
+ ],
+ "thumbnail": {
+  "words": "NEVER LOSE KEYS",
+  "number": "₹999",
+  "emotion_object": "keyRing with trackerPing rings",
+  "image": "A1 black tag hero, large, right side",
+  "note": "complements the title (title says iPhone OR Android); poster A = frame 0. Poster B: 'KEYS FOUND' + ₹749 Amazon."
+ }
+}
