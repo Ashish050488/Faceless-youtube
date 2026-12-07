@@ -804,6 +804,12 @@
   "verdict": "SPEC 58",
   "for_date": "2026-12-07",
   "scripted_at": "2026-12-07T00:55Z",
-  "status": "scripted"
+  "status": "uploaded",
+  "id": "zrgF4aS9Gzk",
+  "privacy": "private",
+  "uploaded_at": "2026-12-07T00:49:32Z",
+  "size_mb": 10.1,
+  "handoff_commit": "9cd7009",
+  "seconds": 56.87
  }
 ]
