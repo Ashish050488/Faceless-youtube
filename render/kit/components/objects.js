@@ -72,7 +72,14 @@ function scale(ctx, cx, cy, lt, t0, tLevel, dark, { weight = '25' } = {}) { dark
 }
 function waterDrop(ctx, cx, cy, lt, t0, dark) { dark = false; // drop falls, splashes, ripples fade out
   const fall = easeIn(prog(lt, t0, t0 + 0.35)), y = lerp(cy - 360, cy, fall);
-  if (fall < 1) { ctx.save(); ctx.translate(cx, y); ctx.beginPath(); ctx.moveTo(0, -60); ctx.bezierCurveTo(40, -10, 44, 30, 0, 40); ctx.bezierCurveTo(-44, 30, -40, -10, 0, -60); ctx.fillStyle = '#7CC4E8'; ctx.fill(); ctx.strokeStyle = C.ink; ctx.lineWidth = 7; ctx.stroke(); ctx.restore(); }
+  if (fall < 1) { const st = 1 + 0.18 * fall; ctx.save(); ctx.translate(cx, y); ctx.scale(1 / Math.sqrt(st), st); // v2: stretches as it falls, glint + inner shade
+    const dp = () => { ctx.beginPath(); ctx.moveTo(0, -60); ctx.bezierCurveTo(40, -10, 44, 30, 0, 40); ctx.bezierCurveTo(-44, 30, -40, -10, 0, -60); };
+    dp(); ctx.fillStyle = '#7CC4E8'; ctx.fill(); ctx.save(); dp(); ctx.clip(); ctx.fillStyle = 'rgba(58,143,183,0.45)'; ctx.beginPath(); ctx.ellipse(14, 28, 40, 22, -0.3, 0, 2 * Math.PI - 1e-4); ctx.fill(); ctx.restore();
+    ctx.beginPath(); ctx.ellipse(-14, -2, 7, 15, 0.35, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.fill();
+    dp(); ctx.strokeStyle = C.ink; ctx.lineWidth = 7; ctx.stroke(); ctx.restore(); }
+  if (lt >= t0 + 0.35) { ctx.save(); ctx.translate(cx, cy + 20); K.burst(ctx, lt, t0 + 0.35, { n: 8, r0: 20, r1: 120, size: 9, col: '#3A8FB7', seed: 5 }); ctx.restore(); // v2: splash specks
+    const sp = prog(lt, t0 + 0.35, t0 + 0.6); if (sp < 1) { ctx.save(); ctx.globalAlpha *= 1 - sp; ctx.fillStyle = '#7CC4E8'; ctx.strokeStyle = C.ink; ctx.lineWidth = 5; // crown splash
+      for (const s of [-1, 0, 1]) { ctx.beginPath(); ctx.ellipse(cx + s * 34 * (0.5 + sp), cy + 10 - 50 * Math.sin(sp * Math.PI) * (s ? 0.8 : 1.2), 10, 16, s * 0.4, 0, 2 * Math.PI - 1e-4); ctx.fill(); ctx.stroke(); } ctx.restore(); } }
   for (let k = 0; k < 3; k++) { const rp = prog(lt, t0 + 0.35 + k * 0.18, t0 + 1.6 + k * 0.18); if (rp <= 0 || rp >= 1) continue;
     ctx.save(); ctx.globalAlpha = 1 - rp; ctx.strokeStyle = dark ? '#7CC4E8' : '#3A8FB7'; ctx.lineWidth = 8; ctx.beginPath(); ctx.ellipse(cx, cy + 30, 60 + rp * 340, 16 + rp * 70, 0, 0, 7); ctx.stroke(); ctx.restore(); }
 }

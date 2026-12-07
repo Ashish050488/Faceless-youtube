@@ -42,19 +42,19 @@ function battery(ctx, cx, cy, lt, segs, tFill, dark, { max = 7, drainTo = -1, tD
 }
 // toggle v2 (sow036): drop shadow, track hilite + sheen, shaded knob with glint, state words (`words` [off, on]) on the free
 // side of the track, `label` above it (e.g. "ANC"), burst + squash on the flip, soft marigold glow pulses while on; `s` scale
-function toggle(ctx, cx, cy, lt, tFlip, dark, { label = '', words = null, s = 1 } = {}) { dark = false; const p = spr(lt - tFlip, 18, 0.5), on = lt > tFlip;
+function toggle(ctx, cx, cy, lt, tFlip, dark, { label = '', words = null, s = 1, invert = false } = {}) { dark = false; const p = spr(lt - tFlip, 18, 0.5), flipped = lt > tFlip, on = invert ? !flipped : flipped; // invert: starts ON, switches OFF at tFlip
   ctx.save(); ctx.translate(cx, cy); ctx.scale(s, s);
   const track = () => rr(ctx, -110, -56, 220, 112, 56);
   if (on) { const g = 0.22 + 0.1 * Math.sin((lt - tFlip) * 5); ctx.save(); ctx.globalAlpha *= g * clamp((lt - tFlip) / 0.2); ctx.fillStyle = C.mari; rr(ctx, -134, -80, 268, 160, 80); ctx.fill(); ctx.restore(); }
   ctx.save(); ctx.shadowColor = 'rgba(21,19,18,0.16)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 8; track(); ctx.fillStyle = on ? C.mari : '#D9D3CC'; ctx.fill(); ctx.restore();
   track(); ctx.fillStyle = on ? C.mari : '#D9D3CC'; ctx.fill(); K.hilite(ctx, track, -110, -56, 220, 112, { a: 0.2, shade: 0.1 }); if (on) K.sheen(ctx, track, -110, -56, 220, 112, lt - tFlip, { every: 2.4, a: 0.4 });
   track(); ctx.strokeStyle = C.ink; ctx.lineWidth = 8; ctx.stroke();
-  if (words) { L.font(ctx, 34, 'head'); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = on ? C.ink : '#5E5750'; ctx.fillText(on ? words[1] : words[0], on ? -46 : 46, 2); }
-  const kx = lerp(-54, 54, clamp(p, 0, 1.08)), sq = on ? 1 + 0.12 * Math.sin(clamp((lt - tFlip) / 0.25) * Math.PI) : 1;
+  if (words) { L.font(ctx, 34, 'head'); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = on ? C.ink : '#5E5750'; ctx.fillText(flipped ? words[1] : words[0], on ? -46 : 46, 2); }
+  const kx = invert ? lerp(54, -54, clamp(p, 0, 1.08)) : lerp(-54, 54, clamp(p, 0, 1.08)), sq = flipped ? 1 + 0.12 * Math.sin(clamp((lt - tFlip) / 0.25) * Math.PI) : 1;
   ctx.save(); ctx.translate(kx, 0); ctx.scale(sq, 1 / sq); ctx.beginPath(); ctx.arc(0, 0, 40, 0, Math.PI * 2 - 1e-4); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
   ctx.beginPath(); ctx.arc(0, 6, 28, 0.2 * Math.PI, 0.8 * Math.PI); ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(21,19,18,0.10)'; ctx.stroke();
   ctx.beginPath(); ctx.arc(-12, -14, 9, 0, Math.PI * 2 - 1e-4); ctx.fillStyle = 'rgba(255,255,255,0.95)'; ctx.fill(); ctx.restore();
-  if (on) K.burst(ctx, lt, tFlip, { n: 8, r0: 70, r1: 170, size: 8, col: C.ink, seed: 3 });
+  if (flipped) K.burst(ctx, lt, tFlip, { n: 8, r0: 70, r1: 170, size: 8, col: C.ink, seed: 3 });
   if (label) { L.font(ctx, 52, 'head'); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.ink; ctx.fillText(label, 0, -108); }
   ctx.restore(); }
 function ecg(ctx, cx, cy, lt, t0, dark) { dark = false; stroked(ctx, () => { const pts = [[-400, 0], [-200, 0], [-160, -50], [-120, 0], [-60, 0], [-30, -200], [10, 160], [50, 0], [120, 0], [160, -60], [200, 0], [400, 0]]; pts.forEach(([x, y], i) => i ? ctx.lineTo(cx + x, cy + y) : ctx.moveTo(cx + x, cy + y)); }, 1600, prog(lt, t0, t0 + 0.4), { lw: 11, col: dark ? C.paper : C.ink }); }

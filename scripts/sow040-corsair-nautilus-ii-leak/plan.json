@@ -1,0 +1,201 @@
+[
+ {
+  "cue": "paused",
+  "line": 0,
+  "word": "paused",
+  "offset": -0.1,
+  "sfx": "thud"
+ },
+ {
+  "cue": "why",
+  "line": 0,
+  "word": "why",
+  "offset": -0.1
+ },
+ {
+  "cue": "leak",
+  "line": 0,
+  "word": "leak",
+  "offset": -0.1,
+  "sfx": "drip"
+ },
+ {
+  "cue": "three",
+  "line": 1,
+  "word": "three",
+  "offset": -0.1,
+  "sfx": "tick"
+ },
+ {
+  "cue": "fix1",
+  "line": 1,
+  "word": "fix",
+  "offset": -0.1
+ },
+ {
+  "cue": "catch1",
+  "line": 1,
+  "word": "catch",
+  "offset": -0.1
+ },
+ {
+  "cue": "get",
+  "line": 2,
+  "word": "get",
+  "offset": -0.1
+ },
+ {
+  "cue": "one",
+  "line": 2,
+  "word": "one",
+  "offset": -0.1
+ },
+ {
+  "cue": "thousand",
+  "line": 2,
+  "word": "thousand",
+  "offset": -0.1,
+  "sfx": "tick"
+ },
+ {
+  "cue": "owners",
+  "line": 2,
+  "word": "owners",
+  "offset": -0.1
+ },
+ {
+  "cue": "graphics",
+  "line": 2,
+  "word": "graphics",
+  "offset": -0.1,
+  "sfx": "drip"
+ },
+ {
+  "cue": "ninety",
+  "line": 2,
+  "word": "ninety",
+  "offset": -0.1
+ },
+ {
+  "cue": "months",
+  "line": 2,
+  "word": "months",
+  "offset": -0.1
+ },
+ {
+  "cue": "cause",
+  "line": 2,
+  "word": "cause",
+  "offset": -0.1
+ },
+ {
+  "cue": "bracket",
+  "line": 2,
+  "word": "bracket",
+  "offset": -0.1
+ },
+ {
+  "cue": "crack",
+  "line": 2,
+  "word": "crack",
+  "offset": -0.1
+ },
+ {
+  "cue": "follow",
+  "line": 3,
+  "word": "follow",
+  "offset": -0.1,
+  "sfx": "pop"
+ },
+ {
+  "cue": "verdict",
+  "line": 3,
+  "word": "verdict",
+  "offset": -0.1
+ },
+ {
+  "cue": "fix",
+  "line": 4,
+  "word": "fix",
+  "offset": -0.1
+ },
+ {
+  "cue": "free",
+  "line": 4,
+  "word": "free",
+  "offset": -0.1
+ },
+ {
+  "cue": "catch",
+  "line": 5,
+  "word": "catch",
+  "offset": -0.1
+ },
+ {
+  "cue": "cant",
+  "line": 5,
+  "word": "can't",
+  "offset": -0.1
+ },
+ {
+  "cue": "see",
+  "line": 5,
+  "word": "see",
+  "offset": -0.1
+ },
+ {
+  "cue": "power",
+  "line": 5,
+  "word": "power",
+  "offset": -0.1,
+  "sfx": "switch"
+ },
+ {
+  "cue": "contact",
+  "line": 5,
+  "word": "contact",
+  "offset": -0.1
+ },
+ {
+  "cue": "score",
+  "line": 6,
+  "word": "score",
+  "offset": -0.1
+ },
+ {
+  "cue": "thirty",
+  "line": 6,
+  "word": "thirty",
+  "offset": -0.1
+ },
+ {
+  "cue": "wreck",
+  "line": 6,
+  "word": "wreck",
+  "offset": -0.1
+ },
+ {
+  "cue": "buying",
+  "line": 6,
+  "word": "buying",
+  "offset": -0.1
+ },
+ {
+  "cue": "wait",
+  "line": 6,
+  "word": "wait",
+  "offset": -0.1
+ },
+ {
+  "cue": "honest",
+  "line": 7,
+  "word": "honest",
+  "offset": -0.1
+ },
+ {
+  "cue": "trust",
+  "line": 7,
+  "word": "trust",
+  "offset": -0.1
+ }
+]
