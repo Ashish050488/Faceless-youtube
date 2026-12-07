@@ -1552,5 +1552,29 @@
    "hook": "new feature you get",
    "image": "official product screenshot"
   }
+ },
+ {
+  "date": "2026-12-07",
+  "slot": "10:17 IST",
+  "type": "carousel",
+  "category": "autonomous vehicles",
+  "topic": "Einride Driver runs an electric Hägglunds BV 206 tracked vehicle at Level 4 in snowy northern Sweden (1–3 Dec 2026)",
+  "status": "published",
+  "postId": "6aff6774-012c-4f90-9dc6-7a2ddff796c4",
+  "platformPostId": "18031282778869706",
+  "permalink": "https://www.instagram.com/p/DgonXhxlm5E/",
+  "sources": [
+   "https://www.einride.tech/press/3415383",
+   "https://electrive.com/2026/12/04/autonomous-tracked-supply-vehicle-tested-in-sweden",
+   "https://grafa.com/en/news/united-states/einride-tests-level-4-autonomous-tracked-vehicle-sweden"
+  ],
+  "images": [
+   "Einride AB press photo via electrive.com"
+  ],
+  "test_vars": {
+   "slides": 7,
+   "posted_late": "~11:05 AM IST",
+   "notes": "Pixel Tag vs SmartTag 3 dropped (Engadget only)"
+  }
  }
 ]
