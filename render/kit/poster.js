@@ -46,8 +46,14 @@ function draw(ctx, fmt, th, v, IMG, K, { lt = 9, bg = true, omit = [], out = 0 }
   // ---- product (whole, never cropped): cover ≥ 60 % height, thumb ≥ 55 % width (as far as the aspect allows)
   let pw, ph, cx, cy; const sn = Math.abs(Math.sin(tilt)), cs = Math.abs(Math.cos(tilt)), ext = () => [(pw * cs + ph * sn) / 2, (pw * sn + ph * cs) / 2]; // half extents of the tilted product
   // safe space (owner 2026-11-30: nothing touches an edge): cover = the Short's margins (54 sides / 54 bottom), thumbnail ≥ 24 px every side
-  if (fmt === 'cover') { const maxW = W - 2 * 54 - 90, maxH = H * 0.64; /* − room for the tilt */ ph = maxH; pw = ph * im.width / im.height; if (pw > maxW) { pw = maxW; ph = pw * im.height / im.width; }
-    let [ex, ey] = ext(); if (ex > W / 2 - 54 - 6) { const k = (W / 2 - 60) / ex; pw *= k; ph *= k; [ex, ey] = ext(); } cx = W / 2; cy = H - 54 - 10 - ey; }
+  if (fmt === 'cover') { const wide = im.width > im.height * 1.1, maxW = W - 2 * 54 - (wide ? 16 : 90), maxH = H * 0.64; /* − room for the tilt */ ph = maxH; pw = ph * im.width / im.height; if (pw > maxW) { pw = maxW; ph = pw * im.height / im.width; }
+    let [ex, ey] = ext(); if (ex > W / 2 - 54 - 6) { const k = (W / 2 - 60) / ex; pw *= k; ph *= k; [ex, ey] = ext(); } cx = W / 2;
+    // owner 2026-12-07: a wide product pinned to the bottom left a big empty band under the words. Centre it in the free
+    // space between the words/number block (~36 % of the height) and the bottom margin; tall products still fill down to it.
+    let freeTop = H * 0.36; if (p.words) { const f = fitWords(ctx, p.words.toUpperCase(), W - 2 * 54 - 44, 340, 318); font(ctx, f.px, 'logo');
+      freeTop = 186 + f.cap + (f.lines.length - 1) * f.cap * 1.18 + 10 + f.cap * 0.25 + 30; // bottom of the words
+      if (p.num && p.emotion !== 'tag') freeTop += 200 * 0.73 * 1.55 + 6; } // + the number block (≤ 200 px font)
+    const low = H - 54 - 10 - ey; cy = Math.min(low, Math.max(freeTop + ey, (freeTop + H - 54) / 2)); }
   else { const SF = 24, maxW = W * 0.56; pw = maxW; ph = pw * im.height / im.width; let [ex, ey] = ext();
     const k = Math.min(1, (H - 2 * SF) / (2 * ey)); pw *= k; ph *= k; [ex, ey] = ext(); cx = W - SF - 4 - ex; cy = clamp(H / 2 + 10, SF + 4 + ey, H - SF - 4 - ey); }
   M.geo = { img: imN, cx, cy, pw, ph, tilt, words: null };

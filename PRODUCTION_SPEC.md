@@ -146,6 +146,10 @@ Owner feedback: images get cut inside boxes; transitions are plain; want clips, 
   frame 0 of the video (yt/publish.py extracts frame 0 and uploads it). Shorts: frame 0 = the 9:16 cover poster; long
   videos: frame 0 = the 16:9 thumbnail poster. Instagram Reels use the same first frame as cover. Frame 0 must be the full §9 poster,
   pixel-identical, held still for the first 6–8 frames (0.2–0.25 s) so the feed image and the playing video match exactly.
+  The LAST frame returns to the same poster (loop back), so the Short loops thumbnail → video → thumbnail with no jump.
+  9:16 poster layout (owner 2026-12-07, "the thumbnail looks bad"): no empty band — a wide product fills the safe width
+  and sits centred right under the words/number block (poster.js measures the words); tall products fill down to the
+  bottom margin. Product ≥ 45 % of the poster width at least.
   Frame 1 = the poster (§9). In the first 0.3–0.5 s the poster comes alive: product
   lifts off with a spring, the huge words slide/scale into the first headline, background flips to scene 1's colour on
   the first beat — one continuous move, no cut. Same object continuity at the loop point back to frame 1.

@@ -1,5 +1,13 @@
 # Learnings (newest first; only what still changes decisions — older notes are in git history)
 
+
+## 2026-12-07 — owner: one video a day; 9:16 thumbnail looked bad
+- CHANGED: ONE video a day from Tue 8 Dec — one Short at 6:30 PM IST (Mon/Wed/Fri category, Tue/Thu/Sat core), long video
+  Sunday. The 1:00 PM slot and its scheduled task are off. CATEGORIES.md keeps the 3 best-measured types.
+- MEASURED: the uploaded thumbnail WAS frame 0 (sow040: YouTube image = our cover, pillar-boxed). The problem was the
+  poster itself: wide products (sow040: two coolers) were pinned to the bottom at ~29 % height with an empty band under
+  the words. poster.js now centres wide products under the words at full safe width. Watch: next Short's feed image.
+
 ## 2026-12-06 — weekly analytics (state/analytics/2026-12-06.json; Analytics 17 Nov–3 Dec, data ≥ 72 h old)
 - MEASURED: 148 subs (+14 / −3 since 17 Nov). 13,392 views, 2,625 watch min, 43.5 % avg viewed. Shorts views since
   17 Nov 13,313. Analytics 90-day Shorts views 117,850, but 104,540 are from before 17 Nov (videos no longer on the channel).

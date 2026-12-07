@@ -1,8 +1,8 @@
-# Daily categories (owner 2026-11-30): what Short 1 is about each day
+# Categories (owner 2026-11-30): what the Mon/Wed/Fri Short is about
 
 Owner: "make a category for every day — like tech products under an amount — it gives us more space and variety; we
-still follow ours as well." So **Short 1 (1:00 PM IST) = today's category**, and **Short 2 (6:30 PM IST) = our core**,
-the hottest new big-brand tech story with a verdict, as before. Sunday is unchanged (long video only). Every video,
+still follow ours as well." Since 2026-12-07 (owner: "one video a day, nothing else") there is ONE Short a day at 6:30 PM IST:
+**Mon/Wed/Fri = the category below**, **Tue/Thu/Sat = our core** (the hottest new big-brand tech story with a verdict). Sunday is unchanged (long video only). Every video,
 whatever its category, still gets a VERDICT.md score and the full-sentence verdict ("It's a spec." / "It's a wreck.").
 
 ## The category is the TOPIC, the verdict is the BRAND (owner 2026-12-01: "won't Spec or Wreck lose its value?")
@@ -16,16 +16,18 @@ Every category video is still a Spec-or-Wreck review — the category only decid
 - Weekly improvement job compares category Shorts vs core review Shorts (views, average view %, subscribers gained)
   and reports whether the categories help or hurt the channel.
 
-## The week (Short 1)
+## The week (one Short a day, 6:30 PM IST)
 | Day | Category | One-line brief | Title pattern (honest, ≤ 60 chars) |
 |---|---|---|---|
-| Mon | **Under ₹X find** | ONE useful gadget under a price cap (₹500 / ₹1,000 / ₹2,000) | "This ₹499 Gadget Fixes Your Desk Mess 😳" |
-| Tue | **3 under ₹X** | 3 gadgets under one price cap, best one last | "3 Useful Gadgets Under ₹1,000 🔥" |
-| Wed | **Everyday problem-solver** | ONE gadget that fixes a daily annoyance (car, bike, travel, home) | "This Car Gadget Ends Phone Sliding Forever" |
-| Thu | **Price shock / guess the price** | Super cheap vs super expensive, or "guess the price" before the reveal | "This Laptop Costs More Than Your BIKE! 💸" |
+| Mon | **3 under ₹X** | 3 gadgets under one price cap (₹500 / ₹1,000 / ₹2,000), best one last | "3 Useful Gadgets Under ₹1,000 🔥" |
+| Tue | core | big-brand news review (WORKFLOW.md) | — |
+| Wed | **Everyday problem-solver** | ONE gadget that fixes a daily annoyance (car, bike, travel, home, desk) | "This Car Gadget Ends Phone Sliding Forever" |
+| Thu | core | big-brand news review | — |
 | Fri | **3 audio / desk picks** | 3 earphones, speakers or desk/WFH gadgets in one budget | "3 Budget Earphones That Sound EXPENSIVE" |
-| Sat | **Most-featured / underrated** | ONE product with surprisingly many features, or an underrated pick | "The Most Feature-Packed Chair I've SEEN" — no first person unless it's true; use "You've Never Seen…" |
+| Sat | core | big-brand news review | — |
 | Sun | — | Long video only (no Shorts, no Reels) | — |
+Kept the three best-measured types (desk 2.16×, problem-solver 2.11×, 3-lists 1.72×); single "under ₹X", price shock and
+most-featured were dropped when the channel went to one video a day (2026-12-07).
 
 Rotate the price caps (₹500 → ₹1,000 → ₹2,000) and the sub-niche (desk, car, travel, phone accessories, audio,
 smart home, PC) so no category repeats the same sub-niche two weeks in a row. Log category + sub-niche in

@@ -7,14 +7,14 @@ monetisation guidance regularly (state/policy_notes.md) and follow it; nothing r
    - Find the hottest physical-tech news from the last 1–12 h (RSS feeds of major tech sites, then web search).
    - GPU RULE (analytics 2026-12-06; GPU test passed: 6 GPU Shorts median 786 views vs 283 for 24 others = 2.8×,
      45 % vs 40 % viewed, 6 vs 8 subs): if a fresh, verifiable GPU/PC-chip story (NVIDIA, AMD, Intel GPUs/chips) exists,
-     **Short 2 (core)** takes it — max 1 per day. Short 1 stays the CATEGORIES.md category. Hypothesis: GPU Shorts in the
+     the next **core day** (Tue/Thu/Sat) takes it — max 1 per day. Category days stay the CATEGORIES.md category. Hypothesis: GPU Shorts in the
      core slot keep ≥ 2× the other core Shorts' median views (checked weekly); if not over the next 4 GPU Shorts, drop this line.
    - BRAND RULE (owner 2026-11-17): INTERNATIONAL brands sold worldwide (Apple, Samsung, Google, Sony, HP, Dell,
      Lenovo, Microsoft, Logitech, Bose, Amazon, Meta, Nothing, Garmin, DJI, GoPro, Razer, Anker, Sonos, Nintendo,
      Xbox, Canon, Fujifilm…). Must be available (or officially coming) in the US/EU/India.
      MIX (owner clarification): mostly international brands; Chinese brands (Xiaomi, Huawei, Oppo…) are fine
      sometimes — at most ~1 in 4 videos, never two in a row, and prefer ones launching globally.
-   - Short 1 topic = today's category from CATEGORIES.md (Mon–Sat); Short 2 = the core news + verdict below.
+   - ONE Short a day (owner 2026-12-07), 6:30 PM IST: Mon/Wed/Fri = the CATEGORIES.md category; Tue/Thu/Sat = the core news + verdict below.
    - Check real official images exist (press kit/store, ≥ 1600 px, whole product) before choosing the topic.
    - Verify every fact with 2 independent sources (primary source when reachable). No unconfirmed leaks.
    - VERDICT: score the product with VERDICT.md (6 criteria, 100 points, ≥ 55 = SPEC); put the table in factsheet.md;

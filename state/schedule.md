@@ -2,8 +2,10 @@
 
 | Day type | YouTube | Instagram |
 |---|---|---|
-| **Short day**: Mon–Sat | **2 Shorts**: 1:00 PM IST (07:30 UTC) and 6:30 PM IST (13:00 UTC) | **2 image posts** (10:17, 13:43 IST) + **both Shorts as Reels** right after each goes public |
+| **Short day**: Mon–Sat | **1 Short a day** (owner 2026-12-07, from Tue 8 Dec): 6:30 PM IST (13:00 UTC). Mon/Wed/Fri = the CATEGORIES.md category, Tue/Thu/Sat = the core big-brand review | **2 image posts** (10:17, 13:43 IST) + **the Short as a Reel** right after it goes public |
 | **Long-video day**: every Sunday from 29 Nov 2026 | **1 long video (6–10 min)**: work starts 7:47 AM IST (after the weekly limit reset), **public right away when ready**, **no Shorts** | **3 image posts** (10:17, 13:43, 16:43 IST), no Reel |
+
+**HARD RULE (owner 2026-12-07): ONE video a day, nothing more — one Short Mon–Sat, the long video on Sunday.**
 
 **HARD RULE (owner 2026-11-22): on the long-video day (Sunday) there are NO Shorts and NO Reels — only the long video + Instagram image posts. Never break this.**
 
@@ -15,15 +17,14 @@
 ## Automatic runs (each a fresh chat)
 | UTC | Job |
 |---|---|
-| 00:17 | Short 1: script → video chat → upload for 07:30 UTC (1:00 PM IST) → Reel via Instagram session (skips Sundays) |
-| 05:17 | Short 2: same, upload for 13:00 UTC (6:30 PM IST) (skips Sundays) |
+| 05:17 | The day's Short (Mon–Sat): script → fresh video chat → upload for 13:00 UTC (6:30 PM IST) → Reel via Instagram session. Mon/Wed/Fri category, Tue/Thu/Sat core review |
 | Sun 02:17 | Long video (7:47 AM IST): script → video chat (1920×1080) → public right away when ready (owner: start after the 7:30 AM weekly limit reset) |
 | Sun 17:41 | Weekly YouTube analysis |
 Instagram image slots + its weekly review: the Instagram session's own scheduled tasks.
 
 Why these times (owner 2026-11-17: only 10 AM–7 PM IST): public data disagrees, but the most-cited Shorts windows for
 India are ~12–3 PM IST (Collabpals) and the evening (DemandSage 5–8 PM; Fluxnote 7–9 PM; PostEverywhere's 9,500-video
-study: 8–11 PM IST, regular videos). 1:00 PM and 6:30 PM are the best of those inside the owner's window. Re-test with
+study: 8–11 PM IST, regular videos). 6:30 PM is the best of those inside the owner's window (1:00 PM slot dropped 2026-12-07: one video a day). Re-test with
 our own Analytics once the YouTube Analytics API is enabled on the Google Cloud project.
 
 Why Sunday (owner 2026-11-22: "Sunday morning"; first long video released Sun 22 Nov as a catch-up): a 6–10 min video needs a longer viewing session, which

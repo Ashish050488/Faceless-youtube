@@ -6,7 +6,7 @@ the one file for your job. Code and text only: no videos, audio or images are co
 | Folder / file | What's in it | Who uses it |
 |---|---|---|
 | `CLAUDE.md` | Hard rules + token rules (auto-loaded) | every chat |
-| `CATEGORIES.md` | What Short 1 is about each day (category plan + data) | script chats |
+| `CATEGORIES.md` | What the Mon/Wed/Fri Short is about (category plan + data) | script chats |
 | `WORKFLOW.md` | Step-by-step pipeline, handoffs, voice on GitHub Actions | script + video chats |
 | `PRODUCTION_SPEC.md` | How a video must look and sound (layout, text sizes, margins, objects, clips, export) | video chat |
 | `SCRIPT_STYLE.md` | How scripts must sound: conversational, emotional, TTS-friendly (research-based) | script chats |
