@@ -70,18 +70,6 @@
   "offset": -0.1
  },
  {
-  "cue": "iphone",
-  "line": 2,
-  "word": "iphone",
-  "offset": -0.1
- },
- {
-  "cue": "android",
-  "line": 2,
-  "word": "android",
-  "offset": -0.1
- },
- {
   "cue": "one",
   "line": 2,
   "word": "one",
@@ -140,18 +128,6 @@
   "cue": "sim",
   "line": 2,
   "word": "sim",
-  "offset": -0.1
- },
- {
-  "cue": "follow",
-  "line": 3,
-  "word": "follow",
-  "offset": -0.1
- },
- {
-  "cue": "honest",
-  "line": 3,
-  "word": "honest",
   "offset": -0.1
  },
  {
@@ -217,8 +193,8 @@
  {
   "cue": "empty",
   "line": 5,
-  "word": "empty",
-  "offset": -0.1
+  "word": "map",
+  "offset": -0.4
  },
  {
   "cue": "move",

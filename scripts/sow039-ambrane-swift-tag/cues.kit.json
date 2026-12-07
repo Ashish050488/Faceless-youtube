@@ -269,9 +269,9 @@
       0.0
      ],
      "until": [
-      "@iphone",
+      "@hub",
       0,
-      -0.12
+      0.45
      ],
      "acc": [
       "HUB"
@@ -281,9 +281,9 @@
      "type": "headline",
      "text": "iPHONE OR ANDROID",
      "at": [
-      "@iphone",
+      "@hub",
       0,
-      0.0
+      0.5
      ],
      "acc": [
       "ANDROID"
@@ -413,7 +413,7 @@
     {
      "type": "dbMeter",
      "x": 540,
-     "y": 1360,
+     "y": 1520,
      "s": 0.9,
      "value": 60,
      "max": 100,
@@ -428,7 +428,7 @@
     {
      "type": "progressPips",
      "x": 540,
-     "y": 1760,
+     "y": 1810,
      "s": 0.6,
      "n": 4,
      "r": 56,
@@ -677,69 +677,6 @@
       0,
       0.15
      ]
-    }
-   ]
-  },
-  {
-   "line": 3,
-   "bg": "#56616F",
-   "real": true,
-   "layers": [
-    {
-     "type": "fullbleed",
-     "img": "H",
-     "fit": "width",
-     "anchor": "bottom",
-     "push": 0.03,
-     "keep": [
-      0.08,
-      0.0,
-      0.92,
-      0.42
-     ]
-    },
-    {
-     "type": "pill",
-     "text": "FOLLOW",
-     "x": 540,
-     "y": 1480,
-     "w": 620,
-     "h": 150,
-     "at": [
-      "@follow",
-      0,
-      0.0
-     ],
-     "fill": "ink",
-     "col": "mari",
-     "px": 84
-    },
-    {
-     "type": "fingerTap",
-     "x": 690,
-     "y": 1540,
-     "at": [
-      "@follow",
-      0,
-      0.1
-     ],
-     "tapAt": [
-      "@follow",
-      0,
-      0.45
-     ],
-     "overlap": true
-    },
-    {
-     "type": "headline",
-     "text": "1 VERDICT A DAY",
-     "at": [
-      "@honest",
-      0,
-      0.0
-     ],
-     "y": 1320,
-     "col": "paper"
     }
    ]
   },
@@ -995,8 +932,25 @@
      "type": "headline",
      "text": "NEEDS PHONES NEARBY",
      "at": 0.05,
+     "until": [
+      "@passes",
+      0,
+      -0.1
+     ],
      "acc": [
       "PHONES"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "UPDATES AS THEY PASS",
+     "at": [
+      "@passes",
+      0,
+      0.0
+     ],
+     "acc": [
+      "PASS"
      ]
     },
     {
@@ -1022,32 +976,18 @@
   },
   {
    "line": 5,
-   "from": "somewhere",
+   "from": [
+    "the",
+    1
+   ],
    "xfade": true,
    "transition": "matchCut",
    "bg": "sand",
    "layers": [
     {
      "type": "headline",
-     "text": "NOBODY AROUND?",
-     "at": 0.05,
-     "until": [
-      "@move",
-      0,
-      -0.5
-     ],
-     "acc": [
-      "NOBODY"
-     ]
-    },
-    {
-     "type": "headline",
      "text": "MAP WON'T MOVE",
-     "at": [
-      "@move",
-      0,
-      -0.4
-     ],
+     "at": 0.05,
      "acc": [
       "WON'T"
      ]
@@ -1087,44 +1027,44 @@
      "totalAt": [
       "@fifty",
       0,
-      0.0
+      0.6
      ],
      "rows": [
       {
        "label": "PRICE",
        "score": 12.5,
        "max": 25,
-       "at": 0.15
+       "at": -0.3
       },
       {
        "label": "CLAIM",
        "score": 12,
        "max": 20,
-       "at": 0.3
+       "at": -0.2
       },
       {
        "label": "NEW",
        "score": 8,
        "max": 15,
-       "at": 0.45
+       "at": -0.1
       },
       {
        "label": "LASTS",
        "score": 7.5,
        "max": 15,
-       "at": 0.6
+       "at": 0.0
       },
       {
        "label": "CATCH",
        "score": 8,
        "max": 15,
-       "at": 0.75
+       "at": 0.1
       },
       {
        "label": "BUY",
        "score": 10,
        "max": 10,
-       "at": 0.9
+       "at": 0.2
       }
      ]
     },
@@ -1135,7 +1075,7 @@
      "until": [
       "@fifty",
       0,
-      -0.15
+      0.45
      ]
     }
    ]
