@@ -7,10 +7,14 @@ const { C, clamp, lerp, easeOut, prog, font } = L;
 module.exports = (K) => {
 const slam = (lt, t0) => lt < t0 ? 0 : lerp(1.35, 1, easeOut(prog(lt, t0, t0 + 0.18)));
 
-function crossMark(ctx, lt, t0) {
+function crossMark(ctx, lt, t0) { // v2 (sow039): flat drop shadow, wreck splatter on the slam, top highlight stripe on each bar, slight tilt wobble
   const s = slam(lt, t0); if (!s) return;
-  ctx.save(); ctx.scale(s, s); ctx.lineCap = 'round';
-  for (const [w, col] of [[86, C.ink], [62, C.wreck]]) { ctx.lineWidth = w; ctx.strokeStyle = col; ctx.beginPath(); ctx.moveTo(-120, -120); ctx.lineTo(120, 120); ctx.moveTo(120, -120); ctx.lineTo(-120, 120); ctx.stroke(); }
+  K.burst(ctx, lt, t0 + 0.1, { n: 10, r0: 130, r1: 250, size: 11, col: C.wreck, seed: 4 });
+  ctx.save(); ctx.scale(s, s); ctx.rotate(0.04 * Math.sin((lt - t0) * 2.1)); ctx.lineCap = 'round';
+  const X = () => { ctx.beginPath(); ctx.moveTo(-120, -120); ctx.lineTo(120, 120); ctx.moveTo(120, -120); ctx.lineTo(-120, 120); };
+  ctx.save(); ctx.translate(10, 14); ctx.lineWidth = 86; ctx.strokeStyle = 'rgba(21,19,18,0.18)'; X(); ctx.stroke(); ctx.restore();
+  for (const [w, col] of [[86, C.ink], [62, C.wreck]]) { ctx.lineWidth = w; ctx.strokeStyle = col; X(); ctx.stroke(); }
+  ctx.save(); ctx.translate(-8, -10); ctx.lineWidth = 12; ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.beginPath(); ctx.moveTo(-100, -100); ctx.lineTo(90, 90); ctx.moveTo(100, -100); ctx.lineTo(-90, 90); ctx.stroke(); ctx.restore();
   ctx.restore();
 }
 function questionStamp(ctx, lt, t0) { // v2: drop shadow, flat highlight, rotating dashed ring, "?" shadow, ink splatter on the slam, sheen, wobble

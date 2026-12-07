@@ -181,7 +181,7 @@ function earbudsCase(ctx, lt, t0, { openAt = null, liftAt = null, micsAt = null,
 // that shrink + fade as the bar fills (quieter). Bar: ticks every 5 dB, numbers every 10, marigold fill with a rolling
 // readout "n dB" that rides the fill edge. fillAt → value over 0.6 s; toAt → toValue (second step, e.g. 25 → 32).
 // ghost: dashed marker at another value (comparison); cross: wreck-red strike over the meter at crossAt (no ANC); label under.
-function dbMeter(ctx, lt, t0, { value = 0, max = 40, fillAt = null, toValue = null, toAt = null, ghost = null, ghostAt = null, cross = false, crossAt = null, label = '', unit = 'dB' } = {}) {
+function dbMeter(ctx, lt, t0, { value = 0, max = 40, fillAt = null, toValue = null, toAt = null, ghost = null, ghostAt = null, cross = false, crossAt = null, label = '', unit = 'dB', ends = false } = {}) { // ends (sow039): number only the first + last tick
   if (lt < t0) return; const e = K.spr(lt - t0, 14, 0.6); ctx.save(); ctx.globalAlpha *= fadeIn(lt, t0); ctx.translate(0, lerp(50, 0, e)); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
   let v = fillAt == null ? 0 : value * easeOut(prog(lt, fillAt, fillAt + 0.6));
   if (toValue != null && toAt != null && lt > toAt) v = lerp(value, toValue, easeOut(prog(lt, toAt, toAt + 0.5)));
@@ -201,7 +201,7 @@ function dbMeter(ctx, lt, t0, { value = 0, max = 40, fillAt = null, toValue = nu
     ctx.strokeStyle = 'rgba(194,65,12,0.35)'; ctx.lineWidth = 6; for (let sx = x0 - 60 + (lt * 80) % 40; sx < fx; sx += 40) { ctx.beginPath(); ctx.moveTo(sx, bh / 2); ctx.lineTo(sx + 40, -bh / 2); ctx.stroke(); } } // moving stripes
   ctx.restore(); bar(); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke(); K.sheen(ctx, bar, x0, -bh / 2, bw, bh, lt - t0, { every: 2.6, a: 0.3 });
   for (let d = 0; d <= max; d += 5) { const tx = x0 + bw * d / max, maj = d % 10 === 0; ctx.strokeStyle = C.ink; ctx.lineWidth = maj ? 6 : 4; ctx.beginPath(); ctx.moveTo(tx, bh / 2 + 10); ctx.lineTo(tx, bh / 2 + (maj ? 34 : 24)); ctx.stroke();
-    if (maj) txt(ctx, String(d), tx, bh / 2 + 66, 38, '#5E5750'); }
+    if (maj && (!ends || d === 0 || d === max)) txt(ctx, String(d), tx, bh / 2 + 66, 38, '#5E5750'); }
   if (ghost != null && (ghostAt == null || lt >= ghostAt)) { const gx = x0 + bw * ghost / max; ctx.save(); ctx.globalAlpha *= clamp((lt - (ghostAt ?? t0)) / 0.2); ctx.setLineDash([10, 9]); ctx.lineWidth = 6; ctx.strokeStyle = C.ember; ctx.beginPath(); ctx.moveTo(gx, -bh / 2 - 26); ctx.lineTo(gx, bh / 2 + 4); ctx.stroke(); ctx.restore(); }
   // readout bubble riding the fill edge
   if (fillAt != null && lt >= fillAt) { const shown = Math.round(v), bx = clamp(fx, x0 + 80, x1 - 80), b = K.spr(lt - fillAt, 16, 0.5);

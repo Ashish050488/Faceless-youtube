@@ -1,0 +1,265 @@
+[
+ {
+  "cue": "again",
+  "line": 0,
+  "word": "again",
+  "offset": -0.1,
+  "sfx": "thud"
+ },
+ {
+  "cue": "tiny",
+  "line": 0,
+  "word": "tiny",
+  "offset": -0.1
+ },
+ {
+  "cue": "finds",
+  "line": 0,
+  "word": "finds",
+  "offset": -0.1,
+  "sfx": "pin"
+ },
+ {
+  "cue": "spec",
+  "line": 0,
+  "word": "spec",
+  "offset": -0.1
+ },
+ {
+  "cue": "wreck",
+  "line": 0,
+  "word": "wreck",
+  "offset": -0.1
+ },
+ {
+  "cue": "three",
+  "line": 1,
+  "word": "three",
+  "offset": -0.1,
+  "sfx": "tick"
+ },
+ {
+  "cue": "catch1",
+  "line": 1,
+  "word": "catch",
+  "offset": -0.1
+ },
+ {
+  "cue": "price",
+  "line": 1,
+  "word": "price",
+  "offset": -0.1,
+  "sfx": "tick"
+ },
+ {
+  "cue": "findmy",
+  "line": 2,
+  "word": "find",
+  "offset": -0.1
+ },
+ {
+  "cue": "google",
+  "line": 2,
+  "word": "google",
+  "offset": -0.1
+ },
+ {
+  "cue": "hub",
+  "line": 2,
+  "word": "hub",
+  "offset": -0.1
+ },
+ {
+  "cue": "iphone",
+  "line": 2,
+  "word": "iphone",
+  "offset": -0.1
+ },
+ {
+  "cue": "android",
+  "line": 2,
+  "word": "android",
+  "offset": -0.1
+ },
+ {
+  "cue": "one",
+  "line": 2,
+  "word": "one",
+  "offset": -0.1
+ },
+ {
+  "cue": "sixty",
+  "line": 2,
+  "word": "sixty",
+  "offset": -0.1
+ },
+ {
+  "cue": "beep",
+  "line": 2,
+  "word": "beep",
+  "offset": -0.1,
+  "sfx": "beep"
+ },
+ {
+  "cue": "two",
+  "line": 2,
+  "word": "two",
+  "offset": -0.1
+ },
+ {
+  "cue": "bag",
+  "line": 2,
+  "word": "bag",
+  "offset": -0.1
+ },
+ {
+  "cue": "warns",
+  "line": 2,
+  "word": "warns",
+  "offset": -0.1
+ },
+ {
+  "cue": "three2",
+  "line": 2,
+  "word": "three",
+  "offset": -0.1
+ },
+ {
+  "cue": "year",
+  "line": 2,
+  "word": "year",
+  "offset": -0.1
+ },
+ {
+  "cue": "battery",
+  "line": 2,
+  "word": "battery",
+  "offset": -0.1
+ },
+ {
+  "cue": "sim",
+  "line": 2,
+  "word": "sim",
+  "offset": -0.1
+ },
+ {
+  "cue": "follow",
+  "line": 3,
+  "word": "follow",
+  "offset": -0.1
+ },
+ {
+  "cue": "honest",
+  "line": 3,
+  "word": "honest",
+  "offset": -0.1
+ },
+ {
+  "cue": "swift",
+  "line": 4,
+  "word": "swift",
+  "offset": -0.1
+ },
+ {
+  "cue": "nine",
+  "line": 4,
+  "word": "nine",
+  "offset": -0.1
+ },
+ {
+  "cue": "store",
+  "line": 4,
+  "word": "store",
+  "offset": -0.1
+ },
+ {
+  "cue": "amazon",
+  "line": 4,
+  "word": "amazon",
+  "offset": -0.1
+ },
+ {
+  "cue": "seven",
+  "line": 4,
+  "word": "seven",
+  "offset": -0.1
+ },
+ {
+  "cue": "checked",
+  "line": 4,
+  "word": "checked",
+  "offset": -0.1
+ },
+ {
+  "cue": "catch",
+  "line": 5,
+  "word": "catch",
+  "offset": -0.2
+ },
+ {
+  "cue": "gps",
+  "line": 5,
+  "word": "gps",
+  "offset": -0.1
+ },
+ {
+  "cue": "updates",
+  "line": 5,
+  "word": "updates",
+  "offset": -0.1
+ },
+ {
+  "cue": "passes",
+  "line": 5,
+  "word": "passes",
+  "offset": -0.1
+ },
+ {
+  "cue": "empty",
+  "line": 5,
+  "word": "empty",
+  "offset": -0.1
+ },
+ {
+  "cue": "move",
+  "line": 5,
+  "word": "move",
+  "offset": -0.1
+ },
+ {
+  "cue": "fifty",
+  "line": 6,
+  "word": "fifty",
+  "offset": -0.1
+ },
+ {
+  "cue": "spec2",
+  "line": 6,
+  "word": "spec",
+  "offset": -0.1
+ },
+ {
+  "cue": "lose",
+  "line": 6,
+  "word": "lose",
+  "offset": -0.1
+ },
+ {
+  "cue": "you6",
+  "line": 6,
+  "word": "you",
+  "offset": -0.1
+ },
+ {
+  "cue": "send",
+  "line": 7,
+  "word": "send",
+  "offset": -0.1
+ },
+ {
+  "cue": "keys7",
+  "line": 7,
+  "word": "keys",
+  "offset": -0.1
+ }
+]

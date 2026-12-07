@@ -28,7 +28,7 @@ Every object is drawn once, saved here, and reused by every future video. Before
 | `ui.js` | interface pieces: speechBubble, appTile, rankBadge, progressPips |
 | `emotion.js` | poster/scene emotion objects: crossMark, questionStamp, arrowPointer |
 | `media.js` | discs, game cases, downloads: disc, gameCase, dvdStack, downloadBar |
-| `tracker.js` | keychains and item trackers: keyRing, trackerPing, filmSlide, coinCell, trackerDisc, photoStack |
+| `tracker.js` | keychains and item trackers: keyRing, trackerPing, filmSlide, coinCell, trackerDisc, photoStack, simCard, crowdFind |
 | `display.js` | refresh rate + resolution: frameStrip, pixelGrid, monitorOutline, phoneOutline, laptopOutline |
 | `outdoor.js` | watches, lights, mountains: watchOutline, lightBeam, mountainSunrise, rotorSpin, serialPlate |
 | `ai.js` | AI hardware explainers: ventGrid, paramCloud, tokenStream, hbmPipe, chefFridge, prefillDecodeSplit |
@@ -45,6 +45,9 @@ Every object is drawn once, saved here, and reused by every future video. Before
 | `gaming.js` | controllers, store shelves, sell-outs: gamepad, soldOutShelf |
 
 ## Upgrade log (PRODUCTION_SPEC §10: each video upgrades ≥ 2 objects; newest first)
+- 2026-12-07 sow039: `trackerPing` v2 — ground shadow that grows as the pin falls, squash-bounce + ember burst on landing, pin
+  hilite + sheen + glint, two-tone rings (ember/marigold), `label` pill under the tip, `dim` = grey pin without rings · `crossMark` v2 —
+  flat drop shadow, wreck-red splatter on the slam, white highlight stripe on both bars, slight tilt wobble. New: `simCard`, `crowdFind` (tracker.js).
 - 2026-12-06 sow038 (long): new `tokenStream`, `hbmPipe`, `chefFridge`, `prefillDecodeSplit` (ai.js); no existing object upgraded (speed run).
 - 2026-12-04 sow037: `gameCase` v2 — drop shadow, hilite + sheen, blank top banner strip, spine grip ridges, landing wobble · `clock`
   (clockRing) v2 — full circles now draw (1e-4 fix: the track and rim were invisible before), drop shadow, `ticks` n marks light as the
@@ -154,6 +157,8 @@ Every object is drawn once, saved here, and reused by every future video. Before
 | coinCell | tracker.js | battery socket, coin cell with "+" and `label` (e.g. CR2032), twist cover with slot | cover twists open at `at`+0.25 and lifts; old cell slides out, new drops in at `swapAt` | replaceable coin-cell batteries |
 | trackerDisc | tracker.js | generic round tracker (metal rim, white face, no logo), r 140 | pops in, floats | rival tracker without its image (label it with text) |
 | photoStack | tracker.js | `n` mini photo cards fanned into a pile | cards land one by one (0.07 s apart) | photo counts, galleries, storage in photos |
+| simCard | tracker.js | SIM card (~300×380 at `s` 1): white body with cut corner, dashed nano break-out line, gold chip with contact lines, drop shadow, `label` under it | springs up, tilts gently; `crossAt` = red ✕ slams over it with a splatter | "no SIM needed", eSIM, cellular vs not |
+| crowdFind | tracker.js | own street-map card (~900×700): blocks, roads, park, lost tag = grey dot; `empty` = field + trees, no people | `passAt`: a person with a phone walks across, a dashed Bluetooth arc links to the tag, dot turns marigold + pin drops (location updated); `waitAt` (empty): clock badge ticks, "?" bobs over the frozen dot | crowd-sourced finding networks (Find My / Find Hub), "needs phones nearby" |
 | frameStrip | display.js | film strip (sprocket holes) of frame cells scrolling left, each stamped `label`; `w`, `n` cells | scroll speed ∝ `hz` (`k` px/s per Hz, 0.32); `slowAt` + `hzTo` brake to a lower rate (stutter, red frame, `labelTo`) | refresh rate, frame time, fps |
 | pixelGrid | display.js | two same-size grids: 4×4 vs 2×2 pixels with RGB subpixels, `labels` under each; `size`, `gap` | pixels fill in sequence; `quarterAt` rings one big pixel + dashed lines = 4 small | resolution modes, "a quarter of the pixels", 4K vs 1080p |
 | monitorOutline | display.js | generic unbranded flat monitor (bezel, screen sweep, neck, base, LED), `label` under it; `w` | pops in, light sweep | rival monitor without its image (name as text only) |

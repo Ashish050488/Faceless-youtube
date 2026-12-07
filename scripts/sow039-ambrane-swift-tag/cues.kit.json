@@ -1,0 +1,1259 @@
+{
+ "slug": "sow039-ambrane-swift-tag",
+ "plan": "plan.json",
+ "thumb": {
+  "img": "A",
+  "bg": "blush",
+  "tilt": -4,
+  "a": {
+   "words": "KEYS GONE?",
+   "num": "₹999",
+   "emotion": "q"
+  },
+  "b": {
+   "words": "KEYS FOUND?",
+   "num": "₹749",
+   "emotion": "arrow"
+  }
+ },
+ "scenes": [
+  {
+   "line": 0,
+   "bg": "blush",
+   "real": true,
+   "layers": [
+    {
+     "type": "poster",
+     "overlap": true
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 860,
+     "w": 680,
+     "id": "hero"
+    },
+    {
+     "type": "headline",
+     "text": "LOST KEYS?",
+     "at": 0.05,
+     "until": [
+      "@tiny",
+      0,
+      -0.15
+     ],
+     "acc": [
+      "KEYS?"
+     ]
+    },
+    {
+     "type": "keyRing",
+     "x": 540,
+     "y": 1470,
+     "s": 0.62,
+     "at": 0.4,
+     "lostAt": [
+      "@again",
+      0,
+      0.1
+     ]
+    }
+   ]
+  },
+  {
+   "line": 0,
+   "from": "this",
+   "xfade": true,
+   "transition": "matchCut",
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 820,
+     "w": 560
+    },
+    {
+     "type": "headline",
+     "text": "TINY TAG",
+     "at": 0.05,
+     "acc": [
+      "TINY"
+     ]
+    },
+    {
+     "type": "trackerPing",
+     "x": 540,
+     "y": 1640,
+     "s": 0.8,
+     "at": [
+      "@finds",
+      0,
+      0.0
+     ],
+     "label": "FOUND"
+    }
+   ]
+  },
+  {
+   "line": 0,
+   "from": "spec",
+   "xfade": true,
+   "transition": "objectMorph",
+   "bg": "lav",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "B",
+     "x": 330,
+     "y": 900,
+     "w": 400
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 760,
+     "y": 900,
+     "w": 400
+    },
+    {
+     "type": "headline",
+     "text": "SPEC OR WRECK?",
+     "at": 0.05,
+     "acc": [
+      "WRECK?"
+     ]
+    },
+    {
+     "type": "questionStamp",
+     "x": 540,
+     "y": 1520,
+     "s": 0.95,
+     "at": [
+      "@wreck",
+      0,
+      0.05
+     ]
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 760,
+     "w": 440
+    },
+    {
+     "type": "headline",
+     "text": "3 FEATURES",
+     "at": 0.05,
+     "until": [
+      "@catch1",
+      0,
+      -0.12
+     ],
+     "acc": [
+      "3"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "1 CATCH",
+     "at": [
+      "@catch1",
+      0,
+      0.0
+     ],
+     "until": [
+      "@price",
+      0,
+      -0.12
+     ],
+     "col": "wreck"
+    },
+    {
+     "type": "headline",
+     "text": "THE PRICE?",
+     "at": [
+      "@price",
+      0,
+      0.0
+     ],
+     "acc": [
+      "PRICE?"
+     ]
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1140,
+     "s": 1,
+     "n": 4,
+     "r": 56,
+     "gap": 170,
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "?"
+     ],
+     "last": "?",
+     "at": [
+      "@three",
+      0,
+      -0.1
+     ],
+     "fills": [
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "type": "priceTag",
+     "x": 540,
+     "y": 1560,
+     "s": 0.8,
+     "text": "₹???",
+     "at": [
+      "@price",
+      0,
+      -0.05
+     ]
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "B",
+     "x": 540,
+     "y": 610,
+     "w": 230
+    },
+    {
+     "type": "headline",
+     "text": "FIND MY",
+     "at": 0.05,
+     "until": [
+      "@google",
+      0,
+      -0.1
+     ],
+     "acc": [
+      "MY"
+     ],
+     "y": 300
+    },
+    {
+     "type": "headline",
+     "text": "OR FIND HUB",
+     "at": [
+      "@google",
+      0,
+      0.0
+     ],
+     "until": [
+      "@iphone",
+      0,
+      -0.12
+     ],
+     "acc": [
+      "HUB"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "iPHONE OR ANDROID",
+     "at": [
+      "@iphone",
+      0,
+      0.0
+     ],
+     "acc": [
+      "ANDROID"
+     ]
+    },
+    {
+     "type": "phoneOutline",
+     "x": 290,
+     "y": 980,
+     "h": 460,
+     "screen": "map",
+     "at": [
+      "@findmy",
+      0,
+      -0.05
+     ],
+     "cam": "island"
+    },
+    {
+     "type": "label",
+     "text": "OR",
+     "x": 540,
+     "y": 990,
+     "px": 80,
+     "col": "ember",
+     "at": [
+      "@google",
+      0,
+      -0.05
+     ]
+    },
+    {
+     "type": "phoneOutline",
+     "x": 790,
+     "y": 980,
+     "h": 460,
+     "screen": "map",
+     "at": [
+      "@google",
+      0,
+      0.0
+     ]
+    },
+    {
+     "type": "label",
+     "text": "FIND MY",
+     "x": 290,
+     "y": 1420,
+     "px": 56,
+     "col": "ink",
+     "at": [
+      "@findmy",
+      0,
+      0.1
+     ]
+    },
+    {
+     "type": "label",
+     "text": "FIND HUB",
+     "x": 790,
+     "y": 1420,
+     "px": 56,
+     "col": "ink",
+     "at": [
+      "@hub",
+      0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": [
+    "one",
+    0
+   ],
+   "xfade": true,
+   "transition": "matchCut",
+   "bg": "lav",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 760,
+     "w": 500,
+     "id": "t1"
+    },
+    {
+     "type": "headline",
+     "text": "RING IT",
+     "at": 0.05,
+     "until": [
+      "@sixty",
+      0,
+      -0.12
+     ],
+     "acc": [
+      "RING"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "60 dB",
+     "at": [
+      "@sixty",
+      0,
+      0.0
+     ],
+     "acc": [
+      "60"
+     ]
+    },
+    {
+     "type": "waves",
+     "x": 540,
+     "y": 760,
+     "at": [
+      "@beep",
+      0,
+      -0.05
+     ],
+     "overlap": true
+    },
+    {
+     "type": "dbMeter",
+     "x": 540,
+     "y": 1360,
+     "s": 0.9,
+     "value": 60,
+     "max": 100,
+     "ends": true,
+     "at": 0.1,
+     "fillAt": [
+      "@sixty",
+      0,
+      0.0
+     ]
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1760,
+     "s": 0.6,
+     "n": 4,
+     "r": 56,
+     "gap": 170,
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "?"
+     ],
+     "last": "?",
+     "at": -1,
+     "fills": [
+      [
+       "@one",
+       0,
+       0.1
+      ],
+      null,
+      null,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": [
+    "two",
+    0
+   ],
+   "bg": "#C9D3DC",
+   "real": true,
+   "layers": [
+    {
+     "type": "fullbleed",
+     "img": "L",
+     "fit": "cover",
+     "keep": [
+      0.55,
+      0.62,
+      0.93,
+      0.86
+     ],
+     "push": 0.03
+    },
+    {
+     "type": "headline",
+     "text": "FORGOT YOUR BAG?",
+     "at": 0.05,
+     "until": [
+      "@warns",
+      0,
+      -0.12
+     ],
+     "acc": [
+      "BAG?"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "PHONE WARNS YOU",
+     "at": [
+      "@warns",
+      0,
+      0.0
+     ],
+     "acc": [
+      "WARNS"
+     ]
+    },
+    {
+     "type": "phoneOutline",
+     "x": 300,
+     "y": 820,
+     "h": 520,
+     "screen": "map",
+     "at": [
+      "@bag",
+      0,
+      -0.1
+     ],
+     "alertAt": [
+      "@warns",
+      0,
+      0.0
+     ],
+     "alert": "LEFT BEHIND"
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1800,
+     "s": 0.6,
+     "n": 4,
+     "r": 56,
+     "gap": 170,
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "?"
+     ],
+     "last": "?",
+     "at": -1,
+     "fills": [
+      -3,
+      [
+       "@two",
+       0,
+       0.1
+      ],
+      null,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": [
+    "three",
+    0
+   ],
+   "xfade": true,
+   "transition": "objectMorph",
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "X",
+     "x": 540,
+     "y": 760,
+     "w": 760
+    },
+    {
+     "type": "headline",
+     "text": "UP TO 1 YEAR",
+     "at": 0.05,
+     "acc": [
+      "1",
+      "YEAR"
+     ]
+    },
+    {
+     "type": "clock",
+     "x": 540,
+     "y": 1380,
+     "r": 150,
+     "at": [
+      "@year",
+      0,
+      -0.1
+     ],
+     "hours": 30,
+     "ticks": 12
+    },
+    {
+     "type": "number",
+     "value": 1,
+     "x": 540,
+     "y": 1380,
+     "px": 130,
+     "at": [
+      "@year",
+      0,
+      -0.3
+     ],
+     "col": "ember",
+     "overlap": true
+    },
+    {
+     "type": "label",
+     "text": "YEAR",
+     "x": 540,
+     "y": 1610,
+     "px": 60,
+     "col": "ink",
+     "at": [
+      "@year",
+      0,
+      0.1
+     ]
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1800,
+     "s": 0.6,
+     "n": 4,
+     "r": 56,
+     "gap": 170,
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "?"
+     ],
+     "last": "?",
+     "at": -1,
+     "fills": [
+      -3,
+      -2,
+      [
+       "@three2",
+       0,
+       0.1
+      ],
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": "no",
+   "xfade": true,
+   "transition": "matchCut",
+   "bg": "blush",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "B",
+     "x": 540,
+     "y": 1500,
+     "w": 360
+    },
+    {
+     "type": "headline",
+     "text": "NO SIM",
+     "at": 0.05,
+     "acc": [
+      "SIM"
+     ]
+    },
+    {
+     "type": "simCard",
+     "x": 540,
+     "y": 800,
+     "s": 0.95,
+     "at": 0.0,
+     "crossAt": [
+      "@sim",
+      0,
+      0.15
+     ]
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "bg": "#56616F",
+   "real": true,
+   "layers": [
+    {
+     "type": "fullbleed",
+     "img": "H",
+     "fit": "width",
+     "anchor": "bottom",
+     "push": 0.03,
+     "keep": [
+      0.08,
+      0.0,
+      0.92,
+      0.42
+     ]
+    },
+    {
+     "type": "pill",
+     "text": "FOLLOW",
+     "x": 540,
+     "y": 1480,
+     "w": 620,
+     "h": 150,
+     "at": [
+      "@follow",
+      0,
+      0.0
+     ],
+     "fill": "ink",
+     "col": "mari",
+     "px": 84
+    },
+    {
+     "type": "fingerTap",
+     "x": 690,
+     "y": 1540,
+     "at": [
+      "@follow",
+      0,
+      0.1
+     ],
+     "tapAt": [
+      "@follow",
+      0,
+      0.45
+     ],
+     "overlap": true
+    },
+    {
+     "type": "headline",
+     "text": "1 VERDICT A DAY",
+     "at": [
+      "@honest",
+      0,
+      0.0
+     ],
+     "y": 1320,
+     "col": "paper"
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "bg": "mint",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "A",
+     "x": 330,
+     "y": 900,
+     "w": 380
+    },
+    {
+     "type": "product",
+     "img": "B",
+     "x": 760,
+     "y": 900,
+     "w": 380
+    },
+    {
+     "type": "headline",
+     "text": "SWIFT TAG",
+     "at": 0.05,
+     "until": [
+      "@nine",
+      0,
+      -0.12
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "AMBRANE STORE",
+     "at": [
+      "@nine",
+      0,
+      0.0
+     ],
+     "acc": [
+      "STORE"
+     ]
+    },
+    {
+     "type": "priceTag",
+     "x": 540,
+     "y": 1380,
+     "s": 0.85,
+     "text": "₹???",
+     "at": [
+      "@nine",
+      0,
+      -0.15
+     ],
+     "reveal": "₹999",
+     "revealAt": [
+      "@nine",
+      0,
+      0.1
+     ]
+    },
+    {
+     "type": "label",
+     "text": "PRICE ON 7 DEC 2026",
+     "x": 540,
+     "y": 1830,
+     "px": 48,
+     "col": "ink",
+     "at": [
+      "@store",
+      0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "from": "amazon",
+   "xfade": true,
+   "transition": "objectMorph",
+   "bg": "mint",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "S",
+     "x": 540,
+     "y": 820,
+     "w": 600
+    },
+    {
+     "type": "headline",
+     "text": "ON AMAZON",
+     "at": 0.05,
+     "until": [
+      "@seven",
+      0,
+      -0.12
+     ],
+     "acc": [
+      "AMAZON"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "WHEN WE CHECKED",
+     "at": [
+      "@seven",
+      0,
+      0.0
+     ],
+     "acc": [
+      "CHECKED"
+     ]
+    },
+    {
+     "type": "priceTag",
+     "x": 540,
+     "y": 1360,
+     "s": 0.85,
+     "text": "₹???",
+     "at": [
+      "@seven",
+      0,
+      -0.15
+     ],
+     "reveal": "₹749",
+     "revealAt": [
+      "@seven",
+      0,
+      0.1
+     ]
+    },
+    {
+     "type": "label",
+     "text": "7 DEC 2026 · PRICES CHANGE",
+     "x": 540,
+     "y": 1830,
+     "px": 44,
+     "col": "ink",
+     "at": [
+      "@seven",
+      0,
+      0.3
+     ]
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "bg": "blush",
+   "real": true,
+   "shake": [
+    "@catch",
+    0,
+    0.0
+   ],
+   "layers": [
+    {
+     "type": "stamp",
+     "text": "THE CATCH",
+     "y": 430,
+     "px": 104,
+     "at": [
+      "@catch",
+      0,
+      0.0
+     ]
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 890,
+     "w": 380
+    },
+    {
+     "type": "headline",
+     "text": "NO GPS",
+     "at": [
+      "@gps",
+      0,
+      0.0
+     ],
+     "acc": [
+      "GPS"
+     ],
+     "y": 1200
+    },
+    {
+     "type": "satelliteOrbit",
+     "x": 540,
+     "y": 1480,
+     "s": 0.5,
+     "at": [
+      "@gps",
+      0,
+      -0.1
+     ],
+     "orbit": false
+    },
+    {
+     "type": "crossMark",
+     "x": 540,
+     "y": 1560,
+     "s": 0.6,
+     "at": [
+      "@gps",
+      0,
+      0.2
+     ],
+     "overlap": true
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1800,
+     "s": 0.6,
+     "n": 4,
+     "r": 56,
+     "gap": 170,
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "?"
+     ],
+     "last": "?",
+     "at": -1,
+     "fills": [
+      -3,
+      -2,
+      -1,
+      [
+       "@catch",
+       0,
+       0.15
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "from": "it",
+   "xfade": true,
+   "transition": "objectMorph",
+   "bg": "lav",
+   "layers": [
+    {
+     "type": "headline",
+     "text": "NEEDS PHONES NEARBY",
+     "at": 0.05,
+     "acc": [
+      "PHONES"
+     ]
+    },
+    {
+     "type": "crowdFind",
+     "x": 540,
+     "y": 880,
+     "s": 0.85,
+     "at": 0.0,
+     "passAt": [
+      "@updates",
+      0,
+      0.2
+     ]
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 1580,
+     "w": 260
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "from": "somewhere",
+   "xfade": true,
+   "transition": "matchCut",
+   "bg": "sand",
+   "layers": [
+    {
+     "type": "headline",
+     "text": "NOBODY AROUND?",
+     "at": 0.05,
+     "until": [
+      "@move",
+      0,
+      -0.5
+     ],
+     "acc": [
+      "NOBODY"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "MAP WON'T MOVE",
+     "at": [
+      "@move",
+      0,
+      -0.4
+     ],
+     "acc": [
+      "WON'T"
+     ]
+    },
+    {
+     "type": "crowdFind",
+     "x": 540,
+     "y": 880,
+     "s": 0.85,
+     "at": 0.0,
+     "empty": true,
+     "waitAt": [
+      "@empty",
+      0,
+      0.1
+     ]
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 1580,
+     "w": 260
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "bg": "paper",
+   "layers": [
+    {
+     "type": "scoreTable",
+     "x": 540,
+     "y": 480,
+     "w": 940,
+     "total": "58/100",
+     "totalAt": [
+      "@fifty",
+      0,
+      0.0
+     ],
+     "rows": [
+      {
+       "label": "PRICE",
+       "score": 12.5,
+       "max": 25,
+       "at": 0.15
+      },
+      {
+       "label": "CLAIM",
+       "score": 12,
+       "max": 20,
+       "at": 0.3
+      },
+      {
+       "label": "NEW",
+       "score": 8,
+       "max": 15,
+       "at": 0.45
+      },
+      {
+       "label": "LASTS",
+       "score": 7.5,
+       "max": 15,
+       "at": 0.6
+      },
+      {
+       "label": "CATCH",
+       "score": 8,
+       "max": 15,
+       "at": 0.75
+      },
+      {
+       "label": "BUY",
+       "score": 10,
+       "max": 10,
+       "at": 0.9
+      }
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "OUR SCORE",
+     "at": 0.05,
+     "until": [
+      "@fifty",
+      0,
+      -0.15
+     ]
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "from": "it's",
+   "xfade": true,
+   "transition": "objectMorph",
+   "bg": "mint",
+   "real": true,
+   "layers": [
+    {
+     "type": "wordmark",
+     "y": 640,
+     "score": 58,
+     "scoreAt": 0.1,
+     "snapAt": [
+      "@spec2",
+      0,
+      -0.05
+     ],
+     "px": 125
+    },
+    {
+     "type": "headline",
+     "text": "SPEC",
+     "at": [
+      "@spec2",
+      0,
+      0.0
+     ],
+     "until": [
+      "@lose",
+      0,
+      -0.2
+     ],
+     "col": "ember"
+    },
+    {
+     "type": "headline",
+     "text": "LOSE KEYS?",
+     "at": [
+      "@lose",
+      0,
+      0.0
+     ],
+     "acc": [
+      "KEYS?"
+     ]
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 380,
+     "y": 1330,
+     "w": 380
+    },
+    {
+     "type": "keyRing",
+     "x": 780,
+     "y": 1250,
+     "s": 0.55,
+     "at": [
+      "@lose",
+      0,
+      0.0
+     ],
+     "tag": true
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 860,
+     "w": 600
+    },
+    {
+     "type": "headline",
+     "text": "SEND THIS",
+     "at": 0.05,
+     "acc": [
+      "SEND"
+     ]
+    },
+    {
+     "type": "speechBubble",
+     "x": 540,
+     "y": 1520,
+     "w": 760,
+     "h": 180,
+     "text": "ALWAYS LOSING KEYS?",
+     "at": [
+      "@send",
+      0,
+      0.2
+     ]
+    }
+   ]
+  },
+  {
+   "endcard": true,
+   "bg": "paper",
+   "layers": [
+    {
+     "type": "wordmark",
+     "y": 900,
+     "score": 58,
+     "snapAt": 0.7
+    }
+   ]
+  }
+ ]
+}
