@@ -1655,5 +1655,31 @@
    "posted_at": "~10:21 AM IST",
    "notes": "stats step skipped (insights tool now paid); $13.40/Whisper left out (New Atlas only)"
   }
+ },
+ {
+  "date": "2026-12-08",
+  "slot": null,
+  "type": "reel_crosspost",
+  "category": "wearables / privacy",
+  "topic": "Apple Watch Siri Recap under New Hampshire DOJ review (YouTube Short lBqorhbIer4)",
+  "status": "published",
+  "youtube_id": "lBqorhbIer4",
+  "platformPostId": "18104895257423224",
+  "permalink": "https://www.instagram.com/reel/DgsEuPzpIa2/",
+  "test_vars": {
+   "posted_at": "~6:40 PM IST"
+  }
+ },
+ {
+  "date": "2026-12-08",
+  "slot": "13:43 IST",
+  "type": "single",
+  "category": "mobile OS",
+  "topic": "Android 18 Beta 1 out; Pixel 6a not on eligible list",
+  "status": "missed",
+  "postId": "984fc709-d81c-4bf8-ac1b-d8850189c0fb",
+  "test_vars": {
+   "notes": "Draft built and uploaded; caption edit interrupted by worker restart/user tool interruption, so not published. Left as unpublished draft."
+  }
  }
 ]
