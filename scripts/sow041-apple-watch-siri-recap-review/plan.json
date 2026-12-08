@@ -1,0 +1,242 @@
+[
+ {
+  "cue": "listen",
+  "line": 0,
+  "word": "listen",
+  "offset": -0.1,
+  "sfx": "shimmer"
+ },
+ {
+  "cue": "now",
+  "line": 0,
+  "word": "now",
+  "offset": -0.1
+ },
+ {
+  "cue": "state",
+  "line": 0,
+  "word": "state",
+  "offset": -0.1,
+  "sfx": "pin"
+ },
+ {
+  "cue": "checking",
+  "line": 0,
+  "word": "checking",
+  "offset": -0.1
+ },
+ {
+  "cue": "two",
+  "line": 1,
+  "word": "two",
+  "offset": -0.1,
+  "sfx": "tick"
+ },
+ {
+  "cue": "review",
+  "line": 1,
+  "word": "review",
+  "offset": -0.1
+ },
+ {
+  "cue": "catch1",
+  "line": 1,
+  "word": "catch",
+  "offset": -0.1
+ },
+ {
+  "cue": "get",
+  "line": 2,
+  "word": "get",
+  "offset": -0.1
+ },
+ {
+  "cue": "live",
+  "line": 2,
+  "word": "live",
+  "offset": -0.1
+ },
+ {
+  "cue": "fifteen",
+  "line": 2,
+  "word": "fifteen",
+  "offset": -0.1,
+  "sfx": "tick"
+ },
+ {
+  "cue": "text",
+  "line": 2,
+  "word": "text",
+  "offset": -0.1
+ },
+ {
+  "cue": "siri",
+  "line": 2,
+  "word": "siri",
+  "offset": -0.1
+ },
+ {
+  "cue": "further",
+  "line": 2,
+  "word": "further",
+  "offset": -0.1
+ },
+ {
+  "cue": "switch",
+  "line": 2,
+  "word": "switch",
+  "offset": -0.1
+ },
+ {
+  "cue": "summarizes",
+  "line": 2,
+  "word": "summarizes",
+  "offset": -0.1
+ },
+ {
+  "cue": "allday",
+  "line": 2,
+  "word": "all",
+  "offset": -0.1
+ },
+ {
+  "cue": "follow",
+  "line": 3,
+  "word": "follow",
+  "offset": -0.1,
+  "sfx": "pop"
+ },
+ {
+  "cue": "verdict",
+  "line": 3,
+  "word": "verdict",
+  "offset": -0.1
+ },
+ {
+  "cue": "so",
+  "line": 4,
+  "word": "so",
+  "offset": -0.1
+ },
+ {
+  "cue": "hampshire",
+  "line": 4,
+  "word": "hampshire",
+  "offset": -0.1
+ },
+ {
+  "cue": "reviewing",
+  "line": 4,
+  "word": "reviewing",
+  "offset": -0.1
+ },
+ {
+  "cue": "its",
+  "line": 4,
+  "word": "it's",
+  "offset": -0.1
+ },
+ {
+  "cue": "contacted",
+  "line": 4,
+  "word": "contacted",
+  "offset": -0.1
+ },
+ {
+  "cue": "apple4",
+  "line": 4,
+  "word": "apple",
+  "offset": -0.1
+ },
+ {
+  "cue": "catch",
+  "line": 5,
+  "word": "catch",
+  "offset": -0.1
+ },
+ {
+  "cue": "alerts",
+  "line": 5,
+  "word": "alerts",
+  "offset": -0.1
+ },
+ {
+  "cue": "people",
+  "line": 5,
+  "word": "people",
+  "offset": -0.1
+ },
+ {
+  "cue": "chime",
+  "line": 5,
+  "word": "chime",
+  "offset": -0.1
+ },
+ {
+  "cue": "apple5",
+  "line": 5,
+  "word": "apple",
+  "offset": -0.1
+ },
+ {
+  "cue": "recordings",
+  "line": 5,
+  "word": "recordings",
+  "offset": -0.1
+ },
+ {
+  "cue": "score",
+  "line": 6,
+  "word": "score",
+  "offset": -0.1
+ },
+ {
+  "cue": "fifty",
+  "line": 6,
+  "word": "fifty",
+  "offset": -0.1
+ },
+ {
+  "cue": "wreck",
+  "line": 6,
+  "word": "wreck",
+  "offset": -0.1
+ },
+ {
+  "cue": "keep",
+  "line": 6,
+  "word": "keep",
+  "offset": -0.1
+ },
+ {
+  "cue": "off",
+  "line": 6,
+  "word": "off",
+  "offset": -0.1,
+  "sfx": "switch"
+ },
+ {
+  "cue": "rules",
+  "line": 6,
+  "word": "rules",
+  "offset": -0.1
+ },
+ {
+  "cue": "honest",
+  "line": 7,
+  "word": "honest",
+  "offset": -0.1
+ },
+ {
+  "cue": "would",
+  "line": 7,
+  "word": "would",
+  "offset": -0.1
+ },
+ {
+  "cue": "talk",
+  "line": 7,
+  "word": "talk",
+  "offset": -0.1
+ }
+]

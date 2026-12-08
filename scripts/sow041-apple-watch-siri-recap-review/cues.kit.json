@@ -1,0 +1,994 @@
+{
+ "slug": "sow041-apple-watch-siri-recap-review",
+ "plan": "plan.json",
+ "thumb": {
+  "img": "B",
+  "thumbImg": "A",
+  "bg": "sky",
+  "tilt": -5,
+  "a": {
+   "words": "IT HEARS YOU?",
+   "num": "15 SEC",
+   "emotion": "ear"
+  },
+  "b": {
+   "words": "NO CHIME?",
+   "num": "1 STATE",
+   "emotion": "x",
+   "img": "C"
+  }
+ },
+ "scenes": [
+  {
+   "line": 0,
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "poster",
+     "overlap": true
+    },
+    {
+     "type": "product",
+     "img": "B",
+     "x": 540,
+     "y": 880,
+     "w": 560,
+     "id": "hero"
+    },
+    {
+     "type": "headline",
+     "text": "YOUR WATCH",
+     "at": 0.05,
+     "until": [
+      "@listen",
+      0,
+      -0.12
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "LISTENING?",
+     "at": [
+      "@listen",
+      0,
+      0.0
+     ],
+     "until": [
+      "@now",
+      0,
+      -0.12
+     ],
+     "acc": [
+      "LISTENING?"
+     ]
+    },
+    {
+     "type": "speechBubble",
+     "x": 300,
+     "y": 1480,
+     "w": 400,
+     "h": 190,
+     "wavy": true,
+     "tail": "right",
+     "at": [
+      "@listen",
+      0,
+      0.0
+     ]
+    },
+    {
+     "type": "speechBubble",
+     "x": 780,
+     "y": 1520,
+     "w": 400,
+     "h": 190,
+     "wavy": true,
+     "tail": "left",
+     "at": [
+      "@listen",
+      0,
+      0.25
+     ]
+    }
+   ]
+  },
+  {
+   "line": 0,
+   "from": "now",
+   "xfade": true,
+   "transition": "matchCut",
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 800,
+     "w": 620
+    },
+    {
+     "type": "headline",
+     "text": "STATE CHECKING",
+     "at": 0.05,
+     "acc": [
+      "CHECKING"
+     ]
+    },
+    {
+     "type": "countryShape",
+     "iso": "USA",
+     "x": 520,
+     "y": 1580,
+     "h": 340,
+     "fill": "paper",
+     "hl": "US-NH",
+     "hlAt": [
+      "@state",
+      0,
+      0.1
+     ],
+     "at": [
+      "@state",
+      0,
+      -0.2
+     ]
+    },
+    {
+     "type": "focusFrame",
+     "x": 817,
+     "y": 1468,
+     "size": 150,
+     "exposure": false,
+     "at": [
+      "@checking",
+      0,
+      -0.1
+     ],
+     "overlap": true
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "bg": "lav",
+   "real": true,
+   "layers": [
+    {
+     "type": "headline",
+     "text": "2 FEATURES",
+     "at": 0.05,
+     "until": [
+      "@review",
+      0,
+      -0.12
+     ],
+     "acc": [
+      "2"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "1 REVIEW",
+     "at": [
+      "@review",
+      0,
+      0.0
+     ],
+     "until": [
+      "@catch1",
+      0,
+      -0.12
+     ],
+     "acc": [
+      "REVIEW"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "1 CATCH",
+     "at": [
+      "@catch1",
+      0,
+      0.0
+     ],
+     "col": "wreck"
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 900,
+     "s": 0.6,
+     "n": 4,
+     "r": 64,
+     "gap": 170,
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "?"
+     ],
+     "last": "?",
+     "at": [
+      "@two",
+      0,
+      -0.1
+     ],
+     "fills": [
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 1600,
+     "w": 600
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "B",
+     "x": 540,
+     "y": 700,
+     "w": 460
+    },
+    {
+     "type": "headline",
+     "text": "GET THIS",
+     "at": 0.05,
+     "until": [
+      "@live",
+      0,
+      -0.12
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "LIVE REWIND",
+     "at": [
+      "@live",
+      0,
+      0.0
+     ],
+     "until": [
+      "@fifteen",
+      0,
+      -0.12
+     ],
+     "acc": [
+      "REWIND"
+     ]
+    },
+    {
+     "type": "number",
+     "value": 15,
+     "from": 0,
+     "unit": " SEC",
+     "x": 540,
+     "y": 340,
+     "px": 140,
+     "col": "ember",
+     "at": [
+      "@fifteen",
+      0,
+      -0.05
+     ]
+    },
+    {
+     "type": "convoBuffer",
+     "mode": "rewind",
+     "x": 540,
+     "y": 1455,
+     "s": 0.82,
+     "seconds": 15,
+     "at": 0.1,
+     "captureAt": [
+      "@text",
+      0,
+      0.0
+     ]
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1790,
+     "s": 0.6,
+     "n": 4,
+     "r": 64,
+     "gap": 170,
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "?"
+     ],
+     "last": "?",
+     "at": 0.05,
+     "fills": [
+      [
+       "@fifteen",
+       0,
+       0.1
+      ],
+      null,
+      null,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": "siri",
+   "xfade": true,
+   "transition": "matchCut",
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "C",
+     "x": 540,
+     "y": 720,
+     "w": 480
+    },
+    {
+     "type": "headline",
+     "text": "SIRI RECAP",
+     "at": 0.05,
+     "acc": [
+      "RECAP"
+     ]
+    },
+    {
+     "type": "toggle",
+     "x": 540,
+     "y": 1480,
+     "flipAt": [
+      "@further",
+      0,
+      0.0
+     ],
+     "label": "RECAP",
+     "words": [
+      "OFF",
+      "ON"
+     ],
+     "s": 1.0
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": "switch",
+   "bg": "paper",
+   "layers": [
+    {
+     "type": "headline",
+     "text": "SWITCH IT ON",
+     "at": 0.05,
+     "until": [
+      "@allday",
+      0,
+      -0.12
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "ALL DAY",
+     "at": [
+      "@allday",
+      0,
+      0.0
+     ],
+     "col": "ember",
+     "acc": [
+      "DAY"
+     ]
+    },
+    {
+     "type": "convoBuffer",
+     "mode": "recap",
+     "x": 540,
+     "y": 960,
+     "s": 0.85,
+     "at": 0.05,
+     "summaryAt": [
+      "@allday",
+      0,
+      0.15
+     ]
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1600,
+     "s": 0.6,
+     "n": 4,
+     "r": 64,
+     "gap": 170,
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "?"
+     ],
+     "last": "?",
+     "at": -1,
+     "fills": [
+      -2,
+      [
+       "@allday",
+       0,
+       0.3
+      ],
+      null,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 800,
+     "w": 760
+    },
+    {
+     "type": "headline",
+     "text": "FOLLOW",
+     "at": 0.05,
+     "acc": [
+      "FOLLOW"
+     ]
+    },
+    {
+     "type": "speechBubble",
+     "x": 540,
+     "y": 1500,
+     "w": 800,
+     "h": 180,
+     "text": "1 VERDICT A DAY",
+     "at": [
+      "@verdict",
+      0,
+      -0.3
+     ]
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "bg": "lav",
+   "layers": [
+    {
+     "type": "headline",
+     "text": "SO NOW?",
+     "at": 0.05,
+     "until": [
+      "@hampshire",
+      0,
+      -0.12
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "JUSTICE DEPT.",
+     "at": [
+      "@hampshire",
+      0,
+      0.0
+     ],
+     "acc": [
+      "JUSTICE"
+     ]
+    },
+    {
+     "type": "countryShape",
+     "iso": "USA",
+     "x": 540,
+     "y": 900,
+     "h": 470,
+     "fill": "paper",
+     "hl": "US-NH",
+     "hlAt": [
+      "@hampshire",
+      0,
+      0.0
+     ],
+     "pinAt": [
+      "@hampshire",
+      0,
+      0.1
+     ],
+     "pinLabel": "NEW HAMPSHIRE",
+     "pinSide": -1,
+     "at": 0.05
+    },
+    {
+     "type": "stamp",
+     "text": "REVIEWING",
+     "y": 1420,
+     "px": 96,
+     "col": "ember",
+     "at": [
+      "@reviewing",
+      0,
+      0.0
+     ]
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1700,
+     "s": 0.6,
+     "n": 4,
+     "r": 64,
+     "gap": 170,
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "?"
+     ],
+     "last": "?",
+     "at": -1,
+     "fills": [
+      -3,
+      -2,
+      [
+       "@reviewing",
+       0,
+       0.2
+      ],
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "from": "it's",
+   "xfade": true,
+   "transition": "objectMorph",
+   "bg": "lav",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "B",
+     "x": 540,
+     "y": 820,
+     "w": 440
+    },
+    {
+     "type": "headline",
+     "text": "CONTACTED APPLE",
+     "at": [
+      "@contacted",
+      0,
+      -0.05
+     ],
+     "acc": [
+      "APPLE"
+     ]
+    },
+    {
+     "type": "speechBubble",
+     "x": 540,
+     "y": 1450,
+     "w": 600,
+     "h": 190,
+     "wavy": true,
+     "tail": "left",
+     "at": [
+      "@contacted",
+      0,
+      -0.1
+     ]
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "bg": "blush",
+   "shake": [
+    "@catch",
+    0,
+    0.0
+   ],
+   "layers": [
+    {
+     "type": "stamp",
+     "text": "THE CATCH",
+     "y": 480,
+     "px": 104,
+     "at": [
+      "@catch",
+      0,
+      0.0
+     ],
+     "hide": [
+      "@alerts",
+      0,
+      -0.1
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "ONLY YOU",
+     "at": [
+      "@alerts",
+      0,
+      0.0
+     ],
+     "y": 480,
+     "col": "wreck",
+     "acc": [
+      "YOU"
+     ]
+    },
+    {
+     "type": "convoBuffer",
+     "mode": "alert",
+     "x": 540,
+     "y": 1000,
+     "s": 1.0,
+     "at": 0.05,
+     "alertAt": [
+      "@alerts",
+      0,
+      0.05
+     ]
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1650,
+     "s": 0.6,
+     "n": 4,
+     "r": 64,
+     "gap": 170,
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "?"
+     ],
+     "last": "?",
+     "at": -1,
+     "fills": [
+      -4,
+      -3,
+      -2,
+      [
+       "@catch",
+       0,
+       0.15
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "from": [
+    "the",
+    1
+   ],
+   "bg": "blush",
+   "layers": [
+    {
+     "type": "headline",
+     "text": "THE PEOPLE?",
+     "at": 0.05,
+     "until": [
+      "@chime",
+      0,
+      -0.12
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "NO CHIME",
+     "at": [
+      "@chime",
+      0,
+      0.0
+     ],
+     "col": "wreck",
+     "acc": [
+      "CHIME"
+     ]
+    },
+    {
+     "type": "convoBuffer",
+     "mode": "alert",
+     "x": 540,
+     "y": 1000,
+     "s": 1.0,
+     "at": -1,
+     "alertAt": -0.8,
+     "muteAt": [
+      "@chime",
+      0,
+      0.0
+     ]
+    }
+   ],
+   "xfade": true,
+   "transition": "objectMorph"
+  },
+  {
+   "line": 5,
+   "from": "apple",
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "C",
+     "x": 540,
+     "y": 720,
+     "w": 460
+    },
+    {
+     "type": "headline",
+     "text": "APPLE SAYS",
+     "at": 0.05,
+     "acc": [
+      "SAYS"
+     ]
+    },
+    {
+     "type": "speechBubble",
+     "x": 540,
+     "y": 1440,
+     "w": 760,
+     "h": 180,
+     "text": "NO RECORDINGS",
+     "tail": "left",
+     "at": [
+      "@recordings",
+      0,
+      -0.45
+     ]
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "bg": "paper",
+   "layers": [
+    {
+     "type": "scoreTable",
+     "x": 540,
+     "y": 480,
+     "w": 940,
+     "total": "51/100",
+     "totalAt": [
+      "@fifty",
+      0,
+      0.6
+     ],
+     "rows": [
+      {
+       "label": "PRICE",
+       "score": 12.5,
+       "max": 25,
+       "at": -0.3
+      },
+      {
+       "label": "CLAIM",
+       "score": 10,
+       "max": 20,
+       "at": -0.2
+      },
+      {
+       "label": "NEW",
+       "score": 7.5,
+       "max": 15,
+       "at": -0.1
+      },
+      {
+       "label": "LASTS",
+       "score": 7.5,
+       "max": 15,
+       "at": 0.0
+      },
+      {
+       "label": "CATCH",
+       "score": 8,
+       "max": 15,
+       "at": 0.1
+      },
+      {
+       "label": "BUY",
+       "score": 5,
+       "max": 10,
+       "at": 0.2
+      }
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "OUR SCORE",
+     "at": 0.05
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "from": "it's",
+   "xfade": true,
+   "transition": "objectMorph",
+   "bg": "blush",
+   "real": true,
+   "layers": [
+    {
+     "type": "wordmark",
+     "y": 640,
+     "score": 51,
+     "scoreAt": 0.1,
+     "snapAt": [
+      "@wreck",
+      0,
+      -0.05
+     ],
+     "px": 125
+    },
+    {
+     "type": "headline",
+     "text": "WRECK",
+     "at": [
+      "@wreck",
+      0,
+      0.0
+     ],
+     "col": "wreck"
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 1600,
+     "w": 600
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "from": "keep",
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "B",
+     "x": 540,
+     "y": 740,
+     "w": 480
+    },
+    {
+     "type": "headline",
+     "text": "KEEP IT OFF",
+     "at": 0.05,
+     "until": [
+      "@rules",
+      0,
+      -0.12
+     ],
+     "acc": [
+      "OFF"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "RULES FIRST",
+     "at": [
+      "@rules",
+      0,
+      0.0
+     ]
+    },
+    {
+     "type": "toggle",
+     "x": 540,
+     "y": 1480,
+     "flipAt": [
+      "@off",
+      0,
+      0.05
+     ],
+     "label": "RECAP",
+     "words": [
+      "ON",
+      "OFF"
+     ],
+     "s": 1.0,
+     "invert": true
+    }
+   ],
+   "xfade": true,
+   "transition": "matchCut"
+  },
+  {
+   "line": 7,
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 860,
+     "w": 840
+    },
+    {
+     "type": "headline",
+     "text": "BE HONEST",
+     "at": 0.05,
+     "until": [
+      "@would",
+      0,
+      -0.12
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "WOULD YOU?",
+     "at": [
+      "@would",
+      0,
+      0.0
+     ],
+     "acc": [
+      "YOU?"
+     ]
+    },
+    {
+     "type": "questionStamp",
+     "x": 540,
+     "y": 1520,
+     "s": 0.85,
+     "at": [
+      "@talk",
+      0,
+      0.0
+     ]
+    }
+   ],
+   "xfade": true,
+   "transition": "objectMorph"
+  },
+  {
+   "endcard": true,
+   "bg": "paper",
+   "layers": [
+    {
+     "type": "wordmark",
+     "y": 900,
+     "score": 51,
+     "snapAt": 0.7
+    }
+   ]
+  }
+ ]
+}

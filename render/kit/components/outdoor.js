@@ -11,8 +11,9 @@ const fadeIn = (lt, t0, d = 0.15) => clamp((lt - t0) / d);
 const txt = (ctx, t, x, y, px, col, a = 1) => { ctx.save(); ctx.globalAlpha *= a; font(ctx, px, 'head'); ctx.fillStyle = col; ctx.textAlign = 'center'; ctx.fillText(t, x, y); ctx.restore(); };
 const mix = (a, b, t) => { const p = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)); const A = p(a), B = p(b); return 'rgb(' + A.map((v, i) => Math.round(lerp(v, B[i], t))).join(',') + ')'; };
 
-function watchOutline(ctx, lt, t0, { size = 420, label = '', screen = '' } = {}) { // case diameter `size`, centre (0,0)
+function watchOutline(ctx, lt, t0, { size = 420, label = '', screen = '', shape = 'round' } = {}) { // case diameter `size`, centre (0,0); v2 (sow041): shape 'square' = rounded-square smartwatch (voice.js squareWatch: crown + button, strap stitches, hilite, glass glint, sheen)
   const f = K.pop(lt, t0); if (!f) return; const r = size / 2;
+  if (shape === 'square') { ctx.save(); ctx.globalAlpha = fadeIn(lt, t0); ctx.scale(f, f); K.squareWatch(ctx, lt, t0, { size, face: screen ? (c, fw) => txt(c, screen, 0, fw * 0.1, Math.round(fw * 0.26), C.paper, fadeIn(lt, t0 + 0.15, 0.25)) : null }); ctx.restore(); if (label) txt(ctx, label, 0, size * 0.86 * f + 70, 52, C.ink, fadeIn(lt, t0 + 0.1, 0.25)); return; }
   ctx.save(); ctx.globalAlpha = fadeIn(lt, t0); ctx.scale(f, f); ctx.lineJoin = 'round'; ctx.lineWidth = 8; ctx.strokeStyle = C.ink;
   for (const sy of [-1, 1]) { ctx.beginPath(); ctx.moveTo(-r * 0.52, sy * r * 0.8); ctx.lineTo(-r * 0.46, sy * r * 1.42); ctx.lineTo(r * 0.46, sy * r * 1.42); ctx.lineTo(r * 0.52, sy * r * 0.8); ctx.closePath(); ctx.fillStyle = '#D9D3CC'; ctx.fill(); ctx.stroke(); // strap stubs
     for (let k = 1; k <= 3; k++) { ctx.beginPath(); ctx.moveTo(-r * 0.4, sy * r * (0.95 + k * 0.12)); ctx.lineTo(r * 0.4, sy * r * (0.95 + k * 0.12)); ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(21,19,18,0.35)'; ctx.stroke(); } ctx.lineWidth = 8; ctx.strokeStyle = C.ink; }

@@ -115,6 +115,7 @@ measure, map, screen. core.js loads them in that order.
 | earbudsCase (x, y, s, at, openAt, liftAt, mics, micsAt, dark, col, label) · dbMeter (x, y, s, at, value, max, fillAt, toValue, toAt, ghost, ghostAt, cross, crossAt, label) · toggle v2 (label, words [off,on], s) · battery v3 (labelTo) | audio.js / health.js (sow036) |
 | gamepad (x, y, s, at, col white/red/black/token/hex, pressAt, label) · soldOutShelf (x, y, s, at, n, w, emptyAt, every, soldAt, label) · clock v2 (ticks) · gameCase v2 | gaming.js / measure.js / media.js (sow037) |
 | aioPump (x, y, s, at, col black/white, squeezeAt, crackAt, leakAt, swapAt, cracked, arrows, label) · toggle v3 `invert` (ON → OFF at flipAt) | cooling.js / health.js (sow040) |
+| convoBuffer (x, y, s, mode rewind/recap/alert, seconds, at, captureAt, summaryAt, alertAt, muteAt, who, label) · earWaves (x, y, s, at) · watchOutline v2 `shape: "square"` · countryShape v2 (hl, hlAt, pinAt, pinLabel, pinSide) | voice.js / outdoor.js / map.js (sow041) |
 | billStack (x, y = bottom centre, n, label, at, every, plus, plusAt) · finePrint (x, y, claim, note, at, zoomAt) | money.js |
 | loupe, motionLines, screenDim, playIcon | of (a product id); the screen layers use `screen` |
 | clip | name (folder in `<work>/clips/`), at (plays from here; holds frame 0 before, last frame after), rate; default = full-bleed (same keys as fullbleed: fit, anchor, focus, keep, push, scrim); `mode: "cutout"` = PNG frames with alpha drawn like a product (x, y, w, spring + float + shadow) |
@@ -169,7 +170,7 @@ photos are soft; no official clip was used in the proof (the clip path was teste
 
 ## Poster = frame 1 = cover = thumbnail (PRODUCTION_SPEC §9)
 - `cues.thumb` drives all three. A = number-led (uploaded), B = object/twist-led (logged in qa.md).
-  emotion: `x` crossMark · `q` questionStamp · `arrow` arrowPointer · `tag` priceTag holding the number.
+  emotion: `x` crossMark · `q` questionStamp · `arrow` arrowPointer · `tag` priceTag holding the number · `ear` earWaves.
   Keep `num` short (one number/price, e.g. "$1,349"), words 1–3 and short enough to stay ≥ 14 px at phone size.
   Tall product → set `thumbImg` to a wider official cut-out so the 16:9 product reaches 55 % width.
 - Frame 0: put `{"type": "poster", "overlap": true}` first in scene 0 and give the scene the same `bg` as `thumb.bg`.

@@ -142,3 +142,4 @@
 - Niche: new physical tech from big brands, Shorts first, with a real verdict.
 
 - 2026-11-19 sow007: 126-word script (≈142 spoken incl. numbers-as-words) → 64.3 s at 139 wpm (over 60 s). Keep scripts ≤ 110 written words when numbers are spelled out; video session says aim 100–130 words.
+- 2026-12-08 sow041: Apple Newsroom pages link a full-size .zip per image (`…/article/<name>.zip`, 3840 px) — use it instead of the 1960 px large_2x. Detailed watch-band textures (Milanese loop) push CRF 19 past 20 MB at maxrate 8M: `SOW_ENC="-crf 19 -maxrate 4M -bufsize 8M"` → 16.8 MB for 55 s.
