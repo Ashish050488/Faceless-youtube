@@ -1,0 +1,162 @@
+{
+ "id": "sow041-apple-watch-siri-recap-review",
+ "format": "short",
+ "export": "PRODUCTION_SPEC §6 (1080×1920, ≤ 20 MB)",
+ "rules": "PRODUCTION_SPEC §1/§3/§9/§10; brand palette (state/brand.md); 1–3 words on screen; a detailed 2-D object in every shot; watermark below content; logo end card; audio LOCKED. Length 45–55 s, HARD CAP 58 s. Never upscale Apple images beyond native (A 1960×1102, B/C 1306×1306). Draw no Apple logo (plain text 'Apple Watch'). Never show 'ILLEGAL', 'SPYING', 'RECORDING', 'LAWSUIT' or 'INVESTIGATION'. Never draw a microphone recording into a red REC dot (Apple says no audio recordings). Illinois/California never shown as reviewing.",
+ "numbers_shown": [
+  "15 SEC",
+  "ALL DAY",
+  "1 STATE",
+  "$399",
+  "51/100"
+ ],
+ "official_clips": "none (Apple newsroom offers stills only; no product clip used)",
+ "palette_for_this_video": "sky for hook/question/score; paper for the features; lavender for the review (New Hampshire); blush for THE CATCH + WRECK",
+ "assets": "assets_sources.md (A hero 2-up 1960×1102; B dark bronze 1306²; C black plaid 1306²)",
+ "new_objects": "convoBuffer (NEW, reusable for any 'last N seconds' / always-listening story): two speechBubbles drift past a watchOutline; a rolling marigold timeline bar under the watch keeps only the last `seconds` (15) — older wavy lines fade off the left edge; `captureAt`: the crown highlights (fingerTap on the crown), the bar freezes and turns into a text card '…last 15 s…' (wavy lines, no real words) on the watch face; `summaryAt`: many bubbles over a day-clock sweep (clockRing 9→6) funnel into one short 'Recap' card with 3 bullet lines; `alertAt` + `who` ('wearer'|'both'): a small bell pops on the watch (wearer) while bystander heads stay grey with a crossed-out chime icon. Add to render/kit (ui.js or outdoor.js) and OBJECTS.md. Reuse: watchOutline, speechBubble, waves, clockRing, fingerTap, toggle, countryShape (USA state outline → use worldMap/countryShape USA + a marigold pin labelled 'NEW HAMPSHIRE'), progressPips, finePrint, focusFrame, scoreTable, questionStamp, crossMark, label, pill, priceTag.",
+ "scenes": [
+  {
+   "n": 1,
+   "anchor": "Your new Apple Watch can listen to your conversations.",
+   "bg": "sky",
+   "image": "A centre, 85% width (≤ native), slow scale 1.00→1.04",
+   "object": "waves arc gently out of both watch faces; two speechBubble (wavy lines) float either side",
+   "text": "LISTENING?",
+   "sfx": "soft whoosh",
+   "note": "frame 0 = 9:16 poster (A big + 'IT HEARS YOU?' + ear-wave accent), held 6–8 frames"
+  },
+  {
+   "n": 2,
+   "anchor": "Now a US state is checking.",
+   "bg": "sky",
+   "image": "A 60% top",
+   "object": "countryShape USA (outline, ink) springs in below A; focusFrame magnifier glides onto the north-east corner, marigold pin pops",
+   "text": "STATE CHECKING",
+   "sfx": "lens zoom + pin pop"
+  },
+  {
+   "n": 3,
+   "anchor": "Two features, one review, one catch.",
+   "bg": "sky",
+   "image": "A small 35% top",
+   "object": "progressPips 2 marigold (features) + 1 lavender (review) + 1 red (catch); pips stay pinned top through scenes 4–11",
+   "text": "2 + 1 + 1",
+   "sfx": "tick ×4"
+  },
+  {
+   "n": 4,
+   "anchor": "Get this. Live Rewind turns the last fifteen seconds of talk into text.",
+   "bg": "paper",
+   "image": "B 55% width top (≤ native)",
+   "object": "convoBuffer (NEW) below B: rolling 15-second bar under watchOutline; captureAt on 'text' → text card on the face; finePrint 'double-press the Digital Crown (Apple)'",
+   "text": "15 SEC",
+   "sfx": "tick-tick + snap",
+   "pip": 1
+  },
+  {
+   "n": 5,
+   "anchor": "Siri Recap goes further.",
+   "bg": "paper",
+   "image": "C 55% width top (≤ native)",
+   "object": "toggle OFF→ON on 'goes further' labelled 'Recap' (opt-in shown)",
+   "text": "RECAP",
+   "sfx": "switch click"
+  },
+  {
+   "n": 6,
+   "anchor": "Switch it on, and it summarizes your conversations all day!",
+   "bg": "paper",
+   "image": "none",
+   "object": "convoBuffer summaryAt: clockRing sweeps morning→evening while 8–10 speechBubbles funnel into one 'Recap' card (3 bullet lines, no real words)",
+   "text": "ALL DAY",
+   "sfx": "rising whoosh + chime",
+   "pip": 2
+  },
+  {
+   "n": 7,
+   "anchor": "Quick, follow for one honest verdict a day.",
+   "bg": "sky",
+   "image": "A small 40% centre",
+   "object": "pill 'FOLLOW' with fingerTap; speechBubble '1 verdict / day'",
+   "text": "FOLLOW",
+   "sfx": "pop"
+  },
+  {
+   "n": 8,
+   "anchor": "So now? New Hampshire's Justice Department is reviewing it.",
+   "bg": "lavender",
+   "image": "none",
+   "object": "countryShape USA → zooms to the north-east; marigold pin + label 'NEW HAMPSHIRE'; stamp-style label 'REVIEWING' (outline, not red); finePrint 'NH DOJ Data Privacy Unit, Dec 7 2026'",
+   "text": "REVIEWING",
+   "sfx": "stamp (soft)",
+   "pip": 3
+  },
+  {
+   "n": 9,
+   "anchor": "It's already contacted Apple.",
+   "bg": "lavender",
+   "image": "B 50% width (≤ native)",
+   "object": "speechBubble from the pin to B (envelope icon in the bubble), arrowPointer",
+   "text": "CONTACTED APPLE",
+   "sfx": "mail swoosh"
+  },
+  {
+   "n": 10,
+   "anchor": "Here's the catch. Recap only alerts you.",
+   "bg": "blush",
+   "image": "none",
+   "object": "convoBuffer alertAt who='wearer': bell pops on watchOutline face; wearer silhouette head lights marigold",
+   "text": "ONLY YOU",
+   "sfx": "ding",
+   "pip": 4
+  },
+  {
+   "n": 11,
+   "anchor": "The people around you? No chime.",
+   "bg": "blush",
+   "image": "none",
+   "object": "two bystander heads beside the wearer stay grey; crossed-out bell (crossMark) over each",
+   "text": "NO CHIME",
+   "sfx": "muted error"
+  },
+  {
+   "n": 12,
+   "anchor": "Apple says it makes no audio recordings.",
+   "bg": "paper",
+   "image": "C 50% width (≤ native)",
+   "object": "finePrint quote card 'Audio Intelligence features do not create audio recordings.' — Apple; small label 'Apple says'",
+   "text": "APPLE SAYS",
+   "sfx": "soft tick"
+  },
+  {
+   "n": 13,
+   "anchor": "By our score, fifty-one out of a hundred. It's a wreck.",
+   "bg": "blush",
+   "image": "A 50% top",
+   "object": "scoreTable rows fill (price 12.5, claim 10, new 7.5, fix 7.5, catch 8, buy 5) → total '51/100'; k falls (WRECK end mark per brand)",
+   "text": "51/100 WRECK",
+   "sfx": "tally + thud"
+  },
+  {
+   "n": 14,
+   "anchor": "Keep Recap off until the rules are clear.",
+   "bg": "paper",
+   "image": "B 55% centre",
+   "object": "toggle ON→OFF (invert) labelled 'Recap'",
+   "text": "KEEP IT OFF",
+   "sfx": "switch-off"
+  },
+  {
+   "n": 15,
+   "anchor": "Be honest. Would you talk next to one?",
+   "bg": "sky",
+   "image": "A 85% centre (loops back to the poster look)",
+   "object": "questionStamp + speechBubble with '?' next to the watch",
+   "text": "WOULD YOU?",
+   "sfx": "pop",
+   "note": "end card: SPEC SCORE 51 · WRECK + logo; last frame loops to the poster"
+  }
+ ],
+ "thumbnail": "1280×720 + 9:16 poster: A (two Series 12 watches) BIG, centred under the words, filling the frame to the bottom (no empty band; ≤ native px, crop sides rather than shrink); words: 'IT HEARS YOU?' HUGE (title says a state is reviewing — thumb adds the emotion); number pill: '1 US STATE' or '15 SEC'; emotion object: marigold sound waves + ear icon arcing out of the watch face; readable at 168×94. Poster B: B single watch + convoBuffer bystanders 'NO CHIME'.",
+ "credits": "Images: Apple (Newsroom). Sources: 404 Media, Gizmodo, 9to5Mac, Digital Trends, Apple support."
+}

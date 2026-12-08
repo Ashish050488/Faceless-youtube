@@ -832,5 +832,18 @@
   "size_mb": 15.0,
   "comment_posted": true,
   "reel_requested": "2026-12-07T13:08Z"
+ },
+ {
+  "slug": "sow041-apple-watch-siri-recap-review",
+  "slot": "day",
+  "for_date": "2026-12-08",
+  "status": "scripted",
+  "scripted_at": "2026-12-08T05:25Z",
+  "publish_at": "2026-12-08T13:00:00Z",
+  "title": "A US State Is Reviewing Apple Watch's LISTENING Feature 👀",
+  "category": "core",
+  "subniche": "wearables / privacy",
+  "price": "$399+",
+  "verdict": "WRECK 51"
  }
 ]
