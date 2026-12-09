@@ -1681,5 +1681,30 @@
   "test_vars": {
    "notes": "Draft built and uploaded; caption edit interrupted by worker restart/user tool interruption, so not published. Left as unpublished draft."
   }
+ },
+ {
+  "date": "2026-12-09",
+  "slot": "10:17 IST",
+  "type": "carousel",
+  "category": "media / apps (acquisition)",
+  "topic": "New York Times to buy Letterboxd for $330M",
+  "status": "published",
+  "postId": "40b3720d-ac5a-49b7-9a7a-abcc3338bcc1",
+  "platformPostId": "17952712293362612",
+  "permalink": "https://www.instagram.com/p/Dgtw2_2DZqy/",
+  "sources": [
+   "https://techcrunch.com/2026/12/07/the-new-york-times-is-acquiring-letterboxd-for-330m/",
+   "https://thenextweb.com/news/new-york-times-buys-letterboxd-330m",
+   "https://thewrap.com/media-platforms/journalism/new-york-times-letterboxd-acquisition-330-million/"
+  ],
+  "images": [
+   "Wikimedia Commons: Letterboxd_2023_logo.png, The_New_York_Times_logo.png"
+  ],
+  "test_vars": {
+   "slides": 7,
+   "hook": "big price acquisition",
+   "posted_at": "~10:22 AM IST",
+   "notes": "stats skipped (insights tool paid); Netflix interest and 'half under 35' left out (single source)"
+  }
  }
 ]
