@@ -857,13 +857,18 @@
   "slug": "sow042-portronics-lint-x",
   "slot": "day",
   "for_date": "2026-12-09",
-  "status": "scripted",
-  "scripted_at": "2026-12-09T05:45Z",
+  "status": "uploaded",
+  "scripted_at": "2026-12-09T05:24Z",
   "publish_at": "2026-12-09T13:00:00Z",
   "title": "This ₹899 Gadget Shaves FUZZ Off Your Sweaters 🧶",
   "category": "Everyday problem-solver",
   "subniche": "home / clothes care",
   "price": "₹899 (Portronics store, 9 Dec 2026)",
-  "verdict": "SPEC 60"
+  "verdict": "SPEC 60",
+  "id": "-7IowtE9oV8",
+  "privacy": "private",
+  "uploaded_at": "2026-12-09T05:43:03Z",
+  "size_mb": 14.0,
+  "seconds": 55.07
  }
 ]
