@@ -1,0 +1,203 @@
+[
+ {
+  "cue": "fuzz",
+  "line": 0,
+  "word": "fuzz",
+  "offset": -0.1
+ },
+ {
+  "cue": "fixes",
+  "line": 0,
+  "word": "fixes",
+  "offset": -0.1
+ },
+ {
+  "cue": "spec",
+  "line": 0,
+  "word": "spec",
+  "offset": -0.1,
+  "sfx": "blip"
+ },
+ {
+  "cue": "three1",
+  "line": 1,
+  "word": "three",
+  "offset": -0.1,
+  "sfx": "tick"
+ },
+ {
+  "cue": "catch1",
+  "line": 1,
+  "word": "catch",
+  "offset": -0.1
+ },
+ {
+  "cue": "six",
+  "line": 2,
+  "word": "six",
+  "offset": -0.1
+ },
+ {
+  "cue": "blades",
+  "line": 2,
+  "word": "blades",
+  "offset": -0.1
+ },
+ {
+  "cue": "shave",
+  "line": 2,
+  "word": "shave",
+  "offset": -0.1
+ },
+ {
+  "cue": "off",
+  "line": 2,
+  "word": "off",
+  "offset": -0.1
+ },
+ {
+  "cue": "speeds",
+  "line": 2,
+  "word": "speeds",
+  "offset": -0.1
+ },
+ {
+  "cue": "gentle",
+  "line": 2,
+  "word": "gentle",
+  "offset": -0.1
+ },
+ {
+  "cue": "strong",
+  "line": 2,
+  "word": "strong",
+  "offset": -0.1
+ },
+ {
+  "cue": "blankets",
+  "line": 2,
+  "word": "blankets",
+  "offset": -0.1
+ },
+ {
+  "cue": "charge",
+  "line": 2,
+  "word": "charge",
+  "offset": -0.1
+ },
+ {
+  "cue": "seventy",
+  "line": 2,
+  "word": "seventy",
+  "offset": -0.1
+ },
+ {
+  "cue": "usb",
+  "line": 2,
+  "word": "usb",
+  "offset": -0.1
+ },
+ {
+  "cue": "follow",
+  "line": 3,
+  "word": "follow",
+  "offset": -0.1
+ },
+ {
+  "cue": "verdict",
+  "line": 3,
+  "word": "verdict",
+  "offset": -0.1
+ },
+ {
+  "cue": "lint",
+  "line": 4,
+  "word": "lint",
+  "offset": -0.1
+ },
+ {
+  "cue": "price",
+  "line": 4,
+  "word": "price",
+  "offset": -0.1
+ },
+ {
+  "cue": "eight",
+  "line": 4,
+  "word": "eight",
+  "offset": -0.1
+ },
+ {
+  "cue": "catch",
+  "line": 5,
+  "word": "catch",
+  "offset": -0.05,
+  "sfx": "scratch"
+ },
+ {
+  "cue": "six5",
+  "line": 5,
+  "word": "six",
+  "offset": -0.1
+ },
+ {
+  "cue": "rare",
+  "line": 5,
+  "word": "rare",
+  "offset": -0.1
+ },
+ {
+  "cue": "rival",
+  "line": 5,
+  "word": "rival",
+  "offset": -0.1
+ },
+ {
+  "cue": "five",
+  "line": 5,
+  "word": "five",
+  "offset": -0.1
+ },
+ {
+  "cue": "score",
+  "line": 6,
+  "word": "score",
+  "offset": -0.1
+ },
+ {
+  "cue": "sixty",
+  "line": 6,
+  "word": "sixty",
+  "offset": -0.1
+ },
+ {
+  "cue": "spec6",
+  "line": 6,
+  "word": "spec",
+  "offset": -0.1
+ },
+ {
+  "cue": "wardrobe",
+  "line": 6,
+  "word": "wardrobe",
+  "offset": -0.1
+ },
+ {
+  "cue": "for",
+  "line": 6,
+  "word": "for",
+  "offset": -0.1
+ },
+ {
+  "cue": "send",
+  "line": 7,
+  "word": "send",
+  "offset": -0.1
+ },
+ {
+  "cue": "ten",
+  "line": 7,
+  "word": "ten",
+  "offset": -0.1
+ }
+]

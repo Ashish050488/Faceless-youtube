@@ -116,6 +116,7 @@ measure, map, screen. core.js loads them in that order.
 | gamepad (x, y, s, at, col white/red/black/token/hex, pressAt, label) · soldOutShelf (x, y, s, at, n, w, emptyAt, every, soldAt, label) · clock v2 (ticks) · gameCase v2 | gaming.js / measure.js / media.js (sow037) |
 | aioPump (x, y, s, at, col black/white, squeezeAt, crackAt, leakAt, swapAt, cracked, arrows, label) · toggle v3 `invert` (ON → OFF at flipAt) | cooling.js / health.js (sow040) |
 | convoBuffer (x, y, s, mode rewind/recap/alert, seconds, at, captureAt, summaryAt, alertAt, muteAt, who, label) · earWaves (x, y, s, at) · watchOutline v2 `shape: "square"` · countryShape v2 (hl, hlAt, pinAt, pinLabel, pinSide) | voice.js / outdoor.js / map.js (sow041) |
+| sweater (x, y, s, size, col, n, at, shaveAt, sweep, split, clean, label) · bladeWheel (x, y, s, size, n, at, countAt, spinAt, label) · gauge v3 (steps, stepEvery) · slider v2 (steps, words) | clothes.js / measure.js (sow042) |
 | billStack (x, y = bottom centre, n, label, at, every, plus, plusAt) · finePrint (x, y, claim, note, at, zoomAt) | money.js |
 | loupe, motionLines, screenDim, playIcon | of (a product id); the screen layers use `screen` |
 | clip | name (folder in `<work>/clips/`), at (plays from here; holds frame 0 before, last frame after), rate; default = full-bleed (same keys as fullbleed: fit, anchor, focus, keep, push, scrim); `mode: "cutout"` = PNG frames with alpha drawn like a product (x, y, w, spring + float + shadow) |

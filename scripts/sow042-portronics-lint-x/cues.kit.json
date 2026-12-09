@@ -1,0 +1,997 @@
+{
+ "slug": "sow042-portronics-lint-x",
+ "plan": "plan.json",
+ "thumb": {
+  "img": "A",
+  "bg": "paper",
+  "tilt": -5,
+  "a": {
+   "words": "FUZZ GONE?",
+   "num": "₹899",
+   "emotion": "sweater"
+  },
+  "b": {
+   "words": "6 BLADES",
+   "num": "70 MIN",
+   "emotion": "q"
+  }
+ },
+ "scenes": [
+  {
+   "line": 0,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "poster",
+     "overlap": true
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 800,
+     "w": 560,
+     "id": "hero"
+    },
+    {
+     "type": "headline",
+     "text": "FUZZ BALLS?",
+     "at": 0.05,
+     "until": [
+      "@fixes",
+      0,
+      -0.12
+     ],
+     "acc": [
+      "FUZZ"
+     ]
+    },
+    {
+     "type": "sweater",
+     "x": 540,
+     "y": 1560,
+     "size": 460,
+     "at": [
+      "@fuzz",
+      0,
+      -0.3
+     ]
+    }
+   ]
+  },
+  {
+   "line": 0,
+   "from": "this",
+   "xfade": true,
+   "transition": "matchCut",
+   "bg": "lav",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 760,
+     "w": 520
+    },
+    {
+     "type": "headline",
+     "text": "FIXED?",
+     "at": 0.05,
+     "acc": [
+      "FIXED?"
+     ]
+    },
+    {
+     "type": "sweater",
+     "x": 540,
+     "y": 1560,
+     "size": 460,
+     "at": -1,
+     "shaveAt": [
+      "@fixes",
+      0,
+      0.05
+     ],
+     "sweep": 0.8
+    }
+   ]
+  },
+  {
+   "line": 0,
+   "from": "spec",
+   "transition": "whipVertical",
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 880,
+     "w": 600
+    },
+    {
+     "type": "headline",
+     "text": "SPEC OR WRECK?",
+     "at": 0.05,
+     "acc": [
+      "WRECK?"
+     ]
+    },
+    {
+     "type": "questionStamp",
+     "x": 540,
+     "y": 1560,
+     "s": 0.85,
+     "at": [
+      "@spec",
+      0,
+      0.1
+     ]
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "xfade": true,
+   "transition": "objectMorph",
+   "bg": "lav",
+   "real": true,
+   "layers": [
+    {
+     "type": "headline",
+     "text": "3 THINGS",
+     "at": 0.05,
+     "until": [
+      "@catch1",
+      0,
+      -0.12
+     ],
+     "acc": [
+      "3"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "+1 CATCH",
+     "at": [
+      "@catch1",
+      0,
+      0.0
+     ],
+     "col": "wreck"
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "s": 0.6,
+     "n": 4,
+     "r": 64,
+     "gap": 170,
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "?"
+     ],
+     "last": "?",
+     "y": 900,
+     "fills": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "at": [
+      "@three1",
+      0,
+      0.0
+     ]
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 1570,
+     "w": 420
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "transition": "zoomThrough",
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "fullbleed",
+     "img": "A4c",
+     "fit": "width",
+     "anchor": "top",
+     "push": 0.03
+    },
+    {
+     "type": "headline",
+     "text": "6 BLADES",
+     "at": 0.05,
+     "acc": [
+      "6"
+     ]
+    },
+    {
+     "type": "bladeWheel",
+     "x": 540,
+     "y": 1600,
+     "size": 340,
+     "at": 0.05,
+     "countAt": [
+      "@six",
+      0,
+      0.0
+     ],
+     "spinAt": [
+      "@blades",
+      0,
+      0.35
+     ]
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "s": 0.6,
+     "n": 4,
+     "r": 64,
+     "gap": 170,
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "?"
+     ],
+     "last": "?",
+     "y": 1835,
+     "fills": [
+      [
+       "@blades",
+       0,
+       0.2
+      ],
+      null,
+      null,
+      null
+     ],
+     "at": -1
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": "shave",
+   "xfade": true,
+   "transition": "matchCut",
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "fullbleed",
+     "img": "A2c",
+     "fit": "width",
+     "anchor": "center",
+     "push": 0.03
+    },
+    {
+     "type": "headline",
+     "text": "PILLS OFF",
+     "at": 0.05,
+     "acc": [
+      "OFF"
+     ]
+    },
+    {
+     "type": "sweater",
+     "x": 540,
+     "y": 1640,
+     "size": 400,
+     "at": -1,
+     "shaveAt": [
+      "@off",
+      0,
+      -0.25
+     ],
+     "sweep": 0.7
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": "three",
+   "transition": "maskWipe",
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "fullbleed",
+     "img": "A5c",
+     "fit": "width",
+     "anchor": "top",
+     "push": 0.03
+    },
+    {
+     "type": "headline",
+     "text": "3 SPEEDS",
+     "at": 0.05,
+     "acc": [
+      "3"
+     ]
+    },
+    {
+     "type": "gauge",
+     "x": 540,
+     "y": 1530,
+     "s": 1.0,
+     "value": 3,
+     "max": 3,
+     "at": [
+      "@speeds",
+      0,
+      -0.15
+     ],
+     "steps": 3,
+     "stepEvery": 0.3
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "s": 0.6,
+     "n": 4,
+     "r": 64,
+     "gap": 170,
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "?"
+     ],
+     "last": "?",
+     "y": 1835,
+     "fills": [
+      -2,
+      [
+       "@speeds",
+       0,
+       0.2
+      ],
+      null,
+      null
+     ],
+     "at": -1
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": "gentle",
+   "xfade": true,
+   "transition": "matchCut",
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "fullbleed",
+     "img": "A8c",
+     "fit": "width",
+     "anchor": "center",
+     "push": 0.03
+    },
+    {
+     "type": "headline",
+     "text": "GENTLE",
+     "at": 0.05,
+     "until": [
+      "@strong",
+      0,
+      -0.12
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "STRONG",
+     "at": [
+      "@strong",
+      0,
+      0.0
+     ],
+     "acc": [
+      "STRONG"
+     ],
+     "col": "ember"
+    },
+    {
+     "type": "slider",
+     "x": 540,
+     "y": 1560,
+     "w": 600,
+     "at": [
+      "@strong",
+      0,
+      -0.2
+     ],
+     "from": 0.15,
+     "to": 0.9,
+     "steps": 2,
+     "words": [
+      "LIGHT",
+      "THICK"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": "and",
+   "transition": "splitReveal",
+   "bg": "mint",
+   "real": true,
+   "layers": [
+    {
+     "type": "fullbleed",
+     "img": "A6c",
+     "fit": "width",
+     "anchor": "top",
+     "push": 0.03
+    },
+    {
+     "type": "headline",
+     "text": "1 CHARGE?",
+     "at": 0.05,
+     "until": [
+      "@usb",
+      0,
+      -0.12
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "USB-C",
+     "at": [
+      "@usb",
+      0,
+      0.0
+     ],
+     "acc": [
+      "USB-C"
+     ]
+    },
+    {
+     "type": "clock",
+     "x": 540,
+     "y": 1330,
+     "r": 150,
+     "hours": 23.333,
+     "ticks": 9,
+     "at": [
+      "@seventy",
+      0,
+      -0.1
+     ]
+    },
+    {
+     "type": "number",
+     "value": 70,
+     "unit": " MIN",
+     "x": 540,
+     "y": 1360,
+     "px": 84,
+     "col": "ember",
+     "at": [
+      "@seventy",
+      0,
+      -0.05
+     ],
+     "overlap": true
+    },
+    {
+     "type": "usbc",
+     "x": 540,
+     "y": 1660,
+     "s": 0.8,
+     "at": [
+      "@usb",
+      0,
+      -0.35
+     ],
+     "flipAt": [
+      "@usb",
+      0,
+      0.25
+     ]
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "s": 0.6,
+     "n": 4,
+     "r": 64,
+     "gap": 170,
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "?"
+     ],
+     "last": "?",
+     "y": 1845,
+     "fills": [
+      -3,
+      -2,
+      [
+       "@seventy",
+       0,
+       0.2
+      ],
+      null
+     ],
+     "at": -1
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "transition": "whipVertical",
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 820,
+     "w": 600
+    },
+    {
+     "type": "headline",
+     "text": "FOLLOW",
+     "at": 0.05,
+     "acc": [
+      "FOLLOW"
+     ]
+    },
+    {
+     "type": "speechBubble",
+     "x": 540,
+     "y": 1500,
+     "w": 800,
+     "h": 180,
+     "text": "1 VERDICT A DAY",
+     "at": [
+      "@verdict",
+      0,
+      -0.4
+     ]
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "xfade": true,
+   "transition": "matchCut",
+   "bg": "mint",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 780,
+     "w": 540
+    },
+    {
+     "type": "headline",
+     "text": "LINT X",
+     "at": 0.05,
+     "until": [
+      "@price",
+      0,
+      -0.12
+     ],
+     "acc": [
+      "X"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "PRICE?",
+     "at": [
+      "@price",
+      0,
+      0.0
+     ]
+    },
+    {
+     "type": "priceTag",
+     "x": 540,
+     "y": 1280,
+     "s": 1.1,
+     "text": "₹ ? ? ?",
+     "reveal": "₹899",
+     "revealAt": [
+      "@eight",
+      0,
+      0.0
+     ],
+     "at": [
+      "@price",
+      0,
+      -0.1
+     ]
+    },
+    {
+     "type": "label",
+     "text": "PORTRONICS STORE, 9 DEC",
+     "x": 540,
+     "y": 1820,
+     "px": 44,
+     "col": "stone",
+     "at": [
+      "@eight",
+      0,
+      0.3
+     ]
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "bg": "blush",
+   "shake": [
+    "@catch",
+    0,
+    0.0
+   ],
+   "layers": [
+    {
+     "type": "stamp",
+     "text": "THE CATCH",
+     "y": 480,
+     "px": 104,
+     "at": [
+      "@catch",
+      0,
+      0.0
+     ],
+     "hide": [
+      "@rare",
+      0,
+      -0.1
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "NOT RARE",
+     "at": [
+      "@rare",
+      0,
+      0.0
+     ],
+     "y": 480,
+     "col": "wreck",
+     "acc": [
+      "RARE"
+     ]
+    },
+    {
+     "type": "finePrint",
+     "x": 540,
+     "y": 1060,
+     "claim": "6 BLADES",
+     "note": "3 SPEEDS\nCOMMON",
+     "zoomAt": [
+      "@rare",
+      0,
+      -0.2
+     ],
+     "at": [
+      "@six5",
+      0,
+      -0.1
+     ]
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "s": 0.6,
+     "n": 4,
+     "r": 64,
+     "gap": 170,
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "?"
+     ],
+     "last": "?",
+     "y": 1760,
+     "fills": [
+      -4,
+      -3,
+      -2,
+      [
+       "@catch",
+       0,
+       0.15
+      ]
+     ],
+     "at": -1
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "from": "one",
+   "xfade": true,
+   "transition": "objectMorph",
+   "bg": "blush",
+   "real": true,
+   "layers": [
+    {
+     "type": "headline",
+     "text": "SAME FOR LESS",
+     "at": 0.05,
+     "acc": [
+      "LESS"
+     ]
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 720,
+     "w": 440
+    },
+    {
+     "type": "priceTag",
+     "x": 330,
+     "y": 1180,
+     "s": 0.9,
+     "text": "₹899",
+     "at": 0.1
+    },
+    {
+     "type": "priceTag",
+     "x": 750,
+     "y": 1180,
+     "s": 0.9,
+     "text": "₹599",
+     "at": [
+      "@five",
+      0,
+      -0.1
+     ]
+    },
+    {
+     "type": "label",
+     "text": "LINT X",
+     "x": 330,
+     "y": 1780,
+     "px": 60,
+     "col": "ink",
+     "at": 0.2
+    },
+    {
+     "type": "label",
+     "text": "RIVAL",
+     "x": 750,
+     "y": 1780,
+     "px": 60,
+     "col": "wreck",
+     "at": [
+      "@five",
+      0,
+      0.1
+     ]
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "xfade": true,
+   "transition": "objectMorph",
+   "bg": "paper",
+   "layers": [
+    {
+     "type": "scoreTable",
+     "x": 540,
+     "y": 480,
+     "w": 940,
+     "total": "60/100",
+     "totalAt": [
+      "@sixty",
+      0,
+      0.4
+     ],
+     "rows": [
+      {
+       "label": "PRICE",
+       "score": 8,
+       "max": 25,
+       "at": -0.3
+      },
+      {
+       "label": "CLAIM",
+       "score": 12,
+       "max": 20,
+       "at": -0.2
+      },
+      {
+       "label": "NEW",
+       "score": 7.5,
+       "max": 15,
+       "at": -0.1
+      },
+      {
+       "label": "LASTS",
+       "score": 7.5,
+       "max": 15,
+       "at": 0.0
+      },
+      {
+       "label": "CATCH",
+       "score": 15,
+       "max": 15,
+       "at": 0.1
+      },
+      {
+       "label": "BUY",
+       "score": 10,
+       "max": 10,
+       "at": 0.2
+      }
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "OUR SCORE",
+     "at": 0.05
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "from": "it's",
+   "xfade": true,
+   "transition": "objectMorph",
+   "bg": "mint",
+   "real": true,
+   "layers": [
+    {
+     "type": "wordmark",
+     "y": 640,
+     "score": 60,
+     "scoreAt": 0.1,
+     "snapAt": [
+      "@spec6",
+      0,
+      -0.05
+     ],
+     "px": 125
+    },
+    {
+     "type": "headline",
+     "text": "SPEC",
+     "at": [
+      "@spec6",
+      0,
+      0.0
+     ],
+     "col": "ember"
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 1560,
+     "w": 420
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "from": "is",
+   "xfade": true,
+   "transition": "matchCut",
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 760,
+     "w": 520
+    },
+    {
+     "type": "headline",
+     "text": "FULL OF FUZZ?",
+     "at": 0.05,
+     "until": [
+      "@for",
+      0,
+      -0.12
+     ],
+     "acc": [
+      "FUZZ?"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "FOR YOU",
+     "at": [
+      "@for",
+      0,
+      0.0
+     ],
+     "acc": [
+      "YOU"
+     ]
+    },
+    {
+     "type": "sweater",
+     "x": 540,
+     "y": 1560,
+     "size": 440,
+     "at": 0.05,
+     "shaveAt": [
+      "@for",
+      0,
+      0.0
+     ],
+     "sweep": 0.7
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "transition": "whipVertical",
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 820,
+     "w": 600
+    },
+    {
+     "type": "headline",
+     "text": "SEND THIS",
+     "at": 0.05,
+     "acc": [
+      "SEND"
+     ]
+    },
+    {
+     "type": "sweater",
+     "x": 540,
+     "y": 1560,
+     "size": 440,
+     "at": 0.1
+    }
+   ]
+  },
+  {
+   "endcard": true,
+   "bg": "paper",
+   "layers": [
+    {
+     "type": "wordmark",
+     "y": 900,
+     "score": 60,
+     "snapAt": 0.7
+    }
+   ]
+  }
+ ]
+}

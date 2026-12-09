@@ -75,6 +75,7 @@ Object.assign(SFX_DEFAULT, { satelliteOrbit: [['at', 'whoosh', 0.35], ['deployAt
 Object.assign(SFX_DEFAULT, { focusFrame: [['at', 'beep', 0.45]], viewfinderPhone: [['at', 'pop', 0.4]], customsGate: [['at', 'pop', 0.35], ['dropAt', 'clunk', 0.8]] });
 Object.assign(SFX_DEFAULT, { laptopOutline: [['at', 'pop', 0.4], ['chargeAt', 'click', 0.6], ['markAt', 'pop', 0.5]], priceTag: [['at', 'thud', 0.5], ['at+0.15', 'swing', 0.5], ['revealAt', 'thud', 0.9]] });
 Object.assign(SFX_DEFAULT, { convoBuffer: [['at', 'pop', 0.35], ['captureAt', 'click', 0.7], ['summaryAt', 'shimmer', 0.5], ['alertAt', 'beep', 0.6], ['muteAt', 'thud', 0.55]], earWaves: [['at', 'pop', 0.4]], countryShape: [['at', 'pop', 0.45], ['priceAt', 'pin', 0.6], ['hlAt', 'blip', 0.45], ['pinAt', 'pin', 0.6]] });
+Object.assign(SFX_DEFAULT, { sweater: [['at', 'pop', 0.4], ['shaveAt', 'swish', 0.6]], bladeWheel: [['at', 'pop', 0.35], ['countAt', 'tick', 0.5], ['spinAt', 'zip', 0.6]] });
 Object.assign(SFX_DEFAULT, { progressPips: [['at', 'pop', 0.3], ['fills', 'click', 0.45]], rankBadge: [['at', 'pop', 0.5]], retractCable: [['at', 'pop', 0.35], ['pullAt', 'zip', 0.55], ['backAt', 'swish', 0.55]], aaCell: [['at', 'pop', 0.35], ['plugAt', 'click', 0.7], ['fillAt', 'shimmer', 0.4]], phoneOutline: [['at', 'pop', 0.35], ['alertAt', 'beep', 0.55], ['markAt', 'thud', 0.6]] });
 Object.assign(SFX_DEFAULT, { dacDongle: [['at', 'pop', 0.35], ['goldAt', 'shimmer', 0.5], ['glowAt', 'blip', 0.35], ['splitAt', 'zip', 0.5]], wiredHeadphones: [['at', 'pop', 0.35], ['plugAt', 'click', 0.8], ['heartAt', 'pop', 0.5]] });
 Object.assign(SFX_DEFAULT, { simCard: [['at', 'pop', 0.35], ['crossAt', 'thud', 0.6]], crowdFind: [['at', 'pop', 0.35], ['passAt', 'swish', 0.4], ['waitAt', 'tick', 0.5]] });
@@ -139,7 +140,7 @@ const DRAWERS = {
   pulseFlame(ctx, l, lt, sc) { K.pulseFlame(ctx, l.x, l.y, lt, tref(sc, l.at), tref(sc, l.flameAt), false); },
   zoneBar(ctx, l, lt, sc) { K.zoneBar(ctx, l.x, l.y, lt, tref(sc, l.at), false); },
   calendar(ctx, l, lt, sc) { sc_(ctx, l, () => K.calendar(ctx, 0, 0, lt, tref(sc, l.at), l.month, l.year, l.from)); },
-  slider(ctx, l, lt, sc) { K.slider(ctx, l.x ?? CX, l.y, l.w || 560, lt, tref(sc, l.at), l.from ?? 0.9, l.to ?? 0.2); },
+  slider(ctx, l, lt, sc) { K.slider(ctx, l.x ?? CX, l.y, l.w || 560, lt, tref(sc, l.at), l.from ?? 0.9, l.to ?? 0.2, { steps: l.steps || 0, words: l.words || null }); },
   wordmark(ctx, l, lt, sc) { // k snaps upright at snapAt (SPEC); with `score` (VERDICT.md, 0–100): < 55 = WRECK, the k falls instead, and "SPEC SCORE n" rolls in under the logo
     const ts = l.snapAt !== undefined ? tref(sc, l.snapAt) : 1e9, wreck = l.score !== undefined && l.score < 55, y = l.y ?? 640, px = l.px || 108;
     const up = lt < ts ? 1 : wreck ? 1 + 2.2 * easeOut(prog(lt, ts, ts + 0.35)) : clamp(1 - K.spr(lt - ts, 18, 0.45), -0.15, 1);
@@ -160,7 +161,7 @@ const DRAWERS = {
   chipDie(ctx, l, lt, sc) { sc_(ctx, l, () => K.chipDie(ctx, lt, tref(sc, l.at, 0.05), tref(sc, l.fillAt ?? l.at, 0.2), { n: l.n, cols: l.cols, mode: l.mode })); },
   ramStick(ctx, l, lt, sc) { sc_(ctx, l, () => K.ramStick(ctx, lt, tref(sc, l.at, 0.05), l.n || 4)); },
   fan(ctx, l, lt, sc) { sc_(ctx, l, () => K.fan(ctx, lt, tref(sc, l.at, 0.05))); },
-  gauge(ctx, l, lt, sc) { sc_(ctx, l, () => K.gauge(ctx, lt, tref(sc, l.at, 0.05), l.value / l.max, l.mark !== undefined ? l.mark / l.max : undefined, l.col ? col(l.col) : null)); },
+  gauge(ctx, l, lt, sc) { sc_(ctx, l, () => K.gauge(ctx, lt, tref(sc, l.at, 0.05), l.value / l.max, l.mark !== undefined ? l.mark / l.max : undefined, l.col ? col(l.col) : null, { steps: l.steps || 0, stepEvery: l.stepEvery || 0.32 })); },
   usbPort(ctx, l, lt, sc) { sc_(ctx, l, () => K.usbPort(ctx, lt, tref(sc, l.at, 0.05), tref(sc, l.crossAt))); },
   audioJack(ctx, l, lt, sc) { sc_(ctx, l, () => K.audioJack(ctx, lt, tref(sc, l.at, 0.05), tref(sc, l.crossAt))); },
   ruler(ctx, l, lt, sc) { sc_(ctx, l, () => K.ruler(ctx, lt, tref(sc, l.at, 0.05), l.w || 600, l.n || 15)); },
@@ -217,6 +218,8 @@ const DRAWERS = {
   paramCloud(ctx, l, lt, sc) { sc_(ctx, l, () => K.paramCloud(ctx, lt, tref(sc, l.at, 0.05), { n: l.n, r: l.r, label: l.label || '', dur: l.dur })); },
   watchOutline(ctx, l, lt, sc) { sc_(ctx, l, () => K.watchOutline(ctx, lt, tref(sc, l.at, 0.05), { size: l.size || 420, label: l.label || '', screen: l.screen || '', shape: l.shape || 'round' })); },
   convoBuffer(ctx, l, lt, sc) { const o = k => l[k] !== undefined ? tref(sc, l[k]) : null; sc_(ctx, l, () => K.convoBuffer(ctx, lt, tref(sc, l.at, 0.05), { mode: l.mode || 'rewind', seconds: l.seconds || 15, captureAt: o('captureAt'), summaryAt: o('summaryAt'), alertAt: o('alertAt'), muteAt: o('muteAt'), who: l.who || 'wearer', label: l.label || '' })); },
+  sweater(ctx, l, lt, sc) { const o = k => l[k] !== undefined ? tref(sc, l[k]) : null; sc_(ctx, l, () => K.sweater(ctx, lt, tref(sc, l.at, 0.05), { size: l.size || 520, col: l.col || '#E9A27C', n: l.n || 16, shaveAt: o('shaveAt'), sweep: l.sweep || 0.9, split: !!l.split, clean: !!l.clean, label: l.label || '' })); },
+  bladeWheel(ctx, l, lt, sc) { const o = k => l[k] !== undefined ? tref(sc, l[k]) : null; sc_(ctx, l, () => K.bladeWheel(ctx, lt, tref(sc, l.at, 0.05), { size: l.size || 420, n: l.n || 6, countAt: o('countAt'), spinAt: o('spinAt'), label: l.label || '' })); },
   earWaves(ctx, l, lt, sc) { sc_(ctx, l, () => K.earWaves(ctx, lt, tref(sc, l.at, 0.05))); },
   lightBeam(ctx, l, lt, sc) { sc_(ctx, l, () => K.lightBeam(ctx, lt, tref(sc, l.at, 0.05), { len: l.len || 700, angle: l.angle || 0, spread: l.spread || 0.36, level: l.level || 3, steps: l.steps ? l.steps.map(x => tref(sc, x)) : null, flickerAt: l.flickerAt !== undefined ? tref(sc, l.flickerAt) : null, ticks: !!l.ticks })); },
   mountainSunrise(ctx, l, lt, sc) { sc_(ctx, l, () => K.mountainSunrise(ctx, lt, tref(sc, l.at, 0.05), { w: l.w || 900, riseAt: l.riseAt !== undefined ? tref(sc, l.riseAt) : null, dur: l.dur || 1.4 })); },

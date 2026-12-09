@@ -61,11 +61,24 @@ function calendar(ctx, cx, cy, lt, t0, mon, yr, from = ['NOV', '2026']) { // v2:
     ctx.restore(); ctx.textAlign = 'left'; };
   if (p < 0.5) draw(from[0], from[1], 1 - p * 2); else draw(mon, yr, (p - 0.5) * 2); }
 
-function slider(ctx, cx, y, w, lt, t0, from, to) { const p = easeInOut(prog(lt, t0, t0 + 0.5)), v = lerp(from, to, p);
-  ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = '#D9D3CC'; ctx.lineWidth = 20; ctx.beginPath(); ctx.moveTo(cx - w / 2, y); ctx.lineTo(cx + w / 2, y); ctx.stroke();
-  ctx.strokeStyle = C.mari; ctx.beginPath(); ctx.moveTo(cx - w / 2, y); ctx.lineTo(cx - w / 2 + w * v, y); ctx.stroke();
-  ctx.beginPath(); ctx.arc(cx - w / 2 + w * v, y, 30, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = C.ink; ctx.lineWidth = 7; ctx.stroke();
-  sun(ctx, cx - w / 2 - 70, y, 16, lt + 9, 0, 0.4); sun(ctx, cx + w / 2 + 74, y, 22, lt + 9, 0, 1); ctx.restore(); }
+function slider(ctx, cx, y, w, lt, t0, from, to, { steps = 0, words = null } = {}) { // v2 (sow042): drop shadow, track hilite + sheen, minor ticks, shaded knob with glint + squash on arrival,
+  // `steps` n = detent dots + the knob clicks through them (not a glide), `words` [left, right] small labels replace the two suns
+  if (lt < t0 - 0.4) return; const dur = 0.5 + 0.12 * steps, raw = prog(lt, t0, t0 + dur), kk = Math.min(steps, Math.floor(raw * steps) + 1), loc = (lt - t0) - (kk - 1) * dur / Math.max(1, steps);
+  const v = steps ? lerp(from, to, lt <= t0 ? 0 : raw >= 1 ? 1 : (kk - 1 + clamp(K.spr(loc, 18, 0.55), 0, 1.08)) / steps) : lerp(from, to, easeInOut(raw));
+  const kx = cx - w / 2 + w * v, settle = Math.exp(-Math.max(0, lt - t0 - 0.5 - 0.12 * steps) * 8), sq = raw >= 1 ? 1 + 0.12 * settle * Math.sin((lt - t0) * 30) : 1;
+  ctx.save(); ctx.lineCap = 'round';
+  const track = () => { ctx.beginPath(); rr(ctx, cx - w / 2 - 14, y - 14, w + 28, 28, 14); };
+  ctx.save(); ctx.shadowColor = 'rgba(21,19,18,0.18)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 6; track(); ctx.fillStyle = '#D9D3CC'; ctx.fill(); ctx.restore();
+  ctx.save(); track(); ctx.clip(); ctx.fillStyle = C.mari; ctx.fillRect(cx - w / 2 - 14, y - 14, kx - (cx - w / 2 - 14), 28); ctx.restore();
+  K.hilite(ctx, track, cx - w / 2 - 14, y - 14, w + 28, 28, { a: 0.35, shade: 0.08 }); track(); ctx.lineWidth = 5; ctx.strokeStyle = C.ink; ctx.stroke(); K.sheen(ctx, track, cx - w / 2, y - 14, w, 28, lt, { every: 3, a: 0.4 });
+  const nT = steps || 10; for (let i = 0; i <= nT; i++) { const x = cx - w / 2 + w * (steps ? lerp(from, to, i / nT) : i / nT); ctx.beginPath(); if (steps) { ctx.arc(x, y + 44, 9, 0, Math.PI * 2 - 1e-4); ctx.fillStyle = x <= kx + 1 ? C.ember : '#B9B2AA'; ctx.fill(); } else { ctx.moveTo(x, y + 26); ctx.lineTo(x, y + 38); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(21,19,18,0.45)'; ctx.stroke(); } }
+  ctx.save(); ctx.translate(kx, y); ctx.scale(1 / sq, sq); ctx.save(); ctx.shadowColor = 'rgba(21,19,18,0.28)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 6; ctx.beginPath(); ctx.arc(0, 0, 32, 0, Math.PI * 2 - 1e-4); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.restore();
+  ctx.beginPath(); ctx.arc(0, 4, 24, 0, Math.PI * 2 - 1e-4); ctx.fillStyle = 'rgba(21,19,18,0.08)'; ctx.fill(); ctx.beginPath(); ctx.arc(0, 0, 32, 0, Math.PI * 2 - 1e-4); ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke();
+  ctx.beginPath(); ctx.arc(-10, -11, 7, 0, Math.PI * 2 - 1e-4); ctx.fillStyle = 'rgba(255,255,255,0.95)'; ctx.fill(); ctx.restore(); // glint
+  if (raw >= 1) { ctx.save(); ctx.translate(kx, y); K.burst(ctx, lt, t0 + 0.5 + 0.12 * steps, { n: 8, r0: 36, r1: 90, size: 6, col: C.mari, seed: 4 }); ctx.restore(); }
+  if (words) { font(ctx, 44, 'head'); ctx.textBaseline = 'middle'; ctx.fillStyle = '#5E5750'; ctx.textAlign = 'center'; ctx.fillText(words[0], cx - w / 2 + 40, y - 66); ctx.fillStyle = C.ember; ctx.fillText(words[1], cx + w / 2 - 40, y - 66); }
+  else { sun(ctx, cx - w / 2 - 70, y, 16, lt + 9, 0, 0.4); sun(ctx, cx + w / 2 + 74, y, 22, lt + 9, 0, 1); }
+  ctx.restore(); }
 const box_ = (ctx, x, y, w, h, r, fill, lw = 9) => { ctx.beginPath(); rr(ctx, x, y, w, h, r); ctx.fillStyle = fill; ctx.fill(); ctx.lineWidth = lw; ctx.strokeStyle = C.ink; ctx.stroke(); };
 const enter_ = (ctx, lt, t0) => { const f = K.pop(lt, t0); ctx.scale(f || 0.001, f || 0.001); return f > 0; };
 function ruler(ctx, lt, t0, w, n) { // ruler body slides up; n cm ticks across w px, major every 5
@@ -76,13 +89,15 @@ function ruler(ctx, lt, t0, w, n) { // ruler body slides up; n cm ticks across w
     if (i < n) { ctx.beginPath(); ctx.moveTo(x + w / n / 2, -45); ctx.lineTo(x + w / n / 2, -33); ctx.lineWidth = 3; ctx.stroke(); } }
   ctx.restore();
 }
-function gauge(ctx, lt, t0, frac, markFrac, col) { // semicircle dial r 200, 21 ticks; v2: bezel ring, glass glint, needle springs past and settles on `frac` (exact after 1 s), counterweight + needle shadow
+function gauge(ctx, lt, t0, frac, markFrac, col, { steps = 0, stepEvery = 0.32 } = {}) { // v3 (sow042): `steps` n = needle clicks through n numbered stops (one per `stepEvery` s, spring each), stop numbers light ember when reached, burst per click
+  // semicircle dial r 200, 21 ticks; v2: bezel ring, glass glint, needle springs past and settles on `frac` (exact after 1 s), counterweight + needle shadow
   ctx.save(); if (!enter_(ctx, lt, t0)) { ctx.restore(); return; }
   const r = 200, a0 = Math.PI, A = a => a0 + Math.PI * a, face = () => { ctx.beginPath(); ctx.arc(0, 0, r, Math.PI, 2 * Math.PI); ctx.lineTo(r, 24); ctx.lineTo(-r, 24); ctx.closePath(); };
   ctx.save(); ctx.shadowColor = 'rgba(21,19,18,0.18)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 10; face(); ctx.fillStyle = C.paperSoft; ctx.fill(); ctx.restore();
   ctx.beginPath(); ctx.arc(0, 0, r + 16, Math.PI, 2 * Math.PI); ctx.lineWidth = 12; ctx.strokeStyle = C.stone; ctx.stroke(); // bezel
   face(); ctx.lineWidth = 9; ctx.strokeStyle = C.ink; ctx.stroke();
-  const st = lt - t0 - 0.1, p = (st > 1 ? 1 : st <= 0 ? 0 : spr(st, 10, 0.5)) * frac;
+  const st = lt - t0 - 0.1, nStop = steps ? Math.max(1, Math.round(frac * steps)) : 0, kNow = steps ? clamp(Math.floor(st / stepEvery) + 1, 0, nStop) : 0, stepT = st - (kNow - 1) * stepEvery;
+  const p = steps ? (st <= 0 ? 0 : (kNow - 1 + (stepT > 1 ? 1 : spr(stepT, 16, 0.5))) / steps) : (st > 1 ? 1 : st <= 0 ? 0 : spr(st, 10, 0.5)) * frac;
   ctx.beginPath(); ctx.arc(0, 0, r - 34, Math.PI, A(clamp(Math.max(p, 0.001), 0, 1))); ctx.lineWidth = 26; ctx.strokeStyle = col || C.mari; ctx.lineCap = 'butt'; ctx.stroke();
   for (let i = 0; i <= 20; i++) { const a = A(i / 20), l = i % 5 ? 16 : 30; ctx.beginPath(); ctx.moveTo(Math.cos(a) * (r - 10), Math.sin(a) * (r - 10)); ctx.lineTo(Math.cos(a) * (r - 10 - l), Math.sin(a) * (r - 10 - l)); ctx.lineWidth = i % 5 ? 4 : 7; ctx.strokeStyle = C.ink; ctx.stroke(); }
   if (markFrac !== undefined) { const a = A(markFrac); ctx.beginPath(); ctx.moveTo(Math.cos(a) * (r + 14), Math.sin(a) * (r + 14)); ctx.lineTo(Math.cos(a) * (r - 70), Math.sin(a) * (r - 70)); ctx.lineWidth = 8; ctx.strokeStyle = C.wreck; ctx.lineCap = 'round'; ctx.stroke(); }
@@ -92,6 +107,10 @@ function gauge(ctx, lt, t0, frac, markFrac, col) { // semicircle dial r 200, 21 
   ctx.beginPath(); ctx.arc(-nx * 34, -ny * 34, 12, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = C.ink; ctx.fill(); // counterweight
   ctx.beginPath(); ctx.arc(0, 0, 22, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = C.ink; ctx.fill(); ctx.beginPath(); ctx.arc(0, 0, 9, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = C.mari; ctx.fill();
   ctx.beginPath(); ctx.arc(0, 0, r - 8, Math.PI * 1.12, Math.PI * 1.42); ctx.lineWidth = 14; ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineCap = 'round'; ctx.stroke(); // glass glint
+  if (steps) for (let k = 1; k <= steps; k++) { const a = A(k / steps), on = k <= kNow && st > 0, sx = Math.cos(a) * (r + 62), sy = Math.sin(a) * (r + 62), pk = on ? 1 + 0.25 * Math.exp(-(st - (k - 1) * stepEvery) * 9) : 1; // numbered stop pads outside the bezel
+    ctx.save(); ctx.translate(sx, sy); ctx.scale(pk, pk); ctx.beginPath(); ctx.arc(0, 0, 36, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = on ? C.mari : C.paper; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke();
+    font(ctx, 46, 'head'); ctx.fillStyle = on ? C.ink : '#5E5750'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(k), 0, 3); ctx.restore();
+    if (on) { ctx.save(); ctx.translate(sx, sy); K.burst(ctx, lt, t0 + 0.1 + (k - 1) * stepEvery, { n: 7, r0: 36, r1: 80, size: 6, col: C.mari, seed: k }); ctx.restore(); } }
   ctx.restore();
 }
 function thermometer(ctx, lt, t0, level) { // v2 (sow033): glass tube with highlight + minor ticks, liquid turns ember when hot (> 0.7) and wobbles, bulb glint, sheen, heat shimmer above a hot tube
