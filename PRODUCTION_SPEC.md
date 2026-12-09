@@ -155,7 +155,8 @@ Owner feedback: images get cut inside boxes; transitions are plain; want clips, 
   the first beat — one continuous move, no cut. Same object continuity at the loop point back to frame 1.
 - **Transition library (pick per beat, never the same twice in a row):** match-cut on the product (same position/size
   across scenes), zoom-through (push into a part → it becomes the next scene), vertical whip with motion blur, shape/
-  mask wipe in the accent colour, object morph (price tag → bar chart), split-reveal, light-sweep flash on THE CATCH.
+  mask wipe in the accent colour, object morph (price tag → bar chart), split-reveal, light-sweep flash on THE CATCH, crack-split (2026-12-09: frame breaks along a jagged crack — broken /
+  failed / "split in half" beats).
   Every transition 8–14 frames, eased (no linear moves), with a whoosh on the same frame.
 - **Camera feel:** slow push-in on every hold (1–3 %), parallax between background / product / text layers, subtle
   2-D depth (shadow grows when the product lifts), motion blur on fast moves (3–5 sub-frames).
@@ -166,6 +167,8 @@ Owner feedback: images get cut inside boxes; transitions are plain; want clips, 
   between 10 % and 20 % of the video (≈ 5–10 s), the biggest drop in every video. A new scene (transition + new visual) must land in that
   window (check.py FAILs otherwise), and the open loop is shown, not only said: `progressPips` (1 · 2 · 3 · ?) appears with
   the open-loop sentence and fills as each promised beat lands (check.py WARNs when it's missing in the first 30 %).
+  Measured 2026-12-09: progressPips alone did NOT lift the 20 % watch ratio (n=4, median 0.54 vs 0.59) — the re-hook scene must
+  also bring a NEW picture (an object, photo or clip not on screen before; check.py WARNs otherwise).
 - **Clips:** try for 2–4 official product clips per video (brand's own product page / newsroom videos, §1 limits:
   ≤ 3 s each, ≤ 20 % total, muted, our graphics on top). Full-bleed, never boxed.
 - **Components get richer over time:** each video upgrades at least 2 existing objects (more parts, shading,

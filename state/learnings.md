@@ -1,6 +1,24 @@
 # Learnings (newest first; only what still changes decisions — older notes are in git history)
 
 
+## 2026-12-09 — weekly improvement (state/analytics/2026-12-09.json; Analytics 2–9 Dec, data to 6 Dec)
+- MEASURED: 4,273 views, 798 watch min, 39.9 % avg viewed, subs +1 / −0 (2nd week near zero). Views/day fell from
+  ~1,490 (3–4 Dec, two Shorts/day) to 277 / 234 (5–6 Dec).
+- MEASURED (category vs same-day core, Data API lifetime): week 1 162/83/146/124 vs 442/638/1,512/1,067; week 2 (7 Dec)
+  sow039 35 vs sow040 399. Avg viewed: category 34–44 % vs core 32–50 % (no clear gap); subs 0 vs 2. Per day: Mon budget
+  category lost both weeks → REPLACED by "PC hardware pick" (CATEGORIES.md, from 14 Dec; verdict rules unchanged).
+  Wed problem-solver and Fri audio/desk lost week 1; week 2 data (sow042 today, Fri 11 Dec) → decide 16 Dec.
+- MEASURED (progressPips, n=4): watch ratio at 20 % = 0.51 / 0.76 / 0.57 / 0.51 (median 0.54) vs 0.47–0.86 (median 0.59)
+  without. The 10→20 % drop is unchanged (−0.20 to −0.47). INFERRED: putting the loop on screen is not enough.
+- Competitors (13 channels, 110 Shorts): top outliers = invention/mechanism shown working (144×, 16 s), seasonal 10-item
+  gadget list (66×), PC build fail / broken CPU (34–39×, 12–24 s). Median length 29 s.
+- CHANGED: (1) Mon category → PC hardware pick; (2) kit: new transition `crackSplit` (frame breaks along a jagged crack —
+  broken / failed / "split in half" beats), `gpuCard` v2, `fan` v2, `ssd` v2 (spin-up blur, light bar, heat state) for that
+  category; (3) check.py WARNs when the 10–22 % re-hook scene brings no new object/photo type. GUESSED: a new picture in the
+  drop zone lifts the 20 % ratio more than the pips did; nothing proves it yet.
+- WATCH NEXT WEEK: 20 % watch ratio of Shorts with a new visual in the re-hook scene vs 0.54; first PC-hardware Monday
+  (14 Dec) vs that week's core median; Wed/Fri category decision 16 Dec; subs/day.
+
 ## 2026-12-07 — owner: one video a day; 9:16 thumbnail looked bad
 - CHANGED: ONE video a day from Tue 8 Dec — one Short at 6:30 PM IST (Mon/Wed/Fri category, Tue/Thu/Sat core), long video
   Sunday. The 1:00 PM slot and its scheduled task are off. CATEGORIES.md keeps the 3 best-measured types.

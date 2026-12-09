@@ -1,0 +1,583 @@
+{
+ "checked_at": "2026-12-09",
+ "window": "Analytics 2026-12-02..12-09 (data to 12-06); competitors' Shorts published since 2026-12-02 (Data API)",
+ "channel": {
+  "views": 4273,
+  "subs_gained": 1,
+  "subs_lost": 0,
+  "watch_min": 798,
+  "avp": 39.94
+ },
+ "daily": {
+  "12-01": 924,
+  "12-02": 789,
+  "12-03": 1493,
+  "12-04": 1480,
+  "12-05": 277,
+  "12-06": 234
+ },
+ "videos": [
+  {
+   "slug": "sow028-nvidia-rtx-5090-price",
+   "date": "2026-11-30",
+   "slot": "1",
+   "cat": "?",
+   "life": 307,
+   "av": 307,
+   "avp": 40.84,
+   "avd": 22,
+   "subs": 0
+  },
+  {
+   "slug": "sow029-samsung-galaxy-s25-us",
+   "date": "2026-11-30",
+   "slot": "2",
+   "cat": "core",
+   "life": 844,
+   "av": 843,
+   "avp": 59.14,
+   "avd": 27,
+   "subs": 1
+  },
+  {
+   "slug": "sow030-portronics-3-gadgets-",
+   "date": "2026-12-01",
+   "slot": "1",
+   "cat": "3 under \u20b9X",
+   "life": 162,
+   "av": 162,
+   "avp": 38.88,
+   "avd": 22,
+   "subs": 0
+  },
+  {
+   "slug": "sow031-apple-red-collection",
+   "date": "2026-12-01",
+   "slot": "2",
+   "cat": "core",
+   "life": 442,
+   "av": 442,
+   "avp": 34.5,
+   "avd": 16,
+   "subs": 0
+  },
+  {
+   "slug": "sow032-qubo-tyre-inflator-ma",
+   "date": "2026-12-02",
+   "slot": "1",
+   "cat": "Everyday problem-solver",
+   "life": 83,
+   "av": 74,
+   "avp": 34.25,
+   "avd": 19,
+   "subs": 0
+  },
+  {
+   "slug": "sow033-nvidia-spacex-kyber-g",
+   "date": "2026-12-02",
+   "slot": "2",
+   "cat": "core",
+   "life": 638,
+   "av": 636,
+   "avp": 39.87,
+   "avd": 19,
+   "subs": 0
+  },
+  {
+   "slug": "sow034-apple-studio-display-",
+   "date": "2026-12-03",
+   "slot": "1",
+   "cat": "Price shock / guess the price",
+   "life": 146,
+   "av": 142,
+   "avp": 37.72,
+   "avd": 21,
+   "subs": 0
+  },
+  {
+   "slug": "sow035-sony-uab-c200-dac",
+   "date": "2026-12-03",
+   "slot": "2",
+   "cat": "core",
+   "life": 1512,
+   "av": 1426,
+   "avp": 50.45,
+   "avd": 24,
+   "subs": 0
+  },
+  {
+   "slug": "sow036-3-earbuds-under-2000",
+   "date": "2026-12-04",
+   "slot": "1",
+   "cat": "3 audio / desk picks",
+   "life": 124,
+   "av": 123,
+   "avp": 44.37,
+   "avd": 25,
+   "subs": 0
+  },
+  {
+   "slug": "sow037-sony-ps5-refurbished-",
+   "date": "2026-12-04",
+   "slot": "2",
+   "cat": "core",
+   "life": 1067,
+   "av": 1058,
+   "avp": 32.09,
+   "avd": 16,
+   "subs": 1
+  },
+  {
+   "slug": "sow039-ambrane-swift-tag",
+   "date": "2026-12-07",
+   "slot": "1",
+   "cat": "Under \u20b9X find",
+   "life": 35,
+   "av": 0,
+   "avp": 0,
+   "avd": 0,
+   "subs": 0
+  },
+  {
+   "slug": "sow040-corsair-nautilus-ii-l",
+   "date": "2026-12-07",
+   "slot": "2",
+   "cat": "core",
+   "life": 399,
+   "av": 0,
+   "avp": 0,
+   "avd": 0,
+   "subs": 0
+  },
+  {
+   "slug": "sow041-apple-watch-siri-reca",
+   "date": "2026-12-08",
+   "slot": "day",
+   "cat": "core",
+   "life": 59,
+   "av": 0,
+   "avp": 0,
+   "avd": 0,
+   "subs": 0
+  },
+  {
+   "slug": "sow042-portronics-lint-x",
+   "date": "2026-12-09",
+   "slot": "day",
+   "cat": "Everyday problem-solver",
+   "life": 6,
+   "av": 0,
+   "avp": 0,
+   "avd": 0,
+   "subs": 0
+  }
+ ],
+ "retention_watch_ratio_at_20pct": {
+  "pips": {
+   "sow034": 0.51,
+   "sow035": 0.76,
+   "sow036": 0.57,
+   "sow037": 0.51
+  },
+  "no_pips": {
+   "sow028": 0.6,
+   "sow029": 0.86,
+   "sow030": 0.58,
+   "sow031": 0.62,
+   "sow032": 0.47,
+   "sow033": 0.58
+  }
+ },
+ "compare": {
+  "category_vs_same_day_core_life": {
+   "wk1": {
+    "sow030": [
+     162,
+     442
+    ],
+    "sow032": [
+     83,
+     638
+    ],
+    "sow034": [
+     146,
+     1512
+    ],
+    "sow036": [
+     124,
+     1067
+    ]
+   },
+   "wk2": {
+    "sow039": [
+     35,
+     399
+    ]
+   }
+  }
+ },
+ "competitors": {
+  "channels": {
+   "Techy or Not": {
+    "id": "UC5lOPAwhZ6buYsbWK257YJg",
+    "subs": 24700,
+    "n7": 13,
+    "med50": 9465.5,
+    "med7": 8118,
+    "medlen": 91,
+    "ist": [
+     "Wed 17:10",
+     "Wed 00:27",
+     "Tue 11:27",
+     "Mon 21:26",
+     "Mon 08:30",
+     "Sun 23:14",
+     "Sun 18:28",
+     "Sat 21:13",
+     "Sat 14:00",
+     "Fri 21:14",
+     "Thu 21:07",
+     "Wed 21:39",
+     "Wed 09:15"
+    ]
+   },
+   "Neural Stack": {
+    "id": "UCToFxQ5_N2Rr-m5xbhcet6w",
+    "subs": 79200,
+    "n7": 15,
+    "med50": 37490.5,
+    "med7": 106230,
+    "medlen": 12,
+    "ist": [
+     "Wed 18:00",
+     "Wed 09:45",
+     "Tue 18:00",
+     "Tue 09:30",
+     "Mon 18:00",
+     "Mon 09:30",
+     "Sun 18:00",
+     "Sun 09:45",
+     "Sat 18:00",
+     "Sat 10:30",
+     "Fri 18:00",
+     "Fri 09:45",
+     "Thu 17:00",
+     "Thu 10:30",
+     "Wed 10:00"
+    ]
+   },
+   "Venom's Tech Shorts": {
+    "id": "UCPjTlVpRM98uyVKLDJKpRrQ",
+    "subs": 232000,
+    "n7": 8,
+    "med50": 46095.0,
+    "med7": 16678.5,
+    "medlen": 53.5,
+    "ist": [
+     "Tue 19:19",
+     "Tue 13:25",
+     "Mon 19:43",
+     "Sat 19:38",
+     "Sat 17:53",
+     "Fri 19:18",
+     "Thu 17:11",
+     "Wed 19:21"
+    ]
+   },
+   "Techno Ruhez": {
+    "id": "UC8vlDm5xvbxOrCvdu9UNOiA",
+    "subs": 4350000,
+    "n7": 7,
+    "med50": 292187,
+    "med7": 105871,
+    "medlen": 108,
+    "ist": [
+     "Tue 12:00",
+     "Mon 12:00",
+     "Sun 12:00",
+     "Sat 12:00",
+     "Fri 12:00",
+     "Thu 12:00",
+     "Wed 12:00"
+    ]
+   },
+   "MSquare Tech": {
+    "id": "UCejs-rXRR0Qnj8L-X28CDRA",
+    "subs": 77600,
+    "n7": 5,
+    "med50": 137650.0,
+    "med7": 157953,
+    "medlen": 24,
+    "ist": [
+     "Mon 19:30",
+     "Sun 18:02",
+     "Sat 19:53",
+     "Fri 16:00",
+     "Wed 18:00"
+    ]
+   },
+   "Sillycorns": {
+    "id": "UCKk9JCBLDy6bOp5cUAQYrUQ",
+    "subs": 798000,
+    "n7": 4,
+    "med50": 321703.5,
+    "med7": 192932.5,
+    "medlen": 35.0,
+    "ist": [
+     "Wed 19:10",
+     "Sun 10:27",
+     "Sat 10:02",
+     "Wed 16:53"
+    ]
+   },
+   "TechWiser": {
+    "id": "UCdp6GUwjKscp5ST4M4WgIpw",
+    "subs": 2600000,
+    "n7": 4,
+    "med50": 357886.0,
+    "med7": 213401.5,
+    "medlen": 76.0,
+    "ist": [
+     "Tue 20:21",
+     "Sat 16:20",
+     "Fri 18:06",
+     "Thu 17:59"
+    ]
+   },
+   "Classy Dash": {
+    "id": "UCB8x3bK08r9wRGJ1PD7vVrg",
+    "subs": 904000,
+    "n7": 15,
+    "med50": 2860704.0,
+    "med7": 1116370,
+    "medlen": 14,
+    "ist": [
+     "Wed 10:00",
+     "Tue 19:30",
+     "Tue 10:00",
+     "Mon 19:30",
+     "Mon 10:00",
+     "Sun 19:30",
+     "Sun 10:30",
+     "Sat 19:30",
+     "Sat 10:30",
+     "Fri 19:30",
+     "Fri 10:00",
+     "Thu 19:30",
+     "Thu 10:00",
+     "Wed 19:30",
+     "Wed 10:00"
+    ]
+   },
+   "MT GADGET": {
+    "id": "UCxSg2iryonaSrspGIgtSuxw",
+    "subs": 619000,
+    "n7": 0,
+    "med50": 44154.0,
+    "med7": 0,
+    "medlen": 0,
+    "ist": []
+   },
+   "Dere Forge": {
+    "id": "UCFX2PkSINXlxrH_y_Ti5VEA",
+    "subs": 475000,
+    "n7": 0,
+    "med50": 31960.5,
+    "med7": 0,
+    "medlen": 0,
+    "ist": []
+   },
+   "Professor Decoded": {
+    "id": "UCqVvMQMpUqkhCkJawOKuuDw",
+    "subs": 22700,
+    "n7": 21,
+    "med50": 29378.5,
+    "med7": 36168,
+    "medlen": 15,
+    "ist": [
+     "Wed 10:30",
+     "Wed 02:00",
+     "Wed 00:00",
+     "Tue 10:30",
+     "Tue 02:00",
+     "Tue 00:00",
+     "Mon 10:30",
+     "Mon 02:00",
+     "Mon 00:00",
+     "Sun 10:30",
+     "Sun 02:00",
+     "Sun 00:00",
+     "Sat 10:30",
+     "Sat 02:00",
+     "Sat 00:00",
+     "Fri 10:30",
+     "Fri 02:00",
+     "Fri 00:00",
+     "Thu 10:30",
+     "Thu 02:00",
+     "Thu 00:00"
+    ]
+   },
+   "healthxmunazir": {
+    "id": "UCNJTKWiYJfuVoJbfqcrA-nQ",
+    "subs": 432000,
+    "n7": 14,
+    "med50": 49611.0,
+    "med7": 276815.5,
+    "medlen": 147.0,
+    "ist": [
+     "Wed 18:16",
+     "Wed 09:00",
+     "Tue 18:00",
+     "Tue 09:00",
+     "Mon 18:00",
+     "Mon 09:00",
+     "Sun 18:00",
+     "Sun 09:00",
+     "Sat 18:00",
+     "Sat 09:00",
+     "Fri 18:00",
+     "Thu 19:15",
+     "Thu 09:00",
+     "Wed 18:00"
+    ]
+   },
+   "Idhu Factu": {
+    "id": "UCzGODBRse_5zr581pSp4rSg",
+    "subs": 237000,
+    "n7": 4,
+    "med50": 1172016.0,
+    "med7": 1088184.0,
+    "medlen": 56.5,
+    "ist": [
+     "Sun 11:25",
+     "Sat 18:10",
+     "Fri 18:45",
+     "Wed 18:15"
+    ]
+   }
+  },
+  "outliers": [
+   {
+    "views": 4234217,
+    "len": 16,
+    "pub": "2026-12-03 20:30:02+00:00",
+    "title": "This Brilliant Inventor Built a Mechanical Drum Machine! \ud83e\udd41\ud83e\udd2f #shorts",
+    "x": 144.1,
+    "ch": "Professor Decoded"
+   },
+   {
+    "views": 3287719,
+    "len": 174,
+    "pub": "2026-12-03 03:30:39+00:00",
+    "title": "\ud83d\udd25 10 Amazing Winter Gadgets & Smart Home Products You Must Try! \ud83d\ude31#shorts #winter #gadgets",
+    "x": 66.3,
+    "ch": "healthxmunazir"
+   },
+   {
+    "views": 1479792,
+    "len": 24,
+    "pub": "2026-12-07 12:30:25+00:00",
+    "title": "The Verge PC Build Guide 2.0 \ud83d\udd28",
+    "x": 39.5,
+    "ch": "Neural Stack"
+   },
+   {
+    "views": 1291516,
+    "len": 12,
+    "pub": "2026-12-05 05:00:38+00:00",
+    "title": "Client's Ryzen 9850X3D Split in Half! \ud83d\ude31",
+    "x": 34.4,
+    "ch": "Neural Stack"
+   },
+   {
+    "views": 1593916,
+    "len": 153,
+    "pub": "2026-12-06 12:30:16+00:00",
+    "title": "10 Amazing Kitchen & Home Gadgets You Need! \ud83d\ude31\ud83d\udd25 | Smart Gadgets #shorts #homekitchen #gadgets",
+    "x": 32.1,
+    "ch": "healthxmunazir"
+   },
+   {
+    "views": 754072,
+    "len": 16,
+    "pub": "2026-12-02 18:30:08+00:00",
+    "title": "This Genius DIY Weed Puller Makes Gardening Effortless! \ud83e\udd2f\ud83c\udf31 #shorts",
+    "x": 25.7,
+    "ch": "Professor Decoded"
+   },
+   {
+    "views": 857282,
+    "len": 136,
+    "pub": "2026-12-05 12:30:32+00:00",
+    "title": "10 Amazing Gadgets You Didn't Know Existed! \ud83e\udd2f | Smart & Useful Gadgets #shorts #gadgets #kitchen",
+    "x": 17.3,
+    "ch": "healthxmunazir"
+   },
+   {
+    "views": 133539,
+    "len": 91,
+    "pub": "2026-12-03 15:37:01+00:00",
+    "title": "Three Lenses, One Sensor - Is This the Future of Phone Cameras?",
+    "x": 14.1,
+    "ch": "Techy or Not"
+   },
+   {
+    "views": 495039,
+    "len": 7,
+    "pub": "2026-12-06 12:30:16+00:00",
+    "title": "Did I Install My GPU in the RAM Slot?! \ud83d\ude2d\ud83d\udc80",
+    "x": 13.2,
+    "ch": "Neural Stack"
+   },
+   {
+    "views": 482671,
+    "len": 69,
+    "pub": "2026-12-02 12:30:33+00:00",
+    "title": "5 Amazing Home Gadgets Every Home Needs \ud83d\ude0d\ud83c\udfe0 | Smart Home Products #shorts",
+    "x": 9.7,
+    "ch": "healthxmunazir"
+   },
+   {
+    "views": 251261,
+    "len": 24,
+    "pub": "2026-12-06 18:30:36+00:00",
+    "title": "Ever Wonder How Audi Installs Its Badges?! \ud83e\udd2f #shorts",
+    "x": 8.6,
+    "ch": "Professor Decoded"
+   },
+   {
+    "views": 315712,
+    "len": 23,
+    "pub": "2026-12-04 12:30:14+00:00",
+    "title": "How to Boost FPS from 6 to 70+ in 5 Seconds \ud83d\ude02",
+    "x": 8.4,
+    "ch": "Neural Stack"
+   },
+   {
+    "views": 362885,
+    "len": 150,
+    "pub": "2026-12-07 12:30:17+00:00",
+    "title": "10 Amazing Gadgets You Need in Your Home! \ud83d\ude31\ud83d\udd25 | Smart Kitchen & Winter Gadgets#shorts #gadgets",
+    "x": 7.3,
+    "ch": "healthxmunazir"
+   },
+   {
+    "views": 20360838,
+    "len": 11,
+    "pub": "2026-12-03 04:30:18+00:00",
+    "title": "Magical Christmas Lights! #shorts #shortvideo #viral #trending #ytshorts #fyp #christmas #yt #gift",
+    "x": 7.1,
+    "ch": "Classy Dash"
+   },
+   {
+    "views": 257295,
+    "len": 25,
+    "pub": "2026-12-05 12:30:14+00:00",
+    "title": "Evolution of PlayStation Disc Trays (PS1 to PS5) \ud83c\udfae",
+    "x": 6.9,
+    "ch": "Neural Stack"
+   }
+  ]
+ }
+}

@@ -63,9 +63,9 @@ const SFX_DEFAULT = { connector: [['at', 'pop', 0.4], ['flipAt', 'thud', 0.8]], 
   wordmark: [['snapAt', 'click', 1.0]], loupe: [['at', 'whoosh', 0.3]], dialScale: [['at', 'tick', 0.5]], scale: [['levelAt', 'clunk', 0.6]], sun: [['at', 'shimmer', 0.35]],
   toggle: [['flipAt', 'switch', 0.7]], ecg: [['at', 'beep', 0.4]], waterDrop: [['at+0.35', 'drip', 0.7]], calendar: [['at', 'flip', 0.6]], bars: [['bars', 'blip', 0.45]], clock: [['at', 'tick', 0.5]],
   playIcon: [['at', 'pop', 0.4]], motionLines: [['at', 'swish', 0.5]], slider: [['at', 'down', 0.5]], headline: [], label: [], product: [], clip: [],
-  chipDie: [['fillAt', 'blip', 0.45]], ramStick: [['at', 'clunk', 0.5]], fan: [['at', 'whoosh', 0.35]], gauge: [['at', 'tick', 0.5]], usbPort: [['at', 'pop', 0.4], ['crossAt', 'scratch', 0.6]], audioJack: [['at', 'pop', 0.4], ['crossAt', 'scratch', 0.6]],
+  chipDie: [['fillAt', 'blip', 0.45]], ramStick: [['at', 'clunk', 0.5]], fan: [['at', 'whoosh', 0.35], ['spinAt', 'whoosh', 0.45]], gauge: [['at', 'tick', 0.5]], usbPort: [['at', 'pop', 0.4], ['crossAt', 'scratch', 0.6]], audioJack: [['at', 'pop', 0.4], ['crossAt', 'scratch', 0.6]],
   ruler: [['at', 'swish', 0.4]], reviewCard: [['at', 'pop', 0.35], ['tickAt', 'tick', 0.6]], thermometer: [['at', 'blip', 0.35]], miniPc: [['at', 'pop', 0.4]], slash: [['at', 'swish', 0.6]],
-  consoleTower: [['at', 'pop', 0.4]], ssd: [['at', 'swish', 0.45]], coreGrid: [['fillAt', 'zip', 0.5]], gpuCard: [['at', 'pop', 0.4]], crossMark: [['at', 'thud', 0.7]], keyRing: [['at', 'swing', 0.5]], trackerPing: [['at', 'pin', 0.5]], filmSlide: [['at', 'pop', 0.4], ['beamAt', 'click', 0.6]], coinCell: [['at+0.25', 'click', 0.6], ['swapAt', 'clunk', 0.6]], trackerDisc: [['at', 'pop', 0.4]], photoStack: [['at', 'zip', 0.5]], speechBubble: [['at', 'pop', 0.45]], appTile: [['at', 'pop', 0.4]], questionStamp: [['at', 'thud', 0.7]], arrowPointer: [['at', 'swish', 0.5]], poster: [], disc: [['at', 'pop', 0.35]], gameCase: [['at', 'thud', 0.5], ['openAt', 'click', 0.7]], dvdStack: [['at', 'zip', 0.5]], downloadBar: [['fillAt', 'zip', 0.5]] };
+  consoleTower: [['at', 'pop', 0.4]], ssd: [['at', 'swish', 0.45], ['hotAt', 'hiss', 0.4]], coreGrid: [['fillAt', 'zip', 0.5]], gpuCard: [['at', 'pop', 0.4], ['spinAt', 'whoosh', 0.45], ['glowAt', 'shimmer', 0.4]], crossMark: [['at', 'thud', 0.7]], keyRing: [['at', 'swing', 0.5]], trackerPing: [['at', 'pin', 0.5]], filmSlide: [['at', 'pop', 0.4], ['beamAt', 'click', 0.6]], coinCell: [['at+0.25', 'click', 0.6], ['swapAt', 'clunk', 0.6]], trackerDisc: [['at', 'pop', 0.4]], photoStack: [['at', 'zip', 0.5]], speechBubble: [['at', 'pop', 0.45]], appTile: [['at', 'pop', 0.4]], questionStamp: [['at', 'thud', 0.7]], arrowPointer: [['at', 'swish', 0.5]], poster: [], disc: [['at', 'pop', 0.35]], gameCase: [['at', 'thud', 0.5], ['openAt', 'click', 0.7]], dvdStack: [['at', 'zip', 0.5]], downloadBar: [['fillAt', 'zip', 0.5]] };
 Object.assign(SFX_DEFAULT, { colorSwatchRow: [['at', 'pop', 0.35], ['ringAt', 'pin', 0.5], ['priceAt', 'pop', 0.4]], bundleBox: [['at', 'pop', 0.4], ['closeAt', 'thud', 0.7], ['lockAt', 'click', 0.8]] });
 Object.assign(SFX_DEFAULT, { billStack: [['at', 'clunk', 0.5], ['plusAt', 'thud', 0.7]], finePrint: [['at', 'pop', 0.4], ['zoomAt', 'whoosh', 0.45]] });
 Object.assign(SFX_DEFAULT, { countryShape: [['at', 'pop', 0.45], ['priceAt', 'pin', 0.6]], ventGrid: [['at', 'pop', 0.4], ['litAt', 'whoosh', 0.4]], paramCloud: [['at', 'shimmer', 0.4]] });
@@ -160,7 +160,7 @@ const DRAWERS = {
   lockScrews(ctx, l, lt, sc) { sc_(ctx, l, () => K.lockScrews(ctx, 0, 0, lt, tref(sc, l.at, 0.05))); },
   chipDie(ctx, l, lt, sc) { sc_(ctx, l, () => K.chipDie(ctx, lt, tref(sc, l.at, 0.05), tref(sc, l.fillAt ?? l.at, 0.2), { n: l.n, cols: l.cols, mode: l.mode })); },
   ramStick(ctx, l, lt, sc) { sc_(ctx, l, () => K.ramStick(ctx, lt, tref(sc, l.at, 0.05), l.n || 4)); },
-  fan(ctx, l, lt, sc) { sc_(ctx, l, () => K.fan(ctx, lt, tref(sc, l.at, 0.05))); },
+  fan(ctx, l, lt, sc) { sc_(ctx, l, () => K.fan(ctx, lt, tref(sc, l.at, 0.05), { spinAt: l.spinAt === undefined ? undefined : tref(sc, l.spinAt), ring: !!l.ring, label: l.label || '' })); },
   gauge(ctx, l, lt, sc) { sc_(ctx, l, () => K.gauge(ctx, lt, tref(sc, l.at, 0.05), l.value / l.max, l.mark !== undefined ? l.mark / l.max : undefined, l.col ? col(l.col) : null, { steps: l.steps || 0, stepEvery: l.stepEvery || 0.32 })); },
   usbPort(ctx, l, lt, sc) { sc_(ctx, l, () => K.usbPort(ctx, lt, tref(sc, l.at, 0.05), tref(sc, l.crossAt))); },
   audioJack(ctx, l, lt, sc) { sc_(ctx, l, () => K.audioJack(ctx, lt, tref(sc, l.at, 0.05), tref(sc, l.crossAt))); },
@@ -173,8 +173,8 @@ const DRAWERS = {
   dualTileChip(ctx, l, lt, sc) { sc_(ctx, l, () => K.dualTileChip(ctx, lt, tref(sc, l.at, 0.05), { joinAt: l.joinAt === undefined ? undefined : tref(sc, l.joinAt), linkAt: l.linkAt === undefined ? undefined : tref(sc, l.linkAt), fillAt: l.fillAt === undefined ? undefined : tref(sc, l.fillAt), labels: l.labels, cpu: l.cpu })); },
   sharedPool(ctx, l, lt, sc) { sc_(ctx, l, () => K.sharedPool(ctx, lt, tref(sc, l.at, 0.05), { level: l.level, fillAt: l.fillAt === undefined ? undefined : tref(sc, l.fillAt), label: l.label, split: l.split, mergeAt: l.mergeAt === undefined ? undefined : tref(sc, l.mergeAt), pipe: l.pipe, pipeAt: l.pipeAt === undefined ? undefined : tref(sc, l.pipeAt), names: l.names })); },
   coreGrid(ctx, l, lt, sc) { sc_(ctx, l, () => K.coreGrid(ctx, lt, tref(sc, l.at, 0.05), tref(sc, l.fillAt ?? l.at, 0.2), { cols: l.cols, rows: l.rows, w: l.w, h: l.h })); },
-  gpuCard(ctx, l, lt, sc) { sc_(ctx, l, () => K.gpuCard(ctx, lt, tref(sc, l.at, 0.05), { label: l.label || '' })); },
-  ssd(ctx, l, lt, sc) { sc_(ctx, l, () => K.ssd(ctx, lt, tref(sc, l.at, 0.05))); },
+  gpuCard(ctx, l, lt, sc) { sc_(ctx, l, () => K.gpuCard(ctx, lt, tref(sc, l.at, 0.05), { label: l.label || '', spinAt: l.spinAt === undefined ? undefined : tref(sc, l.spinAt), glowAt: l.glowAt === undefined ? undefined : tref(sc, l.glowAt), plug: l.plug !== false })); },
+  ssd(ctx, l, lt, sc) { sc_(ctx, l, () => K.ssd(ctx, lt, tref(sc, l.at, 0.05), { hotAt: l.hotAt === undefined ? undefined : tref(sc, l.hotAt), label: l.label || '' })); },
   disc(ctx, l, lt, sc) { sc_(ctx, l, () => K.disc(ctx, lt, tref(sc, l.at, 0.05), l.r || 130)); },
   gameCase(ctx, l, lt, sc) { sc_(ctx, l, () => K.gameCase(ctx, lt, tref(sc, l.at, 0.05), l.openAt !== undefined ? tref(sc, l.openAt) : 1e9, l.cover ? IMG[l.cover] : null)); },
   dvdStack(ctx, l, lt, sc) { sc_(ctx, l, () => K.dvdStack(ctx, lt, tref(sc, l.at, 0.05), l.n || 45)); },
@@ -295,7 +295,7 @@ function sfxTimes(s, l, key) {
   const m = key.match(/^(\w+)(?:\+([\d.]+))?$/); if (m[1] !== 'at' && l[m[1]] === undefined) return []; // optional trigger not set: no SFX
   const base = l[m[1]] !== undefined ? tref(s, l[m[1]]) : 0; return [base + Number(m[2] || 0)];
 }
-const TR_SFX = { matchCut: [['move', 0.35]], zoomThrough: [['whoosh', 0.5]], whipVertical: [['whoosh', 0.55]], maskWipe: [['wipe', 0.45]], objectMorph: [['zip', 0.3], ['move', 0.3]], splitReveal: [['swish', 0.5], ['whoosh', 0.3]], flashSweep: [['whoosh', 0.45], ['shimmer', 0.45]] }; // same as K.TRANSITION.SFX
+const TR_SFX = { matchCut: [['move', 0.35]], zoomThrough: [['whoosh', 0.5]], whipVertical: [['whoosh', 0.55]], maskWipe: [['wipe', 0.45]], objectMorph: [['zip', 0.3], ['move', 0.3]], splitReveal: [['swish', 0.5], ['whoosh', 0.3]], flashSweep: [['whoosh', 0.45], ['shimmer', 0.45]], crackSplit: [['scratch', 0.5], ['thud', 0.6]] }; // same as K.TRANSITION.SFX
 const EV = [];
 S.forEach((s, i) => {
   for (const l of s.layers || []) for (const [key, kind, g] of (l.sfx === false ? [] : SFX_DEFAULT[l.type] || [])) for (const t of sfxTimes(s, l, key)) if (t >= 0 && t < s.dur) EV.push({ t: +(s.start + t).toFixed(3), kind, gain: g });
@@ -348,7 +348,7 @@ function drawScene(ctx, s, t, noBg = false, cam = CAM0) {
 // scene.transition: one of K.TRANSITION.names, or "cut" / "xfade" (old behaviour). Missing → auto: a scene with a stamp
 // in its first 0.6 s → flashSweep; xfade scenes → matchCut when both scenes show a product, else objectMorph; hard cuts →
 // whipVertical / zoomThrough / maskWipe / splitReveal in turn, never the same twice in a row. Window centred on the cut.
-const TR_FRAMES = { matchCut: 12, zoomThrough: 12, whipVertical: 10, maskWipe: 14, objectMorph: 14, splitReveal: 12, flashSweep: 10 };
+const TR_FRAMES = { matchCut: 12, zoomThrough: 12, whipVertical: 10, maskWipe: 14, objectMorph: 14, splitReveal: 12, flashSweep: 10, crackSplit: 14 };
 const TRS = [];
 (function setupTransitions() {
   const rot = ['whipVertical', 'zoomThrough', 'maskWipe', 'splitReveal'], hasP = s => (s.layers || []).some(l => l.type === 'product' || l.type === 'fullbleed' || l.type === 'clip'); let last = null, k = 0;

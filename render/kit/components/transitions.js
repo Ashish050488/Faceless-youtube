@@ -68,10 +68,34 @@ const T = {
     ctx.fillStyle = g; ctx.fillRect(-W * 1.5, -170, W * 3, 340); ctx.restore();
     const f = 0.75 * Math.exp(-Math.abs(p - 0.5) * 9); if (f > 0.02) { ctx.save(); ctx.fillStyle = `rgba(255,255,255,${f.toFixed(3)})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
   },
+  // a jagged crack draws out from A's hero, then the frame breaks along it: top piece lifts up + tilts, bottom drops +
+  // tilts the other way, B settles underneath (2026-12-09: "split in half" / broken / flaw beats; vertical moves only)
+  crackSplit(ctx, p, A, B, o) {
+    const [cx, cy] = ctr(o.a), n = 10, tilt = -0.16, pts = [];
+    for (let i = 0; i <= n; i++) { const x = -60 + (W + 120) * i / n, j = i === 0 || i === n ? 0 : (i % 2 ? -1 : 1) * (22 + ((i * 37) % 3) * 12);
+      pts.push([x, cy + (x - cx) * tilt + j]); }
+    const line = () => { ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); };
+    const piece = top => { line(); const y = top ? -H : 2 * H; ctx.lineTo(W + 60, y); ctx.lineTo(-60, y); ctx.closePath(); };
+    const grow = easeOut(sm(0, 0.32, p)), sep = easeInOutQ(sm(0.3, 1, p)), d = H * 0.64 * sep, sh = (1 - sep) * grow;
+    const jit = sh > 0 ? 6 * sh * Math.sin(p * 90) : 0;                                   // the impact shudder before the break
+    if (sep > 0) B(ctx, cam({ z: lerp(1.12, 1, easeOut(sm(0.3, 1, p))) }));
+    for (const top of sep > 0 ? [true, false] : [null]) {
+      ctx.save();
+      if (top !== null) { const dir = top ? -1 : 1; ctx.translate(cx, cy + dir * d); ctx.rotate(dir * 0.05 * sep); ctx.translate(-cx, -cy); piece(top); ctx.clip(); }
+      A(ctx, cam({ tx: W / 2 + jit, z: 1 + 0.02 * grow }));
+      ctx.save(); ctx.beginPath(); ctx.rect(cx - (W + 60) * grow, 0, 2 * (W + 60) * grow, H); ctx.clip();   // crack draws out from the hero
+      line(); ctx.lineJoin = 'miter'; ctx.lineWidth = 22; ctx.strokeStyle = o.accent || C.mari; ctx.globalAlpha = 1 - sep; ctx.stroke();
+      ctx.globalAlpha = 1; ctx.lineWidth = 9; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.restore();
+      ctx.restore(); }
+    if (sep > 0 && sep < 1) { ctx.save(); ctx.fillStyle = C.ink;                          // a few shards fly off the seam
+      for (let k = 0; k < 7; k++) { const [x0, y0] = pts[1 + (k % (n - 1))], dx = ((k * 53) % 9 - 4) * 26 * sep, dy = (k % 2 ? -1 : 1) * (60 + k * 22) * sep;
+        ctx.globalAlpha = 1 - sep; ctx.beginPath(); ctx.moveTo(x0 + dx, y0 + dy); ctx.lineTo(x0 + dx + 18, y0 + dy + 6); ctx.lineTo(x0 + dx + 6, y0 + dy + 20); ctx.closePath(); ctx.fill(); }
+      ctx.restore(); }
+  },
 };
-const FRAMES = { matchCut: 12, zoomThrough: 12, whipVertical: 10, maskWipe: 14, objectMorph: 14, splitReveal: 12, flashSweep: 10 };
-const SFX = { matchCut: [['move', 0.35]], zoomThrough: [['whoosh', 0.5]], whipVertical: [['whoosh', 0.55]], maskWipe: [['wipe', 0.45]], objectMorph: [['zip', 0.3], ['move', 0.3]], splitReveal: [['swish', 0.5], ['whoosh', 0.3]], flashSweep: [['whoosh', 0.45], ['shimmer', 0.45]] };
-const BLUR = { whipVertical: 5, zoomThrough: 5, splitReveal: 4, matchCut: 3, maskWipe: 3, objectMorph: 3, flashSweep: 3 }; // motion-blur sub-frames
+const FRAMES = { matchCut: 12, zoomThrough: 12, whipVertical: 10, maskWipe: 14, objectMorph: 14, splitReveal: 12, flashSweep: 10, crackSplit: 14 };
+const SFX = { matchCut: [['move', 0.35]], zoomThrough: [['whoosh', 0.5]], whipVertical: [['whoosh', 0.55]], maskWipe: [['wipe', 0.45]], objectMorph: [['zip', 0.3], ['move', 0.3]], splitReveal: [['swish', 0.5], ['whoosh', 0.3]], flashSweep: [['whoosh', 0.45], ['shimmer', 0.45]], crackSplit: [['scratch', 0.5], ['thud', 0.6]] };
+const BLUR = { whipVertical: 5, zoomThrough: 5, splitReveal: 4, matchCut: 3, maskWipe: 3, objectMorph: 3, flashSweep: 3, crackSplit: 4 }; // motion-blur sub-frames
 function draw(name, ctx, p, A, B, o) { const f = T[name]; if (!f) throw new Error('unknown transition ' + name + ' (have: ' + Object.keys(T).join(', ') + ')'); f(ctx, clamp(p), A, B, o); }
 K.TRANSITION = { names: Object.keys(T), draw, FRAMES, SFX, BLUR };
 };

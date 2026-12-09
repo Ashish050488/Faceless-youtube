@@ -19,7 +19,7 @@ Every category video is still a Spec-or-Wreck review — the category only decid
 ## The week (one Short a day, 6:30 PM IST)
 | Day | Category | One-line brief | Title pattern (honest, ≤ 60 chars) |
 |---|---|---|---|
-| Mon | **3 under ₹X** | 3 gadgets under one price cap (₹500 / ₹1,000 / ₹2,000), best one last | "3 Useful Gadgets Under ₹1,000 🔥" |
+| Mon | **PC hardware pick** (from 14 Dec) | ONE PC part, peripheral or build gadget (GPU, CPU cooler, SSD, keyboard, case, mini PC) — new or odd, with a real number (price, watts, °C, fps) | "This $<price> <part> Does <odd thing> 🖥️" |
 | Tue | core | big-brand news review (WORKFLOW.md) | — |
 | Wed | **Everyday problem-solver** | ONE gadget that fixes a daily annoyance (car, bike, travel, home, desk) | "This Car Gadget Ends Phone Sliding Forever" |
 | Thu | core | big-brand news review | — |
@@ -28,9 +28,15 @@ Every category video is still a Spec-or-Wreck review — the category only decid
 | Sun | — | Long video only (no Shorts, no Reels) | — |
 Kept the three best-measured types (desk 2.16×, problem-solver 2.11×, 3-lists 1.72×); single "under ₹X", price shock and
 most-featured were dropped when the channel went to one video a day (2026-12-07).
+**2026-12-09 (weekly rule: a category losing clearly 2 weeks running is replaced):** Monday's budget category lost both weeks
+(Data API lifetime vs same-day core: sow030 "3 under ₹1,000" 162 vs 442; sow039 "under ₹999" 35 vs 399; 0 subs vs 1).
+Replaced by **PC hardware pick**, the next-best MEASURED type for our audience: our GPU/PC Shorts median 786 views vs 283
+(2.8×, 6 Dec), and PC-hardware Shorts are this week's top competitor outliers (Neural Stack 34–39× own median). The ₹-price
+rotation below now applies to Wed/Fri only. Wed (problem-solver) and Fri (audio/desk) lost week 1 (83 vs 638, 124 vs 1,067);
+week 2 is decided 16 Dec.
 
 Rotate the price caps (₹500 → ₹1,000 → ₹2,000) and the sub-niche (desk, car, travel, phone accessories, audio,
-smart home, PC) so no category repeats the same sub-niche two weeks in a row. Log category + sub-niche in
+smart home) so no category repeats the same sub-niche two weeks in a row. Log category + sub-niche in
 metadata.json (`"category"`, `"subniche"`) and state/videos.json.
 
 ## Why these categories (measured 30 Nov 2026, YouTube Data API, our key; 236 recent Shorts of two big Indian gadget channels)

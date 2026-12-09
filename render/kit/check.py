@@ -12,7 +12,8 @@ Reads <work_dir>/check.json (from `render.js ... --check`) and counters.json / t
    for "1,100 nits"; a rounded display of a decimal factsheet value also passes: "27 h" for 27.08); years and "1 kg" scale marks need to be in the factsheet too, or they FAIL
 3. counters hold ≥ 1.2 s; headlines ≤ 4 s; hard cuts 8–12 per 75 s (every transition except matchCut / objectMorph / xfade counts);
    WARN when the same transition runs twice in a row (§10); real-image screen time % (info)
-   FAIL when no scene change lands at 10–22 % of the video (re-hook, measured drop zone); WARN without progressPips in the first 30 %
+   FAIL when no scene change lands at 10–22 % of the video (re-hook, measured drop zone); WARN when that scene adds no new
+   object/photo type (2026-12-09); WARN without progressPips in the first 30 %
 4. (with final.mp4) loudness −15 ± 1.5 LUFS integrated, true peak ≤ −1 dBTP, size < 20 MB, mean frame change 2.5–6,
    longest calm hold ≤ 2.5 s (these two warn only), content centre-x range (info). Paste the printed lines into qa.md.
 4a. (with final.mp4) frame 0 and the frame at 0.2 s match cover.jpg (long: thumbnail.jpg) next to the video: mean grey
@@ -81,6 +82,13 @@ def main():
     # (sow020–025, Analytics audienceWatchRatio). A new scene must land inside that window, and the payoff promise should be on screen.
     rh = [s for s in tl[1:] if 0.10 * dur <= s["start"] <= 0.22 * dur and not s.get("endcard")]
     if not rh: fails.append(f"no scene change between {0.10 * dur:.1f} s and {0.22 * dur:.1f} s (10–22 %: re-hook beat, PRODUCTION_SPEC §10)")
+    # Re-hook must be a NEW picture (improvement job 2026-12-09): with progressPips the 20 % watch ratio did not move
+    # (n=4: median 0.54 vs 0.59 without), so the 10–22 % scene has to bring an object/photo type not on screen before.
+    TEXTY = {"headline", "label", "number", "pill", "poster", "progressPips", "priceTag", "stamp"}
+    if rh and "types" in tl[0]:
+        seen = set().union(*[set(s.get("types", [])) for s in tl if s["start"] < rh[0]["start"]])
+        if not any(set(s.get("types", [])) - seen - TEXTY for s in rh):
+            notes.append(f"WARN re-hook scene at {rh[0]['start']:.1f} s brings no new object/photo (only {sorted(set(rh[0].get('types', [])))}): show a new visual in the 10–22 % window (a different product photo counts: then ignore)")
     if "types" in tl[0] and not any("progressPips" in s.get("types", []) for s in tl if s["start"] <= 0.30 * dur):
         notes.append("WARN no progressPips in the first 30 % — put the open loop on screen (1 · 2 · 3 · ?) unless the script has none")
     real = sum(s["end"] - s["start"] for s in tl if s.get("real")) / dur
