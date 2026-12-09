@@ -1706,5 +1706,29 @@
    "posted_at": "~10:22 AM IST",
    "notes": "stats skipped (insights tool paid); Netflix interest and 'half under 35' left out (single source)"
   }
+ },
+ {
+  "date": "2026-12-09",
+  "slot": "13:43 IST",
+  "type": "single",
+  "category": "phones (India launch)",
+  "topic": "Motorola Signature 27 launches in India at Rs 1,34,999",
+  "status": "published",
+  "postId": "7544bf00-c172-4ab9-a66c-5b0e7c6c7301",
+  "platformPostId": "18038160581897306",
+  "permalink": "https://www.instagram.com/p/DguIN4ylT-z/",
+  "sources": [
+   "https://www.fonearena.com/blog/498379/motorola-signature-27-price-india-specifications.html",
+   "https://gadgets.beebom.com/news/motorola-signature-27-launched-india-price-sale-date-specs",
+   "https://nokiamob.net/2026/12/09/motorola-signature-27-debuts-in-india-starting-at-rs-124999-effectively-heres-everything-you-get-for-the-price/"
+  ],
+  "images": [
+   "Motorola render (via Beebom CDN)"
+  ],
+  "test_vars": {
+   "headline_style": "India price hook",
+   "posted_at": "~1:47 PM IST",
+   "notes": "Beebom Rs 99,999 effective price and 3x/3.5x zoom conflict left out"
+  }
  }
 ]
