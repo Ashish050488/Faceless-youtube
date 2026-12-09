@@ -1,0 +1,153 @@
+{
+ "id": "sow042-portronics-lint-x",
+ "format": "short",
+ "export": "PRODUCTION_SPEC §6 (1080×1920, ≤ 20 MB)",
+ "rules": "PRODUCTION_SPEC §1/§3/§9 + §10 Motion v2 + safe space; flat backgrounds; Portronics store images (credit 'Images: Portronics'); crop away ALL baked-in brand text (esp. '7200 RPM' on A5 — never shown or said), our own 1–3 words only; a detailed 2-D object in every shot; every number on screen when said; watermark below content; logo end card; audio LOCKED. Target 45–55 s, HARD CAP 58 s. No rival product images (generic silhouette only). Price caption 'Portronics store, 9 Dec' on the price beat.",
+ "category": "Everyday problem-solver",
+ "subniche": "home / clothes care",
+ "numbers_shown": [
+  "6 blades",
+  "3 speeds",
+  "70 min",
+  "USB-C",
+  "₹899",
+  "₹599",
+  "60/100"
+ ],
+ "official_clips": "none (store stills only)",
+ "palette_for_this_video": "paper main; night for the fuzzy-sweater hook; sky for feature beats; mint for 70 min, price and SPEC; blush for THE CATCH",
+ "assets": "assets_sources.md (A1–A8, 1500×1500, Portronics store)",
+ "new_objects": "sweater (knit sweater outline with grey pills that wobble; shaveAt = pills vanish in a sweep + sparkle; clean state) and bladeWheel (6-blade steel rotor with hub, spins up with motion blur, optional count) — add to render/kit/OBJECTS.md. Reuse: questionStamp, dialScale, clockRing, plugC/usbc, priceTag (reveal), finePrint, crossMark, scoreTable/score counter.",
+ "scenes": [
+  {
+   "n": 1,
+   "anchor": "Your favourite sweater's covered in fuzz balls?",
+   "bg": "night",
+   "image": "A3 framed card right (cut-away on fabric, fuzz flying), slow push-in",
+   "object": "sweater (NEW): knit sweater outline covered in grey pills that wobble",
+   "text": "FUZZ BALLS?",
+   "sfx": "whoosh",
+   "note": "frame 0 = poster A held 6–8 frames: A1 hero BIG centred under 'FUZZ GONE?' + sweater object; last frame loops back to it"
+  },
+  {
+   "n": 2,
+   "anchor": "This fixes it.",
+   "bg": "paper",
+   "image": "A1 cut-out pops in, scales to hero",
+   "object": "sweater: pills vanish in a sweep under the shaver (shaveAt) + sparkle",
+   "text": "FIXED?",
+   "sfx": "pop"
+  },
+  {
+   "n": 3,
+   "anchor": "Spec… or wreck?",
+   "bg": "paper",
+   "image": "A1 hero centre",
+   "object": "questionStamp 'SPEC OR WRECK?' + k logo wobble",
+   "text": "SPEC OR WRECK?",
+   "sfx": "stamp"
+  },
+  {
+   "n": 4,
+   "anchor": "Three things it does, and one catch.",
+   "bg": "sky",
+   "image": "A1 small left",
+   "object": "progress pips: 3 marigold dots + 1 red '!' pip (stay top for scenes 5–9)",
+   "text": "3 + 1 CATCH",
+   "sfx": "tick ×4"
+  },
+  {
+   "n": 5,
+   "anchor": "Okay, so… six steel blades shave pills right off.",
+   "bg": "sky",
+   "image": "A4 blade close-up, crop below baked heading, then A2 hand-on-fabric crop",
+   "object": "bladeWheel (NEW): 6-blade steel rotor spins up, '6' counter springs; pip 1 fills",
+   "text": "6 BLADES",
+   "sfx": "whirr"
+  },
+  {
+   "n": 6,
+   "anchor": "Three speeds! Gentle for light fuzz, strong for thick blankets.",
+   "bg": "sky",
+   "image": "A5 hand + swatches (crop the RPM heading OUT) → A8 blanket pile",
+   "object": "dialScale 1-2-3 needle steps to 3; small pill sizes grow per step; pip 2 fills",
+   "text": "3 SPEEDS",
+   "sfx": "click ×3"
+  },
+  {
+   "n": 7,
+   "anchor": "And one charge? Up to seventy minutes, over USB-C.",
+   "bg": "mint",
+   "image": "A6 USB-C + display crop (no baked text)",
+   "object": "clockRing sweeps to 70 min + usbc plug drops in (charge.js plugC); pip 3 fills",
+   "text": "70 MIN",
+   "sfx": "ding"
+  },
+  {
+   "n": 8,
+   "anchor": "Quick, follow for one honest verdict a day.",
+   "bg": "paper",
+   "image": "A1 small",
+   "object": "follow button + k logo nod",
+   "text": "FOLLOW",
+   "sfx": "pop"
+  },
+  {
+   "n": 9,
+   "anchor": "It's the Portronics Lint X. Price? Eight hundred ninety-nine rupees.",
+   "bg": "mint",
+   "image": "A1 hero big",
+   "object": "priceTag reveal → ₹899 (revealAt on 'Eight'); caption 'Portronics store, 9 Dec'",
+   "text": "₹899",
+   "sfx": "slot-roll + thud"
+  },
+  {
+   "n": 10,
+   "anchor": "Here's the catch. Six blades and three speeds aren't rare.",
+   "bg": "blush",
+   "image": "A1 left 50%",
+   "object": "red '!' pip fills; finePrint card claim '6 BLADES · 3 SPEEDS' → magnifier note 'COMMON'",
+   "text": "THE CATCH",
+   "sfx": "record-scratch"
+  },
+  {
+   "n": 11,
+   "anchor": "One rival lists the same for five ninety-nine.",
+   "bg": "blush",
+   "image": "A1 left (no rival image — generic grey shaver silhouette right)",
+   "object": "two priceTags side by side: ₹899 (Lint X) vs ₹599 ('rival'), arrow −₹300",
+   "text": "₹599 RIVAL",
+   "sfx": "thud"
+  },
+  {
+   "n": 12,
+   "anchor": "By our score? Sixty out of a hundred. It's a spec.",
+   "bg": "mint",
+   "image": "A1 centre",
+   "object": "score counter rolls 0→60 + SPEC stamp, k snaps upright",
+   "text": "SPEC 60",
+   "sfx": "stamp"
+  },
+  {
+   "n": 13,
+   "anchor": "Is your wardrobe full of fuzz? It's for you.",
+   "bg": "paper",
+   "image": "A8 crop (blankets/sweaters)",
+   "object": "sweater object clean + green tick",
+   "text": "FOR YOU",
+   "sfx": "pop"
+  },
+  {
+   "n": 14,
+   "anchor": "Send this to the friend whose sweaters look ten years old.",
+   "bg": "sky",
+   "image": "A1 85% centre (loops back to poster look)",
+   "object": "send-arrow + sweater with pills (back to the poster state)",
+   "text": "SEND THIS",
+   "sfx": "whoosh",
+   "note": "end card: SPEC SCORE 60 · SPEC + logo; last frame loops to the poster"
+  }
+ ],
+ "thumbnail": "1280×720 + 9:16 poster: A1 (two Lint X, white bg cut-out) BIG, centred under the words, filling the frame to the bottom (no empty band; ≤ native 1500 px, crop sides rather than shrink); words: 'FUZZ GONE?' HUGE (title says what it is and the price — thumb adds the result); number pill: '₹899'; emotion object: sweater with grey pills on the left half, clean on the right half; readable at 168×94. Poster B: A3 cut-away + bladeWheel, words '6 BLADES'.",
+ "credits": "Images: Portronics (official store). Narration AI-generated."
+}
