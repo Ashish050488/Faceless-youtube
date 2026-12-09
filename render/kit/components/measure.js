@@ -76,7 +76,7 @@ function slider(ctx, cx, y, w, lt, t0, from, to, { steps = 0, words = null } = {
   ctx.beginPath(); ctx.arc(0, 4, 24, 0, Math.PI * 2 - 1e-4); ctx.fillStyle = 'rgba(21,19,18,0.08)'; ctx.fill(); ctx.beginPath(); ctx.arc(0, 0, 32, 0, Math.PI * 2 - 1e-4); ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke();
   ctx.beginPath(); ctx.arc(-10, -11, 7, 0, Math.PI * 2 - 1e-4); ctx.fillStyle = 'rgba(255,255,255,0.95)'; ctx.fill(); ctx.restore(); // glint
   if (raw >= 1) { ctx.save(); ctx.translate(kx, y); K.burst(ctx, lt, t0 + 0.5 + 0.12 * steps, { n: 8, r0: 36, r1: 90, size: 6, col: C.mari, seed: 4 }); ctx.restore(); }
-  if (words) { font(ctx, 44, 'head'); ctx.textBaseline = 'middle'; ctx.fillStyle = '#5E5750'; ctx.textAlign = 'center'; ctx.fillText(words[0], cx - w / 2 + 40, y - 66); ctx.fillStyle = C.ember; ctx.fillText(words[1], cx + w / 2 - 40, y - 66); }
+  if (words) { font(ctx, 44, 'head'); ctx.textBaseline = 'middle'; ctx.fillStyle = '#5E5750'; ctx.textAlign = 'center'; ctx.fillText(words[0], cx - w / 2 + 40, y - 66); ctx.fillStyle = C.ink; ctx.fillText(words[1], cx + w / 2 - 40, y - 66); }
   else { sun(ctx, cx - w / 2 - 70, y, 16, lt + 9, 0, 0.4); sun(ctx, cx + w / 2 + 74, y, 22, lt + 9, 0, 1); }
   ctx.restore(); }
 const box_ = (ctx, x, y, w, h, r, fill, lw = 9) => { ctx.beginPath(); rr(ctx, x, y, w, h, r); ctx.fillStyle = fill; ctx.fill(); ctx.lineWidth = lw; ctx.strokeStyle = C.ink; ctx.stroke(); };

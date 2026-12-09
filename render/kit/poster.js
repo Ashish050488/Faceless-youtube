@@ -92,7 +92,7 @@ function draw(ctx, fmt, th, v, IMG, K, { lt = 9, bg = true, omit = [], out = 0 }
   else if (p.emotion === 'arrow') K.arrowPointer(ctx, lt, 0, Math.PI * 1.22) // from the lower right, pointing back at the product;
   else if (p.emotion === 'tag') { ctx.scale(1.25, 1.25); K.priceTag(ctx, 0, -160, lt, -9, p.num || '?'); font(ctx, 110, 'head'); M.numCap = Math.round(capOf(ctx) * es * 1.25); }
   else if (p.emotion === 'ear') K.earWaves(ctx, lt, 0);
-  else if (p.emotion === 'sweater') K.sweater(ctx, lt, -10, { size: 330, split: true }); // pilled left half / clean right half (sow042)
+  else if (p.emotion === 'sweater') K.sweater(ctx, lt, -10, { size: 190, split: true }); // pilled left half / clean right half (sow042)
   else if (p.emotion === 'tap') { ctx.translate(-pw * 0.42, -ph * 0.05); K.fingerTap(ctx, lt, 0); }
   else K.questionStamp(ctx, lt, 0);
   ctx.restore(); }

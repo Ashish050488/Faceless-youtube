@@ -137,7 +137,7 @@
    "line": 1,
    "xfade": true,
    "transition": "objectMorph",
-   "bg": "lav",
+   "bg": "paper",
    "real": true,
    "layers": [
     {
@@ -321,10 +321,7 @@
     {
      "type": "headline",
      "text": "3 SPEEDS",
-     "at": 0.05,
-     "acc": [
-      "3"
-     ]
+     "at": 0.05
     },
     {
      "type": "gauge",
@@ -484,7 +481,7 @@
      "x": 540,
      "y": 1360,
      "px": 84,
-     "col": "ember",
+     "col": "ink",
      "at": [
       "@seventy",
       0,
@@ -633,7 +630,7 @@
      "x": 540,
      "y": 1820,
      "px": 44,
-     "col": "stone",
+     "col": "ink",
      "at": [
       "@eight",
       0,
@@ -684,9 +681,9 @@
     {
      "type": "finePrint",
      "x": 540,
-     "y": 1060,
+     "y": 880,
      "claim": "6 BLADES",
-     "note": "3 SPEEDS\nCOMMON",
+     "note": "COMMON",
      "zoomAt": [
       "@rare",
       0,
@@ -696,7 +693,8 @@
       "@six5",
       0,
       -0.1
-     ]
+     ],
+     "s": 1.0
     },
     {
      "type": "progressPips",
@@ -747,21 +745,21 @@
      "type": "product",
      "img": "A",
      "x": 540,
-     "y": 720,
+     "y": 760,
      "w": 440
     },
     {
      "type": "priceTag",
-     "x": 330,
-     "y": 1180,
+     "x": 310,
+     "y": 1350,
      "s": 0.9,
      "text": "₹899",
      "at": 0.1
     },
     {
      "type": "priceTag",
-     "x": 750,
-     "y": 1180,
+     "x": 730,
+     "y": 1350,
      "s": 0.9,
      "text": "₹599",
      "at": [
@@ -773,7 +771,7 @@
     {
      "type": "label",
      "text": "LINT X",
-     "x": 330,
+     "x": 310,
      "y": 1780,
      "px": 60,
      "col": "ink",
@@ -782,7 +780,7 @@
     {
      "type": "label",
      "text": "RIVAL",
-     "x": 750,
+     "x": 730,
      "y": 1780,
      "px": 60,
      "col": "wreck",
@@ -797,7 +795,7 @@
   {
    "line": 6,
    "xfade": true,
-   "transition": "objectMorph",
+   "transition": "xfade",
    "bg": "paper",
    "layers": [
     {

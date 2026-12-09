@@ -91,7 +91,7 @@ function progressPips(ctx, lt, t0, { n = 4, r = 46, gap = 150, fills = [], last 
     ctx.lineWidth = 6; ctx.strokeStyle = isLast && !f ? C.ember : C.ink; disc(); ctx.stroke();
     const txt = labels && labels[i] != null ? String(labels[i]) : isLast ? last : String(i + 1);
     font(ctx, Math.round(r * (txt.length > 2 ? 0.7 : 1.0)), 'head'); // r 46 → 46 px digits (≥ 30 px at 720 w); 3–4-char labels need r ≥ 64 ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillStyle = isLast && !f ? C.ember : f > 0.02 ? C.ink : '#5E5750'; ctx.fillText(txt, 0, r * 0.06); // waiting digits: warm grey, ≥ 4.5:1 on paper (sow034)
+    ctx.fillStyle = isLast && !f ? '#A3360A' : f > 0.02 ? C.ink : '#5E5750'; ctx.fillText(txt, 0, r * 0.06); // waiting digits: warm grey, ≥ 4.5:1 on paper (sow034)
     if (f > 0.02 && r >= 60) K.sheen(ctx, disc, -r, -r, 2 * r, 2 * r, lt, { every: 3.1, phase: i * 0.9, a: 0.22 }); // the 120 px band washes out small pips
     ctx.restore(); if (fills[i] != null && lt >= fills[i]) { ctx.save(); ctx.translate(x, 0); K.burst(ctx, lt, fills[i] + 0.05, { n: 7, r0: r * 1.05, r1: r * 1.9, size: 5, seed: i + 3 }); ctx.restore(); }
   }
