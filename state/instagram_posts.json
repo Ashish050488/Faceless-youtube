@@ -1730,5 +1730,19 @@
    "posted_at": "~1:47 PM IST",
    "notes": "Beebom Rs 99,999 effective price and 3x/3.5x zoom conflict left out"
   }
+ },
+ {
+  "date": "2026-12-09",
+  "slot": null,
+  "type": "reel_crosspost",
+  "category": "home gadgets",
+  "topic": "Portronics Lint X ₹899 lint remover (YouTube Short -7IowtE9oV8)",
+  "status": "published",
+  "youtube_id": "-7IowtE9oV8",
+  "platformPostId": "18011362668001577",
+  "permalink": "https://www.instagram.com/reel/DgupmeVQHnP/",
+  "test_vars": {
+   "posted_at": "~6:40 PM IST"
+  }
  }
 ]
