@@ -57,14 +57,20 @@ function dvdStack(ctx, lt, t0, n = 45) { // side view: n thin discs (7 px each) 
   if (shown) { const y = -(shown - 1) * 7; ctx.beginPath(); ctx.ellipse(0, y, 36, 5, 0, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = C.paper; ctx.fill(); ctx.lineWidth = 3; ctx.stroke(); }
 }
 function downloadBar(ctx, lt, t0, fillAt, to = 1, w = 760) { // arrow badge + rounded track; fill grows to `to` (0..1) from fillAt; 10 % ticks
+  // v2 (sow043): drop shadow, track hilite, motion streaks + glowing head while filling, fill sheen, ticks light as the fill passes, burst when full
   ctx.save(); if (!enter(ctx, lt, t0)) { ctx.restore(); return; }
-  const x0 = -w / 2 + 110, tw = w - 110, h = 64, f = to * easeInOut(prog(lt, fillAt, fillAt + 0.8));
-  const b = Math.abs(Math.sin(lt * 6)) * 8;
+  const x0 = -w / 2 + 110, tw = w - 110, h = 64, u = prog(lt, fillAt, fillAt + 0.8), f = to * easeInOut(u), filling = u > 0 && u < 1;
+  const b = filling ? 0 : Math.abs(Math.sin(lt * 6)) * 8;
   ctx.save(); ctx.translate(-w / 2 + 44, -b); ring(ctx, 44, C.mari, 7);
   ctx.beginPath(); ctx.moveTo(0, -22); ctx.lineTo(0, 16); ctx.moveTo(-16, 2); ctx.lineTo(0, 18); ctx.lineTo(16, 2); ctx.lineWidth = 9; ctx.strokeStyle = C.ink; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke(); ctx.restore();
+  ctx.save(); ctx.translate(8, 10); rr(ctx, x0, -h / 2, tw, h, h / 2); ctx.fillStyle = 'rgba(21,19,18,0.14)'; ctx.fill(); ctx.restore();
   box(ctx, x0, -h / 2, tw, h, h / 2, C.paperSoft, 8);
-  if (f > 0.01) { ctx.save(); ctx.beginPath(); rr(ctx, x0 + 8, -h / 2 + 8, Math.max(h - 16, (tw - 16) * f), h - 16, (h - 16) / 2); ctx.fillStyle = C.mari; ctx.fill(); ctx.restore(); }
-  for (let i = 0; i <= 10; i++) { const x = x0 + 8 + (tw - 16) * i / 10; ctx.beginPath(); ctx.moveTo(x, h / 2 + 10); ctx.lineTo(x, h / 2 + (i % 5 ? 22 : 34)); ctx.lineWidth = i % 5 ? 4 : 6; ctx.strokeStyle = C.ink; ctx.stroke(); }
+  const fw = Math.max(h - 16, (tw - 16) * f), fp = () => rr(ctx, x0 + 8, -h / 2 + 8, fw, h - 16, (h - 16) / 2);
+  if (f > 0.01) { ctx.save(); fp(); ctx.fillStyle = C.mari; ctx.fill(); K.hilite(ctx, fp, x0 + 8, -h / 2 + 8, fw, h - 16, { top: 0.4, a: 0.35, shade: 0.12 }); K.sheen(ctx, fp, x0 + 8, -h / 2 + 8, fw, h - 16, lt, { every: 1.6, a: 0.6 }); ctx.restore(); }
+  if (filling) { const hx = x0 + 8 + fw; ctx.save(); ctx.lineCap = 'round'; for (let k = 0; k < 5; k++) { const yy = -h / 2 - 26 + k * (h + 52) / 4, len = 60 + 50 * Math.abs(Math.sin(k * 2.3 + lt * 20)); ctx.globalAlpha = 0.55; ctx.strokeStyle = k % 2 ? C.ember : C.mari; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(hx - 30 - len, yy); ctx.lineTo(hx - 30, yy); ctx.stroke(); }
+    ctx.globalAlpha = 0.5; ctx.beginPath(); ctx.arc(hx - 14, 0, 30, 0, Math.PI * 2 - 1e-4); ctx.fillStyle = '#FFE3A3'; ctx.fill(); ctx.restore(); }
+  for (let i = 0; i <= 10; i++) { const x = x0 + 8 + (tw - 16) * i / 10, lit = (i / 10) <= f + 1e-3 && f > 0.01; ctx.beginPath(); ctx.moveTo(x, h / 2 + 10); ctx.lineTo(x, h / 2 + (i % 5 ? 22 : 34)); ctx.lineWidth = i % 5 ? 4 : 6; ctx.strokeStyle = lit ? C.ember : C.ink; ctx.stroke(); }
+  if (u >= 1 && to >= 0.999) { ctx.save(); ctx.translate(x0 + tw - 24, 0); K.burst(ctx, lt, fillAt + 0.8, { n: 10, r0: 30, r1: 120, size: 8, col: C.mari, seed: 3 }); ctx.restore(); }
   ctx.restore();
 }
 Object.assign(K, { disc, gameCase, dvdStack, downloadBar });

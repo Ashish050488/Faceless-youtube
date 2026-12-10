@@ -1,0 +1,183 @@
+[
+ {
+  "cue": "snaps",
+  "line": 0,
+  "word": "snaps",
+  "offset": -0.1
+ },
+ {
+  "cue": "how",
+  "line": 0,
+  "word": "how",
+  "offset": -0.1
+ },
+ {
+  "cue": "four",
+  "line": 0,
+  "word": "four",
+  "offset": -0.1,
+  "sfx": "rise"
+ },
+ {
+  "cue": "mega",
+  "line": 0,
+  "word": "megabytes",
+  "offset": -0.1
+ },
+ {
+  "cue": "three1",
+  "line": 1,
+  "word": "three",
+  "offset": -0.1,
+  "sfx": "tick"
+ },
+ {
+  "cue": "price1",
+  "line": 1,
+  "word": "price",
+  "offset": -0.1,
+  "sfx": "tick"
+ },
+ {
+  "cue": "catch1",
+  "line": 1,
+  "word": "catch",
+  "offset": -0.1,
+  "sfx": "tick"
+ },
+ {
+  "cue": "six",
+  "line": 2,
+  "word": "six",
+  "offset": -0.1
+ },
+ {
+  "cue": "thin",
+  "line": 2,
+  "word": "thin",
+  "offset": -0.1
+ },
+ {
+  "cue": "record",
+  "line": 2,
+  "word": "record",
+  "offset": -0.1,
+  "sfx": "shutter"
+ },
+ {
+  "cue": "hundred",
+  "line": 2,
+  "word": "hundred",
+  "offset": -0.1
+ },
+ {
+  "cue": "straight",
+  "line": 2,
+  "word": "straight",
+  "offset": -0.1,
+  "sfx": "zip"
+ },
+ {
+  "cue": "plus",
+  "line": 2,
+  "word": "plus",
+  "offset": -0.1
+ },
+ {
+  "cue": "drop",
+  "line": 2,
+  "word": "drop",
+  "offset": -0.1
+ },
+ {
+  "cue": "follow",
+  "line": 3,
+  "word": "follow",
+  "offset": -0.1,
+  "sfx": "pop"
+ },
+ {
+  "cue": "verdict",
+  "line": 3,
+  "word": "verdict",
+  "offset": -0.1
+ },
+ {
+  "cue": "two",
+  "line": 4,
+  "word": "two",
+  "offset": -0.1
+ },
+ {
+  "cue": "terabyte",
+  "line": 4,
+  "word": "terabyte",
+  "offset": -0.1
+ },
+ {
+  "cue": "yet",
+  "line": 4,
+  "word": "yet",
+  "offset": -0.1
+ },
+ {
+  "cue": "catch",
+  "line": 5,
+  "word": "catch",
+  "offset": -0.1
+ },
+ {
+  "cue": "promo",
+  "line": 5,
+  "word": "promo",
+  "offset": -0.1
+ },
+ {
+  "cue": "galaxy",
+  "line": 5,
+  "word": "galaxy",
+  "offset": -0.1
+ },
+ {
+  "cue": "magnets5",
+  "line": 5,
+  "word": "magnets",
+  "offset": -0.1
+ },
+ {
+  "cue": "fifty",
+  "line": 6,
+  "word": "fifty",
+  "offset": -0.1
+ },
+ {
+  "cue": "wreck",
+  "line": 6,
+  "word": "wreck",
+  "offset": -0.1
+ },
+ {
+  "cue": "grab",
+  "line": 6,
+  "word": "grab",
+  "offset": -0.1
+ },
+ {
+  "cue": "magnets6",
+  "line": 6,
+  "word": "magnets",
+  "offset": -0.1
+ },
+ {
+  "cue": "storage",
+  "line": 7,
+  "word": "storage",
+  "offset": -0.1
+ },
+ {
+  "cue": "full",
+  "line": 7,
+  "word": "full",
+  "offset": -0.1
+ }
+]
