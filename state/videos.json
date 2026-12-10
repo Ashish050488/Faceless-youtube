@@ -877,13 +877,17 @@
   "slug": "sow043-samsung-p7-wanderer",
   "slot": "day",
   "for_date": "2026-12-10",
-  "status": "scripted",
+  "status": "uploaded",
   "scripted_at": "2026-12-10T05:25Z",
   "publish_at": "2026-12-10T13:00:00Z",
   "title": "Samsung Made an SSD That SNAPS Onto Your Phone \ud83e\uddf2",
   "format": "short",
   "category": "core",
   "price": "\u00a3235 1 TB (UK MSRP, Samsung press release, 9 Dec 2026)",
-  "verdict": "WRECK 53"
+  "verdict": "WRECK 53",
+  "id": "aB57Rbzn1oo",
+  "privacy": "private",
+  "uploaded_at": "2026-12-10T05:48:58Z",
+  "size_mb": 11.8
  }
 ]
