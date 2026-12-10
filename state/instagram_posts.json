@@ -1794,5 +1794,31 @@
       "image": "logo"
     },
     "youtube_id": null
+  },
+  {
+    "date": "2026-12-10",
+    "slot": null,
+    "posted_at": "~6:38 PM IST",
+    "type": "reel_crosspost",
+    "category": "storage / phone accessories",
+    "topic": "Samsung magnetic USB4 portable SSD (YouTube Short aB57Rbzn1oo)",
+    "status": "published",
+    "mcpJobId": "job_aaa73172-5e3c-484b-b92f-e60aa0af0a55",
+    "platformPostId": "17979958323160082",
+    "permalink": "https://www.instagram.com/reel/DgxOYM2hPAX/",
+    "sources": [
+      "Samsung press release",
+      "Notebookcheck",
+      "Android Authority",
+      "Digital Trends",
+      "9to5Google"
+    ],
+    "images": [
+      "Samsung (via Notebookcheck, Digital Trends)"
+    ],
+    "test_vars": {
+      "ai_label": true
+    },
+    "youtube_id": "aB57Rbzn1oo"
   }
 ]
