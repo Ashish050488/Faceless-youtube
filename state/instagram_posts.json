@@ -1769,5 +1769,30 @@
       "verdict": "WRECK"
     },
     "youtube_id": null
+  },
+  {
+    "date": "2026-12-10",
+    "slot": "13:43 IST",
+    "posted_at": "~1:48 PM IST",
+    "type": "single",
+    "category": "gaming (investment)",
+    "topic": "Tencent to invest €448M more in Ubisoft; Vantage stake to 29.56%",
+    "status": "published",
+    "postId": "69f20349-17c8-481b-8b9f-09f15fb4e1a8",
+    "platformPostId": "18146284060612663",
+    "permalink": "https://www.instagram.com/p/DgwtLRsFu4O/",
+    "sources": [
+      "https://staticctf.ubisoft.com/8aefmxkxpxwl/1YxqsD2lzGGP0kvbkOhAzN/d50e4d1b5347d4c5ad87302aa3204a34/PR_09_12_2026_EN_-_vF.pdf",
+      "https://www.invenglobal.com/articles/29775/tencent-to-invest-448m-in-ubisoft-and-raise-its-vantage-studios-stake",
+      "https://insider-gaming.com/tencent-to-invest-nearly-500m-more-in-ubisofts-vantage-studios/"
+    ],
+    "images": [
+      "Ubisoft logo (Wikimedia Commons, Ubisoft_logo.svg)"
+    ],
+    "test_vars": {
+      "hook": "money figure highlighted",
+      "image": "logo"
+    },
+    "youtube_id": null
   }
 ]
