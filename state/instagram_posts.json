@@ -1,1748 +1,1773 @@
 [
- {
-  "date": "2026-11-17",
-  "type": "reel_crosspost",
-  "topic": "OPPO Watch 5 (YouTube Short yNzzZfLxt30)",
-  "posted_by": "instagram session (owner approved in chat)",
-  "ai_label": true,
-  "permalink": "https://www.instagram.com/reel/Df1bqC6kRCy/",
-  "mediaId": "18034271948916105",
-  "note": "Duplicate: script session also posted https://www.instagram.com/reel/Df1bk_mjO-0/ ; owner to delete one in the app.",
-  "stats_2026-11-18": {
-   "views": 14,
-   "reach": 11,
-   "likes": 0,
-   "comments": 0,
-   "shares": 0,
-   "saved": 0
-  }
- },
- {
-  "date": "2026-11-17",
-  "type": "carousel",
-  "topic": "Anthropic IPO ($70-78, 825M shares, ANT on Nasdaq, first trade Nov 19)",
-  "slides": 6,
-  "sources": [
-   "CNBC 2026-11-10",
-   "Investopedia/Yahoo Finance 2026-11-16"
-  ],
-  "images": "Anthropic press kit (headshots, logo)",
-  "permalink": "https://www.instagram.com/p/Df1eleUFpVX/",
-  "postId": "034e7b7b-4a0d-4e14-95bb-c699f641f343",
-  "stats_2026-11-18": {
-   "views": 1,
-   "reach": 1,
-   "likes": 0,
-   "comments": 0,
-   "shares": 0,
-   "saved": 0
-  }
- },
- {
-  "date": "2026-11-17",
-  "slot": "17:11 IST (ran late)",
-  "type": "carousel",
-  "topic": "Nvidia Q3 earnings tonight, first without Jensen Huang (Kress interim CEO, $108B guidance, excludes China)",
-  "slides": 6,
-  "sources": [
-   "NVIDIA newsroom 2026-11-12",
-   "NVIDIA IR Q2 FY27 release",
-   "Barchart",
-   "CME Group/MarketBeat"
-  ],
-  "images": "NVIDIA newsroom (Kress, Huang headshots; Vera rack)",
-  "postId": "600c3808-a8ed-4983-a65a-c53efbb392d6",
-  "permalink": "https://www.instagram.com/p/Df2ABNLkSpm/",
-  "status": "deleted by owner: too little info (1-3 words per slide). Replaced by story format."
- },
- {
-  "date": "2026-11-17",
-  "slot": "17:11 IST (redo, posted ~13:25 UTC)",
-  "type": "carousel",
-  "topic": "Jensen Huang out amid affair & spy reports; Nvidia earnings tonight without him",
-  "test_vars": {
-   "format": "story",
-   "cover_angle": "drama",
-   "topic_type": "people+money",
-   "slides": 6,
-   "meme_slide": true,
-   "caption": "long (4 paragraphs)"
+  {
+    "date": "2026-11-17",
+    "type": "reel_crosspost",
+    "topic": "OPPO Watch 5 (YouTube Short yNzzZfLxt30)",
+    "posted_by": "instagram session (owner approved in chat)",
+    "ai_label": true,
+    "permalink": "https://www.instagram.com/reel/Df1bqC6kRCy/",
+    "mediaId": "18034271948916105",
+    "note": "Duplicate: script session also posted https://www.instagram.com/reel/Df1bk_mjO-0/ ; owner to delete one in the app.",
+    "stats_2026-11-18": {
+      "views": 14,
+      "reach": 11,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0
+    }
   },
-  "sources": [
-   "NVIDIA newsroom + SEC 8-K",
-   "Al Jazeera",
-   "NBC News",
-   "CNBC",
-   "NVIDIA IR",
-   "Barchart"
-  ],
-  "images": "NVIDIA newsroom",
-  "postId": "9a8d5c71-7669-43d4-adf0-5127a5b56759",
-  "permalink": "https://www.instagram.com/p/Df2B5pikXAo/",
-  "stats_2026-11-18": {
-   "views": 4,
-   "reach": 1,
-   "likes": 0,
-   "comments": 0,
-   "shares": 0,
-   "saved": 0
-  }
- },
- {
-  "date": "2026-11-17",
-  "slot": "20:37 IST",
-  "topic": "Voyager 1 reaches one light-day from Earth (18 Nov 3:46 PM IST); NASA asks people to flash VGR in Morse tonight",
-  "status": "published ~2026-11-17 19:00 UTC",
-  "postId": "6661c716-8c8f-4585-9e05-ea2ffa977144",
-  "revision": "9128da31",
-  "slides": 5,
-  "sources": [
-   "https://sciencenews.org/article/voyager-1-light-day-exploration",
-   "https://www.nbclosangeles.com/news/local/nasa-voyager-1-distance-record-space/3970680/",
-   "https://www.iflscience.com/nasa-wants-the-world-to-send-a-message-to-voyager-1-as-it-reaches-1-light-day-from-earth-85187"
-  ],
-  "images": "NASA/JPL-Caltech PIA17049, PIA21747, PIA14113",
-  "test_vars": {
-   "format": "story",
-   "cover_angle": "milestone/participation",
-   "topic_type": "science-space",
-   "slide_count": 5,
-   "meme": true,
-   "slot_time": "20:37",
-   "caption_length": "medium"
+  {
+    "date": "2026-11-17",
+    "type": "carousel",
+    "topic": "Anthropic IPO ($70-78, 825M shares, ANT on Nasdaq, first trade Nov 19)",
+    "slides": 6,
+    "sources": [
+      "CNBC 2026-11-10",
+      "Investopedia/Yahoo Finance 2026-11-16"
+    ],
+    "images": "Anthropic press kit (headshots, logo)",
+    "permalink": "https://www.instagram.com/p/Df1eleUFpVX/",
+    "postId": "034e7b7b-4a0d-4e14-95bb-c699f641f343",
+    "stats_2026-11-18": {
+      "views": 1,
+      "reach": 1,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0
+    }
   },
-  "permalink": "https://www.instagram.com/p/Df2nrTxFJjC/",
-  "stats_2026-11-18": {
-   "views": 2,
-   "reach": 1,
-   "likes": 0,
-   "comments": 0,
-   "shares": 0,
-   "saved": 0
-  }
- },
- {
-  "date": "2026-11-17",
-  "slot": "23:23 IST",
-  "topic": "GTA 6 leads The Game Awards 2026 nominees (8, incl. GOTY) two days before launch",
-  "status": "published ~2026-11-17 19:00 UTC",
-  "postId": "5f53b160-a493-4e73-a16a-c2df70c7c059",
-  "revision": "8f38ab78",
-  "slides": 5,
-  "sources": [
-   "https://www.pushsquare.com/news/2026/11/the-game-awards-2026-nominees-revealed-gta-6-up-for-8-awards",
-   "https://www.gematsu.com/2026/11/the-game-awards-2026-nominees-announced"
-  ],
-  "images": "Rockstar Games official artwork (rockstargames.com/VI)",
-  "test_vars": {
-   "format": "story",
-   "cover_angle": "drama/irony",
-   "topic_type": "gaming-launch",
-   "slide_count": 5,
-   "meme": true,
-   "slot_time": "23:23",
-   "caption_length": "medium"
+  {
+    "date": "2026-11-17",
+    "slot": "17:11 IST (ran late)",
+    "type": "carousel",
+    "topic": "Nvidia Q3 earnings tonight, first without Jensen Huang (Kress interim CEO, $108B guidance, excludes China)",
+    "slides": 6,
+    "sources": [
+      "NVIDIA newsroom 2026-11-12",
+      "NVIDIA IR Q2 FY27 release",
+      "Barchart",
+      "CME Group/MarketBeat"
+    ],
+    "images": "NVIDIA newsroom (Kress, Huang headshots; Vera rack)",
+    "postId": "600c3808-a8ed-4983-a65a-c53efbb392d6",
+    "permalink": "https://www.instagram.com/p/Df2ABNLkSpm/",
+    "status": "deleted by owner: too little info (1-3 words per slide). Replaced by story format."
   },
-  "permalink": "https://www.instagram.com/p/Df2nrglieLr/",
-  "stats_2026-11-18": {
-   "views": 5,
-   "reach": 1,
-   "likes": 0,
-   "comments": 0,
-   "shares": 0,
-   "saved": 0
-  }
- },
- {
-  "date": "2026-11-17",
-  "type": "reel_crosspost",
-  "topic": "Lenovo 990 g laptop (YouTube Short)",
-  "posted_by": "script session",
-  "permalink": "https://www.instagram.com/reel/Df2BZ9yj0YV/",
-  "stats_2026-11-18": {
-   "views": 118,
-   "reach": 102,
-   "likes": 2,
-   "comments": 0,
-   "shares": 0,
-   "saved": 0
+  {
+    "date": "2026-11-17",
+    "slot": "17:11 IST (redo, posted ~13:25 UTC)",
+    "type": "carousel",
+    "topic": "Jensen Huang out amid affair & spy reports; Nvidia earnings tonight without him",
+    "test_vars": {
+      "format": "story",
+      "cover_angle": "drama",
+      "topic_type": "people+money",
+      "slides": 6,
+      "meme_slide": true,
+      "caption": "long (4 paragraphs)"
+    },
+    "sources": [
+      "NVIDIA newsroom + SEC 8-K",
+      "Al Jazeera",
+      "NBC News",
+      "CNBC",
+      "NVIDIA IR",
+      "Barchart"
+    ],
+    "images": "NVIDIA newsroom",
+    "postId": "9a8d5c71-7669-43d4-adf0-5127a5b56759",
+    "permalink": "https://www.instagram.com/p/Df2B5pikXAo/",
+    "stats_2026-11-18": {
+      "views": 4,
+      "reach": 1,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0
+    }
   },
-  "stats_2026-11-19": {
-   "plays": 118,
-   "likes": 2,
-   "watched_pct": 9.3,
-   "skip_rate": 73.4
-  }
- },
- {
-  "date": "2026-11-18",
-  "slot": "10:17 IST",
-  "topic": "Nvidia Q3 FY27: $115.8B revenue in first results without Huang; board won't reinstate him",
-  "status": "published 2026-11-18 ~10:35 IST",
-  "postId": "a83df320-0aa7-4271-9f34-1444e632b849",
-  "revision": "1c037118",
-  "slides": 5,
-  "sources": [
-   "https://www.cbsnews.com/news/nvidia-earnings-jensen-huang-colette-kress/",
-   "https://www.investing.com/news/earnings/nvidia-quarterly-results-beat-estimates-5033943",
-   "https://www.cnbc.com/2026/11/17/nvidia-nvda-earnings-report-q3-2027.html"
-  ],
-  "images": "NVIDIA newsroom",
-  "test_vars": {
-   "format": "story",
-   "cover_angle": "numbers+people",
-   "topic_type": "money",
-   "slide_count": 5,
-   "meme": true,
-   "slot_time": "10:17",
-   "caption_length": "medium"
+  {
+    "date": "2026-11-17",
+    "slot": "20:37 IST",
+    "topic": "Voyager 1 reaches one light-day from Earth (18 Nov 3:46 PM IST); NASA asks people to flash VGR in Morse tonight",
+    "status": "published ~2026-11-17 19:00 UTC",
+    "postId": "6661c716-8c8f-4585-9e05-ea2ffa977144",
+    "revision": "9128da31",
+    "slides": 5,
+    "sources": [
+      "https://sciencenews.org/article/voyager-1-light-day-exploration",
+      "https://www.nbclosangeles.com/news/local/nasa-voyager-1-distance-record-space/3970680/",
+      "https://www.iflscience.com/nasa-wants-the-world-to-send-a-message-to-voyager-1-as-it-reaches-1-light-day-from-earth-85187"
+    ],
+    "images": "NASA/JPL-Caltech PIA17049, PIA21747, PIA14113",
+    "test_vars": {
+      "format": "story",
+      "cover_angle": "milestone/participation",
+      "topic_type": "science-space",
+      "slide_count": 5,
+      "meme": true,
+      "slot_time": "20:37",
+      "caption_length": "medium"
+    },
+    "permalink": "https://www.instagram.com/p/Df2nrTxFJjC/",
+    "stats_2026-11-18": {
+      "views": 2,
+      "reach": 1,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0
+    }
   },
-  "permalink": "https://www.instagram.com/p/Df3tkWelq_u/"
- },
- {
-  "date": "2026-11-18",
-  "slot": "13:43 IST (drafted ~14:30)",
-  "topic": "GTA 6 unlocks at midnight local (12:00 AM IST 19 Nov): pre-load up to 212 GB, physical edition is a code with no disc",
-  "status": "published 2026-11-18",
-  "postId": "c753ef13-8d9b-4f1b-8f66-f982bbcaf63f",
-  "revision": "ef0a3bb0",
-  "slides": 5,
-  "sources": [
-   "https://www.forbes.com/sites/brianmazique/2026/11/12/gta-6-unlocks-at-midnight-on-november-19-but-millions-of-americans-can-start-playing-the-night-before/",
-   "https://www.ibtimes.co.uk/rockstar-games-reveals-gta-6-pre-load-details-212gb-file-size-map-leonida-download-plans-1830184",
-   "https://www.pushsquare.com/news/2026/06/gta-6-physical-edition-doesnt-come-with-discs-its-a-code-in-the-box"
-  ],
-  "images": "Rockstar Games official artwork",
-  "test_vars": {
-   "format": "story",
-   "cover_angle": "how-to/utility",
-   "topic_type": "gaming-launch",
-   "slide_count": 5,
-   "meme": true,
-   "slot_time": "13:43",
-   "caption_length": "medium"
+  {
+    "date": "2026-11-17",
+    "slot": "23:23 IST",
+    "topic": "GTA 6 leads The Game Awards 2026 nominees (8, incl. GOTY) two days before launch",
+    "status": "published ~2026-11-17 19:00 UTC",
+    "postId": "5f53b160-a493-4e73-a16a-c2df70c7c059",
+    "revision": "8f38ab78",
+    "slides": 5,
+    "sources": [
+      "https://www.pushsquare.com/news/2026/11/the-game-awards-2026-nominees-revealed-gta-6-up-for-8-awards",
+      "https://www.gematsu.com/2026/11/the-game-awards-2026-nominees-announced"
+    ],
+    "images": "Rockstar Games official artwork (rockstargames.com/VI)",
+    "test_vars": {
+      "format": "story",
+      "cover_angle": "drama/irony",
+      "topic_type": "gaming-launch",
+      "slide_count": 5,
+      "meme": true,
+      "slot_time": "23:23",
+      "caption_length": "medium"
+    },
+    "permalink": "https://www.instagram.com/p/Df2nrglieLr/",
+    "stats_2026-11-18": {
+      "views": 5,
+      "reach": 1,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0
+    }
   },
-  "permalink": "https://www.instagram.com/p/Df4E4d9Fj9t/"
- },
- {
-  "date": "2026-11-18",
-  "type": "reel_crosspost",
-  "topic": "Apple iPhone Duo inner screen part costs $999 (YouTube Short UTvRnFY_jks)",
-  "posted_by": "instagram session (owner standing instruction: post directly)",
-  "ai_label": true,
-  "permalink": "https://www.instagram.com/reel/Df4KJQtn-Dx/",
-  "mediaId": "18102690722419683",
-  "stats_2026-11-19": {
-   "plays": 119,
-   "likes": 0,
-   "shares": 0,
-   "saves": 0,
-   "watched_pct": 17.0,
-   "skip_rate": 54.1
-  }
- },
- {
-  "date": "2026-11-18",
-  "type": "reel_crosspost",
-  "topic": "Apple HomeView iFixit teardown: 'a surprising step backward' (YouTube Short UPfysee7JJw)",
-  "posted_by": "instagram session (owner standing instruction: post directly)",
-  "ai_label": true,
-  "permalink": "https://www.instagram.com/reel/Df4lPpfE3Im/",
-  "mediaId": "18119597690040486",
-  "stats_2026-11-19": {
-   "plays": 876,
-   "likes": 26,
-   "shares": 1,
-   "saves": 1,
-   "watched_pct": 34.6,
-   "skip_rate": 46.9
+  {
+    "date": "2026-11-17",
+    "type": "reel_crosspost",
+    "topic": "Lenovo 990 g laptop (YouTube Short)",
+    "posted_by": "script session",
+    "permalink": "https://www.instagram.com/reel/Df2BZ9yj0YV/",
+    "stats_2026-11-18": {
+      "views": 118,
+      "reach": 102,
+      "likes": 2,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0
+    },
+    "stats_2026-11-19": {
+      "plays": 118,
+      "likes": 2,
+      "watched_pct": 9.3,
+      "skip_rate": 73.4
+    }
   },
-  "stats_2026-11-20": {
-   "plays": 1045,
-   "likes": 31,
-   "shares": 1,
-   "saves": 1,
-   "watched_pct": 33.9,
-   "skip_rate": 47.3
-  }
- },
- {
-  "date": "2026-11-19",
-  "slot": "10:17 IST",
-  "type": "carousel",
-  "topic": "Anthropic IPO priced at $83 (above $70-78), ~980M shares, ~$81.3B raised, ~$1.5T valuation; ANT trades on Nasdaq 19 Nov",
-  "status": "published 2026-11-19",
-  "postId": "8a71165f-220e-4aa7-be05-e9ff3d7f2754",
-  "revision": "f1331776",
-  "slides": 7,
-  "sources": [
-   "https://www.cnbc.com/2026/11/18/anthropic-ipo-ai-offering-price.html",
-   "https://www.cnn.com/2026/11/18/investing/anthropic-ipo-wall-street-ai",
-   "https://www.sfchronicle.com/tech/article/anthropic-ipo-share-price-22538291.php"
-  ],
-  "images": "Anthropic press kit",
-  "test_vars": {
-   "format": "carousel (format mix: daily carousel)",
-   "cover_angle": "money+faces+swipe cue",
-   "topic_type": "money",
-   "slide_count": 7,
-   "meme": true,
-   "slot_time": "10:17",
-   "caption_length": "medium"
+  {
+    "date": "2026-11-18",
+    "slot": "10:17 IST",
+    "topic": "Nvidia Q3 FY27: $115.8B revenue in first results without Huang; board won't reinstate him",
+    "status": "published 2026-11-18 ~10:35 IST",
+    "postId": "a83df320-0aa7-4271-9f34-1444e632b849",
+    "revision": "1c037118",
+    "slides": 5,
+    "sources": [
+      "https://www.cbsnews.com/news/nvidia-earnings-jensen-huang-colette-kress/",
+      "https://www.investing.com/news/earnings/nvidia-quarterly-results-beat-estimates-5033943",
+      "https://www.cnbc.com/2026/11/17/nvidia-nvda-earnings-report-q3-2027.html"
+    ],
+    "images": "NVIDIA newsroom",
+    "test_vars": {
+      "format": "story",
+      "cover_angle": "numbers+people",
+      "topic_type": "money",
+      "slide_count": 5,
+      "meme": true,
+      "slot_time": "10:17",
+      "caption_length": "medium"
+    },
+    "permalink": "https://www.instagram.com/p/Df3tkWelq_u/"
   },
-  "permalink": "https://www.instagram.com/p/Df6e7FoET3N/"
- },
- {
-  "date": "2026-11-19",
-  "type": "reel_crosspost",
-  "topic": "Asus RTX Spark mini PC $4,499 (YouTube Short oOFLfMecACE)",
-  "posted_by": "instagram session (owner standing instruction: post directly)",
-  "ai_label": true,
-  "permalink": "https://www.instagram.com/reel/Df6jMh0mT18/",
-  "mediaId": "17996212356100156",
-  "stats_2026-11-20": {
-   "plays": 718,
-   "likes": 15,
-   "saves": 3,
-   "watched_pct": 19.7,
-   "skip_rate": 42.6
-  }
- },
- {
-  "date": "2026-11-19",
-  "slot": "13:43 IST",
-  "type": "single",
-  "topic": "7 big US outages in 5 days (FAA, Microsoft, Chase, United, Apple, Marriott, NSA); officials say not hackers",
-  "status": "published 2026-11-19",
-  "postId": "b0a5348b-7dbe-4262-a19c-8ad9ab57aeef",
-  "revision": "70a2ed9a",
-  "slides": 1,
-  "sources": [
-   "https://www.wsls.com/business/2026/11/19/tech-outages-are-piling-up-and-ai-is-raising-the-stakes-could-this-be-the-new-normal/",
-   "https://en.wikipedia.org/wiki/November_2026_technology_outages",
-   "https://www.axios.com/2026/11/17/tech-outages-ai-fears-internet-breaking"
-  ],
-  "images": "Company logos via Wikimedia Commons",
-  "test_vars": {
-   "format": "single (format mix)",
-   "cover_angle": "drama/number",
-   "topic_type": "policy+outage",
-   "slide_count": 1,
-   "meme": false,
-   "slot_time": "13:43",
-   "caption_length": "long"
+  {
+    "date": "2026-11-18",
+    "slot": "13:43 IST (drafted ~14:30)",
+    "topic": "GTA 6 unlocks at midnight local (12:00 AM IST 19 Nov): pre-load up to 212 GB, physical edition is a code with no disc",
+    "status": "published 2026-11-18",
+    "postId": "c753ef13-8d9b-4f1b-8f66-f982bbcaf63f",
+    "revision": "ef0a3bb0",
+    "slides": 5,
+    "sources": [
+      "https://www.forbes.com/sites/brianmazique/2026/11/12/gta-6-unlocks-at-midnight-on-november-19-but-millions-of-americans-can-start-playing-the-night-before/",
+      "https://www.ibtimes.co.uk/rockstar-games-reveals-gta-6-pre-load-details-212gb-file-size-map-leonida-download-plans-1830184",
+      "https://www.pushsquare.com/news/2026/06/gta-6-physical-edition-doesnt-come-with-discs-its-a-code-in-the-box"
+    ],
+    "images": "Rockstar Games official artwork",
+    "test_vars": {
+      "format": "story",
+      "cover_angle": "how-to/utility",
+      "topic_type": "gaming-launch",
+      "slide_count": 5,
+      "meme": true,
+      "slot_time": "13:43",
+      "caption_length": "medium"
+    },
+    "permalink": "https://www.instagram.com/p/Df4E4d9Fj9t/"
   },
-  "permalink": "https://www.instagram.com/p/Df61JoalrIA/"
- },
- {
-  "date": "2026-11-19",
-  "type": "reel_crosspost",
-  "topic": "GTA 6 is out; boxed copy has no disc (YouTube Short YTg5MWCRWcM)",
-  "posted_by": "instagram session (owner standing instruction: post directly)",
-  "ai_label": true,
-  "permalink": "https://www.instagram.com/reel/Df67L3Lj9qm/",
-  "mediaId": "18238422031319744",
-  "stats_2026-11-20": {
-   "plays": 128,
-   "likes": 0,
-   "watched_pct": 12.7,
-   "skip_rate": 61.1
-  }
- },
- {
-  "date": "2026-11-19",
-  "type": "reel_crosspost",
-  "topic": "Razer carbon fiber mice $249.99, 2 g lighter (YouTube Short MWwcVnpGqyM)",
-  "posted_by": "instagram session (owner standing instruction: post directly)",
-  "ai_label": true,
-  "permalink": "https://www.instagram.com/reel/Df7J7JKIVIo/",
-  "mediaId": "18016221318003984",
-  "stats_2026-11-20": {
-   "plays": 1573,
-   "likes": 37,
-   "comments": 1,
-   "shares": 2,
-   "saves": 4,
-   "watched_pct": 25.5,
-   "skip_rate": 30.5
-  }
- },
- {
-  "date": "2026-11-20",
-  "slot": "10:17 IST",
-  "type": "carousel",
-  "topic": "Anthropic ANT day one: opened $111.50 (+34%), closed $97.17 (+17%) vs $83 IPO price",
-  "status": "published 2026-11-20",
-  "postId": "ce56d48b-7289-48bb-a0d0-c178c3a0aaba",
-  "revision": "0f98d17f",
-  "slides": 6,
-  "sources": [
-   "https://www.nbcnews.com/business/markets/live-blog/anthropic-ipo-live-updates-rcna610159",
-   "https://www.foxbusiness.com/markets/anthropic-begins-trading-nasdaq-record-breaking-ipo",
-   "https://www.npr.org/2026/11/19/nx-s1-6042558/anthropic-ipo-breaks-records-100-billion"
-  ],
-  "images": "Anthropic press kit",
-  "test_vars": {
-   "format": "carousel (daily)",
-   "cover_angle": "drama number (jump then drop)",
-   "topic_type": "money",
-   "slide_count": 6,
-   "meme": true,
-   "slot_time": "10:17",
-   "caption_length": "medium"
+  {
+    "date": "2026-11-18",
+    "type": "reel_crosspost",
+    "topic": "Apple iPhone Duo inner screen part costs $999 (YouTube Short UTvRnFY_jks)",
+    "posted_by": "instagram session (owner standing instruction: post directly)",
+    "ai_label": true,
+    "permalink": "https://www.instagram.com/reel/Df4KJQtn-Dx/",
+    "mediaId": "18102690722419683",
+    "stats_2026-11-19": {
+      "plays": 119,
+      "likes": 0,
+      "shares": 0,
+      "saves": 0,
+      "watched_pct": 17.0,
+      "skip_rate": 54.1
+    }
   },
-  "permalink": "https://www.instagram.com/p/Df9a7eWFsa8/"
- },
- {
-  "date": "2026-11-20",
-  "slot": "13:43 IST",
-  "type": "single",
-  "topic": "Tesla pulls $41,990 Model Y AWD; cheapest AWD now $49,990 (+$8,000, +19%)",
-  "status": "published 2026-11-20",
-  "postId": "72d0bddb-1e57-4b4c-b675-b1da0855c2e7",
-  "revision": "6e148875",
-  "slides": 1,
-  "category": "EVs & cars",
-  "sources": [
-   "https://www.kbb.com/car-news/tesla-drops-cheapest-awd-model-y-bumping-dual-motor-price-to-over-50000/",
-   "https://www.autoguide.com/auto/manufacturers/tesla-manufacturers/the-tesla-model-y-dual-motor-now-costs-a-lot-more-44642200",
-   "https://www.electrive.com/2026/11/16/price-jump-for-tesla-model-y-awd-base-trim-no-longer-available/"
-  ],
-  "images": "Tesla official (digitalassets.tesla.com)",
-  "test_vars": {
-   "format": "single (format mix)",
-   "cover_angle": "price jump",
-   "topic_type": "EV price",
-   "slide_count": 1,
-   "meme": false,
-   "slot_time": "13:43",
-   "caption_length": "medium"
+  {
+    "date": "2026-11-18",
+    "type": "reel_crosspost",
+    "topic": "Apple HomeView iFixit teardown: 'a surprising step backward' (YouTube Short UPfysee7JJw)",
+    "posted_by": "instagram session (owner standing instruction: post directly)",
+    "ai_label": true,
+    "permalink": "https://www.instagram.com/reel/Df4lPpfE3Im/",
+    "mediaId": "18119597690040486",
+    "stats_2026-11-19": {
+      "plays": 876,
+      "likes": 26,
+      "shares": 1,
+      "saves": 1,
+      "watched_pct": 34.6,
+      "skip_rate": 46.9
+    },
+    "stats_2026-11-20": {
+      "plays": 1045,
+      "likes": 31,
+      "shares": 1,
+      "saves": 1,
+      "watched_pct": 33.9,
+      "skip_rate": 47.3
+    }
   },
-  "permalink": "https://www.instagram.com/p/Df9a36doAZa/"
- },
- {
-  "date": "2026-11-20",
-  "type": "reel",
-  "topic": "Valve Steam Machine 2TB out of stock (YouTube Short sow010)",
-  "youtube": "https://youtube.com/shorts/5LGZJk7EOck",
-  "permalink": "https://www.instagram.com/reel/Df9ooAYAUeC/",
-  "status": "published 2026-11-20 ~5:55 PM IST (late: follow-up step was missed; posted by main session)",
-  "stats_2026-11-23": {
-   "plays": 190,
-   "likes": 3,
-   "skip_rate": 53.9
-  }
- },
- {
-  "date": "2026-11-20",
-  "type": "reel_crosspost",
-  "category": "wearables",
-  "topic": "Honor Watch 6 Pro 5,500 nits, no ECG in UK/EU (YouTube Short wKX8fpAYt-o)",
-  "posted_by": "instagram session (autonomous)",
-  "ai_label": true,
-  "permalink": "https://www.instagram.com/reel/Df9uyBBgL9G/",
-  "mediaId": "18074952482788551",
-  "note": "custom cover not supported by vidiq_instagram_publish_reel",
-  "stats_2026-11-23": {
-   "plays": 119,
-   "skip_rate": 49.1
-  }
- },
- {
-  "date": "2026-11-21",
-  "type": "reel_crosspost",
-  "category": "smart home",
-  "topic": "Google Assistant on Nest ends 2 Aug 2027; Nest app ends 25 Jan 2027 (YouTube Short sSWTIJhSTXM, sow012)",
-  "posted_by": "instagram session (safety net, posted late on 22 Nov after session restart)",
-  "ai_label": true,
-  "youtube": "https://youtube.com/shorts/sSWTIJhSTXM",
-  "permalink": "https://www.instagram.com/reel/DgB-9ekDS9p/",
-  "mediaId": "18105777665054573",
-  "stats_2026-11-23": {
-   "plays": 1256,
-   "likes": 28,
-   "shares": 3,
-   "saves": 5,
-   "watched_pct": 28.4,
-   "skip_rate": 44.0
-  }
- },
- {
-  "date": "2026-11-22",
-  "slot": "10:17 IST",
-  "type": "carousel",
-  "category": "space",
-  "topic": "SpaceX Starship Flight 15: ship caught by tower arms from orbit for the first time; booster exploded in Gulf",
-  "status": "published 2026-11-22",
-  "postId": "534d2313-801a-44d4-bc8f-c1a1ef3a6a72",
-  "permalink": "https://www.instagram.com/p/DgB_Tk6DSxq/",
-  "slides": 6,
-  "sources": [
-   "https://www.space.com/news/live/spacex-starship-flight-15-live-updates-nov-14-2026-starship-first-double-landing-attempt",
-   "https://cbsaustin.com/news/nation-world/spacex-catches-starship-after-orbit-in-historic-first-as-booster-explodes-over-gulf",
-   "https://www.ibtimes.co.uk/spacex-starship-ship-42-first-tower-catch-1832419",
-   "https://www.bloomberg.com/news/articles/2026-11-13/spacex-aims-for-novel-double-landing-with-starship-test-flight"
-  ],
-  "images": "NASA images-api (HLS concept, ISS photo, nose cones)",
-  "test_vars": {
-   "format": "carousel (daily)",
-   "cover_angle": "spectacle/first ever",
-   "topic_type": "space",
-   "slide_count": 6,
-   "meme": true,
-   "slot_time": "10:17 (posted ~10:45)",
-   "caption_length": "medium"
+  {
+    "date": "2026-11-19",
+    "slot": "10:17 IST",
+    "type": "carousel",
+    "topic": "Anthropic IPO priced at $83 (above $70-78), ~980M shares, ~$81.3B raised, ~$1.5T valuation; ANT trades on Nasdaq 19 Nov",
+    "status": "published 2026-11-19",
+    "postId": "8a71165f-220e-4aa7-be05-e9ff3d7f2754",
+    "revision": "f1331776",
+    "slides": 7,
+    "sources": [
+      "https://www.cnbc.com/2026/11/18/anthropic-ipo-ai-offering-price.html",
+      "https://www.cnn.com/2026/11/18/investing/anthropic-ipo-wall-street-ai",
+      "https://www.sfchronicle.com/tech/article/anthropic-ipo-share-price-22538291.php"
+    ],
+    "images": "Anthropic press kit",
+    "test_vars": {
+      "format": "carousel (format mix: daily carousel)",
+      "cover_angle": "money+faces+swipe cue",
+      "topic_type": "money",
+      "slide_count": 7,
+      "meme": true,
+      "slot_time": "10:17",
+      "caption_length": "medium"
+    },
+    "permalink": "https://www.instagram.com/p/Df6e7FoET3N/"
   },
-  "note": "21 Nov slots 1+2 missed: session worker restarted; no posts that day"
- },
- {
-  "date": "2026-11-22",
-  "type": "reel_crosspost",
-  "category": "wearables",
-  "topic": "Casio LF-40W costs ~70% more in US than Japan (YouTube Short NEDjNq_JPVc)",
-  "posted_by": "instagram session (autonomous)",
-  "ai_label": true,
-  "youtube": "https://youtube.com/shorts/NEDjNq_JPVc",
-  "permalink": "https://www.instagram.com/reel/DgCSTjBEoIS/",
-  "mediaId": "18002618508017839",
-  "stats_2026-11-23": {
-   "plays": 292,
-   "likes": 3,
-   "saves": 1,
-   "skip_rate": 46.7
-  }
- },
- {
-  "date": "2026-11-22",
-  "slot": "13:43 IST",
-  "type": "single",
-  "category": "chips & prices",
-  "topic": "Memory price surge: Gartner forecasts RAM+SSD +130% by end-2026, PCs +17%, phones +13%",
-  "status": "published 2026-11-22",
-  "postId": "53d1b5d4-61e5-462c-9ffc-8c421f9a3f5a",
-  "permalink": "https://www.instagram.com/p/DgCWkd_lXTp/",
-  "slides": 1,
-  "sources": [
-   "https://www.gartner.com/en/newsroom/press-releases/2026-02-26-gartner-says-surging-memory-costs-will-reduce-global-pc-and-smartphone-shipments-in-2026",
-   "https://www.tomsguide.com/computing/brace-yourself-pcs-laptops-and-phones-may-jump-in-price-as-early-as-december-thanks-to-a-500-percent-ram-ssd-surge",
-   "https://www.techradar.com/pro/why-is-ram-so-expensive-right-now-its-more-complicated-than-you-think"
-  ],
-  "images": "SK hynix newsroom (HBM4)",
-  "test_vars": {
-   "format": "single",
-   "cover_angle": "price warning / you-impact",
-   "topic_type": "chips & prices",
-   "slide_count": 1,
-   "meme": false,
-   "slot_time": "13:43",
-   "caption_length": "medium"
-  }
- },
- {
-  "date": "2026-11-22",
-  "type": "reel_crosspost",
-  "category": "chips",
-  "topic": "NVIDIA Rubin HPC GPU: 50,000+ CUDA cores, for science not gaming (YouTube Short -DvxWCtWjTw)",
-  "posted_by": "instagram session (autonomous)",
-  "ai_label": true,
-  "youtube": "https://youtube.com/shorts/-DvxWCtWjTw",
-  "permalink": "https://www.instagram.com/reel/DgC4DEFDl4b/",
-  "mediaId": "18141329164726927",
-  "stats_2026-11-23": {
-   "plays": 490,
-   "likes": 6,
-   "saves": 1,
-   "watched_pct": 13.7,
-   "skip_rate": 55.6
-  }
- },
- {
-  "date": "2026-11-23",
-  "slot": "10:17 IST",
-  "type": "carousel",
-  "category": "AI apps & prices",
-  "topic": "Every AI subscription price: Google AI Plus $4.99 to Claude Ultra $200 / Google AI Ultra 20x $199.99",
-  "status": "published 2026-11-23",
-  "postId": "920347a2-5fca-4d8a-9555-a748a8ba6405",
-  "permalink": "https://www.instagram.com/p/DgEkCfXDW3G/",
-  "slides": 6,
-  "sources": [
-   "https://claude.com/pricing",
-   "https://gemini.google/subscriptions/",
-   "https://www.notebookcheck.net/ChatGPT-vs-Gemini-vs-Claude-What-AI-subscriptions-cost-now.1439605.0.html"
-  ],
-  "images": "Company logos (Wikimedia Commons / Anthropic press kit)",
-  "test_vars": {
-   "format": "carousel (daily)",
-   "cover_angle": "price ladder / save-worthy",
-   "topic_type": "AI apps & prices",
-   "slide_count": 6,
-   "meme": false,
-   "slot_time": "10:17",
-   "caption_length": "medium"
-  }
- },
- {
-  "date": "2026-11-23",
-  "type": "reel_crosspost",
-  "category": "laptops/PC",
-  "topic": "Lenovo IdeaPad Slim 5 Ultra $1,149, 30 h claim but US model 8GB RAM (YouTube Short P-lI6dJUx68)",
-  "posted_by": "instagram session (autonomous)",
-  "ai_label": true,
-  "youtube": "https://youtube.com/shorts/P-lI6dJUx68",
-  "permalink": "https://www.instagram.com/reel/DgE3FfEDDZH/",
-  "mediaId": "18609023293070295",
-  "stats_2026-11-26": {
-   "plays": 232,
-   "likes": 2,
-   "avg_watched_pct": 16.0
-  }
- },
- {
-  "date": "2026-11-23",
-  "slot": "13:43 IST",
-  "type": "single",
-  "category": "security",
-  "topic": "Rakuten Securities breach: up to 15.7M accounts via test server holding real customer data",
-  "status": "published 2026-11-23",
-  "postId": "f7cd6f53-ddfe-4d1a-80a3-4cf0e3819b94",
-  "permalink": "https://www.instagram.com/p/DgE7l4lFqlU/",
-  "slides": 1,
-  "sources": [
-   "https://www.japantimes.co.jp/business/2026/11/19/companies/rakuten-securities-data-breach/",
-   "https://www.scworld.com/brief/rakuten-securities-data-breach-impacts-millions-of-customers",
-   "https://itnerd.blog/2026/11/19/rakuten-securities-breach-exposes-15-7-million-accounts/"
-  ],
-  "images": "Rakuten logo (Wikimedia Commons)",
-  "test_vars": {
-   "format": "single",
-   "cover_angle": "scandal/number",
-   "topic_type": "security",
-   "slide_count": 1,
-   "meme": false,
-   "slot_time": "13:43",
-   "caption_length": "medium"
-  }
- },
- {
-  "date": "2026-11-24",
-  "slot": "10:17 IST",
-  "type": "carousel",
-  "category": "gaming",
-  "topic": "GTA 6: $3.79B by end of day one, 32.5M copies pre-release (Take-Two); catch: includes pre-orders",
-  "status": "published 2026-11-24",
-  "postId": "ba770e66-7be7-4567-b12e-b9fca4c51306",
-  "permalink": "https://www.instagram.com/p/DgHIscrjUHF/",
-  "slides": 6,
-  "sources": [
-   "https://www.gamespot.com/articles/gta-6-hit-32-5-million-copies-sold-and-almost-4-billion-on-day-one/",
-   "https://www.videogamer.com/news/gta-6-breaks-entertainment-record-day-one-sales/",
-   "https://maketecheasier.com/gta-6-day-one-sales-record/"
-  ],
-  "images": "Rockstar Games official artwork",
-  "test_vars": {
-   "format": "carousel (daily)",
-   "cover_angle": "record number",
-   "topic_type": "gaming money",
-   "slide_count": 6,
-   "meme": true,
-   "slot_time": "10:17",
-   "caption_length": "medium"
+  {
+    "date": "2026-11-19",
+    "type": "reel_crosspost",
+    "topic": "Asus RTX Spark mini PC $4,499 (YouTube Short oOFLfMecACE)",
+    "posted_by": "instagram session (owner standing instruction: post directly)",
+    "ai_label": true,
+    "permalink": "https://www.instagram.com/reel/Df6jMh0mT18/",
+    "mediaId": "17996212356100156",
+    "stats_2026-11-20": {
+      "plays": 718,
+      "likes": 15,
+      "saves": 3,
+      "watched_pct": 19.7,
+      "skip_rate": 42.6
+    }
   },
-  "note": "Skipped bigger story (Nvidia reinstates Jensen Huang, 23 Nov) due to 3-day company rule (Nvidia Reel 22 Nov)"
- },
- {
-  "date": "2026-11-24",
-  "type": "reel_crosspost",
-  "category": "PC/monitors",
-  "topic": "Samsung Odyssey G6 1,100Hz but only at 720p (YouTube Short S-LxHWtfdVU)",
-  "posted_by": "instagram session (autonomous)",
-  "ai_label": true,
-  "youtube": "https://youtube.com/shorts/S-LxHWtfdVU",
-  "permalink": "https://www.instagram.com/reel/DgHb9g6Cf6K/",
-  "mediaId": "18110838953271435",
-  "stats_2026-11-26": {
-   "plays": 740,
-   "likes": 20,
-   "avg_watched_pct": 20.4
+  {
+    "date": "2026-11-19",
+    "slot": "13:43 IST",
+    "type": "single",
+    "topic": "7 big US outages in 5 days (FAA, Microsoft, Chase, United, Apple, Marriott, NSA); officials say not hackers",
+    "status": "published 2026-11-19",
+    "postId": "b0a5348b-7dbe-4262-a19c-8ad9ab57aeef",
+    "revision": "70a2ed9a",
+    "slides": 1,
+    "sources": [
+      "https://www.wsls.com/business/2026/11/19/tech-outages-are-piling-up-and-ai-is-raising-the-stakes-could-this-be-the-new-normal/",
+      "https://en.wikipedia.org/wiki/November_2026_technology_outages",
+      "https://www.axios.com/2026/11/17/tech-outages-ai-fears-internet-breaking"
+    ],
+    "images": "Company logos via Wikimedia Commons",
+    "test_vars": {
+      "format": "single (format mix)",
+      "cover_angle": "drama/number",
+      "topic_type": "policy+outage",
+      "slide_count": 1,
+      "meme": false,
+      "slot_time": "13:43",
+      "caption_length": "long"
+    },
+    "permalink": "https://www.instagram.com/p/Df61JoalrIA/"
   },
-  "stats_2026-11-27": {
-   "views": 744,
-   "reach": 647,
-   "likes": 20,
-   "shares": 4,
-   "saved": 2
-  }
- },
- {
-  "date": "2026-11-24",
-  "slot": "13:43 IST",
-  "type": "single",
-  "category": "AI startups & money",
-  "topic": "Mistral AI valued at €21B+ (Sept €3B Series D, Samsung-led); Deutsche Telekom fund invests €100M",
-  "status": "published 2026-11-24",
-  "postId": "5dc96519-6cba-4ffa-9ad2-9e4d40928e11",
-  "permalink": "https://www.instagram.com/p/DgHgVnSFoTe/",
-  "slides": 1,
-  "sources": [
-   "https://www.telekom.com/en/newsroom/latest-updates/media-information/2026/11/deutsche-telekom-advances-sovereign-ai-in-germany",
-   "https://techcrunch.com/2026/09/08/mistral-raises-e3b-as-sovereign-ai-becomes-big-business/",
-   "https://www.euronews.com/2026/09/08/mistral-ai-raises-record-3-billion-in-samsung-led-funding-round",
-   "https://www.orrick.com/en/News/2026/09/Orrick-Advises-Mistral-in-its-3B-Series-D-at-21B-Post-Money-Valuation"
-  ],
-  "images": "Mistral + Telekom logos (Wikimedia Commons)",
-  "test_vars": {
-   "format": "single",
-   "cover_angle": "valuation + David vs Goliath",
-   "topic_type": "AI money",
-   "slide_count": 1,
-   "meme": false,
-   "slot_time": "13:43",
-   "caption_length": "medium"
+  {
+    "date": "2026-11-19",
+    "type": "reel_crosspost",
+    "topic": "GTA 6 is out; boxed copy has no disc (YouTube Short YTg5MWCRWcM)",
+    "posted_by": "instagram session (owner standing instruction: post directly)",
+    "ai_label": true,
+    "permalink": "https://www.instagram.com/reel/Df67L3Lj9qm/",
+    "mediaId": "18238422031319744",
+    "stats_2026-11-20": {
+      "plays": 128,
+      "likes": 0,
+      "watched_pct": 12.7,
+      "skip_rate": 61.1
+    }
   },
-  "stats_2026-11-27": {
-   "views": 3,
-   "reach": 2,
-   "likes": 0,
-   "shares": 0,
-   "saved": 0
-  }
- },
- {
-  "date": "2026-11-24",
-  "type": "reel_crosspost",
-  "category": "gadgets",
-  "topic": "Kodak SlideTag $34.99 photo keychain + tracker (YouTube Short 6mRvSikAR7M, public Mon 23 Nov 21:45 IST)",
-  "posted_by": "instagram session (safety net, next day because it went public after 7 PM)",
-  "ai_label": true,
-  "youtube": "https://youtube.com/shorts/6mRvSikAR7M",
-  "permalink": "https://www.instagram.com/reel/DgHgvlTD1PP/",
-  "mediaId": "18426436537152030",
-  "stats_2026-11-26": {
-   "plays": 123,
-   "likes": 0,
-   "avg_watched_pct": 12.9
+  {
+    "date": "2026-11-19",
+    "type": "reel_crosspost",
+    "topic": "Razer carbon fiber mice $249.99, 2 g lighter (YouTube Short MWwcVnpGqyM)",
+    "posted_by": "instagram session (owner standing instruction: post directly)",
+    "ai_label": true,
+    "permalink": "https://www.instagram.com/reel/Df7J7JKIVIo/",
+    "mediaId": "18016221318003984",
+    "stats_2026-11-20": {
+      "plays": 1573,
+      "likes": 37,
+      "comments": 1,
+      "shares": 2,
+      "saves": 4,
+      "watched_pct": 25.5,
+      "skip_rate": 30.5
+    }
   },
-  "stats_2026-11-27": {
-   "views": 128,
-   "reach": 112,
-   "likes": 0,
-   "shares": 2,
-   "saved": 0
-  }
- },
- {
-  "date": "2026-11-24",
-  "type": "reel_crosspost",
-  "category": "phones (India)",
-  "topic": "Motorola Edge 70 Neo India: 7,000 mAh, ₹34,999 (YouTube Short CLJz7lvXSuU)",
-  "posted_by": "instagram session (autonomous)",
-  "ai_label": true,
-  "youtube": "https://youtube.com/shorts/CLJz7lvXSuU",
-  "permalink": "https://www.instagram.com/reel/DgIB-XeCobr/",
-  "mediaId": "18194358139421268",
-  "stats_2026-11-26": {
-   "plays": 117,
-   "likes": 1,
-   "avg_watched_pct": 7.4
+  {
+    "date": "2026-11-20",
+    "slot": "10:17 IST",
+    "type": "carousel",
+    "topic": "Anthropic ANT day one: opened $111.50 (+34%), closed $97.17 (+17%) vs $83 IPO price",
+    "status": "published 2026-11-20",
+    "postId": "ce56d48b-7289-48bb-a0d0-c178c3a0aaba",
+    "revision": "0f98d17f",
+    "slides": 6,
+    "sources": [
+      "https://www.nbcnews.com/business/markets/live-blog/anthropic-ipo-live-updates-rcna610159",
+      "https://www.foxbusiness.com/markets/anthropic-begins-trading-nasdaq-record-breaking-ipo",
+      "https://www.npr.org/2026/11/19/nx-s1-6042558/anthropic-ipo-breaks-records-100-billion"
+    ],
+    "images": "Anthropic press kit",
+    "test_vars": {
+      "format": "carousel (daily)",
+      "cover_angle": "drama number (jump then drop)",
+      "topic_type": "money",
+      "slide_count": 6,
+      "meme": true,
+      "slot_time": "10:17",
+      "caption_length": "medium"
+    },
+    "permalink": "https://www.instagram.com/p/Df9a7eWFsa8/"
   },
-  "stats_2026-11-27": {
-   "views": 121,
-   "reach": 105,
-   "likes": 1,
-   "shares": 0,
-   "saved": 0
-  }
- },
- {
-  "date": "2026-11-25",
-  "slot": "10:17 IST",
-  "type": "carousel",
-  "category": "people & companies (CEO drama)",
-  "topic": "Nvidia board reinstates Jensen Huang as CEO (23 Nov), days after saying it wouldn't; probe still ongoing",
-  "status": "published 2026-11-25",
-  "postId": "389ceabf-093d-4a0b-b92a-509c5895dfa8",
-  "permalink": "https://www.instagram.com/p/DgJtaF2jdIf/",
-  "slides": 6,
-  "sources": [
-   "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm",
-   "https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-ceo.html",
-   "https://www.abc.net.au/news/2026-11-24/nvidia-ceo-jensen-huang-reinstated/107419102"
-  ],
-  "images": "NVIDIA newsroom",
-  "test_vars": {
-   "format": "carousel (daily)",
-   "cover_angle": "drama reversal + face",
-   "topic_type": "people+money",
-   "slide_count": 6,
-   "meme": true,
-   "slot_time": "10:17",
-   "caption_length": "medium"
+  {
+    "date": "2026-11-20",
+    "slot": "13:43 IST",
+    "type": "single",
+    "topic": "Tesla pulls $41,990 Model Y AWD; cheapest AWD now $49,990 (+$8,000, +19%)",
+    "status": "published 2026-11-20",
+    "postId": "72d0bddb-1e57-4b4c-b675-b1da0855c2e7",
+    "revision": "6e148875",
+    "slides": 1,
+    "category": "EVs & cars",
+    "sources": [
+      "https://www.kbb.com/car-news/tesla-drops-cheapest-awd-model-y-bumping-dual-motor-price-to-over-50000/",
+      "https://www.autoguide.com/auto/manufacturers/tesla-manufacturers/the-tesla-model-y-dual-motor-now-costs-a-lot-more-44642200",
+      "https://www.electrive.com/2026/11/16/price-jump-for-tesla-model-y-awd-base-trim-no-longer-available/"
+    ],
+    "images": "Tesla official (digitalassets.tesla.com)",
+    "test_vars": {
+      "format": "single (format mix)",
+      "cover_angle": "price jump",
+      "topic_type": "EV price",
+      "slide_count": 1,
+      "meme": false,
+      "slot_time": "13:43",
+      "caption_length": "medium"
+    },
+    "permalink": "https://www.instagram.com/p/Df9a36doAZa/"
   },
-  "stats_2026-11-27": {
-   "views": 3,
-   "reach": 2,
-   "likes": 1,
-   "shares": 0,
-   "saved": 0
-  }
- },
- {
-  "date": "2026-11-25",
-  "type": "reel_crosspost",
-  "category": "wearables",
-  "topic": "COROS Vertix 4: built-in flashlight, $799 (YouTube Short ZMOgRSxODpE)",
-  "posted_by": "instagram session (autonomous)",
-  "ai_label": true,
-  "youtube": "https://youtube.com/shorts/ZMOgRSxODpE",
-  "permalink": "https://www.instagram.com/reel/DgKAz75TdgJ/",
-  "mediaId": "18140364541725198",
-  "stats_2026-11-26": {
-   "plays": 253,
-   "likes": 4,
-   "avg_watched_pct": 23.4
+  {
+    "date": "2026-11-20",
+    "type": "reel",
+    "topic": "Valve Steam Machine 2TB out of stock (YouTube Short sow010)",
+    "youtube": "https://youtube.com/shorts/5LGZJk7EOck",
+    "permalink": "https://www.instagram.com/reel/Df9ooAYAUeC/",
+    "status": "published 2026-11-20 ~5:55 PM IST (late: follow-up step was missed; posted by main session)",
+    "stats_2026-11-23": {
+      "plays": 190,
+      "likes": 3,
+      "skip_rate": 53.9
+    }
   },
-  "stats_2026-11-27": {
-   "views": 294,
-   "reach": 277,
-   "likes": 4,
-   "shares": 1,
-   "saved": 1
-  }
- },
- {
-  "date": "2026-11-25",
-  "slot": "13:43 IST",
-  "type": "single",
-  "category": "policy & regulation",
-  "topic": "Trump: 'tremendous tax' on US companies building data centers abroad (20 Nov); no rate/law yet",
-  "status": "published 2026-11-25",
-  "postId": "eb162fdc-2104-44b9-be58-29ee35d62925",
-  "permalink": "https://www.instagram.com/p/DgKFIu6Fi-z/",
-  "slides": 1,
-  "sources": [
-   "https://www.cnbc.com/2026/11/20/trump-data-centers-ai-companies-tax.html",
-   "https://thehill.com/homenews/administration/6233765-trump-threatens-data-center-tax-overseas/",
-   "https://www.newsweek.com/trump-tax-us-data-centers-overseas-12748825"
-  ],
-  "images": "Official presidential portrait (public domain, Wikimedia Commons)",
-  "test_vars": {
-   "format": "single",
-   "cover_angle": "quote + face",
-   "topic_type": "policy",
-   "slide_count": 1,
-   "meme": false,
-   "slot_time": "13:43",
-   "caption_length": "medium"
+  {
+    "date": "2026-11-20",
+    "type": "reel_crosspost",
+    "category": "wearables",
+    "topic": "Honor Watch 6 Pro 5,500 nits, no ECG in UK/EU (YouTube Short wKX8fpAYt-o)",
+    "posted_by": "instagram session (autonomous)",
+    "ai_label": true,
+    "permalink": "https://www.instagram.com/reel/Df9uyBBgL9G/",
+    "mediaId": "18074952482788551",
+    "note": "custom cover not supported by vidiq_instagram_publish_reel",
+    "stats_2026-11-23": {
+      "plays": 119,
+      "skip_rate": 49.1
+    }
   },
-  "stats_2026-11-27": {
-   "views": 3,
-   "reach": 2,
-   "likes": 0,
-   "shares": 0,
-   "saved": 0
-  }
- },
- {
-  "date": "2026-11-25",
-  "type": "reel_crosspost",
-  "category": "PC/AI hardware",
-  "topic": "Microsoft Surface RTX Spark Dev Box $5,999.99 (YouTube Short vSlljbBhURU)",
-  "posted_by": "instagram session (autonomous)",
-  "ai_label": true,
-  "youtube": "https://youtube.com/shorts/vSlljbBhURU",
-  "permalink": "https://www.instagram.com/reel/DgKmxJ5xcsW/",
-  "mediaId": "18116574065135601",
-  "stats_2026-11-26": {
-   "plays": 130,
-   "likes": 2,
-   "avg_watched_pct": 24.3
+  {
+    "date": "2026-11-21",
+    "type": "reel_crosspost",
+    "category": "smart home",
+    "topic": "Google Assistant on Nest ends 2 Aug 2027; Nest app ends 25 Jan 2027 (YouTube Short sSWTIJhSTXM, sow012)",
+    "posted_by": "instagram session (safety net, posted late on 22 Nov after session restart)",
+    "ai_label": true,
+    "youtube": "https://youtube.com/shorts/sSWTIJhSTXM",
+    "permalink": "https://www.instagram.com/reel/DgB-9ekDS9p/",
+    "mediaId": "18105777665054573",
+    "stats_2026-11-23": {
+      "plays": 1256,
+      "likes": 28,
+      "shares": 3,
+      "saves": 5,
+      "watched_pct": 28.4,
+      "skip_rate": 44.0
+    }
   },
-  "stats_2026-11-27": {
-   "views": 134,
-   "reach": 121,
-   "likes": 2,
-   "shares": 0,
-   "saved": 0
-  }
- },
- {
-  "date": "2026-11-26",
-  "slot": "10:17 IST",
-  "type": "carousel",
-  "category": "shopping & deals",
-  "topic": "Black Friday by the numbers: $12.9B online (+9.2%), peak discounts electronics 30%/toys 29%/TVs-computers-apparel 23%, $807M BNPL, AI traffic +130% (Adobe forecast)",
-  "status": "published",
-  "postId": "0aa7bf4d-b6f1-41e9-a39e-577f449fe7f9",
-  "permalink": "https://www.instagram.com/p/DgMSo0Glt7d/",
-  "sources": [
-   "https://news.adobe.com/news/2026/09/adobe-us-holiday-shopping-season-to-hit-record",
-   "https://www.retailtouchpoints.com/news/adobe-forecasts-record-275.1-billion-in-u.s.-holiday-online-sales/621583/",
-   "https://www.retaildive.com/news/holiday-season-ecommerce-sales-growth-2026/831121/",
-   "https://talkbusiness.net/2026/10/online-holiday-sales-expected-to-top-275-billion-in-2026/"
-  ],
-  "images": [
-   "Adobe logo (Wikimedia Commons)"
-  ],
-  "test_vars": {
-   "slides": 7,
-   "hook": "big number",
-   "images": "logo only, text slides"
+  {
+    "date": "2026-11-22",
+    "slot": "10:17 IST",
+    "type": "carousel",
+    "category": "space",
+    "topic": "SpaceX Starship Flight 15: ship caught by tower arms from orbit for the first time; booster exploded in Gulf",
+    "status": "published 2026-11-22",
+    "postId": "534d2313-801a-44d4-bc8f-c1a1ef3a6a72",
+    "permalink": "https://www.instagram.com/p/DgB_Tk6DSxq/",
+    "slides": 6,
+    "sources": [
+      "https://www.space.com/news/live/spacex-starship-flight-15-live-updates-nov-14-2026-starship-first-double-landing-attempt",
+      "https://cbsaustin.com/news/nation-world/spacex-catches-starship-after-orbit-in-historic-first-as-booster-explodes-over-gulf",
+      "https://www.ibtimes.co.uk/spacex-starship-ship-42-first-tower-catch-1832419",
+      "https://www.bloomberg.com/news/articles/2026-11-13/spacex-aims-for-novel-double-landing-with-starship-test-flight"
+    ],
+    "images": "NASA images-api (HLS concept, ISS photo, nose cones)",
+    "test_vars": {
+      "format": "carousel (daily)",
+      "cover_angle": "spectacle/first ever",
+      "topic_type": "space",
+      "slide_count": 6,
+      "meme": true,
+      "slot_time": "10:17 (posted ~10:45)",
+      "caption_length": "medium"
+    },
+    "note": "21 Nov slots 1+2 missed: session worker restarted; no posts that day"
   },
-  "stats_2026-11-27": {
-   "views": 3,
-   "reach": 2,
-   "likes": 0,
-   "shares": 0,
-   "saved": 0
+  {
+    "date": "2026-11-22",
+    "type": "reel_crosspost",
+    "category": "wearables",
+    "topic": "Casio LF-40W costs ~70% more in US than Japan (YouTube Short NEDjNq_JPVc)",
+    "posted_by": "instagram session (autonomous)",
+    "ai_label": true,
+    "youtube": "https://youtube.com/shorts/NEDjNq_JPVc",
+    "permalink": "https://www.instagram.com/reel/DgCSTjBEoIS/",
+    "mediaId": "18002618508017839",
+    "stats_2026-11-23": {
+      "plays": 292,
+      "likes": 3,
+      "saves": 1,
+      "skip_rate": 46.7
+    }
   },
-  "stats_2026-11-29": {
-   "views": 3,
-   "reach": 2,
-   "likes": 0
-  }
- },
- {
-  "date": "2026-11-26",
-  "slot": null,
-  "type": "reel_crosspost",
-  "category": "phones",
-  "topic": "Motorola Signature 27 $1,599.99, 7,000 mAh, €1,899 DE vs €1,399 IT (YouTube Short JHKZhK-UlvM)",
-  "status": "published",
-  "mediaId": "18198173701399151",
-  "permalink": "https://www.instagram.com/reel/DgMlel2Bty2/",
-  "sources": [
-   "Motorola press release",
-   "9to5Google",
-   "GSMArena",
-   "Notebookcheck"
-  ],
-  "stats_2026-11-27": {
-   "views": 1440,
-   "reach": 1228,
-   "likes": 27,
-   "shares": 2,
-   "saved": 4
+  {
+    "date": "2026-11-22",
+    "slot": "13:43 IST",
+    "type": "single",
+    "category": "chips & prices",
+    "topic": "Memory price surge: Gartner forecasts RAM+SSD +130% by end-2026, PCs +17%, phones +13%",
+    "status": "published 2026-11-22",
+    "postId": "53d1b5d4-61e5-462c-9ffc-8c421f9a3f5a",
+    "permalink": "https://www.instagram.com/p/DgCWkd_lXTp/",
+    "slides": 1,
+    "sources": [
+      "https://www.gartner.com/en/newsroom/press-releases/2026-02-26-gartner-says-surging-memory-costs-will-reduce-global-pc-and-smartphone-shipments-in-2026",
+      "https://www.tomsguide.com/computing/brace-yourself-pcs-laptops-and-phones-may-jump-in-price-as-early-as-december-thanks-to-a-500-percent-ram-ssd-surge",
+      "https://www.techradar.com/pro/why-is-ram-so-expensive-right-now-its-more-complicated-than-you-think"
+    ],
+    "images": "SK hynix newsroom (HBM4)",
+    "test_vars": {
+      "format": "single",
+      "cover_angle": "price warning / you-impact",
+      "topic_type": "chips & prices",
+      "slide_count": 1,
+      "meme": false,
+      "slot_time": "13:43",
+      "caption_length": "medium"
+    }
   },
-  "stats_2026-11-29": {
-   "views": 1457,
-   "reach": 1242,
-   "likes": 28
-  }
- },
- {
-  "date": "2026-11-26",
-  "slot": "13:43 IST",
-  "type": "single",
-  "category": "courts & legal",
-  "topic": "US jury finds Huawei guilty on 10 of 12 criminal counts (bank fraud, trade-secret conspiracy), Brooklyn, ~2-month trial",
-  "status": "published",
-  "postId": "2226ab4e-09b5-4f27-a871-0d389d5709e1",
-  "permalink": "https://www.instagram.com/p/DgMp9oXliUW/",
-  "sources": [
-   "https://www.scmp.com/news/us/article/3375673/huawei-guilty-10-12-counts-after-2-month-battle-us-courtroom",
-   "https://www.tomshardware.com/tech-industry/huawei-convicted-of-money-laundering-conspiracy-to-steal-trade-secrets-and-fraud-by-us-jury-fbi-says-chinese-tech-giant-built-its-success-on-deception-and-theft",
-   "https://www.lawcommentary.com/articles/huawei-racketeering-trial-jury-deliberations"
-  ],
-  "images": [
-   "Huawei logo (en.wikipedia)"
-  ],
-  "test_vars": {
-   "hook": "verdict/conflict",
-   "image": "logo"
+  {
+    "date": "2026-11-22",
+    "type": "reel_crosspost",
+    "category": "chips",
+    "topic": "NVIDIA Rubin HPC GPU: 50,000+ CUDA cores, for science not gaming (YouTube Short -DvxWCtWjTw)",
+    "posted_by": "instagram session (autonomous)",
+    "ai_label": true,
+    "youtube": "https://youtube.com/shorts/-DvxWCtWjTw",
+    "permalink": "https://www.instagram.com/reel/DgC4DEFDl4b/",
+    "mediaId": "18141329164726927",
+    "stats_2026-11-23": {
+      "plays": 490,
+      "likes": 6,
+      "saves": 1,
+      "watched_pct": 13.7,
+      "skip_rate": 55.6
+    }
   },
-  "stats_2026-11-27": {
-   "views": 4,
-   "reach": 2,
-   "likes": 0,
-   "shares": 0,
-   "saved": 0
+  {
+    "date": "2026-11-23",
+    "slot": "10:17 IST",
+    "type": "carousel",
+    "category": "AI apps & prices",
+    "topic": "Every AI subscription price: Google AI Plus $4.99 to Claude Ultra $200 / Google AI Ultra 20x $199.99",
+    "status": "published 2026-11-23",
+    "postId": "920347a2-5fca-4d8a-9555-a748a8ba6405",
+    "permalink": "https://www.instagram.com/p/DgEkCfXDW3G/",
+    "slides": 6,
+    "sources": [
+      "https://claude.com/pricing",
+      "https://gemini.google/subscriptions/",
+      "https://www.notebookcheck.net/ChatGPT-vs-Gemini-vs-Claude-What-AI-subscriptions-cost-now.1439605.0.html"
+    ],
+    "images": "Company logos (Wikimedia Commons / Anthropic press kit)",
+    "test_vars": {
+      "format": "carousel (daily)",
+      "cover_angle": "price ladder / save-worthy",
+      "topic_type": "AI apps & prices",
+      "slide_count": 6,
+      "meme": false,
+      "slot_time": "10:17",
+      "caption_length": "medium"
+    }
   },
-  "stats_2026-11-29": {
-   "views": 4,
-   "reach": 2,
-   "likes": 0
-  }
- },
- {
-  "date": "2026-11-26",
-  "slot": null,
-  "type": "reel_crosspost",
-  "category": "wearables",
-  "topic": "Fossil Avengers: Doomsday watches (Doom, Thor, Gambit, Mr. Fantastic), $325 each, limited count unstated (YouTube Short FErSflIZbvE)",
-  "status": "published",
-  "mediaId": "18029079425873824",
-  "permalink": "https://www.instagram.com/reel/DgNLWs1IPYQ/",
-  "sources": [
-   "Fossil product pages",
-   "Notebookcheck"
-  ],
-  "stats_2026-11-27": {
-   "views": 570,
-   "reach": 475,
-   "likes": 17,
-   "shares": 9,
-   "saved": 1
+  {
+    "date": "2026-11-23",
+    "type": "reel_crosspost",
+    "category": "laptops/PC",
+    "topic": "Lenovo IdeaPad Slim 5 Ultra $1,149, 30 h claim but US model 8GB RAM (YouTube Short P-lI6dJUx68)",
+    "posted_by": "instagram session (autonomous)",
+    "ai_label": true,
+    "youtube": "https://youtube.com/shorts/P-lI6dJUx68",
+    "permalink": "https://www.instagram.com/reel/DgE3FfEDDZH/",
+    "mediaId": "18609023293070295",
+    "stats_2026-11-26": {
+      "plays": 232,
+      "likes": 2,
+      "avg_watched_pct": 16.0
+    }
   },
-  "stats_2026-11-29": {
-   "views": 1283,
-   "reach": 1128,
-   "likes": 35
-  }
- },
- {
-  "date": "2026-11-27",
-  "slot": "10:17 IST",
-  "type": "carousel",
-  "category": "phones & market",
-  "topic": "Smartphones' worst year on record: Counterpoint forecasts ~14% shipment drop in 2026 (1.25B to ~1.08B) due to AI-driven memory costs; rebound 2028",
-  "status": "published",
-  "postId": "47ba4de1-64fa-41eb-8b74-cd16fea9216d",
-  "permalink": "https://www.instagram.com/p/DgO3PsogHUL/",
-  "sources": [
-   "https://counterpointresearch.com/en/insights/global-smartphone-shipments-to-fall-6-in-before-memory-led-rebound-in",
-   "https://www.thenationalnews.com/future/technology/2026/08/23/smartphone-shipments-set-for-record-14-drop-in-2026-as-chip-costs-soar/",
-   "https://www.developingtelecoms.com/telecom-technology/telecom-devices-platforms/20954-global-smartphone-shipments-fall-20-as-memory-costs-push-up-prices.html"
-  ],
-  "images": [
-   "Counterpoint official forecast chart"
-  ],
-  "test_vars": {
-   "slides": 6,
-   "hook": "record/worst",
-   "cover": "official chart"
+  {
+    "date": "2026-11-23",
+    "slot": "13:43 IST",
+    "type": "single",
+    "category": "security",
+    "topic": "Rakuten Securities breach: up to 15.7M accounts via test server holding real customer data",
+    "status": "published 2026-11-23",
+    "postId": "f7cd6f53-ddfe-4d1a-80a3-4cf0e3819b94",
+    "permalink": "https://www.instagram.com/p/DgE7l4lFqlU/",
+    "slides": 1,
+    "sources": [
+      "https://www.japantimes.co.jp/business/2026/11/19/companies/rakuten-securities-data-breach/",
+      "https://www.scworld.com/brief/rakuten-securities-data-breach-impacts-millions-of-customers",
+      "https://itnerd.blog/2026/11/19/rakuten-securities-breach-exposes-15-7-million-accounts/"
+    ],
+    "images": "Rakuten logo (Wikimedia Commons)",
+    "test_vars": {
+      "format": "single",
+      "cover_angle": "scandal/number",
+      "topic_type": "security",
+      "slide_count": 1,
+      "meme": false,
+      "slot_time": "13:43",
+      "caption_length": "medium"
+    }
   },
-  "stats_2026-11-29": {
-   "views": 6,
-   "reach": 2,
-   "likes": 0
-  }
- },
- {
-  "date": "2026-11-27",
-  "slot": null,
-  "type": "reel_crosspost",
-  "category": "PC/GPUs",
-  "topic": "AMD Radeon RX 9060 XT 4,837 MHz LN2 world record (AMD claim), $299/$349 (YouTube Short Wv9A2-fmPQA)",
-  "status": "published",
-  "mediaId": "18206764378332379",
-  "permalink": "https://www.instagram.com/reel/DgPKO0WRfc6/",
-  "sources": [
-   "KitGuru",
-   "Notebookcheck",
-   "AMD"
-  ],
-  "stats_2026-11-29": {
-   "views": 1835,
-   "reach": 1480,
-   "likes": 32
-  }
- },
- {
-  "date": "2026-11-27",
-  "slot": "13:43 IST",
-  "type": "single",
-  "category": "space",
-  "topic": "ESA Hera first close-ups: DART left a stadium-sized crater on Dimorphos, now tumbling; 13 km approach in December",
-  "status": "published",
-  "postId": "80d27a2d-2892-4bba-88c9-f2bed0f0030c",
-  "permalink": "https://www.instagram.com/p/DgPOwbsoe_x/",
-  "sources": [
-   "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-reveals-stadium-sized-asteroid-crater-left-after-spacecraft-impact",
-   "https://www.cnn.com/2026/11/25/science/hera-mission-dimorphos-asteroid-arrival-images",
-   "https://www.popsci.com/science/dart-mission-hera-asteroid-photos/",
-   "https://www.abc.net.au/news/2026-11-26/new-photos-of-struck-asteroid-dimorphos/107428078"
-  ],
-  "images": [
-   "ESA Hera AFC image 402769 (official)"
-  ],
-  "test_vars": {
-   "hook": "curiosity/before-after",
-   "image": "official space photo"
+  {
+    "date": "2026-11-24",
+    "slot": "10:17 IST",
+    "type": "carousel",
+    "category": "gaming",
+    "topic": "GTA 6: $3.79B by end of day one, 32.5M copies pre-release (Take-Two); catch: includes pre-orders",
+    "status": "published 2026-11-24",
+    "postId": "ba770e66-7be7-4567-b12e-b9fca4c51306",
+    "permalink": "https://www.instagram.com/p/DgHIscrjUHF/",
+    "slides": 6,
+    "sources": [
+      "https://www.gamespot.com/articles/gta-6-hit-32-5-million-copies-sold-and-almost-4-billion-on-day-one/",
+      "https://www.videogamer.com/news/gta-6-breaks-entertainment-record-day-one-sales/",
+      "https://maketecheasier.com/gta-6-day-one-sales-record/"
+    ],
+    "images": "Rockstar Games official artwork",
+    "test_vars": {
+      "format": "carousel (daily)",
+      "cover_angle": "record number",
+      "topic_type": "gaming money",
+      "slide_count": 6,
+      "meme": true,
+      "slot_time": "10:17",
+      "caption_length": "medium"
+    },
+    "note": "Skipped bigger story (Nvidia reinstates Jensen Huang, 23 Nov) due to 3-day company rule (Nvidia Reel 22 Nov)"
   },
-  "stats_2026-11-29": {
-   "views": 1,
-   "reach": 1,
-   "likes": 0
+  {
+    "date": "2026-11-24",
+    "type": "reel_crosspost",
+    "category": "PC/monitors",
+    "topic": "Samsung Odyssey G6 1,100Hz but only at 720p (YouTube Short S-LxHWtfdVU)",
+    "posted_by": "instagram session (autonomous)",
+    "ai_label": true,
+    "youtube": "https://youtube.com/shorts/S-LxHWtfdVU",
+    "permalink": "https://www.instagram.com/reel/DgHb9g6Cf6K/",
+    "mediaId": "18110838953271435",
+    "stats_2026-11-26": {
+      "plays": 740,
+      "likes": 20,
+      "avg_watched_pct": 20.4
+    },
+    "stats_2026-11-27": {
+      "views": 744,
+      "reach": 647,
+      "likes": 20,
+      "shares": 4,
+      "saved": 2
+    }
+  },
+  {
+    "date": "2026-11-24",
+    "slot": "13:43 IST",
+    "type": "single",
+    "category": "AI startups & money",
+    "topic": "Mistral AI valued at €21B+ (Sept €3B Series D, Samsung-led); Deutsche Telekom fund invests €100M",
+    "status": "published 2026-11-24",
+    "postId": "5dc96519-6cba-4ffa-9ad2-9e4d40928e11",
+    "permalink": "https://www.instagram.com/p/DgHgVnSFoTe/",
+    "slides": 1,
+    "sources": [
+      "https://www.telekom.com/en/newsroom/latest-updates/media-information/2026/11/deutsche-telekom-advances-sovereign-ai-in-germany",
+      "https://techcrunch.com/2026/09/08/mistral-raises-e3b-as-sovereign-ai-becomes-big-business/",
+      "https://www.euronews.com/2026/09/08/mistral-ai-raises-record-3-billion-in-samsung-led-funding-round",
+      "https://www.orrick.com/en/News/2026/09/Orrick-Advises-Mistral-in-its-3B-Series-D-at-21B-Post-Money-Valuation"
+    ],
+    "images": "Mistral + Telekom logos (Wikimedia Commons)",
+    "test_vars": {
+      "format": "single",
+      "cover_angle": "valuation + David vs Goliath",
+      "topic_type": "AI money",
+      "slide_count": 1,
+      "meme": false,
+      "slot_time": "13:43",
+      "caption_length": "medium"
+    },
+    "stats_2026-11-27": {
+      "views": 3,
+      "reach": 2,
+      "likes": 0,
+      "shares": 0,
+      "saved": 0
+    }
+  },
+  {
+    "date": "2026-11-24",
+    "type": "reel_crosspost",
+    "category": "gadgets",
+    "topic": "Kodak SlideTag $34.99 photo keychain + tracker (YouTube Short 6mRvSikAR7M, public Mon 23 Nov 21:45 IST)",
+    "posted_by": "instagram session (safety net, next day because it went public after 7 PM)",
+    "ai_label": true,
+    "youtube": "https://youtube.com/shorts/6mRvSikAR7M",
+    "permalink": "https://www.instagram.com/reel/DgHgvlTD1PP/",
+    "mediaId": "18426436537152030",
+    "stats_2026-11-26": {
+      "plays": 123,
+      "likes": 0,
+      "avg_watched_pct": 12.9
+    },
+    "stats_2026-11-27": {
+      "views": 128,
+      "reach": 112,
+      "likes": 0,
+      "shares": 2,
+      "saved": 0
+    }
+  },
+  {
+    "date": "2026-11-24",
+    "type": "reel_crosspost",
+    "category": "phones (India)",
+    "topic": "Motorola Edge 70 Neo India: 7,000 mAh, ₹34,999 (YouTube Short CLJz7lvXSuU)",
+    "posted_by": "instagram session (autonomous)",
+    "ai_label": true,
+    "youtube": "https://youtube.com/shorts/CLJz7lvXSuU",
+    "permalink": "https://www.instagram.com/reel/DgIB-XeCobr/",
+    "mediaId": "18194358139421268",
+    "stats_2026-11-26": {
+      "plays": 117,
+      "likes": 1,
+      "avg_watched_pct": 7.4
+    },
+    "stats_2026-11-27": {
+      "views": 121,
+      "reach": 105,
+      "likes": 1,
+      "shares": 0,
+      "saved": 0
+    }
+  },
+  {
+    "date": "2026-11-25",
+    "slot": "10:17 IST",
+    "type": "carousel",
+    "category": "people & companies (CEO drama)",
+    "topic": "Nvidia board reinstates Jensen Huang as CEO (23 Nov), days after saying it wouldn't; probe still ongoing",
+    "status": "published 2026-11-25",
+    "postId": "389ceabf-093d-4a0b-b92a-509c5895dfa8",
+    "permalink": "https://www.instagram.com/p/DgJtaF2jdIf/",
+    "slides": 6,
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm",
+      "https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-ceo.html",
+      "https://www.abc.net.au/news/2026-11-24/nvidia-ceo-jensen-huang-reinstated/107419102"
+    ],
+    "images": "NVIDIA newsroom",
+    "test_vars": {
+      "format": "carousel (daily)",
+      "cover_angle": "drama reversal + face",
+      "topic_type": "people+money",
+      "slide_count": 6,
+      "meme": true,
+      "slot_time": "10:17",
+      "caption_length": "medium"
+    },
+    "stats_2026-11-27": {
+      "views": 3,
+      "reach": 2,
+      "likes": 1,
+      "shares": 0,
+      "saved": 0
+    }
+  },
+  {
+    "date": "2026-11-25",
+    "type": "reel_crosspost",
+    "category": "wearables",
+    "topic": "COROS Vertix 4: built-in flashlight, $799 (YouTube Short ZMOgRSxODpE)",
+    "posted_by": "instagram session (autonomous)",
+    "ai_label": true,
+    "youtube": "https://youtube.com/shorts/ZMOgRSxODpE",
+    "permalink": "https://www.instagram.com/reel/DgKAz75TdgJ/",
+    "mediaId": "18140364541725198",
+    "stats_2026-11-26": {
+      "plays": 253,
+      "likes": 4,
+      "avg_watched_pct": 23.4
+    },
+    "stats_2026-11-27": {
+      "views": 294,
+      "reach": 277,
+      "likes": 4,
+      "shares": 1,
+      "saved": 1
+    }
+  },
+  {
+    "date": "2026-11-25",
+    "slot": "13:43 IST",
+    "type": "single",
+    "category": "policy & regulation",
+    "topic": "Trump: 'tremendous tax' on US companies building data centers abroad (20 Nov); no rate/law yet",
+    "status": "published 2026-11-25",
+    "postId": "eb162fdc-2104-44b9-be58-29ee35d62925",
+    "permalink": "https://www.instagram.com/p/DgKFIu6Fi-z/",
+    "slides": 1,
+    "sources": [
+      "https://www.cnbc.com/2026/11/20/trump-data-centers-ai-companies-tax.html",
+      "https://thehill.com/homenews/administration/6233765-trump-threatens-data-center-tax-overseas/",
+      "https://www.newsweek.com/trump-tax-us-data-centers-overseas-12748825"
+    ],
+    "images": "Official presidential portrait (public domain, Wikimedia Commons)",
+    "test_vars": {
+      "format": "single",
+      "cover_angle": "quote + face",
+      "topic_type": "policy",
+      "slide_count": 1,
+      "meme": false,
+      "slot_time": "13:43",
+      "caption_length": "medium"
+    },
+    "stats_2026-11-27": {
+      "views": 3,
+      "reach": 2,
+      "likes": 0,
+      "shares": 0,
+      "saved": 0
+    }
+  },
+  {
+    "date": "2026-11-25",
+    "type": "reel_crosspost",
+    "category": "PC/AI hardware",
+    "topic": "Microsoft Surface RTX Spark Dev Box $5,999.99 (YouTube Short vSlljbBhURU)",
+    "posted_by": "instagram session (autonomous)",
+    "ai_label": true,
+    "youtube": "https://youtube.com/shorts/vSlljbBhURU",
+    "permalink": "https://www.instagram.com/reel/DgKmxJ5xcsW/",
+    "mediaId": "18116574065135601",
+    "stats_2026-11-26": {
+      "plays": 130,
+      "likes": 2,
+      "avg_watched_pct": 24.3
+    },
+    "stats_2026-11-27": {
+      "views": 134,
+      "reach": 121,
+      "likes": 2,
+      "shares": 0,
+      "saved": 0
+    }
+  },
+  {
+    "date": "2026-11-26",
+    "slot": "10:17 IST",
+    "type": "carousel",
+    "category": "shopping & deals",
+    "topic": "Black Friday by the numbers: $12.9B online (+9.2%), peak discounts electronics 30%/toys 29%/TVs-computers-apparel 23%, $807M BNPL, AI traffic +130% (Adobe forecast)",
+    "status": "published",
+    "postId": "0aa7bf4d-b6f1-41e9-a39e-577f449fe7f9",
+    "permalink": "https://www.instagram.com/p/DgMSo0Glt7d/",
+    "sources": [
+      "https://news.adobe.com/news/2026/09/adobe-us-holiday-shopping-season-to-hit-record",
+      "https://www.retailtouchpoints.com/news/adobe-forecasts-record-275.1-billion-in-u.s.-holiday-online-sales/621583/",
+      "https://www.retaildive.com/news/holiday-season-ecommerce-sales-growth-2026/831121/",
+      "https://talkbusiness.net/2026/10/online-holiday-sales-expected-to-top-275-billion-in-2026/"
+    ],
+    "images": [
+      "Adobe logo (Wikimedia Commons)"
+    ],
+    "test_vars": {
+      "slides": 7,
+      "hook": "big number",
+      "images": "logo only, text slides"
+    },
+    "stats_2026-11-27": {
+      "views": 3,
+      "reach": 2,
+      "likes": 0,
+      "shares": 0,
+      "saved": 0
+    },
+    "stats_2026-11-29": {
+      "views": 3,
+      "reach": 2,
+      "likes": 0
+    }
+  },
+  {
+    "date": "2026-11-26",
+    "slot": null,
+    "type": "reel_crosspost",
+    "category": "phones",
+    "topic": "Motorola Signature 27 $1,599.99, 7,000 mAh, €1,899 DE vs €1,399 IT (YouTube Short JHKZhK-UlvM)",
+    "status": "published",
+    "mediaId": "18198173701399151",
+    "permalink": "https://www.instagram.com/reel/DgMlel2Bty2/",
+    "sources": [
+      "Motorola press release",
+      "9to5Google",
+      "GSMArena",
+      "Notebookcheck"
+    ],
+    "stats_2026-11-27": {
+      "views": 1440,
+      "reach": 1228,
+      "likes": 27,
+      "shares": 2,
+      "saved": 4
+    },
+    "stats_2026-11-29": {
+      "views": 1457,
+      "reach": 1242,
+      "likes": 28
+    }
+  },
+  {
+    "date": "2026-11-26",
+    "slot": "13:43 IST",
+    "type": "single",
+    "category": "courts & legal",
+    "topic": "US jury finds Huawei guilty on 10 of 12 criminal counts (bank fraud, trade-secret conspiracy), Brooklyn, ~2-month trial",
+    "status": "published",
+    "postId": "2226ab4e-09b5-4f27-a871-0d389d5709e1",
+    "permalink": "https://www.instagram.com/p/DgMp9oXliUW/",
+    "sources": [
+      "https://www.scmp.com/news/us/article/3375673/huawei-guilty-10-12-counts-after-2-month-battle-us-courtroom",
+      "https://www.tomshardware.com/tech-industry/huawei-convicted-of-money-laundering-conspiracy-to-steal-trade-secrets-and-fraud-by-us-jury-fbi-says-chinese-tech-giant-built-its-success-on-deception-and-theft",
+      "https://www.lawcommentary.com/articles/huawei-racketeering-trial-jury-deliberations"
+    ],
+    "images": [
+      "Huawei logo (en.wikipedia)"
+    ],
+    "test_vars": {
+      "hook": "verdict/conflict",
+      "image": "logo"
+    },
+    "stats_2026-11-27": {
+      "views": 4,
+      "reach": 2,
+      "likes": 0,
+      "shares": 0,
+      "saved": 0
+    },
+    "stats_2026-11-29": {
+      "views": 4,
+      "reach": 2,
+      "likes": 0
+    }
+  },
+  {
+    "date": "2026-11-26",
+    "slot": null,
+    "type": "reel_crosspost",
+    "category": "wearables",
+    "topic": "Fossil Avengers: Doomsday watches (Doom, Thor, Gambit, Mr. Fantastic), $325 each, limited count unstated (YouTube Short FErSflIZbvE)",
+    "status": "published",
+    "mediaId": "18029079425873824",
+    "permalink": "https://www.instagram.com/reel/DgNLWs1IPYQ/",
+    "sources": [
+      "Fossil product pages",
+      "Notebookcheck"
+    ],
+    "stats_2026-11-27": {
+      "views": 570,
+      "reach": 475,
+      "likes": 17,
+      "shares": 9,
+      "saved": 1
+    },
+    "stats_2026-11-29": {
+      "views": 1283,
+      "reach": 1128,
+      "likes": 35
+    }
+  },
+  {
+    "date": "2026-11-27",
+    "slot": "10:17 IST",
+    "type": "carousel",
+    "category": "phones & market",
+    "topic": "Smartphones' worst year on record: Counterpoint forecasts ~14% shipment drop in 2026 (1.25B to ~1.08B) due to AI-driven memory costs; rebound 2028",
+    "status": "published",
+    "postId": "47ba4de1-64fa-41eb-8b74-cd16fea9216d",
+    "permalink": "https://www.instagram.com/p/DgO3PsogHUL/",
+    "sources": [
+      "https://counterpointresearch.com/en/insights/global-smartphone-shipments-to-fall-6-in-before-memory-led-rebound-in",
+      "https://www.thenationalnews.com/future/technology/2026/08/23/smartphone-shipments-set-for-record-14-drop-in-2026-as-chip-costs-soar/",
+      "https://www.developingtelecoms.com/telecom-technology/telecom-devices-platforms/20954-global-smartphone-shipments-fall-20-as-memory-costs-push-up-prices.html"
+    ],
+    "images": [
+      "Counterpoint official forecast chart"
+    ],
+    "test_vars": {
+      "slides": 6,
+      "hook": "record/worst",
+      "cover": "official chart"
+    },
+    "stats_2026-11-29": {
+      "views": 6,
+      "reach": 2,
+      "likes": 0
+    }
+  },
+  {
+    "date": "2026-11-27",
+    "slot": null,
+    "type": "reel_crosspost",
+    "category": "PC/GPUs",
+    "topic": "AMD Radeon RX 9060 XT 4,837 MHz LN2 world record (AMD claim), $299/$349 (YouTube Short Wv9A2-fmPQA)",
+    "status": "published",
+    "mediaId": "18206764378332379",
+    "permalink": "https://www.instagram.com/reel/DgPKO0WRfc6/",
+    "sources": [
+      "KitGuru",
+      "Notebookcheck",
+      "AMD"
+    ],
+    "stats_2026-11-29": {
+      "views": 1835,
+      "reach": 1480,
+      "likes": 32
+    }
+  },
+  {
+    "date": "2026-11-27",
+    "slot": "13:43 IST",
+    "type": "single",
+    "category": "space",
+    "topic": "ESA Hera first close-ups: DART left a stadium-sized crater on Dimorphos, now tumbling; 13 km approach in December",
+    "status": "published",
+    "postId": "80d27a2d-2892-4bba-88c9-f2bed0f0030c",
+    "permalink": "https://www.instagram.com/p/DgPOwbsoe_x/",
+    "sources": [
+      "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-reveals-stadium-sized-asteroid-crater-left-after-spacecraft-impact",
+      "https://www.cnn.com/2026/11/25/science/hera-mission-dimorphos-asteroid-arrival-images",
+      "https://www.popsci.com/science/dart-mission-hera-asteroid-photos/",
+      "https://www.abc.net.au/news/2026-11-26/new-photos-of-struck-asteroid-dimorphos/107428078"
+    ],
+    "images": [
+      "ESA Hera AFC image 402769 (official)"
+    ],
+    "test_vars": {
+      "hook": "curiosity/before-after",
+      "image": "official space photo"
+    },
+    "stats_2026-11-29": {
+      "views": 1,
+      "reach": 1,
+      "likes": 0
+    }
+  },
+  {
+    "date": "2026-11-27",
+    "slot": null,
+    "type": "reel_crosspost",
+    "category": "wearables",
+    "topic": "Samsung One UI 9 Watch brings 6 Watch9 health features to Galaxy Watch8; Watch8 $199.99 vs Watch9 $379.99 (YouTube Short Nyv_Z6-ICXU)",
+    "status": "published",
+    "mediaId": "18484971673114697",
+    "permalink": "https://www.instagram.com/reel/DgPwLo5JWcN/",
+    "sources": [
+      "Samsung Mobile Press",
+      "Android Authority",
+      "Samsung US"
+    ],
+    "stats_2026-11-29": {
+      "views": 223,
+      "reach": 198,
+      "likes": 6
+    }
+  },
+  {
+    "date": "2026-11-29",
+    "slot": "10:17 IST",
+    "type": "carousel",
+    "category": "EVs & self-driving",
+    "topic": "Tesla Cybercab personal-use preorders: $29,990 + mandatory $299/mo Autonomy Subscription, $1,000 non-refundable deposit, Austin TX Dec 2026, geofenced, no wheel/pedals",
+    "status": "published",
+    "postId": "5780e568-734e-4d0f-881d-4440e049fbc5",
+    "permalink": "https://www.instagram.com/p/DgUA2JEgFvc/",
+    "sources": [
+      "https://techcrunch.com/2026/11/14/tesla-opens-cybercab-pre-orders-for-personal-use-with-geo-restrictions-and-a-299-monthly-fee/",
+      "https://www.teslarati.com/tesla-cybercab-29990-december-deliveries/"
+    ],
+    "images": [
+      "Tesla Cybercab order page (credit: Tesla, via Teslarati)"
+    ],
+    "test_vars": {
+      "slides": 6,
+      "hook": "price + monthly fee",
+      "meme": true
+    }
+  },
+  {
+    "date": "2026-11-29",
+    "slot": "13:43 IST",
+    "type": "single",
+    "category": "security & privacy",
+    "topic": "Uber breach: 149,346 people's driver's license data stolen via AI vendor Fireworks AI (compromised credentials, 7 Oct 2026)",
+    "status": "published",
+    "postId": "e4aa99c2-ed70-4da4-9ce9-9d0a3f17dbe4",
+    "permalink": "https://www.instagram.com/p/DgUYEzBkZ8Q/",
+    "sources": [
+      "https://bleepingcomputer.com/news/security/uber-notifies-drivers-of-data-breach-affecting-nearly-150-000-people",
+      "https://securityweek.com/uber-data-breach-impacts-150000-people",
+      "https://techcrunch.com/2026/11/16/uber-confirms-hackers-stole-thousands-of-drivers-license-information-in-data-breach/"
+    ],
+    "images": [
+      "Uber logo (Wikimedia Commons)"
+    ],
+    "test_vars": {
+      "hook": "twist (vendor, not Uber)",
+      "image": "logo"
+    }
+  },
+  {
+    "date": "2026-11-30",
+    "slot": "10:17 IST",
+    "type": "carousel",
+    "status": "skipped",
+    "reason": "No candidate passed the 2-source rule: Adobe BF final $13.1B (aggregators only), OpenAI-Apple countersuit, vivo X500 India price (leaks only), Pakistani astronaut return, WLFI crash, Flipkart CEO exit, Nvidia SE Asia (old/overlap)."
+  },
+  {
+    "date": "2026-11-30",
+    "slot": null,
+    "type": "reel_crosspost",
+    "category": "PC/GPUs",
+    "topic": "RTX 5090 averages ~$6,730 vs $1,999 launch (YouTube Short LI92rM5P1LU)",
+    "status": "published",
+    "mediaId": "18110020355357636",
+    "permalink": "https://www.instagram.com/reel/DgW4pLWgUov/",
+    "sources": [
+      "Notebookcheck",
+      "Basketprice",
+      "NVIDIA newsroom"
+    ]
+  },
+  {
+    "date": "2026-11-30",
+    "slot": "13:43 IST",
+    "type": "single",
+    "category": "space",
+    "topic": "Cygnus XL 'S.S. James Jim A. Lovell' (NG-25) launched on Falcon 9 29 Nov with ~11,000 lb cargo; ISS capture 1 Dec",
+    "status": "published",
+    "postId": "42b64949-63f4-4925-aa7a-c67fb3c1b963",
+    "permalink": "https://www.instagram.com/p/DgW8-nhlveZ/",
+    "sources": [
+      "https://www.nasa.gov/news-release/nasa-science-cargo-launch-aboard-northrop-grumman-crs-25/",
+      "https://www.space.com/space-exploration/launches-spacecraft/spacex-falcon-9-launch-cygnus-xl-cargo-spacecraft-crs-ng-25"
+    ],
+    "images": [
+      "NASA launch photo (nasa.gov)"
+    ],
+    "test_vars": {
+      "hook": "name/history + number",
+      "image": "official launch photo"
+    }
+  },
+  {
+    "date": "2026-11-30",
+    "slot": null,
+    "type": "reel_crosspost",
+    "category": "phones & legal",
+    "topic": "US ITC rules Galaxy S25 infringes Maxell patent: possible US import ban, 60-day presidential review (YouTube Short y1q6x8O3tl4)",
+    "status": "published",
+    "mediaId": "18113537276577500",
+    "permalink": "https://www.instagram.com/reel/DgXetUwBE19/",
+    "sources": [
+      "US ITC (Federal Register)",
+      "Digital Trends",
+      "GSMArena"
+    ]
+  },
+  {
+    "date": "2026-12-01",
+    "slot": "10:17 IST",
+    "type": "carousel",
+    "category": "AI & productivity apps",
+    "topic": "Amazon AWS Quick Docs/Sheets/Slides: AI-native office apps with agent editing; Docs preview Dec, Sheets/Slides Jan 2027; from $20/user/mo",
+    "status": "published",
+    "postId": "b2bd552d-19e8-4a01-bc9a-509846326b53",
+    "platformPostId": "18659903284004646",
+    "permalink": "https://www.instagram.com/p/DgZKUM0jWTt/",
+    "sources": [
+      "https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work",
+      "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
+      "https://aws.amazon.com/quick/"
+    ],
+    "images": [
+      "AWS Quick product screenshot (d1.awsstatic.com)"
+    ],
+    "test_vars": {
+      "slides": 6,
+      "hook": "big company vs rivals",
+      "image": "official product screenshot"
+    }
+  },
+  {
+    "date": "2026-12-01",
+    "slot": null,
+    "type": "reel_crosspost",
+    "category": "gadgets (India)",
+    "topic": "3 Portronics gadgets under Rs 1,000: Lithius Cell AA, Konnect Recoil, Loca Find My tag (YouTube Short U01kKuGV4Qo)",
+    "status": "published",
+    "mediaId": "17958688251038263",
+    "permalink": "https://www.instagram.com/reel/DgZdaCAxsPo/",
+    "sources": [
+      "portronics.com",
+      "FoneArena",
+      "Vijay Sales",
+      "Computech"
+    ]
+  },
+  {
+    "date": "2026-12-01",
+    "slot": "13:43 IST",
+    "type": "single",
+    "category": "privacy",
+    "topic": "Google adds standalone opt-out from AI training on Search/Maps/Shopping activity without turning off history; rolling out globally",
+    "status": "published",
+    "postId": "df0171b8-6df8-4df2-9485-f0375c5e6c55",
+    "platformPostId": "17979119100151384",
+    "permalink": "https://www.instagram.com/p/DgZh11llZqx/",
+    "sources": [
+      "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
+      "https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/",
+      "https://support.google.com/websearch/answer/17024959"
+    ],
+    "images": [
+      "Google logo (Wikimedia Commons)"
+    ],
+    "test_vars": {
+      "hook": "backtrack/you can opt out",
+      "image": "logo"
+    }
+  },
+  {
+    "date": "2026-12-01",
+    "slot": null,
+    "type": "reel_crosspost",
+    "category": "Apple accessories",
+    "topic": "Apple (RED) collection: 5 products for World AIDS Day, Watch Series 12 titanium from $699 (YouTube Short L9YhO2tb-hg)",
+    "status": "published",
+    "mediaId": "18156848344532196",
+    "permalink": "https://www.instagram.com/reel/DgaDZsqMIop/",
+    "sources": [
+      "Apple Newsroom",
+      "Notebookcheck",
+      "GSMArena",
+      "9to5Mac"
+    ]
+  },
+  {
+    "date": "2026-12-02",
+    "slot": "10:17 IST",
+    "type": "carousel",
+    "category": "space",
+    "topic": "Isar Aerospace Spectrum Super Heavy: 101 m, 50 t to LEO reusable, methalox, first test flight ~2031",
+    "status": "published",
+    "postId": "ad7e5aa1-8c66-4417-aed8-b70f38f49529",
+    "platformPostId": "18171533689433686",
+    "permalink": "https://www.instagram.com/p/DgbvKMtjYev/",
+    "sources": [
+      "https://isaraerospace.com/press/isar-aerospace-inaugurates-series-production-and-unveils-reusable-super-heavy-launcher",
+      "https://www.space.com/space-exploration/launches-spacecraft/meet-spectrum-super-heavy-isar-aerospace-announces-powerful-new-reusable-rocket"
+    ],
+    "images": [
+      "Isar Aerospace official render"
+    ],
+    "test_vars": {
+      "slides": 6,
+      "hook": "Europe vs SpaceX question",
+      "image": "official render"
+    }
+  },
+  {
+    "date": "2026-12-02",
+    "slot": null,
+    "type": "reel_crosspost",
+    "category": "car gadgets (India)",
+    "topic": "Qubo Digital Tyre Inflator Max Rs 2,650 (YouTube Short THLXVOZoSxw)",
+    "status": "published",
+    "mediaId": "18113309333206654",
+    "permalink": "https://www.instagram.com/reel/DgcCLTcijeu/",
+    "sources": [
+      "Qubo official store",
+      "Amazon India"
+    ]
+  },
+  {
+    "date": "2026-12-02",
+    "slot": "13:43 IST",
+    "type": "single",
+    "category": "gaming",
+    "topic": "Sony PS5 Digital Edition Midnight Black: Japan-only, ¥55,000 (~$350), limited, locked to Japanese accounts; launched 19 Nov",
+    "status": "published",
+    "postId": "f8e0e7e0-ab45-4412-9242-0c663a3ca75c",
+    "platformPostId": "18117497570112227",
+    "permalink": "https://www.instagram.com/p/DgcG3qjllAh/",
+    "sources": [
+      "https://blog.ja.playstation.com/2026/10/13/20261013-ps5-dej-black-announcement-s/",
+      "https://www.playstation.com/ja-jp/ps5/buy-now/ps5-digital-edition-Japanese-only/",
+      "https://www.engadget.com/2328807/all-black-playstation-5-release-cant-buy"
+    ],
+    "images": [
+      "Sony PlayStation Blog Japan official photo"
+    ],
+    "test_vars": {
+      "hook": "cheap price + catch",
+      "image": "official product photo"
+    }
+  },
+  {
+    "date": "2026-12-02",
+    "slot": null,
+    "type": "reel_crosspost",
+    "category": "AI hardware/space",
+    "topic": "NVIDIA Kyber Galaxy space AI supercomputer co-designed with SpaceX, launch 2027 (YouTube Short j8VvhQHUXqU)",
+    "status": "published",
+    "mediaId": "18137620558766122",
+    "permalink": "https://www.instagram.com/reel/DgcoGZcgCGu/",
+    "sources": [
+      "NVIDIA Newsroom",
+      "The Next Web",
+      "The Neuron"
+    ]
+  },
+  {
+    "date": "2026-12-03",
+    "slot": "10:17 IST",
+    "type": "carousel",
+    "category": "culture & AI language",
+    "topic": "Oxford Word of the Year 2026: slopaganda (AI propaganda), usage +1,300%, beat doomerism/microdrama/post-literate",
+    "status": "published",
+    "postId": "6d916002-7c16-4aab-a263-5cae9ba383f1",
+    "platformPostId": "18117209333232621",
+    "permalink": "https://www.instagram.com/p/DgeT_0rjeg-/",
+    "sources": [
+      "https://corp.oup.com/news/slopaganda-is-the-oxford-word-of-the-year-2026/",
+      "https://corp.oup.com/word-of-the-year/",
+      "https://www.theregister.com/ai-and-ml/2026/12/02/oxford-university-press-crowns-slopaganda-its-2026-word-of-the-year/5313688"
+    ],
+    "images": [
+      "OUP official artwork + usage chart"
+    ],
+    "test_vars": {
+      "slides": 7,
+      "hook": "word reveal",
+      "image": "official artwork"
+    }
+  },
+  {
+    "date": "2026-12-03",
+    "slot": null,
+    "type": "reel_crosspost",
+    "category": "monitors (India price)",
+    "topic": "Apple Studio Display XDR Rs 3,99,900 in India (YouTube Short MZXSqCWiCOM)",
+    "status": "published",
+    "mediaId": "18516795223102808",
+    "permalink": "https://www.instagram.com/reel/DgenCduhOvI/",
+    "sources": [
+      "Apple India store",
+      "Apple Newsroom",
+      "Engadget",
+      "MacRumors"
+    ]
+  },
+  {
+    "date": "2026-12-03",
+    "slot": "13:43 IST",
+    "type": "single",
+    "category": "robotaxis",
+    "topic": "Motional robotaxis go fully driverless on Uber in Las Vegas (2 Dec), Hyundai IONIQ 5, no extra cost, opt-out possible",
+    "status": "published",
+    "postId": "db78c0ae-83c1-4d37-bec8-73ba142e04fb",
+    "platformPostId": "18077238893779798",
+    "permalink": "https://www.instagram.com/p/DgerUmVFRwg/",
+    "sources": [
+      "https://motional.com/news/motional-robotaxis-now-fully-driverless-uber-las-vegas",
+      "https://techcrunch.com/2026/12/02/uber-speeds-up-robotaxi-push-as-motional-goes-driverless-in-las-vegas/"
+    ],
+    "images": [
+      "Motional official photo"
+    ],
+    "test_vars": {
+      "hook": "would you ride",
+      "image": "official photo"
+    }
+  },
+  {
+    "date": "2026-12-03",
+    "slot": null,
+    "type": "reel_crosspost",
+    "category": "audio accessories",
+    "topic": "Sony UAB-C200 USB-C DAC with 3.5 mm jack, $45 (YouTube Short 3XTb0IeF0F4)",
+    "status": "published",
+    "mediaId": "18381612745243390",
+    "permalink": "https://www.instagram.com/reel/DgfM4okOBs_/",
+    "sources": [
+      "Sony press release",
+      "Engadget",
+      "Notebookcheck",
+      "GadgetBond"
+    ]
+  },
+  {
+    "date": "2026-12-04",
+    "slot": "10:17 IST",
+    "type": "carousel",
+    "category": "AI startups & money",
+    "topic": "Cognition (Devin) raises $3B+ at $78B valuation, up from $48B in Sept; run rate $1.4B (company figure)",
+    "status": "published",
+    "postId": "ccdc6db3-5a4e-48ff-8531-344529d8d417",
+    "platformPostId": "18116552219610300",
+    "permalink": "https://www.instagram.com/p/Dgg4sPLlipU/",
+    "sources": [
+      "https://cognition.com/blog/cognition-at-78b",
+      "https://techcrunch.com/2026/12/03/cognition-reaches-78b-valuation-just-3-months-after-hitting-48b/"
+    ],
+    "images": [
+      "Cognition official announcement cover"
+    ],
+    "test_vars": {
+      "slides": 7,
+      "hook": "big valuation number",
+      "image": "official cover"
+    }
+  },
+  {
+    "date": "2026-12-04",
+    "slot": null,
+    "type": "reel_crosspost",
+    "category": "audio (India budget)",
+    "topic": "3 earbuds under Rs 2,000: boAt Airdopes 311 Pro, Noise VS104 Max, Noise N1 Pro (YouTube Short woy7zeFS6_k)",
+    "status": "published",
+    "mediaId": "18397926664224553",
+    "permalink": "https://www.instagram.com/reel/DghLzdrhT8j/",
+    "sources": [
+      "boAt store",
+      "Noise store",
+      "FoneArena",
+      "Digit"
+    ]
+  },
+  {
+    "date": "2026-12-04",
+    "slot": "13:43 IST",
+    "type": "single",
+    "category": "movies & merch",
+    "topic": "IMAX Dune: Part Three projector-shaped popcorn bucket, $50, light-up lens, doesn't project, limited, ships Jan 2027",
+    "status": "published",
+    "postId": "5c7a6f9a-891f-4f44-bd8d-15bd8eda48c0",
+    "platformPostId": "18063470051563085",
+    "permalink": "https://www.instagram.com/p/DghQML3lcjk/",
+    "sources": [
+      "https://store.imax.com/collections/filmed-for-imax/products/dune-part-three-x-imax-film-projector-popcorn-bucket",
+      "https://www.engadget.com/2335582/dune-3-is-getting-an-imax-projector-shaped-popcorn-bucket/"
+    ],
+    "images": [
+      "IMAX store official product photo"
+    ],
+    "test_vars": {
+      "hook": "weird price question",
+      "image": "official product photo"
+    }
+  },
+  {
+    "date": "2026-12-04",
+    "slot": null,
+    "type": "reel_crosspost",
+    "category": "gaming",
+    "topic": "Sony Certified Refurbished PS5 Slim pre-orders $499/$549, ship Dec 18 (YouTube Short ov6dotFe-DM)",
+    "status": "published",
+    "mediaId": "18176792908482386",
+    "permalink": "https://www.instagram.com/reel/DghxgjNsk9V/",
+    "sources": [
+      "PlayStation Direct",
+      "The Verge",
+      "Notebookcheck",
+      "Engadget"
+    ]
+  },
+  {
+    "date": "2026-12-05",
+    "slot": "all",
+    "type": "none",
+    "status": "missed",
+    "reason": "Worker restarts; no slots ran on Sat 5 Dec. No Saturday Shorts to cross-post."
+  },
+  {
+    "date": "2026-12-06",
+    "slot": "10:17 IST",
+    "type": "carousel",
+    "category": "software end-of-life",
+    "topic": "Microsoft products killed in 2026: Publisher retired Oct 2026, Office 2021 support ended 13 Oct 2026, Windows 11 SE support ended Oct 2026",
+    "status": "published",
+    "postId": "b8a2c775-ac5c-4e28-9743-2476b99794d4",
+    "platformPostId": "18048093140839679",
+    "permalink": "https://www.instagram.com/p/DgmCXKRDYC0/",
+    "sources": [
+      "https://support.microsoft.com/en-us/office/system-requirements/end-of-support-for-office-2021",
+      "https://learn.microsoft.com/en-us/education/windows/windows-11-se-overview",
+      "https://learn.microsoft.com/en-gb/answers/questions/5898632/publisher-being-terminated-october-2026",
+      "https://www.engadget.com/2331681/microsoft-products-services-discontinued-2026/"
+    ],
+    "images": [
+      "Microsoft logo (Wikimedia Commons)"
+    ],
+    "test_vars": {
+      "slides": 6,
+      "hook": "are you affected",
+      "image": "logo"
+    }
+  },
+  {
+    "date": "2026-12-06",
+    "slot": "13:43 IST",
+    "type": "single",
+    "category": "AI apps",
+    "topic": "OpenAI brings Dots (always-on agents with own cloud computer) to ChatGPT Plus; Dot tab in redesigned app (2 Dec)",
+    "status": "published",
+    "postId": "cd5b7bd2-baed-4a85-85d0-4569f7718341",
+    "platformPostId": "18486037570113437",
+    "permalink": "https://www.instagram.com/p/DgmZ1zlId_e/",
+    "sources": [
+      "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
+      "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/",
+      "https://www.engadget.com/2335533/how-to-access-redesigned-chatgpt-app/"
+    ],
+    "images": [
+      "OpenAI official Activity view image"
+    ],
+    "test_vars": {
+      "hook": "new feature you get",
+      "image": "official product screenshot"
+    }
+  },
+  {
+    "date": "2026-12-07",
+    "slot": "10:17 IST",
+    "type": "carousel",
+    "category": "autonomous vehicles",
+    "topic": "Einride Driver runs an electric Hägglunds BV 206 tracked vehicle at Level 4 in snowy northern Sweden (1–3 Dec 2026)",
+    "status": "published",
+    "postId": "6aff6774-012c-4f90-9dc6-7a2ddff796c4",
+    "platformPostId": "18031282778869706",
+    "permalink": "https://www.instagram.com/p/DgonXhxlm5E/",
+    "sources": [
+      "https://www.einride.tech/press/3415383",
+      "https://electrive.com/2026/12/04/autonomous-tracked-supply-vehicle-tested-in-sweden",
+      "https://grafa.com/en/news/united-states/einride-tests-level-4-autonomous-tracked-vehicle-sweden"
+    ],
+    "images": [
+      "Einride AB press photo via electrive.com"
+    ],
+    "test_vars": {
+      "slides": 7,
+      "posted_at": "~10:22 AM IST",
+      "notes": "Pixel Tag vs SmartTag 3 dropped (Engadget only)"
+    }
+  },
+  {
+    "date": "2026-12-07",
+    "slot": null,
+    "type": "reel_crosspost",
+    "category": "gadgets",
+    "topic": "Ambrane Swift Tag ₹999 tracker (YouTube Short zrgF4aS9Gzk)",
+    "status": "published",
+    "youtube_id": "zrgF4aS9Gzk",
+    "platformPostId": "18042263207903646",
+    "permalink": "https://www.instagram.com/reel/Dgo7uwxhK-J/",
+    "test_vars": {
+      "posted_at": "~1:22 PM IST",
+      "notes": "3 tries blocked by auto-mode check outage; retried after 10 min"
+    }
+  },
+  {
+    "date": "2026-12-07",
+    "slot": "13:43 IST",
+    "type": "single",
+    "category": "music apps",
+    "topic": "Spotify Wrapped 2026 Audio Twin matches you with a stranger who shares your taste",
+    "status": "published",
+    "postId": "f5767a6c-cb0b-4262-a795-df29a49897fe",
+    "platformPostId": "18347278519276864",
+    "permalink": "https://www.instagram.com/p/Dgo-g-vlkm4/",
+    "sources": [
+      "https://newsroom.spotify.com/2026-12-02/2026-wrapped-user-experience/",
+      "https://macrumors.com/2026/12/02/spotify-wrapped-2026-now-available",
+      "https://9to5mac.com/2026/12/02/spotify-wrapped-2026/",
+      "https://gizmodo.com/spotify-wrapped-2026-rolls-out-with-some-weird-new-tricks-2000848009"
+    ],
+    "images": [
+      "Spotify newsroom Spotify_26W_EntryPoints_01_Color.jpg"
+    ],
+    "test_vars": {
+      "headline_style": "novel feature + stranger hook",
+      "posted_at": "~1:48 PM IST",
+      "notes": "Bad Bunny/top-list numbers left out (single source)"
+    }
+  },
+  {
+    "date": "2026-12-07",
+    "slot": null,
+    "type": "reel_crosspost",
+    "category": "PC hardware",
+    "topic": "Corsair pauses NAUTILUS II liquid coolers over leaks (YouTube Short 07kD3cczlUQ)",
+    "status": "published",
+    "youtube_id": "07kD3cczlUQ",
+    "platformPostId": "18113516036264127",
+    "permalink": "https://www.instagram.com/reel/DgpgH-dpRph/",
+    "test_vars": {
+      "posted_at": "~6:40 PM IST"
+    }
+  },
+  {
+    "date": "2026-12-08",
+    "slot": "10:17 IST",
+    "type": "carousel",
+    "category": "research / wearables",
+    "topic": "ETH Zurich InvisiSpeech tooth sensor lets you talk to AI silently",
+    "status": "published",
+    "postId": "472757c0-28c0-4085-b0d0-3c1ef0512de0",
+    "platformPostId": "17887696563528138",
+    "permalink": "https://www.instagram.com/p/DgrL5twgHw4/",
+    "sources": [
+      "https://ethz.ch/en/news-and-events/eth-news/news/2026/11/a-gadget-straight-out-of-a-james-bond-film.html",
+      "https://roboticsandautomationnews.com/2026/11/27/eth-zurich-develops-tiny-sensor-that-enables-silent-communication-with-ai/107773/",
+      "https://newatlas.com/wearables/invisispeech-tooth-sensor-silent-speech-ai/"
+    ],
+    "images": [
+      "SIPLAB / ETH Zurich (3 images)"
+    ],
+    "test_vars": {
+      "slides": 7,
+      "hook": "weird-tech research",
+      "posted_at": "~10:21 AM IST",
+      "notes": "stats step skipped (insights tool now paid); $13.40/Whisper left out (New Atlas only)"
+    }
+  },
+  {
+    "date": "2026-12-08",
+    "slot": null,
+    "type": "reel_crosspost",
+    "category": "wearables / privacy",
+    "topic": "Apple Watch Siri Recap under New Hampshire DOJ review (YouTube Short lBqorhbIer4)",
+    "status": "published",
+    "youtube_id": "lBqorhbIer4",
+    "platformPostId": "18104895257423224",
+    "permalink": "https://www.instagram.com/reel/DgsEuPzpIa2/",
+    "test_vars": {
+      "posted_at": "~6:40 PM IST"
+    }
+  },
+  {
+    "date": "2026-12-08",
+    "slot": "13:43 IST",
+    "type": "single",
+    "category": "mobile OS",
+    "topic": "Android 18 Beta 1 out; Pixel 6a not on eligible list",
+    "status": "missed",
+    "postId": "984fc709-d81c-4bf8-ac1b-d8850189c0fb",
+    "test_vars": {
+      "notes": "Draft built and uploaded; caption edit interrupted by worker restart/user tool interruption, so not published. Left as unpublished draft."
+    }
+  },
+  {
+    "date": "2026-12-09",
+    "slot": "10:17 IST",
+    "type": "carousel",
+    "category": "media / apps (acquisition)",
+    "topic": "New York Times to buy Letterboxd for $330M",
+    "status": "published",
+    "postId": "40b3720d-ac5a-49b7-9a7a-abcc3338bcc1",
+    "platformPostId": "17952712293362612",
+    "permalink": "https://www.instagram.com/p/Dgtw2_2DZqy/",
+    "sources": [
+      "https://techcrunch.com/2026/12/07/the-new-york-times-is-acquiring-letterboxd-for-330m/",
+      "https://thenextweb.com/news/new-york-times-buys-letterboxd-330m",
+      "https://thewrap.com/media-platforms/journalism/new-york-times-letterboxd-acquisition-330-million/"
+    ],
+    "images": [
+      "Wikimedia Commons: Letterboxd_2023_logo.png, The_New_York_Times_logo.png"
+    ],
+    "test_vars": {
+      "slides": 7,
+      "hook": "big price acquisition",
+      "posted_at": "~10:22 AM IST",
+      "notes": "stats skipped (insights tool paid); Netflix interest and 'half under 35' left out (single source)"
+    }
+  },
+  {
+    "date": "2026-12-09",
+    "slot": "13:43 IST",
+    "type": "single",
+    "category": "phones (India launch)",
+    "topic": "Motorola Signature 27 launches in India at Rs 1,34,999",
+    "status": "published",
+    "postId": "7544bf00-c172-4ab9-a66c-5b0e7c6c7301",
+    "platformPostId": "18038160581897306",
+    "permalink": "https://www.instagram.com/p/DguIN4ylT-z/",
+    "sources": [
+      "https://www.fonearena.com/blog/498379/motorola-signature-27-price-india-specifications.html",
+      "https://gadgets.beebom.com/news/motorola-signature-27-launched-india-price-sale-date-specs",
+      "https://nokiamob.net/2026/12/09/motorola-signature-27-debuts-in-india-starting-at-rs-124999-effectively-heres-everything-you-get-for-the-price/"
+    ],
+    "images": [
+      "Motorola render (via Beebom CDN)"
+    ],
+    "test_vars": {
+      "headline_style": "India price hook",
+      "posted_at": "~1:47 PM IST",
+      "notes": "Beebom Rs 99,999 effective price and 3x/3.5x zoom conflict left out"
+    }
+  },
+  {
+    "date": "2026-12-09",
+    "slot": null,
+    "type": "reel_crosspost",
+    "category": "home gadgets",
+    "topic": "Portronics Lint X ₹899 lint remover (YouTube Short -7IowtE9oV8)",
+    "status": "published",
+    "youtube_id": "-7IowtE9oV8",
+    "platformPostId": "18011362668001577",
+    "permalink": "https://www.instagram.com/reel/DgupmeVQHnP/",
+    "test_vars": {
+      "posted_at": "~6:40 PM IST"
+    }
+  },
+  {
+    "date": "2026-12-10",
+    "slot": "10:17 IST",
+    "posted_at": "~10:22 AM IST",
+    "type": "carousel",
+    "category": "regulation / messaging apps",
+    "topic": "UK CMA investigates Meta for blocking rival AI agents on WhatsApp",
+    "status": "published",
+    "postId": "5279d621-f065-4f2e-8f18-40089d9d016b",
+    "platformPostId": "18078018482487567",
+    "permalink": "https://www.instagram.com/p/DgwVq4GjWUb/",
+    "sources": [
+      "https://www.gov.uk/government/news/cma-launches-investigation-into-meta-preventing-rival-ai-agents-being-used-via-whatsapp",
+      "https://thenextweb.com/news/cma-investigates-meta-whatsapp-rival-ai-agents-muse",
+      "https://ppc.land/meta-faces-uk-probe-over-blocking-rival-ai-agents-on-whatsapp/"
+    ],
+    "images": [
+      "WhatsApp logo (Wikimedia Commons, WhatsApp.svg)"
+    ],
+    "test_vars": {
+      "slides": 7,
+      "verdict": "WRECK"
+    },
+    "youtube_id": null
   }
- },
- {
-  "date": "2026-11-27",
-  "slot": null,
-  "type": "reel_crosspost",
-  "category": "wearables",
-  "topic": "Samsung One UI 9 Watch brings 6 Watch9 health features to Galaxy Watch8; Watch8 $199.99 vs Watch9 $379.99 (YouTube Short Nyv_Z6-ICXU)",
-  "status": "published",
-  "mediaId": "18484971673114697",
-  "permalink": "https://www.instagram.com/reel/DgPwLo5JWcN/",
-  "sources": [
-   "Samsung Mobile Press",
-   "Android Authority",
-   "Samsung US"
-  ],
-  "stats_2026-11-29": {
-   "views": 223,
-   "reach": 198,
-   "likes": 6
-  }
- },
- {
-  "date": "2026-11-29",
-  "slot": "10:17 IST",
-  "type": "carousel",
-  "category": "EVs & self-driving",
-  "topic": "Tesla Cybercab personal-use preorders: $29,990 + mandatory $299/mo Autonomy Subscription, $1,000 non-refundable deposit, Austin TX Dec 2026, geofenced, no wheel/pedals",
-  "status": "published",
-  "postId": "5780e568-734e-4d0f-881d-4440e049fbc5",
-  "permalink": "https://www.instagram.com/p/DgUA2JEgFvc/",
-  "sources": [
-   "https://techcrunch.com/2026/11/14/tesla-opens-cybercab-pre-orders-for-personal-use-with-geo-restrictions-and-a-299-monthly-fee/",
-   "https://www.teslarati.com/tesla-cybercab-29990-december-deliveries/"
-  ],
-  "images": [
-   "Tesla Cybercab order page (credit: Tesla, via Teslarati)"
-  ],
-  "test_vars": {
-   "slides": 6,
-   "hook": "price + monthly fee",
-   "meme": true
-  }
- },
- {
-  "date": "2026-11-29",
-  "slot": "13:43 IST",
-  "type": "single",
-  "category": "security & privacy",
-  "topic": "Uber breach: 149,346 people's driver's license data stolen via AI vendor Fireworks AI (compromised credentials, 7 Oct 2026)",
-  "status": "published",
-  "postId": "e4aa99c2-ed70-4da4-9ce9-9d0a3f17dbe4",
-  "permalink": "https://www.instagram.com/p/DgUYEzBkZ8Q/",
-  "sources": [
-   "https://bleepingcomputer.com/news/security/uber-notifies-drivers-of-data-breach-affecting-nearly-150-000-people",
-   "https://securityweek.com/uber-data-breach-impacts-150000-people",
-   "https://techcrunch.com/2026/11/16/uber-confirms-hackers-stole-thousands-of-drivers-license-information-in-data-breach/"
-  ],
-  "images": [
-   "Uber logo (Wikimedia Commons)"
-  ],
-  "test_vars": {
-   "hook": "twist (vendor, not Uber)",
-   "image": "logo"
-  }
- },
- {
-  "date": "2026-11-30",
-  "slot": "10:17 IST",
-  "type": "carousel",
-  "status": "skipped",
-  "reason": "No candidate passed the 2-source rule: Adobe BF final $13.1B (aggregators only), OpenAI-Apple countersuit, vivo X500 India price (leaks only), Pakistani astronaut return, WLFI crash, Flipkart CEO exit, Nvidia SE Asia (old/overlap)."
- },
- {
-  "date": "2026-11-30",
-  "slot": null,
-  "type": "reel_crosspost",
-  "category": "PC/GPUs",
-  "topic": "RTX 5090 averages ~$6,730 vs $1,999 launch (YouTube Short LI92rM5P1LU)",
-  "status": "published",
-  "mediaId": "18110020355357636",
-  "permalink": "https://www.instagram.com/reel/DgW4pLWgUov/",
-  "sources": [
-   "Notebookcheck",
-   "Basketprice",
-   "NVIDIA newsroom"
-  ]
- },
- {
-  "date": "2026-11-30",
-  "slot": "13:43 IST",
-  "type": "single",
-  "category": "space",
-  "topic": "Cygnus XL 'S.S. James Jim A. Lovell' (NG-25) launched on Falcon 9 29 Nov with ~11,000 lb cargo; ISS capture 1 Dec",
-  "status": "published",
-  "postId": "42b64949-63f4-4925-aa7a-c67fb3c1b963",
-  "permalink": "https://www.instagram.com/p/DgW8-nhlveZ/",
-  "sources": [
-   "https://www.nasa.gov/news-release/nasa-science-cargo-launch-aboard-northrop-grumman-crs-25/",
-   "https://www.space.com/space-exploration/launches-spacecraft/spacex-falcon-9-launch-cygnus-xl-cargo-spacecraft-crs-ng-25"
-  ],
-  "images": [
-   "NASA launch photo (nasa.gov)"
-  ],
-  "test_vars": {
-   "hook": "name/history + number",
-   "image": "official launch photo"
-  }
- },
- {
-  "date": "2026-11-30",
-  "slot": null,
-  "type": "reel_crosspost",
-  "category": "phones & legal",
-  "topic": "US ITC rules Galaxy S25 infringes Maxell patent: possible US import ban, 60-day presidential review (YouTube Short y1q6x8O3tl4)",
-  "status": "published",
-  "mediaId": "18113537276577500",
-  "permalink": "https://www.instagram.com/reel/DgXetUwBE19/",
-  "sources": [
-   "US ITC (Federal Register)",
-   "Digital Trends",
-   "GSMArena"
-  ]
- },
- {
-  "date": "2026-12-01",
-  "slot": "10:17 IST",
-  "type": "carousel",
-  "category": "AI & productivity apps",
-  "topic": "Amazon AWS Quick Docs/Sheets/Slides: AI-native office apps with agent editing; Docs preview Dec, Sheets/Slides Jan 2027; from $20/user/mo",
-  "status": "published",
-  "postId": "b2bd552d-19e8-4a01-bc9a-509846326b53",
-  "platformPostId": "18659903284004646",
-  "permalink": "https://www.instagram.com/p/DgZKUM0jWTt/",
-  "sources": [
-   "https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work",
-   "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
-   "https://aws.amazon.com/quick/"
-  ],
-  "images": [
-   "AWS Quick product screenshot (d1.awsstatic.com)"
-  ],
-  "test_vars": {
-   "slides": 6,
-   "hook": "big company vs rivals",
-   "image": "official product screenshot"
-  }
- },
- {
-  "date": "2026-12-01",
-  "slot": null,
-  "type": "reel_crosspost",
-  "category": "gadgets (India)",
-  "topic": "3 Portronics gadgets under Rs 1,000: Lithius Cell AA, Konnect Recoil, Loca Find My tag (YouTube Short U01kKuGV4Qo)",
-  "status": "published",
-  "mediaId": "17958688251038263",
-  "permalink": "https://www.instagram.com/reel/DgZdaCAxsPo/",
-  "sources": [
-   "portronics.com",
-   "FoneArena",
-   "Vijay Sales",
-   "Computech"
-  ]
- },
- {
-  "date": "2026-12-01",
-  "slot": "13:43 IST",
-  "type": "single",
-  "category": "privacy",
-  "topic": "Google adds standalone opt-out from AI training on Search/Maps/Shopping activity without turning off history; rolling out globally",
-  "status": "published",
-  "postId": "df0171b8-6df8-4df2-9485-f0375c5e6c55",
-  "platformPostId": "17979119100151384",
-  "permalink": "https://www.instagram.com/p/DgZh11llZqx/",
-  "sources": [
-   "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
-   "https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/",
-   "https://support.google.com/websearch/answer/17024959"
-  ],
-  "images": [
-   "Google logo (Wikimedia Commons)"
-  ],
-  "test_vars": {
-   "hook": "backtrack/you can opt out",
-   "image": "logo"
-  }
- },
- {
-  "date": "2026-12-01",
-  "slot": null,
-  "type": "reel_crosspost",
-  "category": "Apple accessories",
-  "topic": "Apple (RED) collection: 5 products for World AIDS Day, Watch Series 12 titanium from $699 (YouTube Short L9YhO2tb-hg)",
-  "status": "published",
-  "mediaId": "18156848344532196",
-  "permalink": "https://www.instagram.com/reel/DgaDZsqMIop/",
-  "sources": [
-   "Apple Newsroom",
-   "Notebookcheck",
-   "GSMArena",
-   "9to5Mac"
-  ]
- },
- {
-  "date": "2026-12-02",
-  "slot": "10:17 IST",
-  "type": "carousel",
-  "category": "space",
-  "topic": "Isar Aerospace Spectrum Super Heavy: 101 m, 50 t to LEO reusable, methalox, first test flight ~2031",
-  "status": "published",
-  "postId": "ad7e5aa1-8c66-4417-aed8-b70f38f49529",
-  "platformPostId": "18171533689433686",
-  "permalink": "https://www.instagram.com/p/DgbvKMtjYev/",
-  "sources": [
-   "https://isaraerospace.com/press/isar-aerospace-inaugurates-series-production-and-unveils-reusable-super-heavy-launcher",
-   "https://www.space.com/space-exploration/launches-spacecraft/meet-spectrum-super-heavy-isar-aerospace-announces-powerful-new-reusable-rocket"
-  ],
-  "images": [
-   "Isar Aerospace official render"
-  ],
-  "test_vars": {
-   "slides": 6,
-   "hook": "Europe vs SpaceX question",
-   "image": "official render"
-  }
- },
- {
-  "date": "2026-12-02",
-  "slot": null,
-  "type": "reel_crosspost",
-  "category": "car gadgets (India)",
-  "topic": "Qubo Digital Tyre Inflator Max Rs 2,650 (YouTube Short THLXVOZoSxw)",
-  "status": "published",
-  "mediaId": "18113309333206654",
-  "permalink": "https://www.instagram.com/reel/DgcCLTcijeu/",
-  "sources": [
-   "Qubo official store",
-   "Amazon India"
-  ]
- },
- {
-  "date": "2026-12-02",
-  "slot": "13:43 IST",
-  "type": "single",
-  "category": "gaming",
-  "topic": "Sony PS5 Digital Edition Midnight Black: Japan-only, ¥55,000 (~$350), limited, locked to Japanese accounts; launched 19 Nov",
-  "status": "published",
-  "postId": "f8e0e7e0-ab45-4412-9242-0c663a3ca75c",
-  "platformPostId": "18117497570112227",
-  "permalink": "https://www.instagram.com/p/DgcG3qjllAh/",
-  "sources": [
-   "https://blog.ja.playstation.com/2026/10/13/20261013-ps5-dej-black-announcement-s/",
-   "https://www.playstation.com/ja-jp/ps5/buy-now/ps5-digital-edition-Japanese-only/",
-   "https://www.engadget.com/2328807/all-black-playstation-5-release-cant-buy"
-  ],
-  "images": [
-   "Sony PlayStation Blog Japan official photo"
-  ],
-  "test_vars": {
-   "hook": "cheap price + catch",
-   "image": "official product photo"
-  }
- },
- {
-  "date": "2026-12-02",
-  "slot": null,
-  "type": "reel_crosspost",
-  "category": "AI hardware/space",
-  "topic": "NVIDIA Kyber Galaxy space AI supercomputer co-designed with SpaceX, launch 2027 (YouTube Short j8VvhQHUXqU)",
-  "status": "published",
-  "mediaId": "18137620558766122",
-  "permalink": "https://www.instagram.com/reel/DgcoGZcgCGu/",
-  "sources": [
-   "NVIDIA Newsroom",
-   "The Next Web",
-   "The Neuron"
-  ]
- },
- {
-  "date": "2026-12-03",
-  "slot": "10:17 IST",
-  "type": "carousel",
-  "category": "culture & AI language",
-  "topic": "Oxford Word of the Year 2026: slopaganda (AI propaganda), usage +1,300%, beat doomerism/microdrama/post-literate",
-  "status": "published",
-  "postId": "6d916002-7c16-4aab-a263-5cae9ba383f1",
-  "platformPostId": "18117209333232621",
-  "permalink": "https://www.instagram.com/p/DgeT_0rjeg-/",
-  "sources": [
-   "https://corp.oup.com/news/slopaganda-is-the-oxford-word-of-the-year-2026/",
-   "https://corp.oup.com/word-of-the-year/",
-   "https://www.theregister.com/ai-and-ml/2026/12/02/oxford-university-press-crowns-slopaganda-its-2026-word-of-the-year/5313688"
-  ],
-  "images": [
-   "OUP official artwork + usage chart"
-  ],
-  "test_vars": {
-   "slides": 7,
-   "hook": "word reveal",
-   "image": "official artwork"
-  }
- },
- {
-  "date": "2026-12-03",
-  "slot": null,
-  "type": "reel_crosspost",
-  "category": "monitors (India price)",
-  "topic": "Apple Studio Display XDR Rs 3,99,900 in India (YouTube Short MZXSqCWiCOM)",
-  "status": "published",
-  "mediaId": "18516795223102808",
-  "permalink": "https://www.instagram.com/reel/DgenCduhOvI/",
-  "sources": [
-   "Apple India store",
-   "Apple Newsroom",
-   "Engadget",
-   "MacRumors"
-  ]
- },
- {
-  "date": "2026-12-03",
-  "slot": "13:43 IST",
-  "type": "single",
-  "category": "robotaxis",
-  "topic": "Motional robotaxis go fully driverless on Uber in Las Vegas (2 Dec), Hyundai IONIQ 5, no extra cost, opt-out possible",
-  "status": "published",
-  "postId": "db78c0ae-83c1-4d37-bec8-73ba142e04fb",
-  "platformPostId": "18077238893779798",
-  "permalink": "https://www.instagram.com/p/DgerUmVFRwg/",
-  "sources": [
-   "https://motional.com/news/motional-robotaxis-now-fully-driverless-uber-las-vegas",
-   "https://techcrunch.com/2026/12/02/uber-speeds-up-robotaxi-push-as-motional-goes-driverless-in-las-vegas/"
-  ],
-  "images": [
-   "Motional official photo"
-  ],
-  "test_vars": {
-   "hook": "would you ride",
-   "image": "official photo"
-  }
- },
- {
-  "date": "2026-12-03",
-  "slot": null,
-  "type": "reel_crosspost",
-  "category": "audio accessories",
-  "topic": "Sony UAB-C200 USB-C DAC with 3.5 mm jack, $45 (YouTube Short 3XTb0IeF0F4)",
-  "status": "published",
-  "mediaId": "18381612745243390",
-  "permalink": "https://www.instagram.com/reel/DgfM4okOBs_/",
-  "sources": [
-   "Sony press release",
-   "Engadget",
-   "Notebookcheck",
-   "GadgetBond"
-  ]
- },
- {
-  "date": "2026-12-04",
-  "slot": "10:17 IST",
-  "type": "carousel",
-  "category": "AI startups & money",
-  "topic": "Cognition (Devin) raises $3B+ at $78B valuation, up from $48B in Sept; run rate $1.4B (company figure)",
-  "status": "published",
-  "postId": "ccdc6db3-5a4e-48ff-8531-344529d8d417",
-  "platformPostId": "18116552219610300",
-  "permalink": "https://www.instagram.com/p/Dgg4sPLlipU/",
-  "sources": [
-   "https://cognition.com/blog/cognition-at-78b",
-   "https://techcrunch.com/2026/12/03/cognition-reaches-78b-valuation-just-3-months-after-hitting-48b/"
-  ],
-  "images": [
-   "Cognition official announcement cover"
-  ],
-  "test_vars": {
-   "slides": 7,
-   "hook": "big valuation number",
-   "image": "official cover"
-  }
- },
- {
-  "date": "2026-12-04",
-  "slot": null,
-  "type": "reel_crosspost",
-  "category": "audio (India budget)",
-  "topic": "3 earbuds under Rs 2,000: boAt Airdopes 311 Pro, Noise VS104 Max, Noise N1 Pro (YouTube Short woy7zeFS6_k)",
-  "status": "published",
-  "mediaId": "18397926664224553",
-  "permalink": "https://www.instagram.com/reel/DghLzdrhT8j/",
-  "sources": [
-   "boAt store",
-   "Noise store",
-   "FoneArena",
-   "Digit"
-  ]
- },
- {
-  "date": "2026-12-04",
-  "slot": "13:43 IST",
-  "type": "single",
-  "category": "movies & merch",
-  "topic": "IMAX Dune: Part Three projector-shaped popcorn bucket, $50, light-up lens, doesn't project, limited, ships Jan 2027",
-  "status": "published",
-  "postId": "5c7a6f9a-891f-4f44-bd8d-15bd8eda48c0",
-  "platformPostId": "18063470051563085",
-  "permalink": "https://www.instagram.com/p/DghQML3lcjk/",
-  "sources": [
-   "https://store.imax.com/collections/filmed-for-imax/products/dune-part-three-x-imax-film-projector-popcorn-bucket",
-   "https://www.engadget.com/2335582/dune-3-is-getting-an-imax-projector-shaped-popcorn-bucket/"
-  ],
-  "images": [
-   "IMAX store official product photo"
-  ],
-  "test_vars": {
-   "hook": "weird price question",
-   "image": "official product photo"
-  }
- },
- {
-  "date": "2026-12-04",
-  "slot": null,
-  "type": "reel_crosspost",
-  "category": "gaming",
-  "topic": "Sony Certified Refurbished PS5 Slim pre-orders $499/$549, ship Dec 18 (YouTube Short ov6dotFe-DM)",
-  "status": "published",
-  "mediaId": "18176792908482386",
-  "permalink": "https://www.instagram.com/reel/DghxgjNsk9V/",
-  "sources": [
-   "PlayStation Direct",
-   "The Verge",
-   "Notebookcheck",
-   "Engadget"
-  ]
- },
- {
-  "date": "2026-12-05",
-  "slot": "all",
-  "type": "none",
-  "status": "missed",
-  "reason": "Worker restarts; no slots ran on Sat 5 Dec. No Saturday Shorts to cross-post."
- },
- {
-  "date": "2026-12-06",
-  "slot": "10:17 IST",
-  "type": "carousel",
-  "category": "software end-of-life",
-  "topic": "Microsoft products killed in 2026: Publisher retired Oct 2026, Office 2021 support ended 13 Oct 2026, Windows 11 SE support ended Oct 2026",
-  "status": "published",
-  "postId": "b8a2c775-ac5c-4e28-9743-2476b99794d4",
-  "platformPostId": "18048093140839679",
-  "permalink": "https://www.instagram.com/p/DgmCXKRDYC0/",
-  "sources": [
-   "https://support.microsoft.com/en-us/office/system-requirements/end-of-support-for-office-2021",
-   "https://learn.microsoft.com/en-us/education/windows/windows-11-se-overview",
-   "https://learn.microsoft.com/en-gb/answers/questions/5898632/publisher-being-terminated-october-2026",
-   "https://www.engadget.com/2331681/microsoft-products-services-discontinued-2026/"
-  ],
-  "images": [
-   "Microsoft logo (Wikimedia Commons)"
-  ],
-  "test_vars": {
-   "slides": 6,
-   "hook": "are you affected",
-   "image": "logo"
-  }
- },
- {
-  "date": "2026-12-06",
-  "slot": "13:43 IST",
-  "type": "single",
-  "category": "AI apps",
-  "topic": "OpenAI brings Dots (always-on agents with own cloud computer) to ChatGPT Plus; Dot tab in redesigned app (2 Dec)",
-  "status": "published",
-  "postId": "cd5b7bd2-baed-4a85-85d0-4569f7718341",
-  "platformPostId": "18486037570113437",
-  "permalink": "https://www.instagram.com/p/DgmZ1zlId_e/",
-  "sources": [
-   "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
-   "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
-   "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/",
-   "https://www.engadget.com/2335533/how-to-access-redesigned-chatgpt-app/"
-  ],
-  "images": [
-   "OpenAI official Activity view image"
-  ],
-  "test_vars": {
-   "hook": "new feature you get",
-   "image": "official product screenshot"
-  }
- },
- {
-  "date": "2026-12-07",
-  "slot": "10:17 IST",
-  "type": "carousel",
-  "category": "autonomous vehicles",
-  "topic": "Einride Driver runs an electric Hägglunds BV 206 tracked vehicle at Level 4 in snowy northern Sweden (1–3 Dec 2026)",
-  "status": "published",
-  "postId": "6aff6774-012c-4f90-9dc6-7a2ddff796c4",
-  "platformPostId": "18031282778869706",
-  "permalink": "https://www.instagram.com/p/DgonXhxlm5E/",
-  "sources": [
-   "https://www.einride.tech/press/3415383",
-   "https://electrive.com/2026/12/04/autonomous-tracked-supply-vehicle-tested-in-sweden",
-   "https://grafa.com/en/news/united-states/einride-tests-level-4-autonomous-tracked-vehicle-sweden"
-  ],
-  "images": [
-   "Einride AB press photo via electrive.com"
-  ],
-  "test_vars": {
-   "slides": 7,
-   "posted_at": "~10:22 AM IST",
-   "notes": "Pixel Tag vs SmartTag 3 dropped (Engadget only)"
-  }
- },
- {
-  "date": "2026-12-07",
-  "slot": null,
-  "type": "reel_crosspost",
-  "category": "gadgets",
-  "topic": "Ambrane Swift Tag ₹999 tracker (YouTube Short zrgF4aS9Gzk)",
-  "status": "published",
-  "youtube_id": "zrgF4aS9Gzk",
-  "platformPostId": "18042263207903646",
-  "permalink": "https://www.instagram.com/reel/Dgo7uwxhK-J/",
-  "test_vars": {
-   "posted_at": "~1:22 PM IST",
-   "notes": "3 tries blocked by auto-mode check outage; retried after 10 min"
-  }
- },
- {
-  "date": "2026-12-07",
-  "slot": "13:43 IST",
-  "type": "single",
-  "category": "music apps",
-  "topic": "Spotify Wrapped 2026 Audio Twin matches you with a stranger who shares your taste",
-  "status": "published",
-  "postId": "f5767a6c-cb0b-4262-a795-df29a49897fe",
-  "platformPostId": "18347278519276864",
-  "permalink": "https://www.instagram.com/p/Dgo-g-vlkm4/",
-  "sources": [
-   "https://newsroom.spotify.com/2026-12-02/2026-wrapped-user-experience/",
-   "https://macrumors.com/2026/12/02/spotify-wrapped-2026-now-available",
-   "https://9to5mac.com/2026/12/02/spotify-wrapped-2026/",
-   "https://gizmodo.com/spotify-wrapped-2026-rolls-out-with-some-weird-new-tricks-2000848009"
-  ],
-  "images": [
-   "Spotify newsroom Spotify_26W_EntryPoints_01_Color.jpg"
-  ],
-  "test_vars": {
-   "headline_style": "novel feature + stranger hook",
-   "posted_at": "~1:48 PM IST",
-   "notes": "Bad Bunny/top-list numbers left out (single source)"
-  }
- },
- {
-  "date": "2026-12-07",
-  "slot": null,
-  "type": "reel_crosspost",
-  "category": "PC hardware",
-  "topic": "Corsair pauses NAUTILUS II liquid coolers over leaks (YouTube Short 07kD3cczlUQ)",
-  "status": "published",
-  "youtube_id": "07kD3cczlUQ",
-  "platformPostId": "18113516036264127",
-  "permalink": "https://www.instagram.com/reel/DgpgH-dpRph/",
-  "test_vars": {
-   "posted_at": "~6:40 PM IST"
-  }
- },
- {
-  "date": "2026-12-08",
-  "slot": "10:17 IST",
-  "type": "carousel",
-  "category": "research / wearables",
-  "topic": "ETH Zurich InvisiSpeech tooth sensor lets you talk to AI silently",
-  "status": "published",
-  "postId": "472757c0-28c0-4085-b0d0-3c1ef0512de0",
-  "platformPostId": "17887696563528138",
-  "permalink": "https://www.instagram.com/p/DgrL5twgHw4/",
-  "sources": [
-   "https://ethz.ch/en/news-and-events/eth-news/news/2026/11/a-gadget-straight-out-of-a-james-bond-film.html",
-   "https://roboticsandautomationnews.com/2026/11/27/eth-zurich-develops-tiny-sensor-that-enables-silent-communication-with-ai/107773/",
-   "https://newatlas.com/wearables/invisispeech-tooth-sensor-silent-speech-ai/"
-  ],
-  "images": [
-   "SIPLAB / ETH Zurich (3 images)"
-  ],
-  "test_vars": {
-   "slides": 7,
-   "hook": "weird-tech research",
-   "posted_at": "~10:21 AM IST",
-   "notes": "stats step skipped (insights tool now paid); $13.40/Whisper left out (New Atlas only)"
-  }
- },
- {
-  "date": "2026-12-08",
-  "slot": null,
-  "type": "reel_crosspost",
-  "category": "wearables / privacy",
-  "topic": "Apple Watch Siri Recap under New Hampshire DOJ review (YouTube Short lBqorhbIer4)",
-  "status": "published",
-  "youtube_id": "lBqorhbIer4",
-  "platformPostId": "18104895257423224",
-  "permalink": "https://www.instagram.com/reel/DgsEuPzpIa2/",
-  "test_vars": {
-   "posted_at": "~6:40 PM IST"
-  }
- },
- {
-  "date": "2026-12-08",
-  "slot": "13:43 IST",
-  "type": "single",
-  "category": "mobile OS",
-  "topic": "Android 18 Beta 1 out; Pixel 6a not on eligible list",
-  "status": "missed",
-  "postId": "984fc709-d81c-4bf8-ac1b-d8850189c0fb",
-  "test_vars": {
-   "notes": "Draft built and uploaded; caption edit interrupted by worker restart/user tool interruption, so not published. Left as unpublished draft."
-  }
- },
- {
-  "date": "2026-12-09",
-  "slot": "10:17 IST",
-  "type": "carousel",
-  "category": "media / apps (acquisition)",
-  "topic": "New York Times to buy Letterboxd for $330M",
-  "status": "published",
-  "postId": "40b3720d-ac5a-49b7-9a7a-abcc3338bcc1",
-  "platformPostId": "17952712293362612",
-  "permalink": "https://www.instagram.com/p/Dgtw2_2DZqy/",
-  "sources": [
-   "https://techcrunch.com/2026/12/07/the-new-york-times-is-acquiring-letterboxd-for-330m/",
-   "https://thenextweb.com/news/new-york-times-buys-letterboxd-330m",
-   "https://thewrap.com/media-platforms/journalism/new-york-times-letterboxd-acquisition-330-million/"
-  ],
-  "images": [
-   "Wikimedia Commons: Letterboxd_2023_logo.png, The_New_York_Times_logo.png"
-  ],
-  "test_vars": {
-   "slides": 7,
-   "hook": "big price acquisition",
-   "posted_at": "~10:22 AM IST",
-   "notes": "stats skipped (insights tool paid); Netflix interest and 'half under 35' left out (single source)"
-  }
- },
- {
-  "date": "2026-12-09",
-  "slot": "13:43 IST",
-  "type": "single",
-  "category": "phones (India launch)",
-  "topic": "Motorola Signature 27 launches in India at Rs 1,34,999",
-  "status": "published",
-  "postId": "7544bf00-c172-4ab9-a66c-5b0e7c6c7301",
-  "platformPostId": "18038160581897306",
-  "permalink": "https://www.instagram.com/p/DguIN4ylT-z/",
-  "sources": [
-   "https://www.fonearena.com/blog/498379/motorola-signature-27-price-india-specifications.html",
-   "https://gadgets.beebom.com/news/motorola-signature-27-launched-india-price-sale-date-specs",
-   "https://nokiamob.net/2026/12/09/motorola-signature-27-debuts-in-india-starting-at-rs-124999-effectively-heres-everything-you-get-for-the-price/"
-  ],
-  "images": [
-   "Motorola render (via Beebom CDN)"
-  ],
-  "test_vars": {
-   "headline_style": "India price hook",
-   "posted_at": "~1:47 PM IST",
-   "notes": "Beebom Rs 99,999 effective price and 3x/3.5x zoom conflict left out"
-  }
- },
- {
-  "date": "2026-12-09",
-  "slot": null,
-  "type": "reel_crosspost",
-  "category": "home gadgets",
-  "topic": "Portronics Lint X ₹899 lint remover (YouTube Short -7IowtE9oV8)",
-  "status": "published",
-  "youtube_id": "-7IowtE9oV8",
-  "platformPostId": "18011362668001577",
-  "permalink": "https://www.instagram.com/reel/DgupmeVQHnP/",
-  "test_vars": {
-   "posted_at": "~6:40 PM IST"
-  }
- }
 ]
