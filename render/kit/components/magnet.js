@@ -2,7 +2,7 @@
 // magSnap (generic phone seen from the BACK with a dashed marigold magnet ring; an accessory — `kind` 'ssd' | 'wallet' |
 // 'battery' — flies in from the side, field arcs pulse, it SNAPS with a squash + burst; `fail` = no ring (grey dashed + red
 // cross), the accessory touches, slides down and falls off; `caseAt` = a clear case slides on, the ring lights on the
-// case and the accessory snaps for real) · dropTest (0–m metre ruler, the drive falls, squash-bounces, green tick) · magnetQ (horseshoe magnet + red "?" + field arcs; poster emotion `magnet`).
+// case and the accessory snaps for real) · thinSide (drive edge-on, caliper jaws clamp) · dropTest (0–m metre ruler, the drive falls, squash-bounces, green tick) · magnetQ (horseshoe magnet + red "?" + field arcs; poster emotion `magnet`).
 // Own flat drawings, no brand marks.
 const L = require('../../lib');
 const { C, clamp, lerp, easeOut, easeInOut, prog, rr, font } = L;
@@ -118,6 +118,24 @@ function dropTest(ctx, lt, t0, { h = 900, m = 2, dropAt = null, tickAt = null, l
   ctx.restore();
 }
 
+// thinSide: the drive seen edge-on (silver slab `w` wide, `t` px thick, USB-C port on the right end) between two caliper
+// jaws that slide in from above/below and clamp at clampAt (click + marigold flash on the gap); `label` under it
+function thinSide(ctx, lt, t0, { w = 640, t = 46, clampAt = null, label = '' } = {}) {
+  if (lt < t0) return; const e = K.spr(lt - t0, 14, 0.6), tc = clampAt ?? t0 + 0.4, c = easeInOut(prog(lt, tc - 0.35, tc)), gap = lerp(170, 0, c);
+  ctx.save(); ctx.globalAlpha *= clamp((lt - t0) / 0.15); ctx.translate(0, lerp(40, 0, e)); ctx.lineJoin = 'round';
+  const sp = () => rr(ctx, -w / 2, -t / 2, w, t, t / 2); ctx.save(); ctx.translate(10, 14); sp(); ctx.fillStyle = 'rgba(21,19,18,0.16)'; ctx.fill(); ctx.restore();
+  sp(); ctx.fillStyle = METAL; ctx.fill(); K.hilite(ctx, sp, -w / 2, -t / 2, w, t, { top: 0.45, a: 0.5, shade: 0.15 }); K.sheen(ctx, sp, -w / 2, -t / 2, w, t, lt, { every: 2.4, a: 0.6 }); sp(); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke();
+  rr(ctx, w / 2 - 6, -10, 20, 20, 6); ctx.fillStyle = METAL_D; ctx.fill(); ctx.lineWidth = 4; ctx.stroke();
+  // calipers: beam on the left, two jaws reaching over the slab, scale ticks on the beam
+  const bx = -w / 2 - 90; rr(ctx, bx - 22, -330, 44, 660, 12); ctx.fillStyle = '#FFF4DC'; ctx.fill(); ctx.lineWidth = 6; ctx.stroke();
+  for (let i = 0; i <= 20; i++) { const y = -300 + i * 30; ctx.beginPath(); ctx.moveTo(bx + 22, y); ctx.lineTo(bx + 22 - (i % 5 ? 12 : 24), y); ctx.lineWidth = 3; ctx.stroke(); }
+  for (const sg of [-1, 1]) { const y = sg * (t / 2 + gap) ; ctx.save(); ctx.translate(0, y); ctx.beginPath(); ctx.moveTo(bx - 30, 0); ctx.lineTo(w * 0.25, 0); ctx.lineTo(w * 0.25 - 40, sg * 46); ctx.lineTo(bx - 30, sg * 46); ctx.closePath(); ctx.fillStyle = METAL; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.fillRect(bx - 20, sg * 8, w * 0.25 - bx - 10, sg * 6); ctx.restore(); }
+  if (lt >= tc) { const f = clamp(1 - (lt - tc) / 0.6); ctx.save(); ctx.globalAlpha *= 0.7 * f + 0.3; ctx.strokeStyle = C.mari; ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(w * 0.32, -t / 2 - 14); ctx.lineTo(w * 0.32, t / 2 + 14); ctx.stroke(); ctx.restore(); K.burst(ctx, lt, tc, { n: 8, r0: 40, r1: 130, size: 7, col: C.mari, seed: 9 }); }
+  if (label) txt(ctx, label, 0, 230, 56, C.ink);
+  ctx.restore();
+}
+
 // magnetQ: marigold horseshoe magnet (ink-tipped poles) with field arcs and a red "?" (poster emotion `magnet`)
 function magnetQ(ctx, lt, t0) {
   if (lt < t0) return; const e = K.spr(lt - t0, 15, 0.5); ctx.save(); ctx.scale(e, e); ctx.rotate(-0.35 + 0.04 * Math.sin(lt * 2.2)); ctx.lineJoin = 'round';
@@ -130,5 +148,5 @@ function magnetQ(ctx, lt, t0) {
   ctx.save(); ctx.translate(0, -40); ctx.rotate(0.35); font(ctx, 150, 'logo'); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 12; ctx.strokeStyle = '#FFFFFF'; ctx.strokeText('?', 0, -150); ctx.fillStyle = C.wreck; ctx.fillText('?', 0, -150); ctx.restore();
   ctx.restore();
 }
-Object.assign(K, { magSnap, magnetQ, dropTest });
+Object.assign(K, { magSnap, magnetQ, dropTest, thinSide });
 };

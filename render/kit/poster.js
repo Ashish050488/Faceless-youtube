@@ -78,7 +78,7 @@ function draw(ctx, fmt, th, v, IMG, K, { lt = 9, bg = true, omit = [], out = 0 }
   // ---- number: accent block (ember, white text) — the biggest thing after the product
   const gone = e => omit.includes(e) || out >= 1, outS = out < 0.25 ? 1 + 0.12 * Math.sin(out / 0.25 * Math.PI) : 1 - (u => u * u * (3 - 2 * u))((out - 0.25) / 0.75); // anticipation bump, then shrinks away
   if (p.num && p.emotion !== 'tag' && !gone('num')) {
-    let px = fmt === 'cover' ? 200 : 170; font(ctx, px, 'logo'); while (ctx.measureText(p.num).width + 0.64 * px > (fmt === 'cover' ? W - 2 * 54 - 20 : W * 0.62) && px > 80) { px -= 4; font(ctx, px, 'logo'); } const tw = ctx.measureText(p.num).width, cap = capOf(ctx), padX = px * 0.32, bh = cap * 1.55;
+    let px = fmt === 'cover' ? 200 : 170; font(ctx, px, 'logo'); while (ctx.measureText(p.num).width + 0.64 * px > (fmt === 'cover' ? W - 2 * 54 - 20 : W * 0.74) && px > 80) { px -= 4; font(ctx, px, 'logo'); } const tw = ctx.measureText(p.num).width, cap = capOf(ctx), padX = px * 0.32, bh = cap * 1.55;
     const bx = fmt === 'cover' ? W / 2 - tw / 2 - padX : 54, by = y + 6;
     ctx.save(); ctx.translate(bx + (tw + 2 * padX) / 2, by + bh / 2); ctx.rotate((fmt === 'cover' ? -0.035 : -0.03) - out * 0.5); if (out > 0) ctx.scale(Math.max(0.001, outS), Math.max(0.001, outS)); ctx.shadowColor = 'rgba(21,19,18,0.3)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 10;
     rr(ctx, -(tw + 2 * padX) / 2, -bh / 2, tw + 2 * padX, bh, 26); ctx.fillStyle = C.ember; ctx.fill(); ctx.shadowColor = 'transparent'; ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
