@@ -1820,5 +1820,31 @@
       "ai_label": true
     },
     "youtube_id": "aB57Rbzn1oo"
+  },
+  {
+    "date": "2026-12-11",
+    "slot": "10:17 IST",
+    "posted_at": "~10:25 AM IST",
+    "type": "carousel",
+    "category": "apps / streaming (audiobooks)",
+    "topic": "YouTube launches books hub with free audiobooks (youtube.com/books)",
+    "status": "published",
+    "postId": "4687812f-64ab-4efb-bfa2-6b2cd86578a4",
+    "platformPostId": "17906584407676499",
+    "permalink": "https://www.instagram.com/p/Dgy6vOsDaFq/",
+    "sources": [
+      "https://www.engadget.com/2342448/youtube-made-a-dedicated-hub-for-free-audiobooks-and-book-content/",
+      "https://www.androidauthority.com/youtube-books-hub-3745387/",
+      "https://mlq.ai/news/youtube-launches-us-books-hub-with-free-audiobooks-and-direct-shopping-links-challenging-audible-and-spotify/"
+    ],
+    "images": [
+      "YouTube icon (Wikimedia Commons, YouTube_full-color_icon_(2017).svg)"
+    ],
+    "test_vars": {
+      "slides": 7,
+      "verdict": "SPEC",
+      "cover": "logo"
+    },
+    "youtube_id": null
   }
 ]
