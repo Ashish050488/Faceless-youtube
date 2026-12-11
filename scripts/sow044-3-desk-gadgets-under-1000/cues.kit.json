@@ -1,0 +1,1163 @@
+{
+ "slug": "sow044-3-desk-gadgets-under-1000",
+ "plan": "plan.json",
+ "thumb": {
+  "img": "C2",
+  "thumbImg": "C4",
+  "bg": "paper",
+  "tilt": -5,
+  "a": {
+   "words": "3 UNDER",
+   "num": "₹1,000",
+   "emotion": "q"
+  },
+  "b": {
+   "words": "IT FOLDS?",
+   "num": "₹899",
+   "emotion": "x",
+   "img": "B1"
+  }
+ },
+ "scenes": [
+  {
+   "line": 0,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "poster",
+     "overlap": true
+    },
+    {
+     "type": "product",
+     "img": "C2",
+     "x": 860,
+     "y": 840,
+     "w": 250,
+     "seed": 0.4,
+     "push": true
+    },
+    {
+     "type": "product",
+     "img": "A1",
+     "x": 220,
+     "y": 840,
+     "w": 300,
+     "seed": 0.3,
+     "show": [
+      "@three0",
+      0,
+      0.1
+     ]
+    },
+    {
+     "type": "product",
+     "img": "B1",
+     "x": 540,
+     "y": 840,
+     "w": 270,
+     "seed": 0.6,
+     "show": [
+      "@three0",
+      0,
+      0.25
+     ]
+    },
+    {
+     "type": "rankBadge",
+     "n": 1,
+     "x": 220,
+     "y": 1120,
+     "r": 64,
+     "at": [
+      "@three0",
+      0,
+      0.15
+     ]
+    },
+    {
+     "type": "rankBadge",
+     "n": 2,
+     "x": 540,
+     "y": 1120,
+     "r": 64,
+     "at": [
+      "@three0",
+      0,
+      0.3
+     ]
+    },
+    {
+     "type": "rankBadge",
+     "n": 3,
+     "x": 860,
+     "y": 1120,
+     "r": 64,
+     "at": [
+      "@three0",
+      0,
+      0.45
+     ]
+    },
+    {
+     "type": "priceTag",
+     "x": 540,
+     "y": 1520,
+     "text": "₹1,000",
+     "at": "@rupees"
+    },
+    {
+     "type": "headline",
+     "text": "UNDER ₹1,000",
+     "at": 0.05,
+     "until": [
+      "@spec0",
+      0,
+      -0.2
+     ],
+     "acc": [
+      "₹1,000"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 0,
+   "from": "spec",
+   "xfade": true,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 640,
+     "n": 3,
+     "last": "?",
+     "at": 0.05
+    },
+    {
+     "type": "questionStamp",
+     "x": 540,
+     "y": 1050,
+     "s": 0.8,
+     "at": "@best",
+     "sfx": false
+    },
+    {
+     "type": "product",
+     "img": "A1",
+     "x": 300,
+     "y": 1600,
+     "w": 330,
+     "seed": 0.3
+    },
+    {
+     "type": "product",
+     "img": "B1",
+     "x": 760,
+     "y": 1600,
+     "w": 250,
+     "seed": 0.6
+    },
+    {
+     "type": "headline",
+     "text": "SPEC OR WRECK?",
+     "at": 0.05,
+     "until": [
+      "@best",
+      0,
+      -0.2
+     ],
+     "acc": [
+      "WRECK?"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "BEST = LAST",
+     "at": [
+      "@best",
+      0,
+      0
+     ],
+     "col": "ember"
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "A1",
+     "x": 540,
+     "y": 800,
+     "w": 760,
+     "seed": 0.3,
+     "push": true
+    },
+    {
+     "type": "rankBadge",
+     "n": 1,
+     "x": 540,
+     "y": 320,
+     "r": 90,
+     "at": 0.05,
+     "hide": [
+      "@p949",
+      0,
+      -0.15
+     ]
+    },
+    {
+     "type": "number",
+     "value": 949,
+     "prefix": "₹",
+     "x": 540,
+     "y": 330,
+     "px": 158,
+     "at": "@p949",
+     "col": "ember"
+    },
+    {
+     "type": "keyboardFull",
+     "x": 470,
+     "y": 1420,
+     "w": 620,
+     "mouse": true,
+     "at": "@keyb",
+     "waveAt": [
+      "@keyb",
+      0,
+      0.3
+     ]
+    },
+    {
+     "type": "label",
+     "text": "KEYBOARD + MOUSE",
+     "x": 540,
+     "y": 1680,
+     "px": 50,
+     "col": "ink",
+     "at": [
+      "@keyb",
+      0,
+      0.4
+     ]
+    },
+    {
+     "type": "label",
+     "text": "PORTRONICS STORE · 11 DEC",
+     "x": 540,
+     "y": 1790,
+     "px": 40,
+     "col": "ink",
+     "at": [
+      "@p949",
+      0,
+      0.3
+     ]
+    },
+    {
+     "type": "label",
+     "text": "KEY AIR COMBO",
+     "x": 540,
+     "y": 1180,
+     "px": 58,
+     "col": "ink",
+     "at": "@portr1"
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "from": "no",
+   "xfade": true,
+   "bg": "cool",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "A1",
+     "x": 540,
+     "y": 720,
+     "w": 700,
+     "seed": 0.3,
+     "push": true
+    },
+    {
+     "type": "toggle",
+     "x": 540,
+     "y": 1200,
+     "s": 1.0,
+     "label": "BLUETOOTH",
+     "words": [
+      "NO",
+      "YES"
+     ],
+     "flipAt": 99
+    },
+    {
+     "type": "crossMark",
+     "x": 800,
+     "y": 1200,
+     "s": 0.5,
+     "at": 0.1
+    },
+    {
+     "type": "label",
+     "text": "2.4 GHz ONLY",
+     "x": 540,
+     "y": 1480,
+     "px": 54,
+     "col": "ember",
+     "at": 0.4
+    },
+    {
+     "type": "label",
+     "text": "MOUSE UP TO 1600 DPI",
+     "x": 540,
+     "y": 1600,
+     "px": 40,
+     "col": "ink",
+     "at": 0.5
+    },
+    {
+     "type": "headline",
+     "text": "NO BLUETOOTH",
+     "at": 0.05,
+     "col": "wreck"
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "from": "you'll",
+   "bg": "mint",
+   "real": true,
+   "layers": [
+    {
+     "type": "keyboardFull",
+     "x": 540,
+     "y": 640,
+     "w": 820,
+     "receiver": true,
+     "at": 0.05,
+     "linkAt": [
+      "@usb",
+      0,
+      0.1
+     ]
+    },
+    {
+     "type": "label",
+     "text": "1 USB RECEIVER",
+     "x": 540,
+     "y": 960,
+     "px": 46,
+     "col": "ink",
+     "at": [
+      "@usb",
+      0,
+      0.2
+     ]
+    },
+    {
+     "type": "product",
+     "img": "A1",
+     "x": 400,
+     "y": 1250,
+     "w": 460,
+     "seed": 0.3
+    },
+    {
+     "type": "stamp",
+     "text": "SPEC",
+     "y": 1530,
+     "px": 130,
+     "col": "ember",
+     "at": [
+      "@spec1",
+      0,
+      -0.05
+     ]
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1760,
+     "n": 3,
+     "last": "?",
+     "at": 0.05,
+     "fills": [
+      [
+       "@spec1",
+       0,
+       0.1
+      ]
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "NEEDS USB",
+     "at": 0.05,
+     "y": 300
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "B1",
+     "x": 540,
+     "y": 820,
+     "w": 600,
+     "seed": 0.6,
+     "push": true
+    },
+    {
+     "type": "rankBadge",
+     "n": 2,
+     "x": 540,
+     "y": 320,
+     "r": 90,
+     "at": 0.05,
+     "hide": [
+      "@folds",
+      0,
+      -0.15
+     ]
+    },
+    {
+     "type": "mouseFold",
+     "x": 540,
+     "y": 1520,
+     "len": 560,
+     "at": [
+      "@folds",
+      0,
+      -0.05
+     ],
+     "foldAt": [
+      "@folds",
+      0,
+      0.35
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "IT FOLDS",
+     "at": [
+      "@folds",
+      0,
+      0
+     ],
+     "col": "ember"
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": "wait",
+   "xfade": true,
+   "bg": "lav",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "B2",
+     "x": 540,
+     "y": 820,
+     "w": 620,
+     "seed": 0.6,
+     "push": true
+    },
+    {
+     "type": "speechBubble",
+     "x": 520,
+     "y": 1180,
+     "w": 440,
+     "h": 160,
+     "text": "A MOUSE?!",
+     "at": [
+      "@mouse2",
+      0,
+      -0.1
+     ]
+    },
+    {
+     "type": "mouseFold",
+     "x": 540,
+     "y": 1680,
+     "len": 440,
+     "at": 0.05,
+     "foldAt": 0.05,
+     "unfoldAt": [
+      "@mouse2",
+      0,
+      0.1
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "WAIT…",
+     "at": 0.05
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": "portronics",
+   "xfade": true,
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "B1",
+     "x": 540,
+     "y": 820,
+     "w": 560,
+     "seed": 0.6,
+     "push": true
+    },
+    {
+     "type": "number",
+     "value": 899,
+     "prefix": "₹",
+     "x": 540,
+     "y": 330,
+     "px": 158,
+     "at": "@p899a",
+     "col": "ember"
+    },
+    {
+     "type": "label",
+     "text": "TOAD FOLD",
+     "x": 540,
+     "y": 1240,
+     "px": 58,
+     "col": "ink",
+     "at": 0.1
+    },
+    {
+     "type": "label",
+     "text": "BLUETOOTH + 2.4 GHz",
+     "x": 540,
+     "y": 1380,
+     "px": 46,
+     "col": "ink",
+     "at": [
+      "@p899a",
+      0,
+      0.3
+     ]
+    },
+    {
+     "type": "label",
+     "text": "UP TO 3200 DPI · USB-C",
+     "x": 540,
+     "y": 1480,
+     "px": 40,
+     "col": "ink",
+     "at": [
+      "@p899a",
+      0,
+      0.5
+     ]
+    },
+    {
+     "type": "label",
+     "text": "PORTRONICS STORE · 11 DEC",
+     "x": 540,
+     "y": 1790,
+     "px": 40,
+     "col": "ink",
+     "at": [
+      "@p899a",
+      0,
+      0.3
+     ]
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": "battery",
+   "bg": "blush",
+   "real": true,
+   "layers": [
+    {
+     "type": "battery",
+     "x": 540,
+     "y": 620,
+     "scale": 0.8,
+     "segs": 0,
+     "max": 6,
+     "at": 0.05,
+     "label": "HOURS: ?",
+     "dots": false,
+     "unknown": true
+    },
+    {
+     "type": "product",
+     "img": "B2",
+     "x": 540,
+     "y": 1060,
+     "w": 460,
+     "seed": 0.6
+    },
+    {
+     "type": "stamp",
+     "text": "WRECK",
+     "y": 1420,
+     "px": 130,
+     "at": [
+      "@wreck2",
+      0,
+      -0.05
+     ]
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1700,
+     "n": 3,
+     "last": "?",
+     "at": 0.05,
+     "fills": [
+      0.05,
+      [
+       "@wreck2",
+       0,
+       0.1
+      ]
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "BATTERY LIFE?",
+     "at": 0.05,
+     "until": [
+      "@doesnt",
+      0,
+      -0.2
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "NOT LISTED",
+     "at": [
+      "@doesnt",
+      0,
+      0
+     ],
+     "col": "wreck"
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "bg": "paper",
+   "layers": [
+    {
+     "type": "wordmark",
+     "y": 760,
+     "px": 120,
+     "snapAt": 0.6
+    },
+    {
+     "type": "pill",
+     "text": "1 VERDICT A DAY",
+     "x": 540,
+     "y": 1100,
+     "w": 720,
+     "h": 100,
+     "at": "@verdict"
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1500,
+     "n": 3,
+     "last": "?",
+     "at": 0.05,
+     "fills": [
+      0.05,
+      0.1
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "FOLLOW",
+     "at": 0.05
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "transition": "maskWipe",
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "C2",
+     "x": 540,
+     "y": 860,
+     "w": 440,
+     "seed": 0.4,
+     "push": true
+    },
+    {
+     "type": "rankBadge",
+     "n": 3,
+     "x": 540,
+     "y": 320,
+     "r": 90,
+     "at": 0.05,
+     "hide": [
+      "@p899b",
+      0,
+      -0.15
+     ]
+    },
+    {
+     "type": "number",
+     "value": 899,
+     "prefix": "₹",
+     "x": 540,
+     "y": 330,
+     "px": 158,
+     "at": "@p899b",
+     "col": "ember"
+    },
+    {
+     "type": "label",
+     "text": "BOAT STONE 120",
+     "x": 540,
+     "y": 1560,
+     "px": 58,
+     "col": "ink",
+     "at": "@boat"
+    },
+    {
+     "type": "label",
+     "text": "BOAT STORE · 11 DEC",
+     "x": 540,
+     "y": 1700,
+     "px": 40,
+     "col": "ink",
+     "at": [
+      "@p899b",
+      0,
+      0.3
+     ]
+    },
+    {
+     "type": "label",
+     "text": "5 W",
+     "x": 540,
+     "y": 1300,
+     "px": 72,
+     "col": "ember",
+     "at": "@five"
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "from": "bluetooth",
+   "bg": "cool",
+   "real": true,
+   "layers": [
+    {
+     "type": "speakerCube",
+     "x": 540,
+     "y": 720,
+     "s": 1.0,
+     "at": 0.05,
+     "pulseAt": 0.1
+    },
+    {
+     "type": "battery",
+     "x": 540,
+     "y": 1300,
+     "scale": 0.7,
+     "segs": 6,
+     "max": 6,
+     "at": "@twelve",
+     "label": "12 H",
+     "dots": false
+    },
+    {
+     "type": "product",
+     "img": "C4",
+     "x": 540,
+     "y": 1660,
+     "w": 380,
+     "seed": 0.4
+    },
+    {
+     "type": "headline",
+     "text": "BT 6.0",
+     "at": 0.05,
+     "until": [
+      "@twelve",
+      0,
+      -0.2
+     ],
+     "acc": [
+      "6.0"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "12 HOURS",
+     "at": [
+      "@twelve",
+      0,
+      0
+     ],
+     "col": "ember"
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "bg": "blush",
+   "real": true,
+   "shake": [
+    "@catch",
+    0,
+    -0.2
+   ],
+   "layers": [
+    {
+     "type": "stamp",
+     "text": "THE CATCH",
+     "y": 420,
+     "px": 96,
+     "at": [
+      "@catch",
+      0,
+      -0.2
+     ],
+     "hide": [
+      "@sixty",
+      0,
+      -0.1
+     ]
+    },
+    {
+     "type": "slider",
+     "x": 540,
+     "y": 700,
+     "w": 620,
+     "at": [
+      "@sixty",
+      0,
+      0
+     ],
+     "from": 1.0,
+     "to": 0.6,
+     "icons": "volume",
+     "readout": true
+    },
+    {
+     "type": "label",
+     "text": "VOLUME",
+     "x": 540,
+     "y": 820,
+     "px": 54,
+     "col": "ink",
+     "at": [
+      "@sixty",
+      0,
+      0.3
+     ]
+    },
+    {
+     "type": "speakerCube",
+     "x": 540,
+     "y": 1170,
+     "s": 0.8,
+     "at": 0.05,
+     "pulseAt": 0.05,
+     "rgbOffAt": [
+      "@lights",
+      0,
+      0.1
+     ]
+    },
+    {
+     "type": "product",
+     "img": "C1",
+     "x": 540,
+     "y": 1650,
+     "w": 230,
+     "seed": 0.4
+    },
+    {
+     "type": "headline",
+     "text": "AT 60 %",
+     "at": [
+      "@sixty",
+      0,
+      0
+     ],
+     "until": [
+      "@lights",
+      0,
+      -0.2
+     ],
+     "y": 380
+    },
+    {
+     "type": "headline",
+     "text": "LIGHTS OFF",
+     "at": [
+      "@lights",
+      0,
+      0
+     ],
+     "col": "wreck",
+     "y": 380
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "xfade": true,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "scoreTable",
+     "x": 540,
+     "y": 480,
+     "w": 940,
+     "total": "58/100",
+     "totalAt": "@f58",
+     "rows": [
+      {
+       "label": "PRICE",
+       "score": 12.5,
+       "max": 25,
+       "at": 0.2
+      },
+      {
+       "label": "CLAIM",
+       "score": 12,
+       "max": 20,
+       "at": 0.35
+      },
+      {
+       "label": "NEW",
+       "score": 8,
+       "max": 15,
+       "at": 0.5
+      },
+      {
+       "label": "LASTS",
+       "score": 7.5,
+       "max": 15,
+       "at": 0.65
+      },
+      {
+       "label": "CATCH",
+       "score": 8,
+       "max": 15,
+       "at": 0.8
+      },
+      {
+       "label": "BUY",
+       "score": 10,
+       "max": 10,
+       "at": 0.95
+      }
+     ]
+    },
+    {
+     "type": "product",
+     "img": "C2",
+     "x": 540,
+     "y": 1620,
+     "w": 260,
+     "seed": 0.4
+    },
+    {
+     "type": "headline",
+     "text": "OUR SCORE",
+     "at": 0.05
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "from": "it's",
+   "xfade": true,
+   "bg": "mint",
+   "real": true,
+   "layers": [
+    {
+     "type": "wordmark",
+     "y": 560,
+     "score": 58,
+     "scoreAt": 0.1,
+     "snapAt": [
+      "@spec6",
+      0,
+      -0.05
+     ],
+     "px": 125
+    },
+    {
+     "type": "pill",
+     "text": "DESK MUSIC, CHEAP",
+     "x": 540,
+     "y": 1090,
+     "w": 760,
+     "h": 96,
+     "at": "@want"
+    },
+    {
+     "type": "product",
+     "img": "C2",
+     "x": 540,
+     "y": 1620,
+     "w": 260,
+     "seed": 0.4
+    },
+    {
+     "type": "headline",
+     "text": "SPEC",
+     "at": [
+      "@spec6",
+      0,
+      0
+     ],
+     "until": [
+      "@foryou",
+      0,
+      -0.2
+     ],
+     "col": "ember",
+     "y": 260
+    },
+    {
+     "type": "headline",
+     "text": "FOR YOU",
+     "at": [
+      "@foryou",
+      0,
+      0
+     ],
+     "y": 260
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "xfade": true,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "C2",
+     "x": 860,
+     "y": 780,
+     "w": 220,
+     "seed": 0.4
+    },
+    {
+     "type": "product",
+     "img": "A1",
+     "x": 220,
+     "y": 780,
+     "w": 300,
+     "seed": 0.3
+    },
+    {
+     "type": "product",
+     "img": "B1",
+     "x": 540,
+     "y": 780,
+     "w": 250,
+     "seed": 0.6
+    },
+    {
+     "type": "speechBubble",
+     "x": 540,
+     "y": 1120,
+     "w": 640,
+     "h": 160,
+     "text": "MESSIEST DESK?",
+     "at": [
+      "@send",
+      0,
+      0.1
+     ]
+    },
+    {
+     "type": "rankBadge",
+     "n": 1,
+     "x": 300,
+     "y": 1520,
+     "r": 64,
+     "at": "@messiest"
+    },
+    {
+     "type": "rankBadge",
+     "n": 2,
+     "x": 540,
+     "y": 1520,
+     "r": 64,
+     "at": [
+      "@messiest",
+      0,
+      0.1
+     ]
+    },
+    {
+     "type": "rankBadge",
+     "n": 3,
+     "x": 780,
+     "y": 1520,
+     "r": 64,
+     "at": [
+      "@messiest",
+      0,
+      0.2
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "SEND THIS",
+     "at": 0.05,
+     "col": "ember"
+    }
+   ]
+  },
+  {
+   "endcard": true,
+   "bg": "paper",
+   "layers": [
+    {
+     "type": "wordmark",
+     "y": 900,
+     "score": 58,
+     "snapAt": 0.7
+    }
+   ]
+  }
+ ]
+}

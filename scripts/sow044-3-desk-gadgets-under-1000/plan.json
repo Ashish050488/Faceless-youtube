@@ -1,0 +1,235 @@
+[
+ {
+  "cue": "three0",
+  "line": 0,
+  "word": "three",
+  "offset": -0.1
+ },
+ {
+  "cue": "rupees",
+  "line": 0,
+  "word": "rupees",
+  "offset": -0.15,
+  "sfx": "thud"
+ },
+ {
+  "cue": "spec0",
+  "line": 0,
+  "word": "spec",
+  "offset": -0.1
+ },
+ {
+  "cue": "best",
+  "line": 0,
+  "word": "best",
+  "offset": -0.1
+ },
+ {
+  "cue": "last",
+  "line": 0,
+  "word": "last",
+  "offset": -0.1,
+  "sfx": "pop"
+ },
+ {
+  "cue": "one1",
+  "line": 1,
+  "word": "number",
+  "offset": -0.1
+ },
+ {
+  "cue": "keyb",
+  "line": 1,
+  "word": "keyboard",
+  "offset": -0.1
+ },
+ {
+  "cue": "p949",
+  "line": 1,
+  "word": "nine",
+  "offset": -0.1,
+  "sfx": "tick"
+ },
+ {
+  "cue": "portr1",
+  "line": 1,
+  "word": "portronics",
+  "offset": -0.1
+ },
+ {
+  "cue": "no1",
+  "line": 1,
+  "word": "no",
+  "offset": -0.1
+ },
+ {
+  "cue": "usb",
+  "line": 1,
+  "word": "usb",
+  "offset": -0.1
+ },
+ {
+  "cue": "spec1",
+  "line": 1,
+  "word": "spec",
+  "offset": -0.1
+ },
+ {
+  "cue": "two",
+  "line": 2,
+  "word": "number",
+  "offset": -0.1
+ },
+ {
+  "cue": "folds",
+  "line": 2,
+  "word": "folds",
+  "offset": -0.1
+ },
+ {
+  "cue": "wait",
+  "line": 2,
+  "word": "wait",
+  "offset": -0.1
+ },
+ {
+  "cue": "mouse2",
+  "line": 2,
+  "word": "mouse",
+  "offset": -0.1
+ },
+ {
+  "cue": "portr2",
+  "line": 2,
+  "word": "portronics",
+  "offset": -0.1
+ },
+ {
+  "cue": "p899a",
+  "line": 2,
+  "word": "eight",
+  "offset": -0.1,
+  "sfx": "tick"
+ },
+ {
+  "cue": "battery2",
+  "line": 2,
+  "word": "battery",
+  "offset": -0.1
+ },
+ {
+  "cue": "doesnt",
+  "line": 2,
+  "word": "doesn't",
+  "offset": -0.1
+ },
+ {
+  "cue": "wreck2",
+  "line": 2,
+  "word": "wreck",
+  "offset": -0.1
+ },
+ {
+  "cue": "verdict",
+  "line": 3,
+  "word": "verdict",
+  "offset": -0.1
+ },
+ {
+  "cue": "three4",
+  "line": 4,
+  "word": "number",
+  "offset": -0.1
+ },
+ {
+  "cue": "boat",
+  "line": 4,
+  "word": "boat",
+  "offset": -0.1
+ },
+ {
+  "cue": "p899b",
+  "line": 4,
+  "word": "eight",
+  "offset": -0.1,
+  "sfx": "tick"
+ },
+ {
+  "cue": "five",
+  "line": 4,
+  "word": "five",
+  "offset": -0.1
+ },
+ {
+  "cue": "bt6",
+  "line": 4,
+  "word": "bluetooth",
+  "offset": -0.1
+ },
+ {
+  "cue": "twelve",
+  "line": 4,
+  "word": "twelve",
+  "offset": -0.1
+ },
+ {
+  "cue": "catch",
+  "line": 5,
+  "word": "catch",
+  "offset": -0.1
+ },
+ {
+  "cue": "sixty",
+  "line": 5,
+  "word": "sixty",
+  "offset": -0.1
+ },
+ {
+  "cue": "lights",
+  "line": 5,
+  "word": "lights",
+  "offset": -0.1
+ },
+ {
+  "cue": "score",
+  "line": 6,
+  "word": "score",
+  "offset": -0.1
+ },
+ {
+  "cue": "f58",
+  "line": 6,
+  "word": "fifty",
+  "offset": -0.1
+ },
+ {
+  "cue": "spec6",
+  "line": 6,
+  "word": "spec",
+  "offset": -0.1
+ },
+ {
+  "cue": "want",
+  "line": 6,
+  "word": "want",
+  "offset": -0.1
+ },
+ {
+  "cue": "foryou",
+  "line": 6,
+  "word": "for",
+  "offset": -0.1
+ },
+ {
+  "cue": "send",
+  "line": 7,
+  "word": "send",
+  "offset": -0.1
+ },
+ {
+  "cue": "messiest",
+  "line": 7,
+  "word": "messiest",
+  "offset": -0.1
+ }
+]

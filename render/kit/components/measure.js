@@ -61,7 +61,8 @@ function calendar(ctx, cx, cy, lt, t0, mon, yr, from = ['NOV', '2026']) { // v2:
     ctx.restore(); ctx.textAlign = 'left'; };
   if (p < 0.5) draw(from[0], from[1], 1 - p * 2); else draw(mon, yr, (p - 0.5) * 2); }
 
-function slider(ctx, cx, y, w, lt, t0, from, to, { steps = 0, words = null } = {}) { // v2 (sow042): drop shadow, track hilite + sheen, minor ticks, shaded knob with glint + squash on arrival,
+function slider(ctx, cx, y, w, lt, t0, from, to, { steps = 0, words = null, icons = '', readout = false } = {}) { // v3 (sow044): `icons: 'volume'` = speaker icons (quiet left, loud right with waves) instead of suns; `readout` = live % bubble above the knob that rolls with it
+  // v2 (sow042): drop shadow, track hilite + sheen, minor ticks, shaded knob with glint + squash on arrival,
   // `steps` n = detent dots + the knob clicks through them (not a glide), `words` [left, right] small labels replace the two suns
   if (lt < t0 - 0.4) return; const dur = 0.5 + 0.12 * steps, raw = prog(lt, t0, t0 + dur), kk = Math.min(steps, Math.floor(raw * steps) + 1), loc = (lt - t0) - (kk - 1) * dur / Math.max(1, steps);
   const v = steps ? lerp(from, to, lt <= t0 ? 0 : raw >= 1 ? 1 : (kk - 1 + clamp(K.spr(loc, 18, 0.55), 0, 1.08)) / steps) : lerp(from, to, easeInOut(raw));
@@ -77,7 +78,13 @@ function slider(ctx, cx, y, w, lt, t0, from, to, { steps = 0, words = null } = {
   ctx.beginPath(); ctx.arc(-10, -11, 7, 0, Math.PI * 2 - 1e-4); ctx.fillStyle = 'rgba(255,255,255,0.95)'; ctx.fill(); ctx.restore(); // glint
   if (raw >= 1) { ctx.save(); ctx.translate(kx, y); K.burst(ctx, lt, t0 + 0.5 + 0.12 * steps, { n: 8, r0: 36, r1: 90, size: 6, col: C.mari, seed: 4 }); ctx.restore(); }
   if (words) { font(ctx, 44, 'head'); ctx.textBaseline = 'middle'; ctx.fillStyle = '#5E5750'; ctx.textAlign = 'center'; ctx.fillText(words[0], cx - w / 2 + 40, y - 66); ctx.fillStyle = C.ink; ctx.fillText(words[1], cx + w / 2 - 40, y - 66); }
+  else if (icons === 'volume') for (const [sx, sz, nw] of [[cx - w / 2 - 74, 0.8, 0], [cx + w / 2 + 78, 1, 2]]) { ctx.save(); ctx.translate(sx, y); ctx.scale(sz, sz);
+    ctx.beginPath(); ctx.moveTo(-26, -12); ctx.lineTo(-12, -12); ctx.lineTo(6, -28); ctx.lineTo(6, 28); ctx.lineTo(-12, 12); ctx.lineTo(-26, 12); ctx.closePath(); ctx.fillStyle = C.ink; ctx.fill();
+    for (let k = 1; k <= nw; k++) { ctx.beginPath(); ctx.arc(4, 0, 12 + k * 13, -0.8, 0.8); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke(); } ctx.restore(); }
   else { sun(ctx, cx - w / 2 - 70, y, 16, lt + 9, 0, 0.4); sun(ctx, cx + w / 2 + 74, y, 22, lt + 9, 0, 1); }
+  if (readout && lt > t0 - 0.4) { const pct = Math.round(v * 100), e = clamp((lt - t0 + 0.4) / 0.25); ctx.save(); ctx.globalAlpha *= e; ctx.translate(kx, y - 92); ctx.scale(sq, 1 / sq);
+    ctx.beginPath(); rr(ctx, -70, -34, 140, 68, 22); ctx.moveTo(-14, 33); ctx.lineTo(0, 52); ctx.lineTo(14, 33); ctx.fillStyle = C.ink; ctx.fill();
+    font(ctx, 44, 'head'); ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(pct + ' %', 0, 2); ctx.restore(); }
   ctx.restore(); }
 const box_ = (ctx, x, y, w, h, r, fill, lw = 9) => { ctx.beginPath(); rr(ctx, x, y, w, h, r); ctx.fillStyle = fill; ctx.fill(); ctx.lineWidth = lw; ctx.strokeStyle = C.ink; ctx.stroke(); };
 const enter_ = (ctx, lt, t0) => { const f = K.pop(lt, t0); ctx.scale(f || 0.001, f || 0.001); return f > 0; };

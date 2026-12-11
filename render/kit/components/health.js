@@ -20,7 +20,7 @@ function zoneBar(ctx, cx, y, lt, t0, dark) { dark = false; // heart-rate zones; 
     rr(ctx, x, y + (1 - e) * 30 + lift, 132, hl ? 110 : 80, 22); ctx.fillStyle = cols[i]; ctx.fill(); ctx.strokeStyle = C.ink; ctx.lineWidth = hl ? 8 : 5; ctx.stroke(); ctx.restore(); }
 }
 function colourDots(ctx, cx, y, lt, ts, cur, cols) { cols.forEach((c, i) => { const e = spr(lt - ts[i], 16), f = pop(lt, ts[i]) || 0, on = i === cur; ctx.save(); ctx.translate(cx - 320 + i * 160, y); ctx.scale(e * (on ? 1.25 : 1) * (f || 1), e * (on ? 1.25 : 1) * (f || 1)); ctx.beginPath(); ctx.arc(0, 0, 50, 0, 7); ctx.fillStyle = c; ctx.fill(); ctx.strokeStyle = C.ink; ctx.lineWidth = on ? 10 : 7; ctx.stroke(); ctx.restore(); }); }
-function battery(ctx, cx, cy, lt, segs, tFill, dark, { max = 7, drainTo = -1, tDrain = 1e9, bolt = false, label = '', dots = true, labelTo = '' } = {}) { dark = false; // cell + day dots; segments fill one by one. v2 (sow032): drop shadow, terminal highlight, glass hilite + sheen, `bolt` = charging bolt pops in when full and pulses, `label` under the cell, `dots: false` hides the day dots
+function battery(ctx, cx, cy, lt, segs, tFill, dark, { max = 7, drainTo = -1, tDrain = 1e9, bolt = false, label = '', dots = true, labelTo = '', unknown = false } = {}) { dark = false; // cell + day dots; segments fill one by one. v2 (sow032): drop shadow, terminal highlight, glass hilite + sheen, `bolt` = charging bolt pops in when full and pulses, `label` under the cell, `dots: false` hides the day dots
   const col = dark ? C.paper : C.ink, w = 620, h = 190;
   ctx.save(); ctx.lineJoin = 'round'; ctx.save(); ctx.shadowColor = 'rgba(21,19,18,0.16)'; ctx.shadowBlur = 26; ctx.shadowOffsetY = 12; rr(ctx, cx - w / 2, cy - h / 2, w, h, 36); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.restore(); rr(ctx, cx - w / 2, cy - h / 2, w, h, 36); ctx.lineWidth = 12; ctx.strokeStyle = col; ctx.stroke(); rr(ctx, cx + w / 2 + 8, cy - 44, 30, 88, 12); ctx.fillStyle = col; ctx.fill();
   let n = 0; for (let i = 0; i < max; i++) if (lt >= tFill + i * 0.11) n = i + 1; n = Math.min(n, segs);
@@ -30,6 +30,13 @@ function battery(ctx, cx, cy, lt, segs, tFill, dark, { max = 7, drainTo = -1, tD
     const x = cx - w / 2 + 24 + i * (sw + 10), tq = tDrain + (segs - 1 - i) * 0.1, q = clamp((lt - tq) / 0.5); ctx.save(); ctx.setLineDash([12, 10]); ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(229,72,77,0.55)'; rr(ctx, x + 4, cy - h / 2 + 28, sw - 8, h - 56, 12); ctx.stroke(); ctx.restore();
     if (q > 0 && q < 1) { ctx.save(); ctx.globalAlpha *= 1 - q; ctx.fillStyle = C.wreck; ctx.beginPath(); ctx.arc(x + sw / 2, cy + h / 2 + 10 + q * 90, 10, 0, Math.PI * 2 - 1e-4); ctx.fill(); ctx.restore(); } }
   for (let i = 0; i < n; i++) { const f = pop(lt, tFill + i * 0.11) || 1; ctx.save(); const x = cx - w / 2 + 24 + i * (sw + 10); ctx.translate(x + sw / 2, cy); ctx.scale(f, f); rr(ctx, -sw / 2, -h / 2 + 24, sw, h - 48, 14); ctx.fillStyle = n <= 3 && drainTo >= 0 ? C.wreck : C.mari; ctx.fill(); ctx.restore(); }
+  if (unknown && lt > tFill) { // v4 (sow044): `unknown` = no published figure: dashed ghost cells light up in a slow scan + a blinking wreck-red "?"
+    for (let i = 0; i < max; i++) { const x = cx - w / 2 + 24 + i * (sw + 10), sc = Math.max(0, 1 - Math.abs(((lt - tFill) * 3) % (max + 3) - i) / 1.5);
+      ctx.save(); ctx.setLineDash([12, 10]); ctx.lineWidth = 5; ctx.strokeStyle = `rgba(140,132,124,${0.45 + 0.4 * sc})`; rr(ctx, x + 4, cy - h / 2 + 28, sw - 8, h - 56, 12); ctx.stroke(); ctx.restore();
+      if (sc > 0) { ctx.save(); ctx.globalAlpha *= 0.25 * sc; ctx.fillStyle = C.mari; rr(ctx, x + 4, cy - h / 2 + 28, sw - 8, h - 56, 12); ctx.fill(); ctx.restore(); } }
+    const qe = K.spr(lt - tFill - 0.15, 14, 0.45), bl = 0.75 + 0.25 * Math.sin((lt - tFill) * 6);
+    ctx.save(); ctx.translate(cx, cy + 4); ctx.scale(qe * bl, qe * bl); ctx.rotate(Math.sin(lt * 2.2) * 0.06); L.font(ctx, 150, 'logo'); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.lineWidth = 16; ctx.lineJoin = 'round'; ctx.strokeStyle = '#FFFFFF'; ctx.strokeText('?', 0, 0); ctx.fillStyle = C.wreck; ctx.fillText('?', 0, 0); ctx.restore(); }
   ctx.fillStyle = 'rgba(255,255,255,0.5)'; rr(ctx, cx + w / 2 + 14, cy - 36, 8, 40, 4); ctx.fill(); // terminal highlight
   K.hilite(ctx, () => rr(ctx, cx - w / 2 + 6, cy - h / 2 + 6, w - 12, h - 12, 30), cx - w / 2, cy - h / 2, w, h, { a: 0.18, shade: 0.06 });
   K.sheen(ctx, () => rr(ctx, cx - w / 2 + 6, cy - h / 2 + 6, w - 12, h - 12, 30), cx - w / 2, cy - h / 2, w, h, lt - tFill, { every: 2.8, a: 0.35 });
