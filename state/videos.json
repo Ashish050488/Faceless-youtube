@@ -897,7 +897,7 @@
   "slug": "sow044-3-desk-gadgets-under-1000",
   "slot": "day",
   "for_date": "2026-12-11",
-  "status": "scripted",
+  "status": "uploaded",
   "scripted_at": "2026-12-11T05:50Z",
   "publish_at": "2026-12-11T13:00:00Z",
   "title": "3 Desk Gadgets Under ₹1,000 — One FOLDS in Half 🖱️",
@@ -905,6 +905,12 @@
   "category": "3 audio / desk picks",
   "subniche": "desk / WFH",
   "price": "₹949 / ₹899 / ₹899 (Portronics + boAt stores, 11 Dec 2026)",
-  "verdict": "SPEC 58 (boAt Stone 120); stamps SPEC / WRECK / SPEC"
+  "verdict": "SPEC 58 (boAt Stone 120); stamps SPEC / WRECK / SPEC",
+  "id": "ZgHVZKdpn8M",
+  "privacy": "private",
+  "uploaded_at": "2026-12-11T05:43:03Z",
+  "size_mb": 18.6,
+  "seconds": 57.27,
+  "comment_posted": false
  }
 ]
