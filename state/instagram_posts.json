@@ -1846,5 +1846,29 @@
       "cover": "logo"
     },
     "youtube_id": null
+  },
+  {
+    "date": "2026-12-11",
+    "slot": "13:43 IST",
+    "posted_at": "~1:46 PM IST",
+    "type": "single",
+    "category": "two-wheelers (India launch)",
+    "topic": "Italjet Dragster range in India; Dragster 700 at ₹14.20 lakh",
+    "status": "published",
+    "postId": "1c73ad82-c1b2-4a13-8c85-f6b964e17a45",
+    "platformPostId": "17970463473228049",
+    "permalink": "https://www.instagram.com/p/DgzRsMElbaa/",
+    "sources": [
+      "https://www.autocarindia.com/bike-news/italjet-dragster-range-launched-prices-starts-from-rs-599-lakh-441516",
+      "https://www.bikedekho.com/news/breaking-italjet-dragster-300-dragster-459-dragster-700-launched-in-india-from-rs-599-lakh-20770"
+    ],
+    "images": [
+      "Italjet official product image (italjet.com, Dragster 700)"
+    ],
+    "test_vars": {
+      "hook": "price highlighted",
+      "image": "official product photo"
+    },
+    "youtube_id": null
   }
 ]
