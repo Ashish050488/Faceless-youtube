@@ -1,0 +1,174 @@
+{
+ "id": "sow044-3-desk-gadgets-under-1000",
+ "format": "short",
+ "export": "PRODUCTION_SPEC §6 (1080×1920, ≤ 20 MB)",
+ "rules": "PRODUCTION_SPEC §1/§3/§9 + §10 Motion v2 + safe space; flat LIGHT backgrounds; Portronics + boAt store images (credit 'Images: Portronics, boAt'); crop away baked-in marketing text, show our own 1–3 words; a detailed 2-D object in every shot; every price on screen when said with small caption '<brand> store, 11 Dec'; progress pips 1/2/3 from the open loop on; each item gets its SPEC/WRECK stamp the moment its verdict is said; watermark below content; logo end card; audio LOCKED. Length 45–55 s target, HARD CAP 58 s. Never show MRP or a discount %. No sound-quality / typing-feel claims on screen.",
+ "category": "3 audio / desk picks",
+ "subniche": "desk / WFH",
+ "numbers_shown": [
+  "₹1,000",
+  "₹949",
+  "2-in-1",
+  "2.4 GHz",
+  "1600 DPI (small)",
+  "₹899",
+  "3200 DPI (small)",
+  "Hours: ?",
+  "₹899",
+  "5 W",
+  "BT 6.0",
+  "12 h",
+  "60 %",
+  "IPX4 (small)",
+  "58/100"
+ ],
+ "official_clips": "none (store stills only)",
+ "palette_for_this_video": "paper main; sky for feature beats; blush for WRECK stamp and THE CATCH; mint for SPEC",
+ "assets": "assets_sources.md (A1–A3 Portronics Key Air Combo, B1–B7 Portronics Toad Fold, C1–C4 boAt Stone 120)",
+ "new_objects": "Add to render/kit/OBJECTS.md if missing: keyboardFull (full-size keyboard with number pad, keys light in a wave), mouseFold (mouse side view that hinges flat ↔ curved), speakerCube (cube speaker with pulsing cone, RGB ring that can switch off). Reuse: rankBadge, progressPips, priceTag, battery, crossMark, usbPort, questionStamp, speechBubble, slider, earWaves, cables, laptopOutline, stamp (SPEC/WRECK), scoreTable.",
+ "thumbnail": {
+  "words": "3 UNDER ₹1,000",
+  "number": "₹1,000",
+  "emotion_object": "WRECK stamp tilted on the small folded mouse (B7) at the side",
+  "image": "C3 boAt Stone 120 BIG, centred directly under the words (≥ 55 % of frame width); A1 keyboard combo and B7 Toad Fold small at the lower corners — no empty band anywhere",
+  "note": "complements the title (title names the folding mouse; poster sells the price cap)"
+ },
+ "scenes": [
+  {
+   "anchor": "Three desk gadgets under a thousand rupees.",
+   "bg": "paper",
+   "image": "C1 (boAt Stone 120) cut out BIG centre 60% width; A1 (Key Air Combo) and B1 (Toad Fold) small left/right behind it",
+   "object": "priceTag '< ₹1,000' slams top; laptopOutline faint desk line under the products",
+   "text": "UNDER ₹1,000",
+   "sfx": "pop x3",
+   "note": "frame 0 = 9:16 poster held 6–8 frames (PRODUCTION_SPEC §9 seamless thumbnail→video); last frame loops back to it",
+   "n": 1
+  },
+  {
+   "anchor": "Spec… or wreck? Best one's last.",
+   "bg": "paper",
+   "image": "A1, B1 slide off; C1 hidden behind questionStamp in slot 3",
+   "object": "SPEC/WRECK stamps flicker over slot 3; progressPips ○○○ appear top (stay all video)",
+   "text": "SPEC OR WRECK?",
+   "sfx": "whoosh",
+   "n": 2
+  },
+  {
+   "anchor": "Number one. A keyboard and a mouse, for nine forty-nine!",
+   "bg": "sky",
+   "image": "A1 cut out 75% centred, slow push-in",
+   "object": "rankBadge '1'; keyboardFull (NEW: full-size keyboard outline with number pad, keys light up left→right) + small mouse icon; priceTag '₹949' swings in; caption 'Portronics store, 11 Dec'",
+   "text": "₹949 · 2-IN-1",
+   "sfx": "cash ding",
+   "n": 3
+  },
+  {
+   "anchor": "Portronics Key Air Combo. No Bluetooth, though.",
+   "bg": "sky",
+   "image": "A3 (2.4 GHz keyboard shot) cut out 55% left, crop away baked-in marketing text",
+   "object": "name pill 'Portronics Key Air Combo'; Bluetooth icon with crossMark; small chip '2.4 GHz · 1 receiver'; chip 'up to 1600 DPI' small",
+   "text": "NO BLUETOOTH",
+   "sfx": "buzz soft",
+   "n": 4
+  },
+  {
+   "anchor": "You'll need a USB port. It's a spec.",
+   "bg": "mint",
+   "image": "A1 cut out 50%",
+   "object": "usbPort with a tiny receiver plugging in (plugAt); SPEC stamp slams on item 1; pip 1 fills",
+   "text": "SPEC",
+   "sfx": "stamp",
+   "n": 5
+  },
+  {
+   "anchor": "Number two folds in half. Wait, a mouse?",
+   "bg": "sky",
+   "image": "B1 then B7 (folded travel shot) cut out 70% centred",
+   "object": "rankBadge '2'; mouseFold (NEW: side-view mouse outline that hinges flat ↔ curved, foldAt/unfoldAt); speechBubble '?!'",
+   "text": "IT FOLDS",
+   "sfx": "click-snap",
+   "n": 6
+  },
+  {
+   "anchor": "Portronics Toad Fold, eight ninety-nine.",
+   "bg": "sky",
+   "image": "B2 cut out 60% right",
+   "object": "priceTag '₹899'; caption 'Portronics store, 11 Dec'; small chips 'Bluetooth + 2.4 GHz', 'up to 3200 DPI', 'USB-C'",
+   "text": "₹899",
+   "sfx": "cash ding",
+   "n": 7
+  },
+  {
+   "anchor": "Battery life? Portronics doesn't say. It's a wreck.",
+   "bg": "blush",
+   "image": "B1 cut out 45%",
+   "object": "battery object with '?' instead of hours (empty, blinking); questionStamp 'HOURS?'; WRECK stamp slams on item 2; pip 2 fills",
+   "text": "HOURS: ?",
+   "sfx": "stamp low",
+   "n": 8
+  },
+  {
+   "anchor": "Follow for one honest verdict a day.",
+   "bg": "paper",
+   "image": "none (logo k mark small)",
+   "object": "follow pill with bell, pips 1–2 filled, 3 pulsing",
+   "text": "FOLLOW",
+   "sfx": "tick",
+   "n": 9
+  },
+  {
+   "anchor": "Number three. Boat Stone one-twenty, eight ninety-nine.",
+   "bg": "sky",
+   "image": "C3 (3240 px hero) cut out 80% centred, questionStamp from slot 3 bursts away",
+   "object": "rankBadge '3'; priceTag '₹899'; caption 'boAt store, 11 Dec'; name pill 'boAt Stone 120'",
+   "text": "₹899",
+   "sfx": "reveal whoosh + ding",
+   "n": 10
+  },
+  {
+   "anchor": "Five watts, Bluetooth six, twelve hours of music!",
+   "bg": "sky",
+   "image": "C4 cut out 60% left",
+   "object": "speakerCube (NEW: small cube speaker outline with pulsing cone + earWaves; RGB ring glows); three counters pop: '5 W', 'BT 6.0', battery fills 0→12 h; tiny chips 'IPX4', '2-inch driver'",
+   "text": "5 W · 12 H",
+   "sfx": "bass thump",
+   "n": 11
+  },
+  {
+   "anchor": "Here's the catch. That's at sixty percent volume, lights off.",
+   "bg": "blush",
+   "image": "C1 cut out 45% right, RGB glow on its ring turns OFF",
+   "object": "volume slider stops at 60% (slider object); battery '12 h' gets an asterisk pill '@60% · RGB off'; RGB ring of speakerCube switches off",
+   "text": "@60% · LIGHTS OFF",
+   "sfx": "power-down",
+   "n": 12
+  },
+  {
+   "anchor": "By our score? Fifty-eight out of a hundred. It's a spec.",
+   "bg": "mint",
+   "image": "C1 cut out 50% left",
+   "object": "scoreTable counts up to 58/100; SPEC stamp; pip 3 fills; k snaps upright",
+   "text": "SPEC SCORE 58",
+   "sfx": "stamp + chime",
+   "n": 13
+  },
+  {
+   "anchor": "Want music at your desk on a budget? It's for you.",
+   "bg": "mint",
+   "image": "C1 on laptopOutline desk line",
+   "object": "speakerCube earWaves gentle",
+   "text": "DESK MUSIC",
+   "sfx": "soft",
+   "n": 14
+  },
+  {
+   "anchor": "Send this to your friend with the messiest desk.",
+   "bg": "paper",
+   "image": "all three small in a row A1 B1 C1 with their stamps (SPEC / WRECK / SPEC 58)",
+   "object": "share arrow; cables tangle object (cables) on a desk line untangles; then loop back to the frame-0 poster",
+   "text": "SEND THIS 👇",
+   "sfx": "whoosh to loop",
+   "n": 15
+  }
+ ]
+}
