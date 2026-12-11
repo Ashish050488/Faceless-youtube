@@ -1870,5 +1870,33 @@
       "image": "official product photo"
     },
     "youtube_id": null
+  },
+  {
+    "date": "2026-12-11",
+    "slot": null,
+    "posted_at": "~6:39 PM IST",
+    "type": "reel_crosspost",
+    "category": "desk gadgets (under ₹1,000)",
+    "topic": "3 desk gadgets under ₹1,000: Portronics Key Air Combo, Toad Fold, boAt Stone 120 (YouTube Short ZgHVZKdpn8M)",
+    "status": "published",
+    "mcpJobId": "job_999dd0a7-736c-44c3-8d81-7490f2da0c90",
+    "platformPostId": "17897279184617827",
+    "permalink": "https://www.instagram.com/reel/DgzzPejTYim/",
+    "sources": [
+      "Portronics store",
+      "boAt store",
+      "FoneArena",
+      "Business Today",
+      "Smartprix"
+    ],
+    "images": [
+      "Portronics",
+      "boAt"
+    ],
+    "test_vars": {
+      "ai_label": true,
+      "format": "3-item roundup"
+    },
+    "youtube_id": "ZgHVZKdpn8M"
   }
 ]
