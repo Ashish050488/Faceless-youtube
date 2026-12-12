@@ -1925,5 +1925,30 @@
       "cover": "logo"
     },
     "youtube_id": null
+  },
+  {
+    "date": "2026-12-12",
+    "slot": "13:43 IST",
+    "posted_at": "~1:47 PM IST",
+    "type": "single",
+    "category": "cybersecurity",
+    "topic": "Maryland state of emergency after suspected AI cyberattack on unemployment system (17+ states hit)",
+    "status": "published",
+    "postId": "e30dc191-1f0a-452b-9a5e-60869a38cf34",
+    "platformPostId": "18457052170132099",
+    "permalink": "https://www.instagram.com/p/Dg12gUbEQA8/",
+    "sources": [
+      "https://www.cbsnews.com/baltimore/news/governor-wes-moore-marylands-response-unemployment-system-cyberattack/",
+      "https://www.wbaltv.com/article/maryland-unemployment-portal-cyberattack-governor-responds/74675403",
+      "https://www.wypr.org/wypr-news/2026-12-11/maryland-gov-wes-moore-declares-state-of-emergency-amid-nationwide-cyberattacks"
+    ],
+    "images": [
+      "Flag of Maryland (Wikimedia Commons, Flag_of_Maryland.svg)"
+    ],
+    "test_vars": {
+      "hook": "emergency + AI highlighted",
+      "image": "state flag"
+    },
+    "youtube_id": null
   }
 ]
