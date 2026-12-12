@@ -1950,5 +1950,29 @@
       "image": "state flag"
     },
     "youtube_id": null
+  },
+  {
+    "date": "2026-12-12",
+    "slot": null,
+    "posted_at": "~6:38 PM IST",
+    "type": "reel_crosspost",
+    "category": "tablets / business PCs",
+    "topic": "HP 7 mm ElitePad tablet now $3,594 vs $2,719 announced (YouTube Short 4V_uUNfLnt8)",
+    "status": "published",
+    "mcpJobId": "job_2017d1bf-5b30-4c72-8bbc-2a60515605b9",
+    "platformPostId": "17879820627638991",
+    "permalink": "https://www.instagram.com/reel/Dg2X5suhjHa/",
+    "sources": [
+      "Notebookcheck",
+      "ITPro",
+      "tbreak"
+    ],
+    "images": [
+      "HP (via Notebookcheck)"
+    ],
+    "test_vars": {
+      "ai_label": true
+    },
+    "youtube_id": "4V_uUNfLnt8"
   }
 ]
