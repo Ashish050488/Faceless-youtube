@@ -913,5 +913,18 @@
   "seconds": 57.27,
   "comment_posted": true,
   "reel_requested": "2026-12-11T13:07Z"
+ },
+ {
+  "slug": "sow045-hp-elitepad-g2i",
+  "slot": "day",
+  "for_date": "2026-12-12",
+  "status": "scripted",
+  "scripted_at": "2026-12-12T06:05Z",
+  "publish_at": "2026-12-12T13:00:00Z",
+  "title": "HP's New Tablet Just Got $875 PRICIER 😳",
+  "format": "short",
+  "category": "core",
+  "price": "$3,594 HP US store (announced $2,719), 12 Dec 2026",
+  "verdict": "SPEC 58"
  }
 ]
