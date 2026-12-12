@@ -1898,5 +1898,32 @@
       "format": "3-item roundup"
     },
     "youtube_id": "ZgHVZKdpn8M"
+  },
+  {
+    "date": "2026-12-12",
+    "slot": "10:17 IST",
+    "posted_at": "~10:25 AM IST",
+    "type": "carousel",
+    "category": "AI models",
+    "topic": "OpenAI launches GPT-6.3 Astra (native audio/video understanding)",
+    "status": "published",
+    "postId": "2fda591f-cc1c-45f8-9bb6-990f6ea91996",
+    "platformPostId": "18389294464300231",
+    "permalink": "https://www.instagram.com/p/Dg1fe3BDZ7x/",
+    "sources": [
+      "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "https://www.cnbc.com/2026/12/11/openai-announces-gpt-6point3-astra-its-latest-ai-model.html",
+      "https://fortune.com/2026/12/11/openai-launches-new-frontier-model-gpt-6-3-ceo-sam-altman-says-it-is-not/",
+      "https://siliconangle.com/2026/12/11/openai-launches-flagship-gpt-6-3-model-with-efficiency-video-processing-improvements/"
+    ],
+    "images": [
+      "OpenAI logo (Wikimedia Commons, OpenAI_Logo.svg)"
+    ],
+    "test_vars": {
+      "slides": 7,
+      "verdict": "SPEC",
+      "cover": "logo"
+    },
+    "youtube_id": null
   }
 ]
