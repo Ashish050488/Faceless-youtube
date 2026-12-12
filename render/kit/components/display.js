@@ -198,5 +198,101 @@ function laptopOutline(ctx, lt, t0, { w = 560, label = '', screen = '', chargeAt
   if (label) txt(ctx, label, 0, h / 2 + dk + 80, 52, C.ink, fadeIn(lt, t0 + 0.1, 0.25));
 }
 
-Object.assign(K, { frameStrip, pixelGrid, monitorOutline, phoneOutline, laptopOutline });
+
+function tabletOutline(ctx, lt, t0, { w = 620, view = 'front', screen = '', label = '', folioAt = null, standFail = false, failAt = null, ramAt = null, ram = 64, ssdAt = null, flat = false } = {}) {
+  // (sow045) generic unbranded 13" 3:2 slate (thin bezel, camera dot, no logo), centre (0,0); `w` = long edge.
+  // view 'front': screen '' = own abstract wallpaper (soft colour blobs + light sweep) · 'specs' = three spec rows.
+  // view 'back': plain slab, camera bump top-left, 2 speaker slots; `ramAt` = centre turns into an X-ray panel
+  //   (green board, SoC die, 4 memory packages light marigold one by one, counter rolls 0 → `ram` GB);
+  //   `ssdAt` = a hatch (lower right) opens, the M.2 SSD slides out, a new one (marigold label) slides in, hatch
+  //   closes, green tick (≈ 1.9 s).
+  // view 'side': edge-on slab (two USB-C notches) on a desk line; pivot = back-bottom edge. `standFail` + `failAt`: a dashed
+  //   ghost kickstand + red ✕ appear at failAt, the slate wobbles, tips backwards flat with a thud (+0.95 s).
+  //   `folioAt`: starts lying flat (`flat` or after standFail), the keyboard folio slides in under it, the slate lifts
+  //   onto it and the stand flap props it at 62° (flap line draws on), click + green tick (+1.0 s).
+  const f = K.pop(lt, t0); if (!f) return; const h = w / 1.5, lw = Math.max(6, w / 80);
+  ctx.save(); ctx.globalAlpha *= fadeIn(lt, t0); ctx.scale(f, f); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  const tick = (x, y, r, at) => { if (at == null || lt < at) return; const me = K.spr(lt - at, 16, 0.5); ctx.save(); ctx.translate(x, y); ctx.scale(lerp(1.6, 1, clamp(me)), lerp(1.6, 1, clamp(me)));
+    ctx.beginPath(); ctx.arc(0, 0, r, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = '#30A46C'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke();
+    ctx.lineWidth = r * 0.22; ctx.strokeStyle = C.paper; ctx.beginPath(); ctx.moveTo(-r * 0.45, 0); ctx.lineTo(-r * 0.1, r * 0.35); ctx.lineTo(r * 0.45, -r * 0.35); ctx.stroke(); ctx.restore();
+    K.burst(ctx, lt, at, { n: 9, r0: r * 1.2, r1: r * 2.3, size: 7, col: C.ink, seed: 5 }); };
+  const cross = (x, y, r, at) => { if (at == null || lt < at) return; const me = K.spr(lt - at, 17, 0.5); ctx.save(); ctx.translate(x, y); ctx.rotate(-0.08 + 0.03 * Math.sin(lt * 3)); ctx.scale(lerp(1.8, 1, clamp(me)), lerp(1.8, 1, clamp(me)));
+    for (const s of [1, -1]) { ctx.save(); ctx.rotate(s * Math.PI / 4); rr(ctx, -r, -r * 0.2, 2 * r, r * 0.4, r * 0.12); ctx.fillStyle = C.wreck; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fillRect(-r * 0.85, -r * 0.13, r * 1.7, r * 0.08); ctx.restore(); }
+    ctx.restore(); K.burst(ctx, lt, at, { n: 10, r0: r, r1: r * 2.2, size: 8, col: C.wreck, seed: 2 }); };
+  if (view === 'front' || view === 'back') {
+    const body = () => rr(ctx, -w / 2, -h / 2, w, h, w * 0.04);
+    ctx.save(); ctx.shadowColor = 'rgba(21,19,18,0.18)'; ctx.shadowBlur = 32; ctx.shadowOffsetY = 14; body(); ctx.fillStyle = view === 'back' ? '#55524F' : '#2B2826'; ctx.fill(); ctx.restore();
+    if (view === 'front') {
+      const sx = -w / 2 + w * 0.03, sy = -h / 2 + w * 0.03, sw = w - w * 0.06, sh = h - w * 0.06; ctx.save(); rr(ctx, sx, sy, sw, sh, w * 0.018); ctx.clip();
+      ctx.fillStyle = screen === 'specs' ? '#F4F2EE' : '#2F3550'; ctx.fillRect(sx, sy, sw, sh);
+      if (screen !== 'specs') { const blobs = [['#7C5CFF', -0.18, 0.05, 0.42], ['#FF6FA3', 0.12, -0.12, 0.36], ['#FFB224', 0.26, 0.2, 0.3], ['#3EC6E0', -0.3, -0.22, 0.28]];
+        blobs.forEach(([c, bx, by, br], i) => { const ox = 0.03 * Math.sin(lt * 0.7 + i * 1.7), oy = 0.03 * Math.cos(lt * 0.6 + i); const g = ctx.createRadialGradient((bx + ox) * w, (by + oy) * h, 0, (bx + ox) * w, (by + oy) * h, br * w);
+          g.addColorStop(0, c); g.addColorStop(1, 'rgba(47,53,80,0)'); ctx.fillStyle = g; ctx.fillRect(sx, sy, sw, sh); });
+        ctx.fillStyle = 'rgba(21,19,18,0.35)'; ctx.fillRect(sx, sy + sh - h * 0.07, sw, h * 0.07); for (let k = 0; k < 6; k++) { rr(ctx, -h * 0.17 + k * h * 0.06, sy + sh - h * 0.055, h * 0.04, h * 0.04, 4); ctx.fillStyle = k === 2 ? C.mari : 'rgba(250,248,245,0.7)'; ctx.fill(); } }
+      else { ['13" OLED', '120 HZ', 'MATTE'].forEach((s, i) => { const a = clamp((lt - t0 - 0.2 - i * 0.12) / 0.2); txt(ctx, s, 0, sy + sh * (0.3 + i * 0.25), Math.round(h * 0.13), C.ink, a); }); }
+      const swp = ((lt - t0) * 0.45) % 1.8 - 0.4; ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.beginPath(); ctx.moveTo(sx + swp * sw, sy); ctx.lineTo(sx + swp * sw + 80, sy); ctx.lineTo(sx + swp * sw - 60, sy + sh); ctx.lineTo(sx + swp * sw - 140, sy + sh); ctx.closePath(); ctx.fill();
+      ctx.restore(); ctx.beginPath(); ctx.arc(0, -h / 2 + w * 0.016, Math.max(3, w * 0.007), 0, 2 * Math.PI - 1e-4); ctx.fillStyle = '#6E6862'; ctx.fill(); // camera dot
+    } else {
+      K.hilite(ctx, body, -w / 2, -h / 2, w, h, { top: 0.3, a: 0.12, shade: 0.12 }); K.sheen(ctx, body, -w / 2, -h / 2, w, h, lt, { every: 3, a: 0.25 });
+      rr(ctx, -w / 2 + w * 0.05, -h / 2 + w * 0.05, w * 0.11, w * 0.11, w * 0.03); ctx.fillStyle = '#2B2826'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = C.ink; ctx.stroke(); // camera bump
+      ctx.beginPath(); ctx.arc(-w / 2 + w * 0.105, -h / 2 + w * 0.105, w * 0.03, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = '#151312'; ctx.fill(); ctx.strokeStyle = '#8C847C'; ctx.lineWidth = 3; ctx.stroke();
+      for (const sxx of [-1, 1]) { for (let k = 0; k < 5; k++) { rr(ctx, sxx * (w / 2 - w * 0.035) - 3, -h * 0.12 + k * h * 0.06, 6, h * 0.035, 3); ctx.fillStyle = '#2B2826'; ctx.fill(); } } // speaker slots
+      if (ramAt != null && lt >= ramAt) { const pw = w * 0.56, ph = h * 0.52, op = easeOut(prog(lt, ramAt, ramAt + 0.3)); // X-ray panel
+        ctx.save(); ctx.globalAlpha *= op; rr(ctx, -pw / 2, -ph / 2 - h * 0.04, pw, ph, 16); ctx.fillStyle = '#2F6E55'; ctx.fill(); ctx.save(); ctx.setLineDash([14, 10]); ctx.lineDashOffset = -lt * 40; ctx.lineWidth = 5; ctx.strokeStyle = C.mari; ctx.stroke(); ctx.restore();
+        ctx.strokeStyle = 'rgba(255,196,90,0.35)'; ctx.lineWidth = 2; for (let k = 0; k < 7; k++) { ctx.beginPath(); ctx.moveTo(-pw / 2 + 14, -ph / 2 - h * 0.04 + 18 + k * ph / 7); ctx.lineTo(pw / 2 - 14, -ph / 2 - h * 0.04 + 30 + k * ph / 7); ctx.stroke(); } // traces
+        const cy = -h * 0.04; rr(ctx, -pw * 0.11, cy - ph * 0.17, pw * 0.22, ph * 0.34, 8); ctx.fillStyle = '#3A3633'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = C.ink; ctx.stroke(); // SoC
+        rr(ctx, -pw * 0.07, cy - ph * 0.11, pw * 0.14, ph * 0.22, 5); ctx.fillStyle = '#8C847C'; ctx.fill();
+        for (let k = 0; k < 4; k++) { const cx = (k < 2 ? -1 : 1) * pw * 0.3, cyy = cy + (k % 2 ? 1 : -1) * ph * 0.2, on = lt >= ramAt + 0.3 + k * 0.18, ce = on ? K.spr(lt - ramAt - 0.3 - k * 0.18, 18, 0.5) : 0;
+          ctx.save(); ctx.translate(cx, cyy); ctx.scale(1 + 0.12 * (1 - Math.min(1, ce)) * (on ? 1 : 0), 1 + 0.12 * (1 - Math.min(1, ce)) * (on ? 1 : 0)); const cw = pw * 0.2, ch = ph * 0.26;
+          if (on) { ctx.save(); ctx.shadowColor = 'rgba(255,178,36,0.9)'; ctx.shadowBlur = 24; rr(ctx, -cw / 2, -ch / 2, cw, ch, 6); ctx.fillStyle = C.mari; ctx.fill(); ctx.restore(); }
+          rr(ctx, -cw / 2, -ch / 2, cw, ch, 6); ctx.fillStyle = on ? C.mari : '#26231F'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.fillStyle = on ? 'rgba(255,255,255,0.4)' : 'rgba(255,255,255,0.12)'; ctx.fillRect(-cw / 2 + 6, -ch / 2 + 5, cw - 12, ch * 0.18); ctx.restore(); }
+        const v = Math.round(ram * clamp((lt - ramAt - 0.3) / 0.62)); ctx.save(); font(ctx, Math.round(h * 0.11), 'head'); const s = v + ' GB', tw = ctx.measureText(s).width + 30; rr(ctx, -tw / 2, cy + ph / 2 + 10, tw, h * 0.15, 12); ctx.fillStyle = C.ink; ctx.fill(); ctx.fillStyle = C.mari; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, 0, cy + ph / 2 + 10 + h * 0.075); ctx.restore();
+        ctx.restore(); }
+      if (ssdAt != null) { const hx = w * 0.06, hy = h * 0.12, hw = w * 0.34, hh = h * 0.24, op = easeInOut(prog(lt, ssdAt, ssdAt + 0.3)) * (1 - easeInOut(prog(lt, ssdAt + 1.6, ssdAt + 1.8)));
+        const out1 = easeInOut(prog(lt, ssdAt + 0.3, ssdAt + 0.75)), swap = lt >= ssdAt + 0.95, in2 = easeInOut(prog(lt, ssdAt + 1.0, ssdAt + 1.5)), dx = swap ? lerp(w * 0.25, 0, in2) : lerp(0, w * 0.25, out1);
+        rr(ctx, hx, hy, hw, hh, 8); ctx.fillStyle = '#1E1C1A'; ctx.globalAlpha *= 1; ctx.save(); ctx.globalAlpha *= op; ctx.fill(); ctx.restore();
+        const sw = hw * 0.86, sh = hh * 0.44, sx0 = hx + hw * 0.07 + dx, sy0 = hy + hh / 2 - sh / 2, a = op > 0 || dx > 0 ? clamp(swap ? (lt - ssdAt - 0.95) / 0.08 : 1) : 0;
+        if (op > 0.02 || (dx > 1)) { ctx.save(); ctx.globalAlpha *= a; rr(ctx, sx0, sy0, sw, sh, 6); ctx.fillStyle = '#3F8F6B'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = C.ink; ctx.stroke();
+          for (let k = 0; k < 8; k++) { ctx.fillStyle = '#E8B84A'; ctx.fillRect(sx0 + 4, sy0 + 5 + k * (sh - 10) / 8, sw * 0.06, (sh - 10) / 8 - 2); } // gold pins
+          rr(ctx, sx0 + sw * 0.18, sy0 + sh * 0.18, sw * 0.28, sh * 0.64, 4); ctx.fillStyle = '#26231F'; ctx.fill(); rr(ctx, sx0 + sw * 0.52, sy0 + sh * 0.18, sw * 0.36, sh * 0.64, 4); ctx.fillStyle = swap ? C.mari : '#26231F'; ctx.fill(); ctx.restore(); }
+        // hatch door: slides down out of the way while open, outline always visible
+        const door = 1 - op; ctx.save(); rr(ctx, hx, hy, hw, hh, 8); ctx.clip(); ctx.fillStyle = '#5E5A56'; ctx.fillRect(hx, hy + hh * (1 - door), hw, hh * door + 1); ctx.restore();
+        rr(ctx, hx, hy, hw, hh, 8); ctx.save(); ctx.setLineDash([10, 8]); ctx.lineWidth = 3; ctx.strokeStyle = op > 0 ? C.mari : 'rgba(21,19,18,0.5)'; ctx.stroke(); ctx.restore();
+        for (const [px, py] of [[hx + 12, hy + 12], [hx + hw - 12, hy + hh - 12]]) { ctx.beginPath(); ctx.arc(px, py, 5, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = '#B9B2AA'; ctx.fill(); }
+        tick(hx + hw + w * 0.02, hy - hh * 0.35, w * 0.065, ssdAt + 1.85); }
+    }
+    body(); ctx.lineWidth = lw; ctx.strokeStyle = C.ink; ctx.stroke();
+    ctx.restore(); if (label) txt(ctx, label, 0, h / 2 + 80, 52, C.ink, fadeIn(lt, t0 + 0.1, 0.25)); return;
+  }
+  // ---- side view ----
+  const Ls = w * 0.667, t = Math.max(14, Ls * 0.04), deskY = Ls * 0.55, P0x = -Ls * 0.3;
+  ctx.save(); ctx.globalAlpha *= 0.18; ctx.fillStyle = C.ink; ctx.beginPath(); ctx.ellipse(Ls * 0.15, deskY + 10, w * 0.5, 10, 0, 0, 2 * Math.PI - 1e-4); ctx.fill(); ctx.restore();
+  ctx.beginPath(); ctx.moveTo(-w * 0.55, deskY); ctx.lineTo(w * 0.62, deskY); ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(21,19,18,0.55)'; ctx.stroke(); // desk line
+  let th = 84, px = P0x, py = deskY, wob = 0;
+  if (standFail) { const fa = failAt ?? t0 + 0.4; if (lt > fa) { const u = lt - fa; wob = u < 0.5 ? 4 * Math.sin(u * 28) * (u / 0.5) : 0; }
+    const tip = K.easeIn(prog(lt, fa + 0.5, fa + 0.95)), bnc = lt > fa + 0.95 ? 3 * Math.exp(-(lt - fa - 0.95) * 9) * Math.abs(Math.sin((lt - fa - 0.95) * 20)) : 0; th = lerp(84, 0, tip) + bnc + wob; }
+  let fe = 0, Bx = -w * 0.62; const Lb = Ls * 1.05, bt = Math.max(12, t * 0.8);
+  if (folioAt != null) { const sl = easeOut(prog(lt, folioAt, folioAt + 0.45)); Bx = lerp(-w * 0.62 - Lb, -Ls * 0.42, sl); fe = K.spr(lt - folioAt - 0.45, 12, 0.6); if (lt < folioAt + 0.45) fe = 0;
+    const tgx = Bx + Lb * 0.2 + t, tgy = deskY - bt; px = lerp(P0x, tgx, clamp(fe * 1.4)); py = lerp(deskY, tgy, clamp(fe * 1.4)); th = lerp(0, 62, fe); }
+  else if (flat) th = 0;
+  if (folioAt != null && lt >= folioAt) { ctx.save(); ctx.globalAlpha *= clamp((lt - folioAt) / 0.1); const base = () => rr(ctx, Bx, deskY - bt, Lb, bt, bt / 2);
+    base(); ctx.fillStyle = '#3A3633'; ctx.fill(); K.hilite(ctx, base, Bx, deskY - bt, Lb, bt, { top: 0.4, a: 0.25, shade: 0 }); base(); ctx.lineWidth = 5; ctx.strokeStyle = C.ink; ctx.stroke();
+    for (let k = 0; k < 9; k++) { rr(ctx, Bx + Lb * 0.12 + k * Lb * 0.07, deskY - bt - 5, Lb * 0.05, 6, 2); ctx.fillStyle = '#6E6862'; ctx.fill(); } ctx.restore(); }
+  const R = th * Math.PI / 180, dx = Math.cos(R), dy = -Math.sin(R), nx = -Math.sin(R), ny = -Math.cos(R); // slab along d, thickness toward the front (n)
+  if (folioAt != null && fe > 0.05) { const a = Ls * 0.52, sxp = px + dx * a, syp = py + dy * a, ex = Bx + Lb * 0.92, ey = deskY - bt, d = clamp((fe - 0.05) / 0.5);
+    ctx.beginPath(); ctx.moveTo(sxp, syp); ctx.lineTo(lerp(sxp, ex, d), lerp(syp, ey, d)); ctx.lineWidth = 10; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.lineWidth = 4; ctx.strokeStyle = '#6E6862'; ctx.stroke(); // stand flap
+    ctx.beginPath(); ctx.arc(sxp, syp, 7, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = C.mari; ctx.fill(); }
+  if (standFail) { const fa = failAt ?? t0 + 0.4; if (lt >= fa) { const ga = clamp((lt - fa) / 0.2) * (1 - 0.6 * clamp((lt - fa - 0.5) / 0.3)); const a = Ls * 0.5, gx = P0x + Math.cos(84 * Math.PI / 180) * a, gy = deskY - Math.sin(84 * Math.PI / 180) * a, ex = P0x + Ls * 0.42;
+      ctx.save(); ctx.globalAlpha *= ga; ctx.setLineDash([16, 12]); ctx.lineWidth = 8; ctx.strokeStyle = C.stone; ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(ex, deskY); ctx.stroke(); ctx.restore();
+      cross((gx + ex) / 2 + 30, (gy + deskY) / 2, Math.max(40, w * 0.075), fa); }
+    K.burst(ctx, lt, fa + 0.95, { n: 12, r0: 30, r1: Ls * 0.5, size: 8, col: C.ink, seed: 4 }); }
+  const slab = () => { ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + dx * Ls, py + dy * Ls); ctx.lineTo(px + dx * Ls + nx * t, py + dy * Ls + ny * t); ctx.lineTo(px + nx * t, py + ny * t); ctx.closePath(); };
+  ctx.save(); ctx.shadowColor = 'rgba(21,19,18,0.18)'; ctx.shadowBlur = 20; ctx.shadowOffsetY = 8; slab(); ctx.fillStyle = '#55524F'; ctx.fill(); ctx.restore();
+  ctx.beginPath(); ctx.moveTo(px + nx * t * 0.8, py + ny * t * 0.8); ctx.lineTo(px + dx * Ls + nx * t * 0.8, py + dy * Ls + ny * t * 0.8); ctx.lineWidth = Math.max(3, t * 0.25); ctx.strokeStyle = '#151312'; ctx.stroke(); // glass edge
+  for (const u of [0.22, 0.34]) { const cx = px + dx * Ls * u + nx * t * 0.45, cy = py + dy * Ls * u + ny * t * 0.45; ctx.save(); ctx.translate(cx, cy); ctx.rotate(-R); rr(ctx, -Ls * 0.035, -t * 0.22, Ls * 0.07, t * 0.44, t * 0.2); ctx.fillStyle = '#151312'; ctx.fill(); ctx.restore(); } // USB-C notches
+  slab(); ctx.lineWidth = 5; ctx.strokeStyle = C.ink; ctx.stroke();
+  if (folioAt != null) tick(Bx + Lb + w * 0.04, deskY - Ls * 0.62, w * 0.065, folioAt + 1.0);
+  ctx.restore(); if (label) txt(ctx, label, 0, deskY + 80, 52, C.ink, fadeIn(lt, t0 + 0.1, 0.25));
+}
+Object.assign(K, { frameStrip, pixelGrid, monitorOutline, phoneOutline, laptopOutline, tabletOutline });
 };

@@ -1,0 +1,181 @@
+[
+ {
+  "cue": "seven",
+  "line": 0,
+  "word": "seven",
+  "offset": -0.1
+ },
+ {
+  "cue": "eight",
+  "line": 0,
+  "word": "eight",
+  "offset": -0.1,
+  "sfx": "rise"
+ },
+ {
+  "cue": "pricier",
+  "line": 0,
+  "word": "pricier",
+  "offset": -0.1
+ },
+ {
+  "cue": "three1",
+  "line": 1,
+  "word": "three",
+  "offset": -0.1,
+  "sfx": "tick"
+ },
+ {
+  "cue": "price1",
+  "line": 1,
+  "word": "price",
+  "offset": -0.1,
+  "sfx": "tick"
+ },
+ {
+  "cue": "catch1",
+  "line": 1,
+  "word": "catch",
+  "offset": -0.1,
+  "sfx": "tick"
+ },
+ {
+  "cue": "sixty",
+  "line": 2,
+  "word": "sixty",
+  "offset": -0.1
+ },
+ {
+  "cue": "tablet2",
+  "line": 2,
+  "word": "tablet",
+  "offset": -0.1
+ },
+ {
+  "cue": "thirteen",
+  "line": 2,
+  "word": "thirteen",
+  "offset": -0.1
+ },
+ {
+  "cue": "oled",
+  "line": 2,
+  "word": "oled",
+  "offset": -0.1
+ },
+ {
+  "cue": "matte",
+  "line": 2,
+  "word": "matte",
+  "offset": -0.1
+ },
+ {
+  "cue": "ssd",
+  "line": 2,
+  "word": "ssd",
+  "offset": -0.1
+ },
+ {
+  "cue": "swappable",
+  "line": 2,
+  "word": "swappable",
+  "offset": -0.1
+ },
+ {
+  "cue": "verdict",
+  "line": 3,
+  "word": "verdict",
+  "offset": -0.1
+ },
+ {
+  "cue": "twenty",
+  "line": 4,
+  "word": "twenty",
+  "offset": -0.1,
+  "sfx": "blip"
+ },
+ {
+  "cue": "keyboard",
+  "line": 4,
+  "word": "keyboard",
+  "offset": -0.1
+ },
+ {
+  "cue": "pen",
+  "line": 4,
+  "word": "pen",
+  "offset": -0.1
+ },
+ {
+  "cue": "now",
+  "line": 4,
+  "word": "now",
+  "offset": -0.1
+ },
+ {
+  "cue": "store",
+  "line": 4,
+  "word": "store",
+  "offset": -0.1
+ },
+ {
+  "cue": "thirty",
+  "line": 4,
+  "word": "thirty",
+  "offset": -0.1
+ },
+ {
+  "cue": "catch",
+  "line": 5,
+  "word": "catch",
+  "offset": -0.1
+ },
+ {
+  "cue": "no",
+  "line": 5,
+  "word": "no",
+  "offset": -0.1
+ },
+ {
+  "cue": "folio",
+  "line": 5,
+  "word": "folio",
+  "offset": -0.1
+ },
+ {
+  "cue": "stand",
+  "line": 5,
+  "word": "stand",
+  "offset": -0.1
+ },
+ {
+  "cue": "fifty",
+  "line": 6,
+  "word": "fifty",
+  "offset": -0.1
+ },
+ {
+  "cue": "spec",
+  "line": 6,
+  "word": "spec",
+  "offset": -0.1
+ },
+ {
+  "cue": "company",
+  "line": 6,
+  "word": "company",
+  "offset": -0.1
+ },
+ {
+  "cue": "honest",
+  "line": 7,
+  "word": "honest",
+  "offset": -0.1
+ },
+ {
+  "cue": "pay",
+  "line": 7,
+  "word": "pay",
+  "offset": -0.1
+ }
+]

@@ -120,7 +120,8 @@ function dropTest(ctx, lt, t0, { h = 900, m = 2, dropAt = null, tickAt = null, l
 
 // thinSide: the drive seen edge-on (silver slab `w` wide, `t` px thick, USB-C port on the right end) between two caliper
 // jaws that slide in from above/below and clamp at clampAt (click + marigold flash on the gap); `label` under it
-function thinSide(ctx, lt, t0, { w = 640, t = 46, clampAt = null, label = '' } = {}) {
+function thinSide(ctx, lt, t0, { w = 640, t = 46, clampAt = null, label = '', mm = null } = {}) {
+  // v2 (sow045): `mm` = digital caliper readout on the beam (dark LCD, ember digits): reads the jaw gap, rolls down to `mm` as the jaws clamp, blinks once when locked
   if (lt < t0) return; const e = K.spr(lt - t0, 14, 0.6), tc = clampAt ?? t0 + 0.4, c = easeInOut(prog(lt, tc - 0.35, tc)), gap = lerp(170, 0, c);
   ctx.save(); ctx.globalAlpha *= clamp((lt - t0) / 0.15); ctx.translate(0, lerp(40, 0, e)); ctx.lineJoin = 'round';
   const sp = () => rr(ctx, -w / 2, -t / 2, w, t, t / 2); ctx.save(); ctx.translate(10, 14); sp(); ctx.fillStyle = 'rgba(21,19,18,0.16)'; ctx.fill(); ctx.restore();
@@ -132,6 +133,9 @@ function thinSide(ctx, lt, t0, { w = 640, t = 46, clampAt = null, label = '' } =
   for (const sg of [-1, 1]) { const y = sg * (t / 2 + gap) ; ctx.save(); ctx.translate(0, y); ctx.beginPath(); ctx.moveTo(bx - 30, 0); ctx.lineTo(w * 0.25, 0); ctx.lineTo(w * 0.25 - 40, sg * 46); ctx.lineTo(bx - 30, sg * 46); ctx.closePath(); ctx.fillStyle = METAL; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke();
     ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.fillRect(bx - 20, sg * 8, w * 0.25 - bx - 10, sg * 6); ctx.restore(); }
   if (lt >= tc) { const f = clamp(1 - (lt - tc) / 0.6); ctx.save(); ctx.globalAlpha *= 0.7 * f + 0.3; ctx.strokeStyle = C.mari; ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(w * 0.32, -t / 2 - 14); ctx.lineTo(w * 0.32, t / 2 + 14); ctx.stroke(); ctx.restore(); K.burst(ctx, lt, tc, { n: 8, r0: 40, r1: 130, size: 7, col: C.mari, seed: 9 }); }
+  if (mm != null) { const v = lerp(mm * 4.5, mm, c), ly = -360; ctx.save(); rr(ctx, bx - 70, ly - 44, 140, 88, 14); ctx.fillStyle = '#2B2826'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke();
+    rr(ctx, bx - 56, ly - 30, 112, 60, 8); ctx.fillStyle = '#3B4A3F'; ctx.fill(); const blink = lt >= tc && lt < tc + 0.25 && Math.floor((lt - tc) * 16) % 2;
+    if (!blink) { font(ctx, 44, 'head'); ctx.fillStyle = lt >= tc ? C.mari : '#C9E3C0'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(c <= 0 ? '--.-' : v.toFixed(lt >= tc ? 0 : 1), bx, ly + 2); } ctx.restore(); }
   if (label) txt(ctx, label, 0, 230, 56, C.ink);
   ctx.restore();
 }

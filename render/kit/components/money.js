@@ -18,7 +18,8 @@ function bundle(ctx, w, h, label, band, ink) {
   if (label) { let px = Math.round(h * 0.56); font(ctx, px, 'head'); while (ctx.measureText(label).width > bw - 24 && px > 20) { px -= 2; font(ctx, px, 'head'); }
     ctx.fillStyle = ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(label, 0, -h / 2 + 2); }
 }
-function billStack(ctx, lt, t0, { n = 3, label = '', plus = false, plusAt = null, w = 560, h = 90, gap = 14, every = 0.22 } = {}) {
+function billStack(ctx, lt, t0, { n = 3, label = '', plus = false, plusAt = null, w = 560, h = 90, gap = 14, every = 0.22, arrow = false } = {}) {
+  // v2 (sow045): `arrow` = with the "+" bundle a wreck-red up-arrow (ink outline, highlight) springs up beside the stack and bobs (price rise)
   const items = []; for (let i = 0; i < n; i++) items.push({ t: t0 + i * every, w, h, label, band: C.mari, ink: C.ink });
   if (plus) items.push({ t: plusAt ?? t0 + n * every + 0.15, w: w * 0.7, h: h * 0.8, label: '+', band: C.wreck, ink: C.ink });
   let y = 0;
@@ -26,6 +27,11 @@ function billStack(ctx, lt, t0, { n = 3, label = '', plus = false, plusAt = null
     ctx.save(); ctx.translate(0, y - (1 - clamp(d)) * 260); ctx.rotate((i % 2 ? 1 : -1) * 0.025); ctx.globalAlpha = clamp(d * 3);
     bundle(ctx, b.w, b.h, b.label, b.band, b.ink); ctx.restore(); }
     y -= b.h + gap; });
+  const ta = plusAt ?? t0 + n * every + 0.15; if (plus && arrow && lt >= ta) { const e = spr(lt - ta - 0.08, 15, 0.5), bob = 6 * Math.sin((lt - ta) * 5), ax = w / 2 + 70, ah = (h + gap) * (n + 0.8);
+    ctx.save(); ctx.translate(ax, lerp(60, 0, clamp(e)) + bob); ctx.globalAlpha *= clamp(e * 3); ctx.lineJoin = 'round';
+    const ar = () => { ctx.beginPath(); ctx.moveTo(-18, 0); ctx.lineTo(-18, -ah + 70); ctx.lineTo(-44, -ah + 70); ctx.lineTo(0, -ah); ctx.lineTo(44, -ah + 70); ctx.lineTo(18, -ah + 70); ctx.lineTo(18, 0); ctx.closePath(); };
+    ar(); ctx.fillStyle = C.wreck; ctx.fill(); K.hilite(ctx, ar, -44, -ah, 88, ah, { top: 0.25, a: 0.3, shade: 0 }); ar(); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.restore();
+    ctx.save(); ctx.translate(ax, -ah); K.burst(ctx, lt, ta + 0.2, { n: 8, r0: 30, r1: 90, size: 6, col: C.wreck, seed: 7 }); ctx.restore(); }
 }
 function finePrint(ctx, lt, t0, { claim = 'UP TO 2×*', note = '*WITH\nDLSS 4', zoomAt = null, w = 780, h = 520 } = {}) {
   const f = pop(lt, t0); if (!f) return;
