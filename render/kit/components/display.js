@@ -11,7 +11,13 @@ const fadeIn = (lt, t0, d = 0.15) => clamp((lt - t0) / d);
 const txt = (ctx, t, x, y, px, col, a = 1) => { ctx.save(); ctx.globalAlpha *= a; font(ctx, px, 'head'); ctx.fillStyle = col; ctx.textAlign = 'center'; ctx.fillText(t, x, y); ctx.restore(); }; // local (K.label's side-margin fit assumes page coords)
 const SUB = ['#E5484D', '#30A46C', '#3E63DD'];
 
-function frameStrip(ctx, lt, t0, { w = 900, hz = 1100, label = '', n = 4, k = 0.32, hzTo = null, slowAt = null, labelTo = null } = {}) { // strip centred at (0,0), 250 px tall
+function frameStrip(ctx, lt, t0, { w = 900, hz = 1100, label = '', n = 4, k = 0.32, hzTo = null, slowAt = null, labelTo = null, mark = '', markAt = null } = {}) {
+  // v3 (sow046): `mark` + `markAt`: an ember dimension bracket over one frame cell (end ticks, arrow heads) with a pill ("14 ms" = time per frame)
+  if (mark && markAt !== null && lt >= markAt) { const cw = (w - 40) / n, p = easeOut(prog(lt, markAt, markAt + 0.4)), y = -125 - 46, hw = cw / 2 * p; ctx.save(); ctx.strokeStyle = C.ember; ctx.fillStyle = C.ember; ctx.lineWidth = 6; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-hw, y); ctx.lineTo(hw, y); ctx.moveTo(-cw / 2, y - 18); ctx.lineTo(-cw / 2, y + 18); ctx.moveTo(cw / 2, y - 18); ctx.lineTo(cw / 2, y + 18); ctx.stroke();
+    if (p > 0.9) for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(s * cw / 2, y); ctx.lineTo(s * (cw / 2 - 22), y - 12); ctx.lineTo(s * (cw / 2 - 22), y + 12); ctx.closePath(); ctx.fill(); }
+    const e = K.spr(lt - markAt - 0.3, 16, 0.5); if (e > 0) { ctx.translate(0, y - 56); ctx.scale(lerp(0.5, 1, e), lerp(0.5, 1, e)); font(ctx, 52, 'head'); const tw = ctx.measureText(mark).width + 40; rr(ctx, -tw / 2, -36, tw, 72, 36); ctx.fillStyle = C.ember; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(mark, 0, 3); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; }
+    ctx.restore(); } // strip centred at (0,0), 250 px tall
   // v2 (sow034): `k` px/s per Hz (0.32 suits 1,000+ Hz; ~3 for 60–120 Hz); `slowAt` + `hzTo`: the strip brakes to the new
   // rate over 0.5 s (position integrates the speed, no jump), cells stutter (2 steps per cell), the frame turns wreck red
   // and `labelTo` replaces the label with a squash-bounce; motion streaks behind cells while fast.

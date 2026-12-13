@@ -37,7 +37,16 @@ function clockRing(ctx, cx, cy, r, lt, t0, hours, { col = C.mari, ticks = 0 } = 
   if (p >= 1 && hours >= 30) { const ph = ((lt - t0 - 0.5) % 1.6) / 1.6; ctx.save(); ctx.globalAlpha = 0.4 * (1 - ph); ctx.strokeStyle = col; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(cx, cy, (r + 14) * (1 + 0.25 * ph), 0, TAU); ctx.stroke(); ctx.restore(); }
   ctx.restore();
 }
-function bars(ctx, cx, base, lt, items, Hmax = 520) { // to scale: heights proportional to value (real data). v2: spring growth (exact after 0.9 s), axis + ticks, highlight, shadow, sheen, label pops
+function bars(ctx, cx, base, lt, items, Hmax = 520, bracket = null) { // v3 (sow046): `bracket` {from, to, text, at}: dimension bracket from the top of bar `from` down to bar `to` + ember pill ("−74%")
+  _bars(ctx, cx, base, lt, items, Hmax);
+  if (bracket && lt >= bracket.at) { const vmax = Math.max(...items.map(b => b.value)), n = items.length, gap = 80, bw = 160, x0 = cx - (n * bw + (n - 1) * gap) / 2, xr = x0 + n * bw + (n - 1) * gap + 50;
+    const yA = base - Hmax * items[bracket.from].value / vmax, yB = base - Hmax * items[bracket.to].value / vmax, p = easeOut(prog(lt, bracket.at, bracket.at + 0.45)), yb = lerp(yA, yB, p);
+    ctx.save(); ctx.strokeStyle = C.ember; ctx.fillStyle = C.ember; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.setLineDash([12, 9]); ctx.beginPath(); ctx.moveTo(x0 + bracket.from * (bw + gap) + bw, yA); ctx.lineTo(xr, yA); ctx.moveTo(x0 + bracket.to * (bw + gap) + bw, yB); ctx.lineTo(xr, yB); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(xr, yA); ctx.lineTo(xr, yb); ctx.stroke(); if (p > 0.9) { ctx.beginPath(); ctx.moveTo(xr, yB + 4); ctx.lineTo(xr - 16, yB - 22); ctx.lineTo(xr + 16, yB - 22); ctx.closePath(); ctx.fill(); }
+    const e = spr(lt - bracket.at - 0.35, 16, 0.5); if (e > 0) { ctx.translate(xr + 30, (yA + yB) / 2); ctx.scale(lerp(0.5, 1, e), lerp(0.5, 1, e)); font(ctx, 60, 'head'); const tw = ctx.measureText(bracket.text).width + 44; rr(ctx, 0, -42, tw, 84, 42); ctx.fillStyle = C.ember; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle'; ctx.fillText(bracket.text, 22, 3); ctx.textBaseline = 'alphabetic'; }
+    ctx.restore(); }
+}
+function _bars(ctx, cx, base, lt, items, Hmax) { // to scale: heights proportional to value (real data). v2: spring growth (exact after 0.9 s), axis + ticks, highlight, shadow, sheen, label pops
   const vmax = Math.max(...items.map(b => b.value)), n = items.length, gap = 80, bw = 160, x0 = cx - (n * bw + (n - 1) * gap) / 2, x1 = x0 + n * bw + (n - 1) * gap, tA = Math.min(...items.map(b => b.t0));
   if (lt >= tA) { ctx.save(); ctx.globalAlpha *= easeOut(prog(lt, tA, tA + 0.3)); ctx.strokeStyle = C.ink; ctx.lineWidth = 7; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(x0 - 40, base); ctx.lineTo(x1 + 40, base); ctx.stroke(); ctx.lineWidth = 4; for (let i = 0; i <= 4; i++) { const xx = lerp(x0 - 30, x1 + 30, i / 4); ctx.beginPath(); ctx.moveTo(xx, base); ctx.lineTo(xx, base + 14); ctx.stroke(); } ctx.restore(); }
