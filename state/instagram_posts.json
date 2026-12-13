@@ -1974,5 +1974,32 @@
       "ai_label": true
     },
     "youtube_id": "4V_uUNfLnt8"
+  },
+  {
+    "date": "2026-12-13",
+    "slot": "10:17 IST",
+    "posted_at": "~10:26 AM IST",
+    "type": "carousel",
+    "category": "AI apps / privacy",
+    "topic": "Bankrupt Character.AI sold to Smirks and Pangs; ombudsman flags data on 100M+ possible minors",
+    "status": "published",
+    "postId": "72adb05f-2909-4281-b60a-13e7c99a80e7",
+    "platformPostId": "18113665502223954",
+    "permalink": "https://www.instagram.com/p/Dg4EY5Llnwz/",
+    "sources": [
+      "https://www.engadget.com/2334587/characterai-reaches-a-deal-to-sell-whats-left-of-its-brand-and-business/",
+      "https://wisevoter.com/world/us/2026/12/11/character-ai-sale-privacy-ombudsman-report",
+      "https://mlq.ai/news/characterai-may-hold-data-on-100-million-minors-privacy-ombudsman-says/",
+      "https://ai.info/news/character-ai-platform-bankruptcy-auction-smirks-disney"
+    ],
+    "images": [
+      "Character.AI logo (Wikimedia Commons, Character.ai_2025_vector_logo.svg)"
+    ],
+    "test_vars": {
+      "slides": 7,
+      "verdict": "WRECK",
+      "cover": "logo"
+    },
+    "youtube_id": null
   }
 ]
