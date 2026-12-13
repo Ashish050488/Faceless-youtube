@@ -2001,5 +2001,28 @@
       "cover": "logo"
     },
     "youtube_id": null
+  },
+  {
+    "date": "2026-12-13",
+    "slot": "13:43 IST",
+    "posted_at": "~1:47 PM IST",
+    "type": "single",
+    "category": "travel / airlines (data breach)",
+    "topic": "Apexx payment-firm breach exposed 575,000+ Ryanair and Jet2 passengers",
+    "status": "published",
+    "postId": "3cb07b28-d3ae-42a4-8588-bfcc1c249841",
+    "platformPostId": "18124781761998605",
+    "permalink": "https://www.instagram.com/p/Dg4bSOcEaTG/",
+    "sources": [
+      "https://thenextweb.com/news/apexx-breach-exposes-575000-ryanair-and-jet2-passengers-wizz-air-also-hit",
+      "https://particle.news/story/more-than-575000-airline-customers-hit-in-apexx-linked-data-breach"
+    ],
+    "images": [
+      "Ryanair logo (Wikipedia, Ryanair_logo_2013(1).svg)"
+    ],
+    "test_vars": {
+      "hook": "number highlighted",
+      "image": "logo"
+    }
   }
 ]
