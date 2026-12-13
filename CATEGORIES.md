@@ -1,8 +1,8 @@
-# Categories (owner 2026-11-30): what the Mon/Wed/Fri Short is about
+# Categories (owner 2026-11-30): what the Mon/Fri Short is about (Wed = core from 16 Dec, state/schedule.md)
 
 Owner: "make a category for every day — like tech products under an amount — it gives us more space and variety; we
 still follow ours as well." Since 2026-12-07 (owner: "one video a day, nothing else") there is ONE Short a day at 6:30 PM IST:
-**Mon/Wed/Fri = the category below**, **Tue/Thu/Sat = our core** (the hottest new big-brand tech story with a verdict). Sunday is unchanged (long video only). Every video,
+**Mon/Fri = the category below**, **Tue/Wed/Thu/Sat = our core** (the hottest new big-brand tech story with a verdict). Sunday is unchanged (long video only). Every video,
 whatever its category, still gets a VERDICT.md score and the full-sentence verdict ("It's a spec." / "It's a wreck.").
 
 ## The category is the TOPIC, the verdict is the BRAND (owner 2026-12-01: "won't Spec or Wreck lose its value?")
@@ -21,7 +21,7 @@ Every category video is still a Spec-or-Wreck review — the category only decid
 |---|---|---|---|
 | Mon | **PC hardware pick** (from 14 Dec) | ONE PC part, peripheral or build gadget (GPU, CPU cooler, SSD, keyboard, case, mini PC) — new or odd, with a real number (price, watts, °C, fps) | "This $<price> <part> Does <odd thing> 🖥️" |
 | Tue | core | big-brand news review (WORKFLOW.md) | — |
-| Wed | **Everyday problem-solver** | ONE gadget that fixes a daily annoyance (car, bike, travel, home, desk) | "This Car Gadget Ends Phone Sliding Forever" |
+| Wed | core (from 16 Dec; problem-solver dropped 2026-12-13) | big-brand news review | — |
 | Thu | core | big-brand news review | — |
 | Fri | **3 audio / desk picks** | 3 earphones, speakers or desk/WFH gadgets in one budget | "3 Budget Earphones That Sound EXPENSIVE" |
 | Sat | core | big-brand news review | — |
@@ -34,6 +34,8 @@ Replaced by **PC hardware pick**, the next-best MEASURED type for our audience: 
 (2.8×, 6 Dec), and PC-hardware Shorts are this week's top competitor outliers (Neural Stack 34–39× own median). The ₹-price
 rotation below now applies to Wed/Fri only. Wed (problem-solver) and Fri (audio/desk) lost week 1 (83 vs 638, 124 vs 1,067);
 week 2 is decided 16 Dec.
+**2026-12-13 (weekly analysis):** Wed problem-solver lost week 2 too (sow042 57 vs sow043 646) → Wed = core from 16 Dec
+(state/schedule.md). Fri audio/desk is still open (sow044 333 vs sow045 309, both < 72 h) → decide 16 Dec.
 
 Rotate the price caps (₹500 → ₹1,000 → ₹2,000) and the sub-niche (desk, car, travel, phone accessories, audio,
 smart home) so no category repeats the same sub-niche two weeks in a row. Log category + sub-niche in

@@ -1,6 +1,25 @@
 # Learnings (newest first; only what still changes decisions — older notes are in git history)
 
 
+## 2026-12-13 — weekly analysis (state/analytics/2026-12-13.json; Analytics 17 Nov–10 Dec, data ≥ 72 h old)
+- MEASURED: 150 subs (+17 / −3 since 17 Nov; +2 in 7–10 Dec). 16,956 views, 3,300 watch min, 42.8 % avg viewed.
+  Shorts views since 17 Nov 16,853 (Analytics 90-day 106,822, of which ~90K are deleted pre-17-Nov videos).
+  Views/day with one Short/day: 274 / 232 / 380 / 335 / 184 / 702 (5–10 Dec) vs ~1,490 on 3–4 Dec (two Shorts/day).
+- MEASURED: traffic Shorts feed 11,164 (66 %), search 5,010 (30 %), subscribers 371. Countries US 2,593, IN 2,522, DE 729,
+  UK 642. Search is long-tail: top search earners are odd one-off products (Sony DAC 606, Kodak keychain tracker 592,
+  Fossil Doom watch 549) — INFERRED: niche "only video on it" products keep earning after the feed stops.
+- MEASURED: 45–60 s (n=25) 43.1 % viewed, 22 s avg, median 289 views; 61–68 s (n=10) 40.1 %, 25 s, 474; 82–99 s (n=2)
+  34.7 %, 32 s, 286. Avg view duration stays 22–25 s whatever the length. CAPS+emoji (n=32) median 403 vs plain (n=5) 185 —
+  still confounded (plain = 2 old long Shorts + 2 category). No change to length or titles.
+- MEASURED: Wed problem-solver lost 2 weeks (83 vs 642; 57 vs 646; 17.7 % viewed on sow042). Fri desk picks first even
+  result (sow044 333 vs sow045 309, both < 72 h). Last 7 Shorts median 126 views (core 462 / 84 / 646, category 107 / 57).
+- Competitors (13 channels, last 20 uploads, ≥ 3× own median): Venom "PS5 + Gaming PC Setup Under ₹2 Lakh?" 102×;
+  Neural Stack PC build guide 49×, Ryzen split 20×, 8-GPU rig 10× (9.5 s median length); Professor Decoded inventions
+  31–33×; MT GADGET "Top 3" 28×. PC build/setup is the top outlier type 3 weeks running.
+- CHANGED: Wed = core review from 16 Dec (state/schedule.md, CATEGORIES.md). HYPOTHESIS: Wed core ≥ 280 views at 72 h
+  (old Wed median 70); revert if both of the next two Wed Shorts stay < 140.
+- WATCH NEXT: Wed 16 Dec core vs 70; Mon 14 Dec PC-hardware pick vs core; Fri decision 16 Dec; subs/day (stuck ~0.3).
+
 ## 2026-12-09 — weekly improvement (state/analytics/2026-12-09.json; Analytics 2–9 Dec, data to 6 Dec)
 - MEASURED: 4,273 views, 798 watch min, 39.9 % avg viewed, subs +1 / −0 (2nd week near zero). Views/day fell from
   ~1,490 (3–4 Dec, two Shorts/day) to 277 / 234 (5–6 Dec).

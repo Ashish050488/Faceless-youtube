@@ -2,10 +2,15 @@
 
 | Day type | YouTube | Instagram |
 |---|---|---|
-| **Short day**: Mon–Sat | **1 Short a day** (owner 2026-12-07, from Tue 8 Dec): 6:30 PM IST (13:00 UTC). Mon/Wed/Fri = the CATEGORIES.md category, Tue/Thu/Sat = the core big-brand review | **2 image posts** (10:17, 13:43 IST) + **the Short as a Reel** right after it goes public |
+| **Short day**: Mon–Sat | **1 Short a day** (owner 2026-12-07, from Tue 8 Dec): 6:30 PM IST (13:00 UTC). Mon/Fri = the CATEGORIES.md category, **Tue/Wed/Thu/Sat = the core big-brand review** (Wed = core from 16 Dec, analytics 2026-12-13) | **2 image posts** (10:17, 13:43 IST) + **the Short as a Reel** right after it goes public |
 | **Long-video day**: every Sunday from 29 Nov 2026 | **1 long video (6–10 min)**: work starts 7:47 AM IST (after the weekly limit reset), **public right away when ready**, **no Shorts** | **3 image posts** (10:17, 13:43, 16:43 IST), no Reel |
 
 **HARD RULE (owner 2026-12-07): ONE video a day, nothing more — one Short Mon–Sat, the long video on Sunday.**
+
+**Wed = core (analytics 2026-12-13).** Wed's problem-solver category lost clearly both weeks (Data API lifetime vs same-week core:
+sow032 83 vs 642, sow042 57 vs 646; 31.9 % / 17.7 % viewed; 0 subs). The 16 Dec Short is made at 05:17 UTC, before the Wed
+review, so the switch is made now. HYPOTHESIS: a core Short on Wed gets ≥ 4× the old Wed median (70 → ≥ 280 views at 72 h)
+and lifts the week's views. Check in the 20 Dec and 27 Dec analyses; if both Wed core Shorts stay < 140 views, revert.
 
 **HARD RULE (owner 2026-11-22): on the long-video day (Sunday) there are NO Shorts and NO Reels — only the long video + Instagram image posts. Never break this.**
 
@@ -17,7 +22,7 @@
 ## Automatic runs (each a fresh chat)
 | UTC | Job |
 |---|---|
-| 05:17 | The day's Short (Mon–Sat): script → fresh video chat → upload for 13:00 UTC (6:30 PM IST) → Reel via Instagram session. Mon/Wed/Fri category, Tue/Thu/Sat core review |
+| 05:17 | The day's Short (Mon–Sat): script → fresh video chat → upload for 13:00 UTC (6:30 PM IST) → Reel via Instagram session. Mon/Fri category, Tue/Wed/Thu/Sat core review |
 | Sun 02:17 | Long video (7:47 AM IST): script → video chat (1920×1080) → public right away when ready (owner: start after the 7:30 AM weekly limit reset) |
 | Sun 17:41 | Weekly YouTube analysis |
 Instagram image slots + its weekly review: the Instagram session's own scheduled tasks.
