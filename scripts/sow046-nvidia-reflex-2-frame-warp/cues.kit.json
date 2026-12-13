@@ -155,7 +155,8 @@
       "OLD"
      ]
     }
-   ]
+   ],
+   "xfade": true
   },
   {
    "line": 4,
@@ -207,7 +208,7 @@
     {
      "type": "toggle",
      "x": 760,
-     "y": 920,
+     "y": 880,
      "s": 1.1,
      "flipAt": "warp",
      "words": [
@@ -219,7 +220,7 @@
      "type": "label",
      "text": "FRAME WARP",
      "x": 1180,
-     "y": 920,
+     "y": 880,
      "px": 60,
      "col": "ink",
      "at": "warp"
@@ -1088,7 +1089,8 @@
      "y": 64,
      "until": 3.8
     }
-   ]
+   ],
+   "xfade": true
   },
   {
    "line": 29,
@@ -2033,7 +2035,8 @@
      "y": 64,
      "until": 3.8
     }
-   ]
+   ],
+   "xfade": true
   },
   {
    "line": 57,
@@ -2115,7 +2118,8 @@
      "y": 64,
      "until": 3.8
     }
-   ]
+   ],
+   "xfade": true
   },
   {
    "line": 60,
@@ -2333,7 +2337,8 @@
      "y": 64,
      "until": 3.8
     }
-   ]
+   ],
+   "xfade": true
   },
   {
    "line": 67,
@@ -3372,7 +3377,8 @@
      "y": 64,
      "until": 3.8
     }
-   ]
+   ],
+   "xfade": true
   },
   {
    "line": 92,
@@ -3670,16 +3676,16 @@
      "type": "product",
      "img": "cut_10",
      "x": 960,
-     "y": 520,
-     "w": 560,
+     "y": 450,
+     "w": 480,
      "id": "p"
     },
     {
      "type": "stamp",
      "text": "PICK ONE",
      "x": 960,
-     "y": 880,
-     "px": 96,
+     "y": 850,
+     "px": 84,
      "col": "ember",
      "at": "pick"
     },
@@ -4014,7 +4020,8 @@
      "y": 64,
      "until": 3.8
     }
-   ]
+   ],
+   "xfade": true
   },
   {
    "line": 107,
@@ -4167,56 +4174,44 @@
      "value": 60,
      "unit": "/100",
      "x": 1380,
-     "y": 560,
-     "px": 180,
-     "at": "sixty"
+     "y": 420,
+     "px": 170,
+     "at": 0.05
+    },
+    {
+     "type": "stamp",
+     "text": "SPEC",
+     "x": 1380,
+     "y": 780,
+     "px": 130,
+     "col": "ember",
+     "at": "spec"
     },
     {
      "type": "headline",
      "text": "60 OUT OF 100",
      "at": 0.05,
      "y": 64,
-     "until": 3.8,
+     "until": [
+      "spec",
+      0,
+      -0.05
+     ],
      "acc": [
       "60"
      ]
-    }
-   ]
-  },
-  {
-   "line": 112,
-   "bg": "mint",
-   "real": true,
-   "layers": [
-    {
-     "type": "product",
-     "img": "cut_10",
-     "x": 520,
-     "y": 600,
-     "w": 620,
-     "id": "p"
-    },
-    {
-     "type": "stamp",
-     "text": "SPEC",
-     "x": 1380,
-     "y": 540,
-     "px": 140,
-     "col": "ember",
-     "at": "spec"
     },
     {
      "type": "headline",
      "text": "IT'S A SPEC",
-     "at": 0.05,
+     "at": "spec",
      "y": 64,
      "until": 3.8,
      "acc": [
       "SPEC"
      ]
     }
-   ],
-   "xfade": true
+   ]
   },
   {
    "line": 113,
