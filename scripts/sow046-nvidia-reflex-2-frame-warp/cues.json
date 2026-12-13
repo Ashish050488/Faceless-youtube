@@ -1,0 +1,681 @@
+{
+ "id": "sow046-nvidia-reflex-2-frame-warp",
+ "format": "long",
+ "slot": "long",
+ "export": "1920×1080 30 fps, H.264 High, CRF 23, maxrate 6 Mbps (bufsize 12M), AAC 160 k, +faststart; watermark top-left x 48 y 40 h 56 on every frame except the end card (state/brand.md)",
+ "rules": "Same long mode as sow015/sow027/sow038: PRODUCTION_SPEC §1/§3/§9 scaled to 16:9 — real images ≥ 60 % of runtime, ≥ 12 distinct real images (NV-1…NV-13), a detailed 2-D object in every scene, every number shown. Chapter cards at each chapter start (1.5 s). Flat light backgrounds only; NVIDIA images are dark → put them in rounded cards/screens or cut-outs (GPUs: rembg). Draw NO NVIDIA/game logos ourselves (text names only). NV-9 must be cropped so the old '14 ms' box is not visible. Numbers on screen must match factsheet (74 % / 50 → 26 → 13 ms, 17 → <13 ms, 246 FPS, 70 FPS, 30 %, 2020, Jan 2025).",
+ "numbers_shown": [
+  "−74%",
+  "50 ms",
+  "26 ms",
+  "13 ms",
+  "14 ms per frame at 70 FPS",
+  "30% faster",
+  "2020",
+  "Jan 2025",
+  "~2 years",
+  "246 FPS",
+  "17 ms",
+  "−21%",
+  "70+ FPS",
+  "$0",
+  "1 game",
+  "60/100"
+ ],
+ "official_clips": "None (NVIDIA's clips are YouTube videos → not allowed).",
+ "palette_for_this_video": "paper #FAF8F5 main; lavender = pipeline/how it works; mint = fixes & good numbers; blush = problems + the catch; marigold = questions + metaphors; ember accent for every number",
+ "assets": "assets_sources.md (NV-1…NV-13, all nvidia.com, ≥ 1920 px)",
+ "new_objects": "latencyPipeline (5 stations mouse→CPU→queue trays→GPU→display, travelling dot, queue height `queue`, optional second arrow 'latest mouse'), frameWarpShift (frame card inside screen bezel slides/tilts by `dx`, dashed old outline, optional checkerboard `holes` at revealed edge), inpaintFill (3 stacked prior frames labelled camera/colour/depth, arrows, holes fill pixel by pixel), vrHeadset (flat outline headset turning, view shifting) → add to render/kit (e.g. gaming.js) + OBJECTS.md. Reuse everything else (mouse, gpuCard, chip, trays, frameStrip, bars, gauge, calendar, toggle, priceTag, downloadBar, gameCase, sdk, scoreTable, questionStamp, stamp, progressPips, laptopOutline, clock).",
+ "chapters": "Chapter starts in script.md headers are estimates (~140 wpm). Write the real start of each [CHn]/[VERDICT] in qa.md 'chapters:' so the description is corrected before upload.",
+ "thumbnail": {
+  "words": "IT BENDS FRAMES?",
+  "number": "−74% LAG",
+  "emotion_object": "arrowPointer (red curved arrow) pointing at the checkerboard gap where the warped frame slid over — no verdict shown",
+  "image": "NV-10 RTX 5090 cut-out tilted ~-6°, ≥ 55 % width, strong drop shadow, beside a small warped game-frame card (NV-2 crop, shifted with gap) on marigold block",
+  "variant_B": "words 'LAG: 50 → 13ms', number '13 ms', object questionStamp, image NV-3 PC + monitor",
+  "size": "thumbnail.jpg 1280×720 per PRODUCTION_SPEC §9 (phone test 168×94 in check.py); frame 0 = poster A"
+ },
+ "scenes": [
+  {
+   "n": 1,
+   "chapter": 1,
+   "anchor": "You flick your mouse.",
+   "bg": "paper",
+   "image": "NV-3 PC+monitor+mouse cut-out, centred 62% width, tilted -5°",
+   "object": "mouse (kit) flicks right with motion lines; crosshair on monitor lags behind by a ghost trail",
+   "text": "LATE?",
+   "sfx": "whoosh-up",
+   "note": "frame 1 = thumbnail poster A look"
+  },
+  {
+   "n": 2,
+   "chapter": 1,
+   "anchor": "And somehow, you still miss.",
+   "bg": "paper",
+   "image": "NV-3 shrinks left 45%",
+   "object": "crosshair + target: shot lands where the target WAS (ghost target), crossMark on hit",
+   "text": "MISS",
+   "sfx": "thud"
+  },
+  {
+   "n": 3,
+   "chapter": 1,
+   "anchor": "Maybe the picture on your screen was already old.",
+   "bg": "lavender",
+   "image": "NV-1 PC + monitor with latency overlay",
+   "object": "clock (kit) on the monitor corner ticking; frame label 'OLD FRAME' with a stopwatch",
+   "text": "OLD FRAME",
+   "sfx": "tick"
+  },
+  {
+   "n": 4,
+   "chapter": 1,
+   "anchor": "It's called Reflex 2, with Frame Warp.",
+   "bg": "paper",
+   "image": "NV-13 hero banner full width (card, rounded)",
+   "object": "pill 'Reflex 2 · Frame Warp' slides in under it",
+   "text": "REFLEX 2",
+   "sfx": "pop"
+  },
+  {
+   "n": 5,
+   "chapter": 1,
+   "anchor": "cuts lag by up to seventy-four percent.",
+   "bg": "paper",
+   "image": "NV-3 right 50%",
+   "object": "gauge (kit) needle drops from 100 to 26; big number '−74%' counts up; small 'up to · NVIDIA test'",
+   "text": "−74%",
+   "sfx": "riser"
+  },
+  {
+   "n": 6,
+   "chapter": 1,
+   "anchor": "It bends a frame that's already finished.",
+   "bg": "marigold",
+   "image": "NV-2 game street scene in a framed screen (screen kit)",
+   "object": "frameWarpShift (NEW): the finished frame card slides/tilts right by a few degrees inside the screen bezel",
+   "text": "BENT",
+   "sfx": "whoosh"
+  },
+  {
+   "n": 7,
+   "chapter": 1,
+   "anchor": "How does it actually work?",
+   "bg": "paper",
+   "image": "NV-4 official diagram small, blurred 30%",
+   "object": "progressPips: 3 pips labelled 'how' 'why 2 years' 'the catch'",
+   "text": "3 THINGS",
+   "sfx": "tick",
+   "note": "open loop: count of 3"
+  },
+  {
+   "n": 8,
+   "chapter": 1,
+   "anchor": "Spec, or wreck? Let's go.",
+   "bg": "marigold",
+   "image": "NV-10 RTX 5090 cut-out",
+   "object": "questionStamp 'SPEC or WRECK?'",
+   "text": "?",
+   "sfx": "stamp"
+  },
+  {
+   "n": 9,
+   "chapter": 2,
+   "anchor": "Picture one mouse flick, and follow it.",
+   "bg": "paper",
+   "image": "NV-3 small left",
+   "object": "latencyPipeline (NEW): 5 stations in a row — mouse, CPU chip, queue (stacked trays), GPU card (gpuCard kit), monitor; a glowing dot = your move",
+   "text": "FOLLOW IT",
+   "sfx": "whoosh",
+   "note": "chapter card 1.5 s first"
+  },
+  {
+   "n": 10,
+   "chapter": 2,
+   "anchor": "Your mouse sends the move to the game.",
+   "bg": "paper",
+   "image": "",
+   "object": "latencyPipeline: dot leaves mouse station",
+   "text": "MOUSE",
+   "sfx": "tick"
+  },
+  {
+   "n": 11,
+   "chapter": 2,
+   "anchor": "The CPU works out what happens.",
+   "bg": "paper",
+   "image": "",
+   "object": "latencyPipeline: dot enters cpu (chip kit) – die pulses",
+   "text": "CPU",
+   "sfx": "tick"
+  },
+  {
+   "n": 12,
+   "chapter": 2,
+   "anchor": "Engineers call it the render queue.",
+   "bg": "paper",
+   "image": "",
+   "object": "latencyPipeline: dot joins a stack of 3 waiting trays (trays kit)",
+   "text": "QUEUE",
+   "sfx": "tick"
+  },
+  {
+   "n": 13,
+   "chapter": 2,
+   "anchor": "the GPU, draws the picture.",
+   "bg": "paper",
+   "image": "NV-11 RTX 5090 wide strip above the pipeline",
+   "object": "latencyPipeline: GPU station fills with a frame being drawn line by line",
+   "text": "GPU",
+   "sfx": "tick"
+  },
+  {
+   "n": 14,
+   "chapter": 2,
+   "anchor": "your monitor shows it.",
+   "bg": "paper",
+   "image": "NV-1 monitor inset at the display station",
+   "object": "latencyPipeline: frame pops onto display",
+   "text": "DISPLAY",
+   "sfx": "pop"
+  },
+  {
+   "n": 15,
+   "chapter": 2,
+   "anchor": "Mouse. CPU. Queue. GPU. Display.",
+   "bg": "lavender",
+   "image": "NV-5 official 'Latency Pipeline' diagram, full card",
+   "object": "callout ring on each station in sync with each word",
+   "text": "5 STEPS",
+   "sfx": "tick ×5"
+  },
+  {
+   "n": 16,
+   "chapter": 2,
+   "anchor": "that's your PC latency.",
+   "bg": "paper",
+   "image": "NV-5 small",
+   "object": "stopwatch/clock adds segments → total bar labelled 'PC latency'",
+   "text": "PC LATENCY",
+   "sfx": "riser"
+  },
+  {
+   "n": 17,
+   "chapter": 2,
+   "anchor": "a new one arrives every fourteen milliseconds.",
+   "bg": "paper",
+   "image": "NV-12 RTX 5070 banner strip",
+   "object": "frameStrip (kit): frames ticking past at 70 per second, ruler marks '14 ms' between two frames",
+   "text": "14 ms",
+   "sfx": "tick",
+   "note": "70 fps → 1000/70 ≈ 14 ms (derived)"
+  },
+  {
+   "n": 18,
+   "chapter": 2,
+   "anchor": "players finished an aiming test thirty percent faster.",
+   "bg": "mint",
+   "image": "NV-9 THE FINALS scope still, CROP the top-right '14 ms' box out",
+   "object": "bars: 'old frames' 100 vs 'fresher frames' 70 (30 % faster); small 'NVIDIA esports research'",
+   "text": "30% FASTER",
+   "sfx": "riser"
+  },
+  {
+   "n": 19,
+   "chapter": 3,
+   "anchor": "NVIDIA's first fix came back in twenty-twenty.",
+   "bg": "paper",
+   "image": "NV-6 official 'NVIDIA Reflex' diagram",
+   "object": "calendar (kit) flips to 2020",
+   "text": "2020",
+   "sfx": "flip",
+   "note": "chapter card 1.5 s first"
+  },
+  {
+   "n": 20,
+   "chapter": 3,
+   "anchor": "Jobs stack up in that queue, and they wait.",
+   "bg": "blush",
+   "image": "",
+   "object": "latencyPipeline: queue trays pile up to 5, the dot turns grey ('older')",
+   "text": "PILE-UP",
+   "sfx": "thud"
+  },
+  {
+   "n": 21,
+   "chapter": 3,
+   "anchor": "Reflex paces the CPU, so it hands work over just in time.",
+   "bg": "mint",
+   "image": "NV-6 small top",
+   "object": "latencyPipeline: queue trays collapse to 0; CPU hands the frame straight to GPU; label 'just in time'",
+   "text": "JUST IN TIME",
+   "sfx": "pop"
+  },
+  {
+   "n": 22,
+   "chapter": 3,
+   "anchor": "so it's fresher.",
+   "bg": "mint",
+   "image": "",
+   "object": "mouse sample point slides later on a timeline bar",
+   "text": "FRESHER",
+   "sfx": "tick"
+  },
+  {
+   "n": 23,
+   "chapter": 3,
+   "anchor": "a shooter called The Finals.",
+   "bg": "paper",
+   "image": "NV-8 THE FINALS settings menu (card)",
+   "object": "pill 'THE FINALS · free-to-play'",
+   "text": "THE FINALS",
+   "sfx": "pop"
+  },
+  {
+   "n": 24,
+   "chapter": 3,
+   "anchor": "A GeForce RTX fifty-seventy, at four K, settings maxed out.",
+   "bg": "paper",
+   "image": "NV-12 RTX 5070 banner",
+   "object": "spec tags: 'RTX 5070' '4K' 'max settings' 'DLSS Quality'",
+   "text": "RTX 5070",
+   "sfx": "tick"
+  },
+  {
+   "n": 25,
+   "chapter": 3,
+   "anchor": "latency was fifty milliseconds.",
+   "bg": "paper",
+   "image": "NV-7 chart blurred behind",
+   "object": "latencyBars (bars kit): bar 'Reflex off' grows to 50 ms",
+   "text": "50 ms",
+   "sfx": "riser"
+  },
+  {
+   "n": 26,
+   "chapter": 3,
+   "anchor": "With Reflex on, twenty-six.",
+   "bg": "paper",
+   "image": "",
+   "object": "bar 'Reflex' 26 ms; bracket '≈ half'",
+   "text": "26 ms",
+   "sfx": "pop"
+  },
+  {
+   "n": 27,
+   "chapter": 3,
+   "anchor": "the GPU still needs time to draw the frame.",
+   "bg": "lavender",
+   "image": "NV-10 RTX 5090 cut-out",
+   "object": "gpuCard: progress fill 'drawing…' while mouse (kit) keeps moving beside it",
+   "text": "STILL DRAWING",
+   "sfx": "tick"
+  },
+  {
+   "n": 28,
+   "chapter": 3,
+   "anchor": "not where you're aiming now.",
+   "bg": "blush",
+   "image": "NV-2 scene in screen",
+   "object": "crosshair 'then' vs crosshair 'now' with a gap arrow",
+   "text": "THEN ≠ NOW",
+   "sfx": "thud"
+  },
+  {
+   "n": 29,
+   "chapter": 4,
+   "anchor": "This is where Frame Warp comes in.",
+   "bg": "marigold",
+   "image": "NV-4 official Frame Warp diagram (card)",
+   "object": "pill 'Frame Warp'",
+   "text": "FRAME WARP",
+   "sfx": "whoosh",
+   "note": "chapter card 1.5 s first"
+  },
+  {
+   "n": 30,
+   "chapter": 4,
+   "anchor": "It reads your newest mouse input.",
+   "bg": "paper",
+   "image": "",
+   "object": "latencyPipeline: second arrow from CPU labelled 'latest mouse position' (matches NV-4) while GPU draws",
+   "text": "NEWEST INPUT",
+   "sfx": "tick"
+  },
+  {
+   "n": 31,
+   "chapter": 4,
+   "anchor": "it shifts the whole image to that newer camera angle.",
+   "bg": "paper",
+   "image": "NV-2 game scene inside screen",
+   "object": "frameWarpShift: finished frame slides right to the new angle; dashed outline = old position",
+   "text": "SHIFT",
+   "sfx": "whoosh"
+  },
+  {
+   "n": 32,
+   "chapter": 4,
+   "anchor": "Picture a photo printed a moment too early.",
+   "bg": "marigold",
+   "image": "",
+   "object": "photo card (polaroid) of NV-2 crop slides over to line up with a dashed 'where you turned' frame",
+   "text": "PHOTO SLIDE",
+   "sfx": "whoosh"
+  },
+  {
+   "n": 33,
+   "chapter": 4,
+   "anchor": "as late as it possibly can.",
+   "bg": "paper",
+   "image": "",
+   "object": "timeline: warp marker lands right before 'display'",
+   "text": "LAST SECOND",
+   "sfx": "tick"
+  },
+  {
+   "n": 34,
+   "chapter": 4,
+   "anchor": "VR headsets have used a similar trick, called reprojection, for years.",
+   "bg": "lavender",
+   "image": "",
+   "object": "vrHeadset (NEW, flat outline) turning; its view re-shifts",
+   "text": "REPROJECTION",
+   "sfx": "pop"
+  },
+  {
+   "n": 35,
+   "chapter": 4,
+   "anchor": "in a fast shooter.",
+   "bg": "paper",
+   "image": "NV-9 scope still, cropped (no 14 ms box)",
+   "object": "speed lines + 'harder'",
+   "text": "HARDER",
+   "sfx": "thud"
+  },
+  {
+   "n": 36,
+   "chapter": 5,
+   "anchor": "If you slide a picture over, what's at the edge?",
+   "bg": "blush",
+   "image": "NV-2 scene",
+   "object": "frameWarpShift: shifted frame reveals an empty checkerboard strip at the edge",
+   "text": "GAPS",
+   "sfx": "thud",
+   "note": "chapter card 1.5 s first"
+  },
+  {
+   "n": 37,
+   "chapter": 5,
+   "anchor": "So Frame Warp leaves small holes in the image.",
+   "bg": "blush",
+   "image": "",
+   "object": "holes shown as checkerboard patches, callout ring",
+   "text": "HOLES",
+   "sfx": "pop"
+  },
+  {
+   "n": 38,
+   "chapter": 5,
+   "anchor": "predictive rendering algorithm.",
+   "bg": "mint",
+   "image": "",
+   "object": "inpaintFill (NEW): 3 stacked earlier frames labelled 'camera' 'colour' 'depth' feed arrows into the holes, which fill pixel by pixel",
+   "text": "FILL IN",
+   "sfx": "riser"
+  },
+  {
+   "n": 39,
+   "chapter": 5,
+   "anchor": "You get the newest camera angle, with no gaps.",
+   "bg": "mint",
+   "image": "NV-2 scene clean",
+   "object": "clean frame, check pill",
+   "text": "NO GAPS",
+   "sfx": "pop"
+  },
+  {
+   "n": 40,
+   "chapter": 5,
+   "anchor": "NVIDIA first showed Reflex 2 in January twenty-twenty-five.",
+   "bg": "paper",
+   "image": "NV-13 hero",
+   "object": "calendar flips Jan 2025 → Dec 2026; strip 'nearly 2 years'",
+   "text": "~2 YEARS",
+   "sfx": "flip"
+  },
+  {
+   "n": 41,
+   "chapter": 6,
+   "anchor": "Here are NVIDIA's own numbers.",
+   "bg": "paper",
+   "image": "NV-7 official chart (card)",
+   "object": "small tag 'NVIDIA test'",
+   "text": "NVIDIA TEST",
+   "sfx": "pop",
+   "note": "chapter card 1.5 s first"
+  },
+  {
+   "n": 42,
+   "chapter": 6,
+   "anchor": "Reflex off: fifty milliseconds.",
+   "bg": "paper",
+   "image": "",
+   "object": "latencyBars: 50",
+   "text": "50 ms",
+   "sfx": "riser"
+  },
+  {
+   "n": 43,
+   "chapter": 6,
+   "anchor": "Reflex on: twenty-six.",
+   "bg": "paper",
+   "image": "",
+   "object": "latencyBars: 26",
+   "text": "26 ms",
+   "sfx": "pop"
+  },
+  {
+   "n": 44,
+   "chapter": 6,
+   "anchor": "Now add Frame Warp: thirteen milliseconds.",
+   "bg": "mint",
+   "image": "",
+   "object": "latencyBars: 13 in accent; '−74%' stamp beside",
+   "text": "13 ms",
+   "sfx": "stamp"
+  },
+  {
+   "n": 45,
+   "chapter": 6,
+   "anchor": "An RTX fifty-ninety, at ten-eighty p",
+   "bg": "paper",
+   "image": "NV-11 RTX 5090 wide",
+   "object": "spec tags 'RTX 5090' '1080p' '246 FPS'",
+   "text": "246 FPS",
+   "sfx": "tick"
+  },
+  {
+   "n": 46,
+   "chapter": 6,
+   "anchor": "Plain Reflex can't help in that case.",
+   "bg": "blush",
+   "image": "",
+   "object": "bars: 17 ms (off) and 17 ms (Reflex) equal; crossMark on Reflex",
+   "text": "17 ms",
+   "sfx": "thud"
+  },
+  {
+   "n": 47,
+   "chapter": 6,
+   "anchor": "But Frame Warp still pulls it under thirteen.",
+   "bg": "mint",
+   "image": "",
+   "object": "bar drops to <13 ms; '−21%'",
+   "text": "−21%",
+   "sfx": "riser"
+  },
+  {
+   "n": 48,
+   "chapter": 6,
+   "anchor": "It works on every GeForce RTX graphics card",
+   "bg": "paper",
+   "image": "NV-10 RTX 5090 + NV-12 RTX 5070 side by side",
+   "object": "pill 'all RTX · desktops + laptops · RTX Spark'; laptopOutline (kit)",
+   "text": "ALL RTX",
+   "sfx": "pop"
+  },
+  {
+   "n": 49,
+   "chapter": 6,
+   "anchor": "It costs nothing extra.",
+   "bg": "mint",
+   "image": "NV-8 settings toggle",
+   "object": "priceTag (kit) '$0' + downloadBar 'Game Ready driver'",
+   "text": "$0",
+   "sfx": "coin"
+  },
+  {
+   "n": 50,
+   "chapter": 6,
+   "anchor": "hit subscribe.",
+   "bg": "marigold",
+   "image": "NV-3 small",
+   "object": "subscribe pill (our own)",
+   "text": "SUBSCRIBE",
+   "sfx": "pop"
+  },
+  {
+   "n": 51,
+   "chapter": 7,
+   "anchor": "Here's the catch.",
+   "bg": "blush",
+   "image": "NV-9 cropped",
+   "object": "stamp 'THE CATCH' + progressPips 1/3",
+   "text": "3 CATCHES",
+   "sfx": "stamp",
+   "note": "chapter card 1.5 s first"
+  },
+  {
+   "n": 52,
+   "chapter": 7,
+   "anchor": "Your click to shoot doesn't.",
+   "bg": "blush",
+   "image": "",
+   "object": "mouse (kit): movement arrows green ✓, left-click button red ✕",
+   "text": "AIM ✓ CLICK ✕",
+   "sfx": "thud"
+  },
+  {
+   "n": 53,
+   "chapter": 7,
+   "anchor": "it doesn't work with DLSS Frame Generation yet.",
+   "bg": "blush",
+   "image": "NV-8 settings",
+   "object": "toggle (kit) 'Frame Generation' + toggle 'Frame Warp' — can't both be on",
+   "text": "PICK ONE",
+   "sfx": "thud"
+  },
+  {
+   "n": 54,
+   "chapter": 7,
+   "anchor": "stay above seventy frames a second",
+   "bg": "paper",
+   "image": "",
+   "object": "gauge min mark 70 FPS + 'uncapped'",
+   "text": "70+ FPS",
+   "sfx": "tick"
+  },
+  {
+   "n": 55,
+   "chapter": 7,
+   "anchor": "It's in one game.",
+   "bg": "blush",
+   "image": "NV-8 THE FINALS menu",
+   "object": "gameCase (kit) ×1 on an otherwise empty shelf",
+   "text": "1 GAME",
+   "sfx": "thud"
+  },
+  {
+   "n": 56,
+   "chapter": 7,
+   "anchor": "Valorant was promised back in January twenty-twenty-five.",
+   "bg": "paper",
+   "image": "",
+   "object": "calendar Jan 2025 with 'promised' tag; questionStamp",
+   "text": "WHEN?",
+   "sfx": "pop",
+   "note": "text names only, no game logos drawn"
+  },
+  {
+   "n": 57,
+   "chapter": 7,
+   "anchor": "There's no date.",
+   "bg": "paper",
+   "image": "",
+   "object": "sdk box 'Reflex 2 SDK — soon' + calendar blank",
+   "text": "NO DATE",
+   "sfx": "tick"
+  },
+  {
+   "n": 58,
+   "chapter": 7,
+   "anchor": "So treat them as a promise, until you see your own.",
+   "bg": "blush",
+   "image": "NV-7 chart",
+   "object": "magnifier over chart + tag 'NVIDIA's own test'",
+   "text": "NVIDIA'S TEST",
+   "sfx": "thud"
+  },
+  {
+   "n": 59,
+   "chapter": 8,
+   "anchor": "So, by our score?",
+   "bg": "paper",
+   "image": "NV-3",
+   "object": "scoreTable (kit) with the 6 criteria filling",
+   "text": "SCORE",
+   "sfx": "tick",
+   "note": "chapter card 1.5 s first"
+  },
+  {
+   "n": 60,
+   "chapter": 8,
+   "anchor": "Sixty out of a hundred.",
+   "bg": "mint",
+   "image": "NV-10",
+   "object": "score counts to 60",
+   "text": "60/100",
+   "sfx": "riser"
+  },
+  {
+   "n": 61,
+   "chapter": 8,
+   "anchor": "It's a spec.",
+   "bg": "mint",
+   "image": "NV-10 RTX 5090 centred",
+   "object": "k snaps upright (SPEC logo animation) + stamp 'SPEC'",
+   "text": "SPEC",
+   "sfx": "stamp"
+  },
+  {
+   "n": 62,
+   "chapter": 8,
+   "anchor": "If you play fast shooters on an RTX card, turn it on.",
+   "bg": "paper",
+   "image": "NV-8 toggle",
+   "object": "pill 'fast shooters: turn it on'",
+   "text": "TURN IT ON",
+   "sfx": "pop"
+  },
+  {
+   "n": 63,
+   "chapter": 8,
+   "anchor": "Be honest.",
+   "bg": "marigold",
+   "image": "NV-3 small",
+   "object": "end card: 'SPEC SCORE 60' + question 'Would you feel 13 ms?' (no watermark on end card)",
+   "text": "13 ms?",
+   "sfx": "whoosh"
+  }
+ ]
+}

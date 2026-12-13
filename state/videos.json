@@ -932,5 +932,18 @@
   "size_mb": 11.0,
   "comment_posted": true,
   "reel_requested": "2026-12-12T13:06Z"
+ },
+ {
+  "slug": "sow046-nvidia-reflex-2-frame-warp",
+  "slot": "long",
+  "for_date": "2026-12-13",
+  "status": "scripted",
+  "scripted_at": "2026-12-13T05:10:00Z",
+  "publish_at": "when ready (public right away)",
+  "title": "NVIDIA Just Cut Lag Up to 74% by WARPING Frames 😳",
+  "format": "long",
+  "category": "core",
+  "price": "free (driver)",
+  "verdict": "SPEC 60"
  }
 ]
