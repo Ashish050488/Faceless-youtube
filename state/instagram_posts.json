@@ -2051,5 +2051,30 @@
       "image": "official illustration"
     },
     "notes": "Publish failed twice (Instagram createImageContainer timeouts, 12 attempts); went live on third try ~3.5 h late."
+  },
+  {
+    "date": "2026-12-14",
+    "slot": "13:43 IST",
+    "posted_at": "~2:47 PM IST (held from 13:43 for vidIQ pacing)",
+    "type": "single",
+    "category": "cloud / outages",
+    "topic": "Azure Storage outage: crashing Host Agent (RDAgent) took VMs, SQL Database, App Service offline worldwide; no cyberattack",
+    "status": "published",
+    "postId": "40588484-eec4-4468-9edf-eefd95e8ded5",
+    "platformPostId": "18080485409773864",
+    "permalink": "https://www.instagram.com/p/Dg7HBkQEYBu/",
+    "sources": [
+      "https://www.theregister.com/off-prem/2026/12/13/microsoft-has-broken-its-own-cloud-again-this-time-azure-storage-and-a-dozen-downstream-services/5316267",
+      "https://www.digitaltrends.com/computing/microsoft-azure-down-impacting-over-250-flights-and-multiple-services-in-over-37-regions/",
+      "https://www.digitbin.com/azure-storage-outage-host-agent/"
+    ],
+    "images": [
+      "Microsoft Azure logo (Wikimedia Commons, Microsoft_Azure.svg)"
+    ],
+    "test_vars": {
+      "hook": "one-cause-big-effect",
+      "image": "logo"
+    },
+    "notes": "Unused earlier draft 80040cd2 (had single-source PIR line). IndiGo 250+ flights claim dropped: single source."
   }
 ]
