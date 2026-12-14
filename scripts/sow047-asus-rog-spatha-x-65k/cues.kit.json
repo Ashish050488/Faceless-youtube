@@ -1,0 +1,960 @@
+{
+ "slug": "sow047-asus-rog-spatha-x-65k",
+ "plan": "plan.json",
+ "thumb": {
+  "img": "A",
+  "thumbImg": "E",
+  "bg": "sky",
+  "tilt": -4,
+  "a": {
+   "words": "65,000 DPI",
+   "num": "$179.99",
+   "emotion": "loupe"
+  },
+  "b": {
+   "words": "12 BUTTONS",
+   "num": "1,000 HZ",
+   "emotion": "q",
+   "img": "E"
+  }
+ },
+ "scenes": [
+  {
+   "line": 0,
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "poster",
+     "overlap": true
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 820,
+     "w": 540,
+     "id": "hero"
+    },
+    {
+     "type": "headline",
+     "text": "12 BUTTONS",
+     "at": 0.05,
+     "acc": [
+      "12"
+     ]
+    },
+    {
+     "type": "mmoMouse",
+     "x": 540,
+     "y": 1610,
+     "s": 0.62,
+     "view": "side",
+     "at": 0.1,
+     "buttonsAt": [
+      "@twelve",
+      0,
+      0.05
+     ]
+    }
+   ]
+  },
+  {
+   "line": 0,
+   "from": "sixty",
+   "xfade": true,
+   "transition": "matchCut",
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 760,
+     "w": 460
+    },
+    {
+     "type": "headline",
+     "text": "SPEC OR WRECK?",
+     "at": [
+      "@spec0",
+      0,
+      -0.05
+     ],
+     "acc": [
+      "WRECK?"
+     ]
+    },
+    {
+     "type": "number",
+     "value": 65000,
+     "from": 0,
+     "comma": true,
+     "unit": " DPI",
+     "at": [
+      "@sixty",
+      0,
+      0.0
+     ],
+     "until": [
+      "@spec0",
+      0,
+      -0.12
+     ],
+     "y": 300,
+     "px": 150,
+     "col": "ember"
+    },
+    {
+     "type": "questionStamp",
+     "x": 540,
+     "y": 1530,
+     "s": 0.85,
+     "at": [
+      "@spec0",
+      0,
+      0.05
+     ]
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "transition": "whipVertical",
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "headline",
+     "text": "3 FEATURES",
+     "at": 0.05,
+     "until": [
+      "@catch1",
+      0,
+      -0.12
+     ],
+     "acc": [
+      "3"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "1 CATCH",
+     "at": [
+      "@catch1",
+      0,
+      0
+     ],
+     "acc": [
+      "CATCH"
+     ],
+     "col": "wreck"
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 700,
+     "s": 0.9,
+     "n": 4,
+     "r": 60,
+     "gap": 165,
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "?"
+     ],
+     "last": "?",
+     "at": [
+      "@three1",
+      0,
+      0
+     ],
+     "fills": [
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 1330,
+     "w": 420
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "transition": "splitReveal",
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "headline",
+     "text": "33× SCREEN",
+     "at": [
+      "@thirty",
+      0,
+      -0.05
+     ],
+     "acc": [
+      "33×"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "1 INCH",
+     "at": 0.05,
+     "until": [
+      "@thirty",
+      0,
+      -0.15
+     ],
+     "acc": [
+      "INCH"
+     ]
+    },
+    {
+     "type": "product",
+     "img": "E",
+     "x": 540,
+     "y": 515,
+     "w": 330
+    },
+    {
+     "type": "cursorSweep",
+     "x": 540,
+     "y": 1190,
+     "s": 0.8,
+     "at": 0.05,
+     "moveAt": [
+      "@inch",
+      0,
+      0.1
+     ],
+     "dur": 1.6
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1800,
+     "s": 0.62,
+     "n": 4,
+     "r": 60,
+     "gap": 165,
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "?"
+     ],
+     "last": "?",
+     "at": -1,
+     "fills": [
+      [
+       "@thirty",
+       0,
+       0.3
+      ],
+      null,
+      null,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": "its",
+   "xfade": true,
+   "transition": "matchCut",
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "headline",
+     "text": "DOCK = RECEIVER",
+     "at": 0.05,
+     "acc": [
+      "RECEIVER"
+     ]
+    },
+    {
+     "type": "product",
+     "img": "B",
+     "x": 540,
+     "y": 780,
+     "w": 480
+    },
+    {
+     "type": "mmoMouse",
+     "x": 540,
+     "y": 1420,
+     "s": 0.6,
+     "view": "side",
+     "at": 0.05,
+     "dockAt": [
+      "@dock",
+      0,
+      0.0
+     ]
+    },
+    {
+     "type": "pill",
+     "x": 320,
+     "y": 1650,
+     "w": 380,
+     "h": 100,
+     "text": "CHARGER",
+     "px": 52,
+     "at": [
+      "@dock",
+      0,
+      0.2
+     ]
+    },
+    {
+     "type": "pill",
+     "x": 760,
+     "y": 1650,
+     "w": 380,
+     "h": 100,
+     "text": "RECEIVER",
+     "px": 52,
+     "at": [
+      "@receiver",
+      0,
+      0.0
+     ]
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1800,
+     "s": 0.62,
+     "n": 4,
+     "r": 60,
+     "gap": 165,
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "?"
+     ],
+     "last": "?",
+     "at": -1,
+     "fills": [
+      -2,
+      [
+       "@receiver",
+       0,
+       0.2
+      ],
+      null,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": "plus",
+   "transition": "maskWipe",
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "headline",
+     "text": "2 × 10 G",
+     "at": 0.05,
+     "until": [
+      "@five",
+      0,
+      -0.15
+     ],
+     "acc": [
+      "10"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "5 SETUPS",
+     "at": [
+      "@five",
+      0,
+      -0.1
+     ],
+     "acc": [
+      "5"
+     ]
+    },
+    {
+     "type": "product",
+     "img": "C",
+     "x": 540,
+     "y": 560,
+     "w": 760
+    },
+    {
+     "type": "mmoMouse",
+     "x": 540,
+     "y": 1120,
+     "s": 0.9,
+     "view": "side",
+     "at": 0.05,
+     "weightsAt": [
+      "@two",
+      0,
+      -0.1
+     ]
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1800,
+     "s": 0.62,
+     "n": 4,
+     "r": 60,
+     "gap": 165,
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "?"
+     ],
+     "last": "?",
+     "at": -1,
+     "fills": [
+      -3,
+      -2,
+      [
+       "@five",
+       0,
+       0.3
+      ],
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "xfade": true,
+   "transition": "matchCut",
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "headline",
+     "text": "FOLLOW",
+     "at": 0.05,
+     "acc": [
+      "FOLLOW"
+     ]
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 800,
+     "w": 500
+    },
+    {
+     "type": "speechBubble",
+     "x": 540,
+     "y": 1560,
+     "w": 800,
+     "h": 180,
+     "text": "1 VERDICT A DAY",
+     "at": [
+      "@verdict",
+      0,
+      -0.3
+     ]
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "transition": "zoomThrough",
+   "bg": "lav",
+   "real": true,
+   "layers": [
+    {
+     "type": "headline",
+     "text": "PRICE?",
+     "at": 0.05,
+     "until": [
+      "@hundred",
+      0,
+      -0.12
+     ],
+     "acc": [
+      "PRICE?"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "$179.99",
+     "at": [
+      "@hundred",
+      0,
+      0.0
+     ],
+     "acc": [
+      "$179.99"
+     ],
+     "col": "ember"
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 720,
+     "w": 400
+    },
+    {
+     "type": "priceTag",
+     "x": 540,
+     "y": 1180,
+     "s": 1.0,
+     "text": "$ ? ? ?",
+     "at": 0.05,
+     "reveal": "$179.99",
+     "revealAt": [
+      "@hundred",
+      0,
+      0.0
+     ]
+    },
+    {
+     "type": "label",
+     "text": "ASUS US STORE",
+     "x": 540,
+     "y": 1640,
+     "px": 48,
+     "col": "ink",
+     "at": [
+      "@hundred",
+      0,
+      0.4
+     ]
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1800,
+     "s": 0.62,
+     "n": 4,
+     "r": 60,
+     "gap": 165,
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "?"
+     ],
+     "last": "?",
+     "at": -1,
+     "fills": [
+      -4,
+      -3,
+      -2,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "transition": "flashSweep",
+   "bg": "blush",
+   "real": true,
+   "shake": [
+    "@catch",
+    0,
+    0
+   ],
+   "layers": [
+    {
+     "type": "stamp",
+     "text": "THE CATCH",
+     "y": 450,
+     "px": 104,
+     "at": [
+      "@catch",
+      0,
+      0
+     ],
+     "hide": [
+      "@thousand",
+      0,
+      -0.2
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "1,000 HZ",
+     "at": [
+      "@thousand",
+      0,
+      -0.1
+     ],
+     "acc": [
+      "1,000"
+     ],
+     "col": "wreck",
+     "y": 450
+    },
+    {
+     "type": "product",
+     "img": "F",
+     "x": 540,
+     "y": 820,
+     "w": 330
+    },
+    {
+     "type": "pollingDots",
+     "x": 540,
+     "y": 1230,
+     "s": 0.9,
+     "at": [
+      "@thousand",
+      0,
+      0.0
+     ],
+     "rows": [
+      {
+       "name": "SPATHA X 65K",
+       "hz": "1,000 HZ",
+       "gap": 320
+      }
+     ]
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1800,
+     "s": 0.62,
+     "n": 4,
+     "r": 60,
+     "gap": 165,
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "?"
+     ],
+     "last": "?",
+     "at": -1,
+     "fills": [
+      -5,
+      -4,
+      -3,
+      [
+       "@catch",
+       0,
+       0.2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "from": "asus",
+   "transition": "crackSplit",
+   "bg": "blush",
+   "real": true,
+   "layers": [
+    {
+     "type": "headline",
+     "text": "8× FASTER",
+     "at": 0.05,
+     "acc": [
+      "8×"
+     ],
+     "col": "wreck"
+    },
+    {
+     "type": "product",
+     "img": "F",
+     "x": 540,
+     "y": 580,
+     "w": 260
+    },
+    {
+     "type": "pollingDots",
+     "x": 540,
+     "y": 1060,
+     "s": 0.9,
+     "at": 0.05,
+     "rows": [
+      {
+       "name": "SPATHA X 65K",
+       "hz": "1,000 HZ",
+       "gap": 320,
+       "at": 0.05
+      },
+      {
+       "name": "GLADIUS IV ACE",
+       "hz": "8,000 HZ",
+       "gap": 40,
+       "at": [
+        "@gladius",
+        0,
+        0.0
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pill",
+     "x": 540,
+     "y": 1520,
+     "w": 260,
+     "h": 130,
+     "text": "8×",
+     "px": 80,
+     "fill": "wreck",
+     "col": "paper",
+     "at": [
+      "@eight",
+      0,
+      0.1
+     ]
+    },
+    {
+     "type": "label",
+     "text": "ASUS SPEC PAGES",
+     "x": 540,
+     "y": 1700,
+     "px": 40,
+     "col": "ink",
+     "at": [
+      "@eight",
+      0,
+      0.4
+     ]
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "xfade": true,
+   "transition": "xfade",
+   "bg": "paper",
+   "layers": [
+    {
+     "type": "headline",
+     "text": "OUR SCORE",
+     "at": 0.05
+    },
+    {
+     "type": "scoreTable",
+     "x": 540,
+     "y": 900,
+     "w": 940,
+     "total": "63/100",
+     "totalAt": [
+      "@sixty6",
+      0,
+      0.4
+     ],
+     "rows": [
+      {
+       "label": "PRICE",
+       "score": 12,
+       "max": 25,
+       "at": -0.3
+      },
+      {
+       "label": "CLAIM",
+       "score": 20,
+       "max": 20,
+       "at": -0.2
+      },
+      {
+       "label": "NEW",
+       "score": 8,
+       "max": 15,
+       "at": -0.1
+      },
+      {
+       "label": "LASTS",
+       "score": 5,
+       "max": 15,
+       "at": 0.0
+      },
+      {
+       "label": "CATCH",
+       "score": 8,
+       "max": 15,
+       "at": 0.1
+      },
+      {
+       "label": "BUY",
+       "score": 10,
+       "max": 10,
+       "at": 0.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "from": "it's",
+   "xfade": true,
+   "transition": "objectMorph",
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "wordmark",
+     "y": 700,
+     "score": 63,
+     "scoreAt": 0.1,
+     "snapAt": [
+      "@spec",
+      0,
+      -0.05
+     ],
+     "px": 125
+    },
+    {
+     "type": "headline",
+     "text": "SPEC",
+     "at": [
+      "@spec",
+      0,
+      0
+     ],
+     "acc": [
+      "SPEC"
+     ],
+     "col": "ember"
+    },
+    {
+     "type": "product",
+     "img": "C",
+     "x": 540,
+     "y": 1520,
+     "w": 700
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "from": "grab",
+   "xfade": true,
+   "transition": "matchCut",
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "headline",
+     "text": "FOR MMOS",
+     "at": 0.05,
+     "until": [
+      "@big",
+      0,
+      -0.12
+     ],
+     "acc": [
+      "MMOS"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "BIG HANDS",
+     "at": [
+      "@big",
+      0,
+      -0.05
+     ],
+     "acc": [
+      "BIG"
+     ]
+    },
+    {
+     "type": "product",
+     "img": "C",
+     "x": 540,
+     "y": 560,
+     "w": 700
+    },
+    {
+     "type": "mmoMouse",
+     "x": 540,
+     "y": 1240,
+     "s": 0.8,
+     "view": "top",
+     "at": 0.05,
+     "hand": true,
+     "handAt": [
+      "@hands",
+      0,
+      -0.1
+     ],
+     "lenLabel": "137 MM"
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "transition": "zoomThrough",
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "headline",
+     "text": "WOULD YOU?",
+     "at": 0.05,
+     "acc": [
+      "YOU?"
+     ]
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 800,
+     "w": 500
+    },
+    {
+     "type": "speechBubble",
+     "x": 540,
+     "y": 1560,
+     "w": 760,
+     "h": 190,
+     "choices": [
+      "YES",
+      "NO"
+     ],
+     "at": [
+      "@dpi7",
+      0,
+      -0.1
+     ]
+    }
+   ]
+  },
+  {
+   "endcard": true,
+   "bg": "sky",
+   "layers": [
+    {
+     "type": "wordmark",
+     "y": 900,
+     "score": 63,
+     "snapAt": 0.7
+    }
+   ]
+  }
+ ]
+}

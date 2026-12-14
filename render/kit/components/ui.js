@@ -6,7 +6,7 @@ const { C, clamp, lerp, easeOut, prog, rr, font } = L;
 module.exports = (K) => {
 const { pop, stroked } = K;
 
-function speechBubble(ctx, lt, t0, { text = '', wavy = false, w = 520, h = 200, tail = 'left', fill = C.paper } = {}) {
+function speechBubble(ctx, lt, t0, { text = '', wavy = false, w = 520, h = 200, tail = 'left', fill = C.paper, choices = null } = {}) {
   const f = pop(lt, t0); if (!f) return;
   ctx.save(); ctx.scale(f, f);
   const tx = tail === 'right' ? w / 2 - 110 : -w / 2 + 70;
@@ -15,7 +15,16 @@ function speechBubble(ctx, lt, t0, { text = '', wavy = false, w = 520, h = 200, 
   ctx.moveTo(tx, h / 2 - 2); ctx.lineTo(tx + (tail === 'right' ? 70 : -10), h / 2 + 70); ctx.lineTo(tx + 60, h / 2 - 2);
   ctx.fillStyle = fill; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = C.ink; ctx.lineJoin = 'round'; ctx.stroke();
   ctx.beginPath(); rr(ctx, -w / 2 + 6, -h / 2 + 6, w - 12, h - 12, 44); ctx.fillStyle = fill; ctx.fill(); // hide the tail seam
-  if (wavy) { // three lines of "speech" drawing on, the last shorter
+  if (choices) { // v3 (sow047): two answer buttons (✓ / ✕) pop in; a marigold highlight hops between them like a poll
+    const bw = (w - 110) / 2, bh = h - 70, td = lt - t0, sel = Math.floor(Math.max(0, td - 0.5) / 0.7) % 2;
+    choices.slice(0, 2).forEach((c, i) => { const e = K.spr(td - 0.12 - i * 0.08, 16, 0.55); if (e <= 0) return; const x = (i ? 1 : -1) * (bw / 2 + 18), k = lerp(0.6, 1, e) * (td > 0.5 && sel === i ? 1 + 0.05 * Math.max(0, Math.sin((td - 0.5) * 9)) : 1);
+      ctx.save(); ctx.translate(x, 0); ctx.scale(k, k); const bp = () => { ctx.beginPath(); rr(ctx, -bw / 2, -bh / 2, bw, bh, bh / 2); };
+      bp(); ctx.fillStyle = td > 0.5 && sel === i ? C.mari : '#EFE9E2'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke(); K.hilite(ctx, bp, -bw / 2, -bh / 2, bw, bh, { a: 0.35, shade: 0.06 });
+      const ix = -bw / 2 + bh / 2 + 6; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = i ? C.wreck : '#2F9E5B'; ctx.beginPath();
+      if (i) { ctx.moveTo(ix - 16, -16); ctx.lineTo(ix + 16, 16); ctx.moveTo(ix + 16, -16); ctx.lineTo(ix - 16, 16); } else { ctx.moveTo(ix - 18, 0); ctx.lineTo(ix - 4, 14); ctx.lineTo(ix + 18, -14); } ctx.stroke();
+      let px = 64; font(ctx, px, 'head'); while (ctx.measureText(c).width > bw - bh - 30 && px > 30) { px -= 4; font(ctx, px, 'head'); }
+      ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(c, bh / 2 - 4, 4); ctx.restore(); });
+  } else if (wavy) { // three lines of "speech" drawing on, the last shorter
     for (let i = 0; i < 3; i++) { const y = -h / 2 + 52 + i * 48, x0 = -w / 2 + 50, x1 = w / 2 - (i === 2 ? 180 : 50), p = easeOut(prog(lt, t0 + 0.15 + i * 0.12, t0 + 0.45 + i * 0.12));
       stroked(ctx, () => { ctx.moveTo(x0, y); for (let x = x0; x <= x1; x += 8) ctx.lineTo(x, y + 7 * Math.sin((x - x0) / 22 + i)); }, (x1 - x0) * 1.15, p, { lw: 10, col: i === 0 ? C.ember : C.stone }); }
   } else if (text) { // v2: typing dots for 0.22 s, then the words spring in one by one (60 ms stagger)
@@ -97,5 +106,29 @@ function progressPips(ctx, lt, t0, { n = 4, r = 46, gap = 150, fills = [], last 
   }
   ctx.restore();
 }
-Object.assign(K, { speechBubble, appTile, rankBadge, progressPips });
+// pollingDots (sow047): report-rate comparison. Rails (one per `rows` item: {name, hz, gap px between reports, at,
+//   col}) with a small mouse at the left and a receiver at the right; report dots stream along each rail at the same
+//   speed, so a rail with gap/8 carries 8 reports for every 1 on the other. Each arrival flashes the receiver. The row
+//   name sits above its rail (left), the rate on the right in ember. (0,0) = centre; rows `rowGap` apart.
+function pollingDots(ctx, lt, t0, { w = 900, rows = [], rowGap = 230, speed = 420 } = {}) {
+  const n = rows.length, y0 = -(n - 1) * rowGap / 2, xL = -w / 2 + 70, xR = w / 2 - 70;
+  rows.forEach((r, i) => { const ta = r.at ?? t0; if (lt < ta) return; const e = K.spr(lt - ta, 15, 0.55), y = y0 + i * rowGap, col = r.col || C.mari;
+    ctx.save(); ctx.translate(0, y + (1 - e) * 30); ctx.globalAlpha *= clamp(e * 1.6);
+    font(ctx, 44, 'head'); ctx.textBaseline = 'alphabetic'; ctx.fillStyle = C.ink; ctx.textAlign = 'left'; ctx.fillText(r.name || '', -w / 2, -52);
+    ctx.fillStyle = C.ember; ctx.textAlign = 'right'; ctx.fillText(r.hz || '', w / 2, -52);
+    const rp = () => { ctx.beginPath(); rr(ctx, xL, -20, xR - xL, 40, 20); };
+    rp(); ctx.fillStyle = '#E9E4DE'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke();
+    ctx.save(); rp(); ctx.clip(); const g = r.gap || 240, off = ((lt - ta) * speed) % g;
+    for (let x = xL - g + off; x < xR + g; x += g) { if (x < xL || x > xR) continue; ctx.beginPath(); ctx.arc(x, 0, 12, 0, Math.PI * 2 - 1e-4); ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = C.ink; ctx.stroke();
+      ctx.save(); ctx.globalAlpha *= 0.35; ctx.fillStyle = col; ctx.fillRect(x - 40, -6, 28, 12); ctx.restore(); }
+    ctx.restore();
+    // mouse (left) + receiver (right) with arrival flash
+    ctx.save(); ctx.translate(xL - 34, 0); ctx.beginPath(); ctx.ellipse(0, 0, 30, 44, 0, 0, Math.PI * 2 - 1e-4); ctx.fillStyle = '#2A2624'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, -44); ctx.lineTo(0, -10); ctx.lineWidth = 3; ctx.strokeStyle = '#8C847C'; ctx.stroke(); ctx.restore();
+    const since = ((lt - ta) * speed - (xR - xL)) % g, fl = since >= 0 && since < 60 ? 1 - since / 60 : 0;
+    ctx.save(); ctx.translate(xR + 34, 0); rr(ctx, -26, -34, 52, 68, 10); ctx.fillStyle = fl > 0 ? `rgba(255,178,36,${0.4 + 0.6 * fl})` : '#5E5750'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke();
+    ctx.fillStyle = C.ink; ctx.fillRect(-12, -18, 24, 8); ctx.fillRect(-12, 0, 24, 8); ctx.restore();
+    ctx.restore(); });
+}
+Object.assign(K, { speechBubble, appTile, rankBadge, progressPips, pollingDots });
 };

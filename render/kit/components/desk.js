@@ -166,5 +166,124 @@ function speakerCube(ctx, lt, t0, { pulseAt = null, rgbOffAt = null, waves = tru
   ctx.restore();
   if (label) K.label(ctx, label, 0, bh / 2 + 110, 60, C.ink, { a: clamp((lt - t0) * 4), align: 'center' });
 }
-Object.assign(K, { keyboardFull, mouseFold, speakerCube });
+
+// --- mmoMouse (sow047) -----------------------------------------------------------------------------------------
+// Generic unbranded right-handed MMO mouse (no logo). (0,0) = centre of the shell, `len` = shell length.
+//  view 'side': thumb side, front to the left; 3×4 thumb-button grid; `buttonsAt` lights the 12 buttons one by one
+//    (counter bubble 0 → n); `weightsAt` opens a hatch in the base, two "10 G" pucks drop into slots and slide through
+//    `configs` balance setups while a marigold balance dot slides along the shell (counter 1 → configs);
+//    `dockAt` lowers the mouse onto a charging dock: magnetic snap ring, charge bolt, 2.4 GHz arcs from the dock.
+//  view 'top': shell with two main buttons, wheel, RGB stripe; `hand` = flat palm outline resting on it;
+//    `lenLabel` (e.g. "137 MM") = ember length bracket on its left (clear of the watermark).
+const SHELL = '#2A2624', SHELL2 = '#3A3532';
+function counterBubble(ctx, x, y, n, word, lt, t0) {
+  const e = K.spr(lt - t0, 16, 0.55); if (e <= 0) return; const k = lerp(0.6, 1, e);
+  ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.globalAlpha *= clamp(e * 1.6);
+  const p = () => rr(ctx, -95, -62, 190, 124, 40);
+  ctx.save(); ctx.shadowColor = 'rgba(21,19,18,0.25)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 8; p(); ctx.fillStyle = C.mari; ctx.fill(); ctx.restore();
+  hilite(ctx, p, -95, -62, 190, 124, { a: 0.3, shade: 0.1 }); p(); ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke();
+  font(ctx, 84, 'head'); ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(n), 0, 6);
+  if (word) K.label(ctx, word, 0, 118, 44, C.ink, { align: 'center' });
+  ctx.restore();
+}
+function mmoMouse(ctx, lt, t0, { view = 'side', len = 560, buttonsAt = null, weightsAt = null, configs = 5, dockAt = null, hand = false, handAt = null, lenLabel = '', counter = true, label = '' } = {}) {
+  const f = pop(lt, t0); if (!f) return;
+  ctx.save(); ctx.scale(f, f);
+  if (view === 'top') { mmoTop(ctx, lt, t0, len, { hand, handAt, lenLabel }); ctx.restore(); if (label) K.label(ctx, label, 0, len * 0.5 + 110, 60, C.ink, { a: clamp((lt - t0) * 4), align: 'center' }); return; }
+  const h = len * 0.34, L2 = len / 2;
+  // dock: mouse lowers onto it
+  let dy = 0, dq = 0;
+  if (dockAt !== null) { dq = clamp(K.spr(lt - dockAt, 11, 0.55), 0, 1.06); dy = lerp(-90, 0, dq); if (lt < dockAt) dy = -90;
+    const by = h * 0.5 + 6; // dock plinth under the base
+    const dp = () => rr(ctx, -L2 * 1.08, by, len * 1.08, 58, 26);
+    ctx.save(); ctx.shadowColor = 'rgba(21,19,18,0.25)'; ctx.shadowBlur = 22; ctx.shadowOffsetY = 12; dp(); ctx.fillStyle = SHELL2; ctx.fill(); ctx.restore();
+    hilite(ctx, dp, -L2 * 1.08, by, len * 1.08, 58, { a: 0.18, shade: 0.15 }); dp(); ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke();
+    const on = lt > dockAt + 0.25; // pogo pad + status LED
+    rr(ctx, -60, by + 4, 120, 14, 7); ctx.fillStyle = on ? C.mari : '#8C847C'; ctx.fill();
+    ctx.beginPath(); ctx.arc(L2 * 0.85, by + 30, 9, 0, TAU); ctx.fillStyle = on ? (Math.sin(lt * 6) > 0 ? C.mari : '#FFD27A') : '#5E5750'; ctx.fill();
+    if (on) { const q = lt - dockAt - 0.25;
+      for (let k = 0; k < 2; k++) { const ph = (q * 0.9 + k * 0.5) % 1; ctx.save(); ctx.globalAlpha = (1 - ph) * 0.8; ctx.beginPath(); ctx.ellipse(0, by + 8, 80 + ph * 260, 14 + ph * 40, 0, 0, TAU); ctx.lineWidth = 6; ctx.strokeStyle = C.mari; ctx.stroke(); ctx.restore(); }
+      for (let k = 0; k < 3; k++) { const ph = (q * 1.3 + k / 3) % 1; ctx.save(); ctx.globalAlpha = (1 - ph) * 0.9; ctx.beginPath(); ctx.arc(L2 * 1.08, by + 29, 30 + ph * 110, -0.7, 0.7); ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.strokeStyle = C.ember; ctx.stroke(); ctx.restore(); }
+      burst(ctx, lt, dockAt + 0.22, { n: 9, r0: 70, r1: 170, size: 7, col: C.mari }); }
+  }
+  ctx.save(); ctx.translate(0, dy);
+  // shell profile: low front (left), hump towards the rear, flat base
+  const P = () => { ctx.beginPath(); ctx.moveTo(-L2 + 20, h * 0.5); ctx.lineTo(L2 - 40, h * 0.5); ctx.quadraticCurveTo(L2 + 8, h * 0.5, L2, h * 0.12);
+    ctx.bezierCurveTo(L2 - 10, -h * 0.55, L2 * 0.25, -h * 0.62, -L2 * 0.25, -h * 0.32); ctx.quadraticCurveTo(-L2 * 0.8, -h * 0.12, -L2, h * 0.1); ctx.quadraticCurveTo(-L2 - 6, h * 0.5, -L2 + 20, h * 0.5); ctx.closePath(); };
+  ctx.save(); ctx.shadowColor = 'rgba(21,19,18,0.28)'; ctx.shadowBlur = 28; ctx.shadowOffsetY = 14; P(); ctx.fillStyle = SHELL; ctx.fill(); ctx.restore();
+  ctx.save(); P(); ctx.clip(); // skirt + RGB strip along the top edge
+  ctx.fillStyle = '#151312'; ctx.fillRect(-L2 - 10, h * 0.36, len + 20, h * 0.2);
+  const hue = (lt * 80) % 360, g = ctx.createLinearGradient(-L2, 0, L2, 0); g.addColorStop(0, `hsl(${hue},90%,58%)`); g.addColorStop(0.5, `hsl(${(hue + 120) % 360},90%,58%)`); g.addColorStop(1, `hsl(${(hue + 240) % 360},90%,58%)`);
+  ctx.globalAlpha = 0.55; ctx.fillStyle = g; ctx.fillRect(-L2 - 10, h * 0.30, len + 20, 10); ctx.restore();
+  hilite(ctx, P, -L2, -h * 0.62, len, h * 1.12, { a: 0.2, shade: 0.15 });
+  // thumb panel: 3 rows × 4 buttons
+  const gx = -L2 * 0.42, gy = -h * 0.2, bw = len * 0.095, bh = h * 0.14, gp = 10, panW = 4 * bw + 5 * gp, panH = 3 * bh + 4 * gp;
+  const pp = () => rr(ctx, gx - gp, gy - gp, panW, panH, 18);
+  pp(); ctx.fillStyle = '#1E1B19'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = C.ink; ctx.stroke();
+  let lit = 0;
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) { const i = r * 4 + c, on = buttonsAt !== null && lt >= buttonsAt + i * 0.085; if (on) lit++;
+    const x = gx + c * (bw + gp), y = gy + r * (bh + gp), e = on ? clamp(K.spr(lt - buttonsAt - i * 0.085, 20, 0.5), 0, 1.1) : 0;
+    ctx.save(); ctx.translate(x + bw / 2, y + bh / 2); const k = on ? lerp(0.8, 1, Math.min(e, 1)) : 1; ctx.scale(k, k);
+    rr(ctx, -bw / 2, -bh / 2, bw, bh, 9); ctx.fillStyle = on ? C.mari : '#4A4440'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = C.ink; ctx.stroke();
+    ctx.fillStyle = on ? 'rgba(255,255,255,0.55)' : 'rgba(255,255,255,0.12)'; ctx.fillRect(-bw / 2 + 7, -bh / 2 + 5, bw * 0.45, 4);
+    if (on && e < 1) { ctx.save(); ctx.globalAlpha = (1 - e) * 0.8; ctx.beginPath(); ctx.arc(0, 0, bw * (0.6 + (1 - e)), 0, TAU); ctx.lineWidth = 4; ctx.strokeStyle = C.mari; ctx.stroke(); ctx.restore(); }
+    ctx.restore(); }
+  // main button seam + wheel (front top)
+  ctx.beginPath(); ctx.moveTo(-L2 * 0.78, -h * 0.08); ctx.quadraticCurveTo(-L2 * 0.4, -h * 0.36, -L2 * 0.05, -h * 0.47); ctx.lineWidth = 4; ctx.strokeStyle = '#151312'; ctx.stroke();
+  rr(ctx, -L2 * 0.55, -h * 0.46, 54, 22, 10); ctx.fillStyle = '#8C847C'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = C.ink; ctx.stroke();
+  P(); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
+  sheen(ctx, P, -L2, -h * 0.62, len, h * 1.12, lt, { every: 3.0, a: 0.2 });
+  let setupN = 0, setupT = null;
+  // weight slots in the base + pucks
+  const slots = [-0.32, 0, 0.3].map(u => u * len);
+  if (weightsAt !== null) {
+    const op = clamp((lt - weightsAt) / 0.25);
+    for (const sx of slots) { rr(ctx, sx - 40, h * 0.5 - 12, 80, 16, 6); ctx.fillStyle = op > 0 ? '#151312' : SHELL; ctx.fill(); ctx.setLineDash([8, 6]); ctx.lineWidth = 3; ctx.strokeStyle = op > 0 ? C.mari : '#5E5750'; ctx.stroke(); ctx.setLineDash([]); }
+    const CF = [[-0.32, -0.32], [-0.32, 0], [0, 0], [0, 0.3], [0.3, 0.3]].slice(0, configs);
+    const t1 = weightsAt + 0.75, step = 0.42, ci = lt < t1 ? 0 : Math.min(configs - 1, Math.floor((lt - t1) / step)), ce = lt < t1 ? 1 : clamp(K.spr(lt - t1 - ci * step, 16, 0.6), 0, 1.05);
+    const prev = CF[Math.max(0, ci - 1)], cur = CF[ci];
+    const pos = [0, 1].map(j => lerp(ci ? prev[j] : cur[j], cur[j], ci ? ce : 1) * len);
+    for (let j = 0; j < 2; j++) { const td = weightsAt + 0.15 + j * 0.18, fe = lt < td ? 0 : clamp(K.spr(lt - td, 14, 0.5), 0, 1.08);
+      if (fe <= 0) continue; const stack = cur[0] === cur[1] && j === 1 ? -30 : 0;
+      const py = lerp(-h - 160, h * 0.5 - 4 + stack, fe), px = pos[j];
+      ctx.save(); ctx.translate(px, py); const pk = () => rr(ctx, -46, -16, 92, 32, 12);
+      ctx.save(); ctx.shadowColor = 'rgba(21,19,18,0.3)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 5; pk(); ctx.fillStyle = C.mari; ctx.fill(); ctx.restore();
+      hilite(ctx, pk, -46, -16, 92, 32, { a: 0.35, shade: 0.12 }); pk(); ctx.lineWidth = 5; ctx.strokeStyle = C.ink; ctx.stroke();
+      font(ctx, 24, 'head'); ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('10 G', 0, 2); ctx.restore();
+      if (fe >= 1) burst(ctx, lt, td + 0.12, { n: 6, r0: 30, r1: 80, size: 5, col: C.mari }); }
+    if (lt >= t1 - 0.1) { // balance dot riding the top of the shell + dashed plumb line
+      const cg = (pos[0] + pos[1]) / 2 * 0.9, a = clamp((lt - t1 + 0.1) * 5), cy = -h * 0.62 - 40;
+      ctx.save(); ctx.globalAlpha *= a; ctx.setLineDash([10, 8]); ctx.beginPath(); ctx.moveTo(cg, cy + 20); ctx.lineTo(cg, h * 0.5); ctx.lineWidth = 4; ctx.strokeStyle = C.ember; ctx.stroke(); ctx.setLineDash([]);
+      ctx.beginPath(); ctx.arc(cg, cy, 20, 0, TAU); ctx.fillStyle = C.mari; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke();
+      ctx.beginPath(); ctx.arc(cg, cy, 30 + 6 * Math.sin(lt * 7), 0, TAU); ctx.lineWidth = 3; ctx.strokeStyle = C.ember; ctx.stroke(); ctx.restore(); }
+    if (counter && lt >= t1) { setupN = ci + 1; setupT = t1; }
+  }
+  ctx.restore(); ctx.restore();
+  if (setupT !== null) counterBubble(ctx, L2 + 20, -h - 80, setupN, 'SETUP', lt, setupT);
+  if (buttonsAt !== null && counter && lt >= buttonsAt) counterBubble(ctx, L2 + 20, -h - 80, lit, 'BUTTONS', lt, buttonsAt);
+  if (label) K.label(ctx, label, 0, h * 0.5 + (dockAt !== null ? 160 : 110), 60, C.ink, { a: clamp((lt - t0) * 4), align: 'center' });
+}
+function mmoTop(ctx, lt, t0, len, { hand, handAt, lenLabel }) {
+  const w = len * 0.62, L2 = len / 2;
+  const P = () => { ctx.beginPath(); ctx.moveTo(-w * 0.36, -L2 * 0.92); ctx.quadraticCurveTo(0, -L2 * 1.06, w * 0.38, -L2 * 0.9);
+    ctx.bezierCurveTo(w * 0.62, -L2 * 0.2, w * 0.55, L2 * 0.7, w * 0.2, L2); ctx.quadraticCurveTo(-w * 0.1, L2 * 1.06, -w * 0.38, L2 * 0.82);
+    ctx.bezierCurveTo(-w * 0.62, L2 * 0.4, -w * 0.62, -L2 * 0.3, -w * 0.36, -L2 * 0.92); ctx.closePath(); };
+  ctx.save(); ctx.shadowColor = 'rgba(21,19,18,0.28)'; ctx.shadowBlur = 28; ctx.shadowOffsetY = 14; P(); ctx.fillStyle = SHELL; ctx.fill(); ctx.restore();
+  hilite(ctx, P, -w / 2, -L2, w, len, { a: 0.2, shade: 0.15 });
+  ctx.beginPath(); ctx.moveTo(0, -L2 * 1.0); ctx.lineTo(0, -L2 * 0.25); ctx.moveTo(-w * 0.45, -L2 * 0.25); ctx.quadraticCurveTo(0, -L2 * 0.15, w * 0.48, -L2 * 0.25); ctx.lineWidth = 5; ctx.strokeStyle = '#151312'; ctx.stroke();
+  rr(ctx, -16, -L2 * 0.78, 32, L2 * 0.32, 14); ctx.fillStyle = '#8C847C'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = C.ink; ctx.stroke();
+  const hue = (lt * 80) % 360; ctx.save(); ctx.globalAlpha = 0.6; ctx.beginPath(); ctx.ellipse(0, L2 * 0.45, w * 0.16, L2 * 0.12, 0, 0, TAU); ctx.fillStyle = `hsl(${hue},90%,58%)`; ctx.fill(); ctx.restore();
+  P(); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke(); sheen(ctx, P, -w / 2, -L2, w, len, lt, { every: 3.0, a: 0.2 });
+  if (hand) { const ha = handAt === null ? 1 : clamp(K.spr(lt - handAt, 12, 0.6), 0, 1.05); if (ha > 0) { ctx.save(); ctx.translate(0, lerp(L2 * 0.9, 0, ha)); ctx.globalAlpha *= clamp(ha * 1.5) * 0.82;
+    ctx.beginPath(); ctx.ellipse(0, L2 * 0.55, w * 0.62, L2 * 0.62, 0, 0, TAU); // palm
+    const fx = [-0.42, -0.14, 0.14, 0.4], fl = [0.62, 0.86, 0.9, 0.7];
+    ctx.fillStyle = '#F2C9A8'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke();
+    fx.forEach((x, i) => { rr(ctx, x * w - w * 0.12, L2 * 0.2 - fl[i] * L2, w * 0.24, fl[i] * L2 + 30, w * 0.12); ctx.fillStyle = '#F2C9A8'; ctx.fill(); ctx.stroke(); });
+    ctx.save(); ctx.rotate(-0.7); rr(ctx, -w * 0.95, L2 * 0.1, w * 0.26, L2 * 0.6, w * 0.13); ctx.restore(); ctx.fillStyle = '#F2C9A8'; ctx.fill(); ctx.stroke(); // thumb
+    ctx.restore(); } }
+  if (lenLabel) { const bx = -(w * 0.62 + 60), a = clamp((lt - t0 - 0.3) * 4); ctx.save(); ctx.globalAlpha *= a; ctx.lineWidth = 6; ctx.strokeStyle = C.ember; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(bx, -L2); ctx.lineTo(bx, L2); ctx.moveTo(bx - 16, -L2); ctx.lineTo(bx + 16, -L2); ctx.moveTo(bx - 16, L2); ctx.lineTo(bx + 16, L2); ctx.stroke();
+    ctx.save(); ctx.translate(bx - 50, 0); ctx.rotate(-Math.PI / 2); K.label(ctx, lenLabel, 0, 18, 52, C.ember, { align: 'center' }); ctx.restore(); ctx.restore(); }
+}
+Object.assign(K, { keyboardFull, mouseFold, speakerCube, mmoMouse });
 };

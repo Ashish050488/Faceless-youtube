@@ -12,13 +12,13 @@ on sale in DACH since Nov 2026). Never covered before (checked state/videos.json
 | Up to 65,000 DPI, ROG AimPoint Pro 65K sensor | ASUS US product page / eshop | basic-tutorials; Notebookcheck; Yanko Design |
 | 12 programmable buttons | ASUS US page / eshop | basic-tutorials; Yanko Design |
 | Wireless magnetic charging dock that doubles as the 2.4 GHz receiver | ASUS US page ("charging dock that doubles as a wireless receiver") | basic-tutorials ("charges the mouse magnetically… also a 2.4 GHz receiver") |
-| Two 10 g weight modules, five weight/balance configurations | ASUS spec ("2 x 10g weight module"; "five configurations") | basic-tutorials; Yanko Design |
+| Two 10 g weight modules, five (5) weight/balance configurations | ASUS spec ("2 x 10g weight module"; "five configurations") | basic-tutorials; Yanko Design |
 | Report rate 1,000 Hz | ASUS US spec page ("USB Report rate 1000 Hz") | basic-tutorials (retailer data sheets Scan/Inet: 1,000 Hz wireless + wired) |
 | ROG Gladius IV Ace (ASUS) polls at 8,000 Hz (SpeedNova 8K) → 8× | ASUS Gladius IV Ace page | Notebookcheck (25 Aug 2026: Gladius IV Ace 8K polling) |
 | Tri-mode: 2.4 GHz, Bluetooth 5.1, USB-C wired | ASUS spec | basic-tutorials |
 | Swappable switches: ROG Micro Switch II 100 M clicks, Silent switches (50 M) included, Push-Fit socket III | ASUS US page | basic-tutorials; Yanko Design |
 | Size 137 × 89 × 45 mm, large right-handed palm-grip mouse | ASUS spec (dimensions) | basic-tutorials ("large right-handed mouse… palm grip"); Yanko ("rules out small hands") |
-| 1 inch at 65,000 DPI = 65,000 counts → ≈ 33.9 widths of a 1,920-px (1080p) screen at 1:1 sensitivity, no acceleration | arithmetic from the DPI figure above | 1080p = 1,920 px wide (standard) — fine print on screen |
+| 1 inch at 65,000 DPI = 65,000 counts → ≈ 33.9 widths of a 1,920-px (1080p) screen at 1:1 sensitivity, no acceleration = 33 full crossings (on screen: 33×) | arithmetic from the DPI figure above | 1080p = 1,920 px wide (standard) — fine print on screen |
 
 ## Left out (and why)
 - Battery "up to 148 h" (2.4 GHz, lights off) and "15 min → 25 h" — only basic-tutorials.

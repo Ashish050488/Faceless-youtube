@@ -1,0 +1,154 @@
+[
+ {
+  "cue": "twelve",
+  "line": 0,
+  "word": "twelve",
+  "offset": -0.1,
+  "sfx": "tick"
+ },
+ {
+  "cue": "sixty",
+  "line": 0,
+  "word": "sixty",
+  "offset": -0.1,
+  "sfx": "rise"
+ },
+ {
+  "cue": "spec0",
+  "line": 0,
+  "word": "spec",
+  "offset": -0.1
+ },
+ {
+  "cue": "three1",
+  "line": 1,
+  "word": "three",
+  "offset": -0.1,
+  "sfx": "tick"
+ },
+ {
+  "cue": "catch1",
+  "line": 1,
+  "word": "catch",
+  "offset": -0.1,
+  "sfx": "tick"
+ },
+ {
+  "cue": "inch",
+  "line": 2,
+  "word": "inch",
+  "offset": -0.1
+ },
+ {
+  "cue": "thirty",
+  "line": 2,
+  "word": "thirty",
+  "offset": -0.1,
+  "sfx": "ding"
+ },
+ {
+  "cue": "dock",
+  "line": 2,
+  "word": "dock",
+  "offset": -0.1
+ },
+ {
+  "cue": "receiver",
+  "line": 2,
+  "word": "receiver",
+  "offset": -0.1
+ },
+ {
+  "cue": "two",
+  "line": 2,
+  "word": "two",
+  "offset": -0.1
+ },
+ {
+  "cue": "five",
+  "line": 2,
+  "word": "five",
+  "offset": -0.1
+ },
+ {
+  "cue": "verdict",
+  "line": 3,
+  "word": "verdict",
+  "offset": -0.1
+ },
+ {
+  "cue": "price",
+  "line": 4,
+  "word": "price",
+  "offset": -0.1
+ },
+ {
+  "cue": "hundred",
+  "line": 4,
+  "word": "hundred",
+  "offset": -0.1,
+  "sfx": "thud"
+ },
+ {
+  "cue": "catch",
+  "line": 5,
+  "word": "catch",
+  "offset": -0.1
+ },
+ {
+  "cue": "thousand",
+  "line": 5,
+  "word": "thousand",
+  "offset": -0.1
+ },
+ {
+  "cue": "gladius",
+  "line": 5,
+  "word": "gladius",
+  "offset": -0.1
+ },
+ {
+  "cue": "eight",
+  "line": 5,
+  "word": "eight",
+  "offset": -0.1,
+  "sfx": "thud"
+ },
+ {
+  "cue": "sixty6",
+  "line": 6,
+  "word": "sixty",
+  "offset": -0.1
+ },
+ {
+  "cue": "spec",
+  "line": 6,
+  "word": "spec",
+  "offset": -0.1
+ },
+ {
+  "cue": "hands",
+  "line": 6,
+  "word": "hands",
+  "offset": -0.1
+ },
+ {
+  "cue": "big",
+  "line": 6,
+  "word": "big",
+  "offset": -0.1,
+  "sfx": "ding"
+ },
+ {
+  "cue": "would",
+  "line": 7,
+  "word": "would",
+  "offset": -0.1
+ },
+ {
+  "cue": "dpi7",
+  "line": 7,
+  "word": "dpi",
+  "offset": -0.1
+ }
+]

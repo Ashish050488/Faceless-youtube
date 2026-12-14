@@ -16,11 +16,78 @@ function motionLines(ctx, r, lt, t0) { // smooth 120 Hz streaks sweeping across 
 }
 function screenDim(ctx, r, d) { if (d <= 0) return; ctx.save(); screenPath(ctx, r); ctx.fillStyle = `rgba(21,19,18,${d})`; ctx.fill(); ctx.restore(); }
 function playIcon(ctx, r, lt, t0) { const f = pop(lt, t0); if (!f) return; const cx = r.x0 + r.w * 0.31, cy = r.y0 + r.h * 0.2; ctx.save(); ctx.translate(cx, cy); ctx.scale(f, f); ctx.beginPath(); ctx.arc(0, 0, 58, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.fill(); ctx.beginPath(); ctx.moveTo(-18, -28); ctx.lineTo(30, 0); ctx.lineTo(-18, 28); ctx.closePath(); ctx.fillStyle = C.ink; ctx.fill(); ctx.restore(); }
-function loupe(ctx, im, srcCx, srcCy, srcR, cx, cy, R, lt, t0) { // magnifier showing the real ports enlarged
+function lensRig(ctx, R, lt, e) { // v2 (sow047): handle, rim highlight, rotating focus ticks
+  ctx.save(); ctx.rotate(Math.PI / 4); rr(ctx, R - 4, -22, R * 0.95, 44, 20); ctx.fillStyle = '#3A3532'; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
+  rr(ctx, R - 4, -22, 34, 44, 8); ctx.fillStyle = C.mari; ctx.fill(); ctx.stroke(); ctx.fillStyle = 'rgba(255,255,255,0.25)'; ctx.fillRect(R + 40, -14, R * 0.75, 7); ctx.restore();
+}
+function lensFront(ctx, R, lt) {
+  ctx.strokeStyle = C.ink; ctx.lineWidth = 10; ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI * 2 - 1e-4); ctx.stroke();
+  ctx.save(); ctx.globalAlpha = 0.55; ctx.strokeStyle = '#fff'; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(0, 0, R - 18, Math.PI * 1.08, Math.PI * 1.42); ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, 0, R - 18, Math.PI * 1.5, Math.PI * 1.56); ctx.stroke(); ctx.restore();
+  ctx.save(); ctx.rotate(lt * 0.6); ctx.strokeStyle = C.mari; ctx.lineWidth = 5; for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; ctx.beginPath(); ctx.moveTo(Math.cos(a) * (R + 8), Math.sin(a) * (R + 8)); ctx.lineTo(Math.cos(a) * (R + 20), Math.sin(a) * (R + 20)); ctx.stroke(); } ctx.restore();
+}
+function loupe(ctx, im, srcCx, srcCy, srcR, cx, cy, R, lt, t0) { // magnifier showing the real ports enlarged (v2: handle, rim glint, focus ticks)
   const e = spr(lt - t0, 13, 0.6); if (e <= 0) return; ctx.save(); ctx.translate(cx, cy); ctx.scale(e, e);
+  lensRig(ctx, R, lt, e);
   ctx.shadowColor = 'rgba(21,19,18,0.25)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 10; ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill(); ctx.shadowColor = 'transparent';
   ctx.save(); ctx.beginPath(); ctx.arc(0, 0, R - 6, 0, Math.PI * 2); ctx.clip(); ctx.fillStyle = COOL; ctx.fillRect(-R, -R, 2 * R, 2 * R); ctx.drawImage(im, srcCx - srcR, srcCy - srcR, srcR * 2, srcR * 2, -R, -R, 2 * R, 2 * R); ctx.restore();
-  ctx.strokeStyle = C.ink; ctx.lineWidth = 10; ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+  lensFront(ctx, R, lt); ctx.restore();
+}
+// loupeQ (sow047, poster emotion 'loupe'): magnifier with a wreck-red "?!" in the glass, wobbling
+function loupeQ(ctx, lt, t0, R = 130) {
+  const e = spr(lt - t0, 13, 0.6); if (e <= 0) return; ctx.save(); ctx.scale(e, e); ctx.rotate(0.06 * Math.sin(lt * 2.2));
+  lensRig(ctx, R, lt, e);
+  ctx.save(); ctx.shadowColor = 'rgba(21,19,18,0.3)'; ctx.shadowBlur = 26; ctx.shadowOffsetY = 10; ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI * 2); ctx.fillStyle = 'rgba(214,236,255,0.92)'; ctx.fill(); ctx.restore();
+  font(ctx, R * 1.15, 'logo'); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = 14; ctx.strokeStyle = '#fff'; ctx.strokeText('?!', 0, R * 0.06); ctx.fillStyle = C.wreck; ctx.fillText('?!', 0, R * 0.06);
+  lensFront(ctx, R, lt); ctx.restore();
+}
+// cursorSweep (sow047): what a huge DPI means. 16:9 monitor (`w` wide, "1,920 PX" bracket over it), a mouse on a ruler
+//   moves exactly `inch` (label "1 IN") from `moveAt` over `dur` s while the cursor laps the screen `laps` times
+//   (wraps left → right, speed ghosts) and a lap counter "n×" rolls to floor(laps). (0,0) = centre; ~w × 1.05 w tall.
+function cursorSweep(ctx, lt, t0, { w = 860, moveAt = null, dur = 1.5, laps = 33.9, pxLabel = '1,920 PX', inLabel = '1 IN', res = '1080P' } = {}) {
+  const f = pop(lt, t0); if (!f) return; ctx.save(); ctx.scale(f, f);
+  const sh = w * 9 / 16, sy0 = -w * 0.62, sx0 = -w / 2;
+  const p = moveAt === null || lt < moveAt ? 0 : easeInOut(clamp((lt - moveAt) / dur)), lapsNow = laps * p, frac = lapsNow % 1;
+  const v = moveAt !== null && lt > moveAt && lt < moveAt + dur ? laps / dur * (1 - Math.abs(2 * (lt - moveAt) / dur - 1)) * 2 : 0;
+  // stand + monitor
+  const bx = () => rr(ctx, sx0 - 22, sy0 - 22, w + 44, sh + 44, 26);
+  rr(ctx, -40, sy0 + sh + 10, 80, 90, 8); ctx.fillStyle = '#5E5750'; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke();
+  rr(ctx, -170, sy0 + sh + 92, 340, 26, 13); ctx.fillStyle = '#3A3532'; ctx.fill(); ctx.stroke();
+  ctx.save(); ctx.shadowColor = 'rgba(21,19,18,0.25)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 14; bx(); ctx.fillStyle = '#2A2624'; ctx.fill(); ctx.restore();
+  bx(); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
+  const sp = () => rr(ctx, sx0, sy0, w, sh, 10);
+  sp(); ctx.fillStyle = '#EEF0F4'; ctx.fill();
+  ctx.save(); sp(); ctx.clip(); ctx.strokeStyle = 'rgba(140,132,124,0.18)'; ctx.lineWidth = 2; for (let x = sx0; x < sx0 + w; x += 40) { ctx.beginPath(); ctx.moveTo(x, sy0); ctx.lineTo(x, sy0 + sh); ctx.stroke(); }
+  // cursor + speed ghosts
+  const cy = sy0 + sh * 0.62, cxAt = q => sx0 + 24 + (q % 1) * (w - 48);
+  const arrow = (x, a) => { ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, cy); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 64); ctx.lineTo(16, 50); ctx.lineTo(28, 76); ctx.lineTo(40, 70); ctx.lineTo(28, 45); ctx.lineTo(48, 45); ctx.closePath(); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 6; ctx.lineJoin = 'round'; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.restore(); };
+  if (v > 2) { const g = ctx.createLinearGradient(sx0, 0, sx0 + w, 0); g.addColorStop(0, 'rgba(255,178,36,0.0)'); g.addColorStop(1, 'rgba(255,178,36,0.0)'); ctx.fillStyle = `rgba(255,178,36,${clamp(v / 60) * 0.35})`; ctx.fillRect(sx0, cy + 20, w, 26);
+    for (let k = 5; k >= 1; k--) arrow(cxAt(frac - k * 0.06), 0.12 * (6 - k) / 5); }
+  arrow(cxAt(frac), 1);
+  ctx.restore();
+  // lap badge (top right inside the screen)
+  const n = Math.floor(lapsNow + 1e-6), bxp = sx0 + w - 150, byp = sy0 + 70, ba = moveAt === null ? 0 : clamp(K.spr(lt - moveAt + 0.15, 16, 0.55), 0, 1.06);
+  if (ba > 0) { ctx.save(); ctx.translate(bxp, byp); ctx.scale(lerp(0.6, 1, ba), lerp(0.6, 1, ba)); const bp = () => rr(ctx, -110, -50, 220, 100, 30);
+    bp(); ctx.fillStyle = C.mari; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke(); K.hilite(ctx, bp, -110, -50, 220, 100, { a: 0.3, shade: 0.1 });
+    font(ctx, 72, 'head'); ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(n + '×', 0, 4); ctx.restore();
+    if (p >= 1) K.burst(ctx, lt, moveAt + dur, { n: 9, r0: 80, r1: 180, size: 7, col: C.mari }); }
+  // resolution tag (top left inside) + pixel-width bracket over the monitor
+  ctx.save(); font(ctx, 40, 'head'); ctx.fillStyle = C.stone; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(res, sx0 + 28, sy0 + 44); ctx.restore();
+  const by = sy0 - 70; ctx.lineWidth = 6; ctx.strokeStyle = C.ember; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(sx0, by); ctx.lineTo(sx0 + w, by); ctx.moveTo(sx0, by - 16); ctx.lineTo(sx0, by + 16); ctx.moveTo(sx0 + w, by - 16); ctx.lineTo(sx0 + w, by + 16); ctx.stroke();
+  ctx.save(); font(ctx, 44, 'head'); const tw = ctx.measureText(pxLabel).width; ctx.fillStyle = '#FAF8F5'; ctx.fillRect(-tw / 2 - 18, by - 30, tw + 36, 60); ctx.fillStyle = C.ember; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(pxLabel, 0, by + 2); ctx.restore();
+  // ruler + mouse moving exactly one inch
+  const ry = sy0 + sh + 250, inch = 380, rx0 = -inch / 2;
+  const rp = () => rr(ctx, rx0 - 70, ry, inch + 140, 70, 10);
+  rp(); ctx.fillStyle = '#FFE2A8'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke();
+  for (let i = 0; i <= 16; i++) { const x = rx0 + i * inch / 16, hh = i % 16 === 0 ? 40 : i % 8 === 0 ? 30 : i % 4 === 0 ? 22 : 14; ctx.beginPath(); ctx.moveTo(x, ry); ctx.lineTo(x, ry + hh); ctx.lineWidth = i % 16 === 0 ? 5 : 3; ctx.strokeStyle = C.ink; ctx.stroke(); }
+  ctx.save(); ctx.globalAlpha = 0.85; ctx.fillStyle = C.mari; ctx.fillRect(rx0, ry + 46, inch * p, 14); ctx.restore();
+  K.label(ctx, inLabel, 0, ry + 140, 52, C.ink, { align: 'center' });
+  const mx = rx0 + inch * p, my = ry - 70;
+  ctx.save(); ctx.translate(mx, my); ctx.rotate(-Math.PI / 2); const mp = () => { ctx.beginPath(); ctx.ellipse(0, 0, 34, 56, 0, 0, Math.PI * 2 - 1e-4); };
+  ctx.save(); ctx.shadowColor = 'rgba(21,19,18,0.25)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 6; mp(); ctx.fillStyle = '#2A2624'; ctx.fill(); ctx.restore();
+  ctx.beginPath(); ctx.moveTo(0, -56); ctx.lineTo(0, -14); ctx.lineWidth = 4; ctx.strokeStyle = '#151312'; ctx.stroke(); mp(); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.restore();
+  if (v > 2) { ctx.save(); ctx.globalAlpha = 0.5; ctx.strokeStyle = C.stone; ctx.lineWidth = 5; ctx.lineCap = 'round'; for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.moveTo(mx - 80 - k * 10, my - 24 + k * 24); ctx.lineTo(mx - 120 - k * 20, my - 24 + k * 24); ctx.stroke(); } ctx.restore(); }
+  ctx.restore();
 }
 
 // ---- display cross-sections (sow015). Drawn around (0,0), width w; layers enter bottom-up from t0 (0.22 s stagger).
@@ -86,5 +153,5 @@ function starScreen(ctx, lt, t0, { w = 820, bloomAt = null, offAt = null, zones 
   ctx.restore(); rr(ctx, -w / 2 - 26, -h / 2 - 26, w + 52, h + 52, 34); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.restore();
 }
 
-Object.assign(K, { screenPath, setScreen, motionLines, screenDim, playIcon, loupe, miniLedStack, oledStack, starScreen });
+Object.assign(K, { screenPath, setScreen, motionLines, screenDim, playIcon, loupe, loupeQ, cursorSweep, miniLedStack, oledStack, starScreen });
 };
