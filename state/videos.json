@@ -951,5 +951,18 @@
   "size_mb": 58.6,
   "comment_posted": true,
   "reel_requested": false
+ },
+ {
+  "slug": "sow047-asus-rog-spatha-x-65k",
+  "format": "short",
+  "slot": "day",
+  "for_date": "2026-12-14",
+  "scripted_at": "2026-12-14T06:05Z",
+  "status": "scripted",
+  "title": "This $180 Mouse Has 12 Buttons and 65,000 DPI 🖱️",
+  "category": "PC hardware pick",
+  "subniche": "peripherals / gaming mouse",
+  "price": "$179.99 ASUS US store (14 Dec 2026)",
+  "verdict": "SPEC 63"
  }
 ]
