@@ -72,7 +72,7 @@ function cursorSweep(ctx, lt, t0, { w = 860, moveAt = null, dur = 1.5, laps = 33
     font(ctx, 72, 'head'); ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(n + '×', 0, 4); ctx.restore();
     if (p >= 1) K.burst(ctx, lt, moveAt + dur, { n: 9, r0: 80, r1: 180, size: 7, col: C.mari }); }
   // resolution tag (top left inside) + pixel-width bracket over the monitor
-  ctx.save(); font(ctx, 40, 'head'); ctx.fillStyle = C.stone; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(res, sx0 + 28, sy0 + 44); ctx.restore();
+  ctx.save(); font(ctx, 40, 'head'); ctx.fillStyle = C.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(res, sx0 + 28, sy0 + 44); ctx.restore();
   const by = sy0 - 70; ctx.lineWidth = 6; ctx.strokeStyle = C.ember; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(sx0, by); ctx.lineTo(sx0 + w, by); ctx.moveTo(sx0, by - 16); ctx.lineTo(sx0, by + 16); ctx.moveTo(sx0 + w, by - 16); ctx.lineTo(sx0 + w, by + 16); ctx.stroke();
   ctx.save(); font(ctx, 44, 'head'); const tw = ctx.measureText(pxLabel).width; ctx.fillStyle = '#FAF8F5'; ctx.fillRect(-tw / 2 - 18, by - 30, tw + 36, 60); ctx.fillStyle = C.ember; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(pxLabel, 0, by + 2); ctx.restore();
   // ruler + mouse moving exactly one inch

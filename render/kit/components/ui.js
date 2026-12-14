@@ -115,7 +115,7 @@ function pollingDots(ctx, lt, t0, { w = 900, rows = [], rowGap = 230, speed = 42
   rows.forEach((r, i) => { const ta = r.at ?? t0; if (lt < ta) return; const e = K.spr(lt - ta, 15, 0.55), y = y0 + i * rowGap, col = r.col || C.mari;
     ctx.save(); ctx.translate(0, y + (1 - e) * 30); ctx.globalAlpha *= clamp(e * 1.6);
     font(ctx, 44, 'head'); ctx.textBaseline = 'alphabetic'; ctx.fillStyle = C.ink; ctx.textAlign = 'left'; ctx.fillText(r.name || '', -w / 2, -52);
-    ctx.fillStyle = C.ember; ctx.textAlign = 'right'; ctx.fillText(r.hz || '', w / 2, -52);
+    ctx.fillStyle = r.hzCol === 'ink' ? C.ink : C.ember; ctx.textAlign = 'right'; ctx.fillText(r.hz || '', w / 2, -52);
     const rp = () => { ctx.beginPath(); rr(ctx, xL, -20, xR - xL, 40, 20); };
     rp(); ctx.fillStyle = '#E9E4DE'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke();
     ctx.save(); rp(); ctx.clip(); const g = r.gap || 240, off = ((lt - ta) * speed) % g;

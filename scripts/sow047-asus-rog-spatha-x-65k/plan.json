@@ -44,7 +44,7 @@
   "line": 2,
   "word": "thirty",
   "offset": -0.1,
-  "sfx": "ding"
+  "sfx": "shimmer"
  },
  {
   "cue": "dock",
@@ -137,7 +137,7 @@
   "line": 6,
   "word": "big",
   "offset": -0.1,
-  "sfx": "ding"
+  "sfx": "shimmer"
  },
  {
   "cue": "would",

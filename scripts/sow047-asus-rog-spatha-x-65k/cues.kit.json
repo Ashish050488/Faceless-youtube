@@ -32,8 +32,8 @@
      "type": "product",
      "img": "A",
      "x": 540,
-     "y": 820,
-     "w": 540,
+     "y": 860,
+     "w": 500,
      "id": "hero"
     },
     {
@@ -47,8 +47,8 @@
     {
      "type": "mmoMouse",
      "x": 540,
-     "y": 1610,
-     "s": 0.62,
+     "y": 1600,
+     "s": 0.78,
      "view": "side",
      "at": 0.1,
      "buttonsAt": [
@@ -71,8 +71,8 @@
      "type": "product",
      "img": "A",
      "x": 540,
-     "y": 760,
-     "w": 460
+     "y": 870,
+     "w": 440
     },
     {
      "type": "headline",
@@ -102,7 +102,7 @@
       0,
       -0.12
      ],
-     "y": 300,
+     "y": 380,
      "px": 150,
      "col": "ember"
     },
@@ -208,7 +208,11 @@
     {
      "type": "headline",
      "text": "1 INCH",
-     "at": 0.05,
+     "at": [
+      "@inch",
+      0,
+      -0.1
+     ],
      "until": [
       "@thirty",
       0,
@@ -222,8 +226,8 @@
      "type": "product",
      "img": "E",
      "x": 540,
-     "y": 515,
-     "w": 330
+     "y": 560,
+     "w": 300
     },
     {
      "type": "cursorSweep",
@@ -287,14 +291,14 @@
      "type": "product",
      "img": "B",
      "x": 540,
-     "y": 780,
-     "w": 480
+     "y": 830,
+     "w": 440
     },
     {
      "type": "mmoMouse",
      "x": 540,
      "y": 1420,
-     "s": 0.6,
+     "s": 0.7,
      "view": "side",
      "at": 0.05,
      "dockAt": [
@@ -396,8 +400,8 @@
      "type": "product",
      "img": "C",
      "x": 540,
-     "y": 560,
-     "w": 760
+     "y": 600,
+     "w": 700
     },
     {
      "type": "mmoMouse",
@@ -514,8 +518,8 @@
      "type": "product",
      "img": "A",
      "x": 540,
-     "y": 720,
-     "w": 400
+     "y": 770,
+     "w": 360
     },
     {
      "type": "priceTag",
@@ -614,8 +618,8 @@
      "type": "product",
      "img": "F",
      "x": 540,
-     "y": 820,
-     "w": 330
+     "y": 870,
+     "w": 300
     },
     {
      "type": "pollingDots",
@@ -631,7 +635,8 @@
       {
        "name": "SPATHA X 65K",
        "hz": "1,000 HZ",
-       "gap": 320
+       "gap": 320,
+       "hzCol": "ink"
       }
      ]
     },
@@ -684,8 +689,8 @@
      "type": "product",
      "img": "F",
      "x": 540,
-     "y": 580,
-     "w": 260
+     "y": 650,
+     "w": 220
     },
     {
      "type": "pollingDots",
@@ -698,7 +703,8 @@
        "name": "SPATHA X 65K",
        "hz": "1,000 HZ",
        "gap": 320,
-       "at": 0.05
+       "at": 0.05,
+       "hzCol": "ink"
       },
       {
        "name": "GLADIUS IV ACE",
@@ -708,7 +714,8 @@
         "@gladius",
         0,
         0.0
-       ]
+       ],
+       "hzCol": "ink"
       }
      ]
     },
