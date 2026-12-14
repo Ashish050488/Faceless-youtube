@@ -2024,5 +2024,32 @@
       "hook": "number highlighted",
       "image": "logo"
     }
+  },
+  {
+    "date": "2026-12-14",
+    "slot": "10:17 IST",
+    "posted_at": "~1:44 PM IST (10:17 slot; Instagram API timeouts delayed it)",
+    "type": "carousel",
+    "category": "AI agents (security research)",
+    "topic": "Tracebit study: AI hacking agents distracted by planted games (Tetris, Pong, NetHack); 21% fewer objectives",
+    "status": "published",
+    "postId": "170e9853-6781-4f47-a63e-c03ee2151795",
+    "platformPostId": "18238043938335899",
+    "permalink": "https://www.instagram.com/p/Dg6_9sJFS1w/",
+    "sources": [
+      "https://tracebit.com/blog/agents-play-games",
+      "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/",
+      "https://siliconangle.com/2026/12/13/ai-hacking-agents-stop-to-play-video-games-planted-in-their-path-tracebit-study-finds/",
+      "https://kotaku.com/study-suggests-ai-cyber-attacks-can-be-slowed-down-by-tetris-2001008318"
+    ],
+    "images": [
+      "Tracebit study hero illustration (tracebit.com)"
+    ],
+    "test_vars": {
+      "hook": "absurd contrast",
+      "slides": 7,
+      "image": "official illustration"
+    },
+    "notes": "Publish failed twice (Instagram createImageContainer timeouts, 12 attempts); went live on third try ~3.5 h late."
   }
 ]
