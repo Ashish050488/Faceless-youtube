@@ -2076,5 +2076,30 @@
       "image": "logo"
     },
     "notes": "Unused earlier draft 80040cd2 (had single-source PIR line). IndiGo 250+ flights claim dropped: single source."
+  },
+  {
+    "date": "2026-12-14",
+    "slot": "reel (handoff)",
+    "posted_at": "~6:38 PM IST",
+    "type": "reel_crosspost",
+    "category": "PC accessories (gaming mouse)",
+    "topic": "ASUS ROG Spatha X 65K: 12 buttons, 65,000 DPI, $179.99; 1,000 Hz polling catch; 63/100 SPEC",
+    "status": "published",
+    "mcpJobId": "job_ee86c0b8-41c8-41e9-bedd-c42aff1dec11",
+    "platformPostId": "18118902671626892",
+    "permalink": "https://www.instagram.com/reel/Dg7hhAkOkOl/",
+    "youtube_id": "jKvZpuHJpTc",
+    "sources": [
+      "ASUS",
+      "Newegg Business",
+      "basic-tutorials",
+      "Notebookcheck"
+    ],
+    "images": [
+      "ASUS"
+    ],
+    "test_vars": {
+      "ai_label": true
+    }
   }
 ]
