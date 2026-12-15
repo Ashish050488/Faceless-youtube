@@ -2151,5 +2151,30 @@
       "image": "logo"
     },
     "notes": "Dropped single-source items: 20M books total, Muse Spark models, spokesperson quote. Elektron price-rise story skipped (no confirmation)."
+  },
+  {
+    "date": "2026-12-15",
+    "slot": "reel (handoff)",
+    "posted_at": "~6:38 PM IST",
+    "type": "reel_crosspost",
+    "category": "smart speakers",
+    "topic": "HomePod mini 2 ($149) gets Siri AI in HomePod Software 27.3, with a daily limit; 45/100 WRECK",
+    "status": "published",
+    "mcpJobId": "job_27a963a1-f3bf-482d-82bd-5996ad973cd7",
+    "platformPostId": "17995320450088632",
+    "permalink": "https://www.instagram.com/reel/Dg-GTYlipq7/",
+    "youtube_id": "VmvImth9nUo",
+    "sources": [
+      "Apple release notes",
+      "Apple Support",
+      "MacRumors",
+      "Engadget"
+    ],
+    "images": [
+      "Apple"
+    ],
+    "test_vars": {
+      "ai_label": true
+    }
   }
 ]
