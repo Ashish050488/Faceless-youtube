@@ -971,5 +971,17 @@
   "publish_at": "2026-12-14T13:00:00Z",
   "comment_posted": true,
   "reel_requested": true
+ },
+ {
+  "slug": "sow048-apple-homepod-mini-2-siri-ai",
+  "format": "short",
+  "slot": "day",
+  "for_date": "2026-12-15",
+  "scripted_at": "2026-12-15T06:20Z",
+  "status": "scripted",
+  "title": "Apple's HomePod Mini 2 Just Got Siri AI… With a LIMIT 😳",
+  "category": "core",
+  "price": "$149 Apple US Store / ₹18,900 Apple India (15 Dec 2026)",
+  "verdict": "WRECK 45"
  }
 ]

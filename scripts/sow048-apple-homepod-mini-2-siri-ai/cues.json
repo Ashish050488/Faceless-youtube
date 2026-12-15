@@ -1,0 +1,156 @@
+{
+ "id": "sow048-apple-homepod-mini-2-siri-ai",
+ "format": "short",
+ "export": "PRODUCTION_SPEC §6 (1080×1920, ≤ 20 MB)",
+ "rules": "PRODUCTION_SPEC §1/§3/§9/§10; brand palette (state/brand.md); 1–3 words on screen; a detailed 2-D object in every shot; watermark below content; logo end card; audio LOCKED. Length 45–55 s, HARD CAP 58 s. Never upscale images beyond native (A 2880×2160, B 2878×1518, C 2880×952, D/E 2520×1224, F 2880×1520). Draw no Apple logo (plain text 'Apple'). Never show '2 GB RAM', 'EU', an iCloud+ price, or 'older HomePods'. Prices always 'US' (India ₹18,900 only as fine print).",
+ "numbers_shown": [
+  "$149",
+  "27.3",
+  "3 + 1",
+  "$99.99",
+  "+$49",
+  "12:00 AM",
+  "200 GB",
+  "45/100"
+ ],
+ "official_clips": "none (apple.com hero film is streamed, no downloadable official file; stills only)",
+ "palette_for_this_video": "sky for hook/question/score; paper for the three tricks; lavender for the price; blush for THE CATCH; sky for WRECK landing",
+ "assets": "assets_sources.md (A five colours 2880×2160; B single green hero 2878×1518; C Siri glow top 2880×952; D smart-home icons 2520×1224; E trio 2520×1224; F touch top 2880×1520)",
+ "new_objects": "homepodMini (NEW, reusable for any round smart speaker; add to audio.js + OBJECTS.md): a squat sphere with a drawn diamond-mesh fabric (colour param: green/pink/blue/midnight/white), flat glassy top disc with − / + marks and a soft Siri glow (animated swirl of pink/blue/violet blobs), short woven cable; options `listen` (glow pulses + 3 earWaves-style rings rise), `glowColor`, `limitAt` = a ring meter around the top disc drains marigold→red, the glow greys out, a small hourglass pops above and the − / + fade; `resumeAt` = glow returns with a burst. Reuse: phoneOutline (screen 'chat' — a message bubble 'Flight BA 286?' style text is NOT allowed (made-up number) → use 'FLIGHT #' placeholder bubble with a highlight sweep), speechBubble, toggle (invert ON→OFF for lights), lightBeam, priceTag, bars (+bracket), clockRing, gauge, progressPips, finePrint, pill, fingerTap, scoreTable, questionStamp, crossMark.",
+ "scenes": [
+  {
+   "n": 1,
+   "anchor": "Apple's hundred-and-forty-nine-dollar speaker",
+   "bg": "sky",
+   "image": "B centre, 85% width (≤ native), cut-out, slow scale 1.00→1.04",
+   "object": "priceTag '$149' swings in on a string from the speaker's top; homepodMini glow idles",
+   "text": "$149",
+   "sfx": "tag swing",
+   "note": "frame 0 = 9:16 poster (B big + 'SIRI… RATIONED?' + '27.3' pill + hourglass on the glowing top), held 6–8 frames"
+  },
+  {
+   "n": 2,
+   "anchor": "just got Siri AI, with a daily limit!",
+   "bg": "sky",
+   "image": "C 60% top",
+   "object": "homepodMini listen: Siri glow swirls up; then a marigold gauge arc around the top clicks to a small red 'LIMIT' tick; finePrint 'HomePod Software 27.3 · 14 Dec 2026'",
+   "text": "SIRI AI",
+   "sfx": "chime + tick"
+  },
+  {
+   "n": 3,
+   "anchor": "Three new tricks, one catch.",
+   "bg": "sky",
+   "image": "A small 35% top",
+   "object": "progressPips 3 marigold (tricks) + 1 red (catch); pinned top through scenes 4–10",
+   "text": "3 + 1",
+   "sfx": "tick ×4"
+  },
+  {
+   "n": 4,
+   "anchor": "Wait. Your sister texted you a flight number? Ask, and it finds it.",
+   "bg": "paper",
+   "image": "C 45% top",
+   "object": "homepodMini listen → a dotted link line to phoneOutline (screen 'chat'): message bubbles scroll, one bubble 'FLIGHT #' gets a marigold highlight sweep and flies back to the speaker as a speechBubble; finePrint 'needs your Apple Intelligence iPhone'",
+   "text": "FINDS IT",
+   "sfx": "whoosh + ding",
+   "pip": 1
+  },
+  {
+   "n": 5,
+   "anchor": "It answers almost anything.",
+   "bg": "paper",
+   "image": "none",
+   "object": "homepodMini centre; a fan of 5 speechBubbles pops around it with icons only (globe, recipe pot, planet, football, music note) — no text claims",
+   "text": "ASK ANYTHING",
+   "sfx": "pop ×5",
+   "pip": 2
+  },
+  {
+   "n": 6,
+   "anchor": "Plus, one request turns off your lights and starts Movie Night.",
+   "bg": "paper",
+   "image": "D 60% top",
+   "object": "single speechBubble 'one request'; toggle invert ON→OFF on a lightBeam bulb (room dims), then a film-strip/TV card lights up 'MOVIE NIGHT'",
+   "text": "1 REQUEST",
+   "sfx": "click + whoosh",
+   "pip": 3
+  },
+  {
+   "n": 7,
+   "anchor": "Quick, follow for one honest verdict a day.",
+   "bg": "sky",
+   "image": "B small 40% centre",
+   "object": "pill 'FOLLOW' with fingerTap; speechBubble '1 verdict / day'",
+   "text": "FOLLOW",
+   "sfx": "pop"
+  },
+  {
+   "n": 8,
+   "anchor": "The update's free.",
+   "bg": "lavender",
+   "image": "F 45% top",
+   "object": "pill 'FREE UPDATE' stamps on; downloadBar fills to 27.3",
+   "text": "FREE",
+   "sfx": "ding"
+  },
+  {
+   "n": 9,
+   "anchor": "But it's about fifty bucks more than Google's or Amazon's!",
+   "bg": "lavender",
+   "image": "B 35% top",
+   "object": "bars: '$149' Apple vs '$99.99' Google Home Speaker vs '$99.99' Echo Dot Max (plain text names, no logos), bracket from Google to Apple '+$49'; finePrint 'US list prices, 15 Dec 2026 · India ₹18,900'",
+   "text": "+$49",
+   "sfx": "ka-ching + thud"
+  },
+  {
+   "n": 10,
+   "anchor": "Here's the catch. Hit your limit, and smart requests pause till midnight.",
+   "bg": "blush",
+   "image": "F 55% top",
+   "object": "homepodMini limitAt: ring meter drains to red, glow greys, hourglass pops; clockRing sweeps to 12:00 AM (midnight) where the glow returns (resumeAt)",
+   "text": "PAUSED",
+   "sfx": "power-down + clock tick",
+   "pip": 4
+  },
+  {
+   "n": 11,
+   "anchor": "Unless you pay for iCloud plus.",
+   "bg": "blush",
+   "image": "none",
+   "object": "priceTag with '?' (no price) hangs from a cloud-shaped card 'iCloud+ 200 GB+'; finePrint 'Apple Support: advanced requests pause until reset or upgrade'",
+   "text": "PAY FOR MORE",
+   "sfx": "coin drop"
+  },
+  {
+   "n": 12,
+   "anchor": "By our score, forty-five out of a hundred. It's a wreck.",
+   "bg": "sky",
+   "image": "E 45% top",
+   "object": "scoreTable rows fill (price 0, claim 12, new 8, fix 7, catch 8, buy 10) → total '45/100'; k falls (WRECK end mark per brand)",
+   "text": "45/100 WRECK",
+   "sfx": "tally + fall"
+  },
+  {
+   "n": 13,
+   "anchor": "It's only for all-iPhone homes.",
+   "bg": "paper",
+   "image": "A 55% centre",
+   "object": "house outline with 3 phoneOutline icons inside linking to homepodMini; green tick only when all phones are iPhones (plain shapes, no logos)",
+   "text": "IPHONE HOMES",
+   "sfx": "whoosh + ding"
+  },
+  {
+   "n": 14,
+   "anchor": "Be honest. Would you pay for more Siri?",
+   "bg": "sky",
+   "image": "B 85% centre (loops back to the poster look)",
+   "object": "questionStamp + homepodMini glow with hourglass; speechBubble 'yes / no?'",
+   "text": "WOULD YOU?",
+   "sfx": "pop",
+   "note": "end card: SPEC SCORE 45 · WRECK + logo; last frame loops to the poster"
+  }
+ ],
+ "thumbnail": "1280×720 + 9:16 poster: B (single green HomePod mini 2, whole product) BIG, centred under the words, filling the frame to the bottom (no empty band; ≤ native px; cut-out on sky allowed, crop grey background rather than shrink); words: 'SIRI… RATIONED?' HUGE (title says it got Siri AI with a daily limit — thumb adds the doubt); number pill: '27.3' (or '$149'); emotion object: hourglass sitting on the glowing top + a half-drained red ring meter; readable at 168×94. Poster B: C glow top + 'PAUSED TILL MIDNIGHT'.",
+ "credits": "Images: Apple. Sources: Apple (release notes, Support 127901, Store US/IN), MacRumors, Engadget, Business Today, GadgetReview, eWeek/Walmart (Google), Amazon/Target (Echo)."
+}
