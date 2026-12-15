@@ -1,0 +1,1011 @@
+{
+ "slug": "sow048-apple-homepod-mini-2-siri-ai",
+ "plan": "plan.json",
+ "thumb": {
+  "img": "B",
+  "bg": "sky",
+  "tilt": -4,
+  "a": {
+   "words": "SIRI CAPPED?",
+   "num": "$149",
+   "emotion": "hourglass"
+  },
+  "b": {
+   "words": "SIRI PAUSED?",
+   "num": "27.3",
+   "emotion": "x",
+   "img": "B"
+  }
+ },
+ "scenes": [
+  {
+   "line": 0,
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "poster",
+     "overlap": true
+    },
+    {
+     "type": "product",
+     "img": "B",
+     "x": 540,
+     "y": 960,
+     "w": 640,
+     "id": "hero"
+    },
+    {
+     "type": "headline",
+     "text": "$149 SPEAKER",
+     "at": 0.05,
+     "acc": [
+      "$149"
+     ]
+    },
+    {
+     "type": "priceTag",
+     "x": 540,
+     "y": 1560,
+     "s": 0.9,
+     "text": "$149",
+     "at": [
+      "@hundred",
+      0,
+      0.1
+     ]
+    }
+   ]
+  },
+  {
+   "line": 0,
+   "from": "just",
+   "xfade": true,
+   "transition": "matchCut",
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "fullbleed",
+     "img": "C",
+     "fit": "width",
+     "anchor": "bottom"
+    },
+    {
+     "type": "headline",
+     "text": "SIRI AI",
+     "at": 0.05,
+     "until": [
+      "@daily",
+      0,
+      -0.12
+     ],
+     "acc": [
+      "AI"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "DAILY LIMIT",
+     "at": [
+      "@daily",
+      0,
+      -0.05
+     ],
+     "acc": [
+      "LIMIT"
+     ],
+     "col": "wreck"
+    },
+    {
+     "type": "homepodMini",
+     "x": 540,
+     "y": 1030,
+     "s": 0.85,
+     "col": "green",
+     "at": 0.05,
+     "listenAt": [
+      "@siri0",
+      0,
+      0
+     ],
+     "limitAt": [
+      "@daily",
+      0,
+      0.1
+     ]
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "transition": "whipVertical",
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "headline",
+     "text": "3 TRICKS",
+     "at": 0.05,
+     "until": [
+      "@catch1",
+      0,
+      -0.12
+     ],
+     "acc": [
+      "3"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "1 CATCH",
+     "at": [
+      "@catch1",
+      0,
+      0
+     ],
+     "acc": [
+      "CATCH"
+     ],
+     "col": "wreck"
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 720,
+     "s": 0.9,
+     "n": 4,
+     "r": 60,
+     "gap": 165,
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "?"
+     ],
+     "last": "?",
+     "at": [
+      "@three1",
+      0,
+      0
+     ],
+     "fills": [
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 1570,
+     "w": 900
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "transition": "splitReveal",
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "headline",
+     "text": "FLIGHT #?",
+     "at": 0.45,
+     "until": [
+      "@finds",
+      0,
+      -0.12
+     ],
+     "acc": [
+      "#?"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "FINDS IT",
+     "at": [
+      "@finds",
+      0,
+      -0.05
+     ],
+     "acc": [
+      "FINDS"
+     ]
+    },
+    {
+     "type": "phoneOutline",
+     "x": 310,
+     "y": 1010,
+     "h": 660,
+     "screen": "chat",
+     "chat": "FLIGHT #",
+     "at": 0.05,
+     "hlAt": [
+      "@finds",
+      0,
+      0
+     ]
+    },
+    {
+     "type": "homepodMini",
+     "x": 800,
+     "y": 1110,
+     "s": 0.42,
+     "col": "green",
+     "at": 0.15,
+     "listenAt": [
+      "@ask",
+      0,
+      0
+     ],
+     "cable": false
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1800,
+     "s": 0.62,
+     "n": 4,
+     "r": 60,
+     "gap": 165,
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "?"
+     ],
+     "last": "?",
+     "at": -1,
+     "fills": [
+      [
+       "@finds",
+       0,
+       0.3
+      ],
+      null,
+      null,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": "answers",
+   "xfade": true,
+   "transition": "objectMorph",
+   "bg": "paper",
+   "layers": [
+    {
+     "type": "headline",
+     "text": "ASK ANYTHING",
+     "at": 0.05,
+     "acc": [
+      "ANYTHING"
+     ]
+    },
+    {
+     "type": "speechBubble",
+     "x": 300,
+     "y": 600,
+     "w": 380,
+     "h": 150,
+     "wavy": true,
+     "tail": "right",
+     "at": 0.1
+    },
+    {
+     "type": "speechBubble",
+     "x": 780,
+     "y": 640,
+     "w": 380,
+     "h": 150,
+     "wavy": true,
+     "tail": "left",
+     "at": [
+      "@anything",
+      0,
+      0
+     ]
+    },
+    {
+     "type": "homepodMini",
+     "x": 540,
+     "y": 1230,
+     "s": 0.8,
+     "col": "blue",
+     "at": 0.05,
+     "listenAt": 0.1
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1800,
+     "s": 0.62,
+     "n": 4,
+     "r": 60,
+     "gap": 165,
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "?"
+     ],
+     "last": "?",
+     "at": -1,
+     "fills": [
+      -1,
+      [
+       "@anything",
+       0,
+       0.2
+      ],
+      null,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": "plus",
+   "transition": "zoomThrough",
+   "bg": "#F5F5F7",
+   "real": true,
+   "layers": [
+    {
+     "type": "fullbleed",
+     "img": "D",
+     "fit": "width",
+     "anchor": "bottom"
+    },
+    {
+     "type": "headline",
+     "text": "1 REQUEST",
+     "at": 0.05,
+     "until": [
+      "@movie",
+      0,
+      -0.12
+     ],
+     "acc": [
+      "1"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "MOVIE NIGHT",
+     "at": [
+      "@movie",
+      0,
+      -0.05
+     ],
+     "acc": [
+      "MOVIE"
+     ]
+    },
+    {
+     "type": "toggle",
+     "x": 290,
+     "y": 820,
+     "s": 1.4,
+     "invert": true,
+     "flipAt": [
+      "@lights",
+      0,
+      0
+     ],
+     "label": "LIGHTS",
+     "words": [
+      "ON",
+      "OFF"
+     ]
+    },
+    {
+     "type": "monitorOutline",
+     "x": 770,
+     "y": 800,
+     "w": 440,
+     "at": [
+      "@movie",
+      0,
+      0
+     ],
+     "label": ""
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1150,
+     "s": 0.62,
+     "n": 4,
+     "r": 60,
+     "gap": 165,
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "?"
+     ],
+     "last": "?",
+     "at": -1,
+     "fills": [
+      -2,
+      -1,
+      [
+       "@movie",
+       0,
+       0.3
+      ],
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "xfade": true,
+   "transition": "matchCut",
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "headline",
+     "text": "FOLLOW",
+     "at": 0.05,
+     "acc": [
+      "FOLLOW"
+     ]
+    },
+    {
+     "type": "product",
+     "img": "B",
+     "x": 540,
+     "y": 840,
+     "w": 540
+    },
+    {
+     "type": "speechBubble",
+     "x": 540,
+     "y": 1560,
+     "w": 800,
+     "h": 180,
+     "text": "1 VERDICT A DAY",
+     "at": [
+      "@verdict",
+      0,
+      -0.3
+     ]
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "transition": "whipVertical",
+   "bg": "lav",
+   "real": true,
+   "layers": [
+    {
+     "type": "headline",
+     "text": "FREE UPDATE",
+     "at": 0.05,
+     "acc": [
+      "FREE"
+     ]
+    },
+    {
+     "type": "downloadBar",
+     "x": 540,
+     "y": 720,
+     "w": 760,
+     "at": 0.05,
+     "fillAt": 0.15,
+     "to": 1
+    },
+    {
+     "type": "label",
+     "text": "SOFTWARE 27.3",
+     "x": 540,
+     "y": 900,
+     "px": 52,
+     "col": "ink",
+     "at": [
+      "@free",
+      0,
+      0
+     ]
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 1590,
+     "w": 880
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "from": "but",
+   "xfade": true,
+   "transition": "matchCut",
+   "bg": "lav",
+   "real": true,
+   "layers": [
+    {
+     "type": "headline",
+     "text": "+$49",
+     "at": 0.05,
+     "acc": [
+      "+$49"
+     ],
+     "col": "ember",
+     "y": 300
+    },
+    {
+     "type": "product",
+     "img": "B",
+     "x": 540,
+     "y": 640,
+     "w": 300
+    },
+    {
+     "type": "bars",
+     "x": 420,
+     "base": 1460,
+     "h": 520,
+     "items": [
+      {
+       "value": 149,
+       "label": "$149",
+       "sub": "APPLE",
+       "col": "ember",
+       "at": 0.05
+      },
+      {
+       "value": 99.99,
+       "label": "$99.99",
+       "sub": "GOOGLE",
+       "col": "stone",
+       "at": [
+        "@google",
+        0,
+        0
+       ]
+      },
+      {
+       "value": 99.99,
+       "label": "$99.99",
+       "sub": "AMAZON",
+       "col": "stone",
+       "at": [
+        "@amazon",
+        0,
+        0
+       ]
+      }
+     ],
+     "bracket": {
+      "from": 0,
+      "to": 1,
+      "text": "+$49",
+      "at": [
+       "@google",
+       0,
+       0.3
+      ]
+     }
+    },
+    {
+     "type": "label",
+     "text": "US LIST PRICES",
+     "x": 540,
+     "y": 1700,
+     "px": 44,
+     "col": "ink",
+     "at": [
+      "@google",
+      0,
+      0.4
+     ]
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "transition": "flashSweep",
+   "bg": "blush",
+   "real": true,
+   "shake": [
+    "@catch",
+    0,
+    0
+   ],
+   "layers": [
+    {
+     "type": "stamp",
+     "text": "THE CATCH",
+     "y": 490,
+     "px": 104,
+     "at": [
+      "@catch",
+      0,
+      0
+     ],
+     "hide": [
+      "@limit",
+      0,
+      -0.2
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "PAUSED",
+     "at": [
+      "@pause",
+      0,
+      -0.1
+     ],
+     "acc": [
+      "PAUSED"
+     ],
+     "col": "wreck",
+     "y": 490
+    },
+    {
+     "type": "homepodMini",
+     "x": 540,
+     "y": 1010,
+     "s": 0.85,
+     "col": "pink",
+     "at": 0.05,
+     "listenAt": 0.1,
+     "limitAt": [
+      "@limit",
+      0,
+      0
+     ]
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1800,
+     "s": 0.62,
+     "n": 4,
+     "r": 60,
+     "gap": 165,
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "?"
+     ],
+     "last": "?",
+     "at": -1,
+     "fills": [
+      -3,
+      -2,
+      -1,
+      [
+       "@catch",
+       0,
+       0.2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "from": "till",
+   "transition": "crackSplit",
+   "bg": "blush",
+   "real": true,
+   "layers": [
+    {
+     "type": "headline",
+     "text": "TILL MIDNIGHT",
+     "at": 0.05,
+     "acc": [
+      "MIDNIGHT"
+     ]
+    },
+    {
+     "type": "clock",
+     "x": 540,
+     "y": 880,
+     "r": 250,
+     "hours": 30,
+     "at": 0.05,
+     "hands": true,
+     "handsAt": [
+      "@midnight",
+      0,
+      -0.5
+     ]
+    },
+    {
+     "type": "homepodMini",
+     "x": 540,
+     "y": 1560,
+     "s": 0.42,
+     "col": "pink",
+     "at": 0.05,
+     "limitAt": -2,
+     "resumeAt": [
+      "@midnight",
+      0,
+      0.7
+     ],
+     "cable": false
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "from": "unless",
+   "xfade": true,
+   "transition": "objectMorph",
+   "bg": "blush",
+   "layers": [
+    {
+     "type": "headline",
+     "text": "PAY FOR MORE",
+     "at": 0.05,
+     "acc": [
+      "PAY"
+     ]
+    },
+    {
+     "type": "priceTag",
+     "x": 540,
+     "y": 820,
+     "s": 1.1,
+     "text": "$ ?",
+     "at": 0.05
+    },
+    {
+     "type": "pill",
+     "x": 540,
+     "y": 1400,
+     "w": 640,
+     "h": 120,
+     "text": "ICLOUD+ 200 GB+",
+     "px": 60,
+     "at": [
+      "@icloud",
+      0,
+      0
+     ]
+    },
+    {
+     "type": "label",
+     "text": "APPLE SUPPORT",
+     "x": 540,
+     "y": 1560,
+     "px": 44,
+     "col": "ink",
+     "at": [
+      "@icloud",
+      0,
+      0.3
+     ]
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "xfade": true,
+   "transition": "xfade",
+   "bg": "paper",
+   "layers": [
+    {
+     "type": "headline",
+     "text": "OUR SCORE",
+     "at": 0.05
+    },
+    {
+     "type": "scoreTable",
+     "x": 540,
+     "y": 900,
+     "w": 940,
+     "total": "45/100",
+     "totalAt": [
+      "@forty6",
+      0,
+      0.4
+     ],
+     "rows": [
+      {
+       "label": "PRICE",
+       "score": 0,
+       "max": 25,
+       "at": -0.3
+      },
+      {
+       "label": "CLAIM",
+       "score": 12,
+       "max": 20,
+       "at": -0.2
+      },
+      {
+       "label": "NEW",
+       "score": 8,
+       "max": 15,
+       "at": -0.1
+      },
+      {
+       "label": "LASTS",
+       "score": 7,
+       "max": 15,
+       "at": 0.0
+      },
+      {
+       "label": "CATCH",
+       "score": 8,
+       "max": 15,
+       "at": 0.1
+      },
+      {
+       "label": "BUY",
+       "score": 10,
+       "max": 10,
+       "at": 0.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "from": "it's",
+   "xfade": true,
+   "transition": "objectMorph",
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "wordmark",
+     "y": 700,
+     "score": 45,
+     "scoreAt": 0.1,
+     "snapAt": [
+      "@wreck",
+      0,
+      -0.05
+     ],
+     "px": 125
+    },
+    {
+     "type": "headline",
+     "text": "WRECK",
+     "at": [
+      "@wreck",
+      0,
+      0
+     ],
+     "acc": [
+      "WRECK"
+     ],
+     "col": "wreck"
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 1480,
+     "w": 860
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "from": "only",
+   "xfade": true,
+   "transition": "matchCut",
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "headline",
+     "text": "IPHONE HOMES",
+     "at": 0.05,
+     "acc": [
+      "IPHONE"
+     ]
+    },
+    {
+     "type": "houseOutline",
+     "x": 540,
+     "y": 990,
+     "w": 760,
+     "at": 0.05,
+     "tickAt": [
+      "@homes",
+      0,
+      0.1
+     ]
+    },
+    {
+     "type": "phoneOutline",
+     "x": 300,
+     "y": 1000,
+     "h": 280,
+     "at": 0.2,
+     "overlap": true
+    },
+    {
+     "type": "phoneOutline",
+     "x": 780,
+     "y": 1000,
+     "h": 280,
+     "at": 0.3,
+     "overlap": true
+    },
+    {
+     "type": "product",
+     "img": "B",
+     "x": 540,
+     "y": 1020,
+     "w": 270,
+     "overlap": true
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "transition": "zoomThrough",
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "headline",
+     "text": "WOULD YOU?",
+     "at": 0.05,
+     "acc": [
+      "YOU?"
+     ]
+    },
+    {
+     "type": "product",
+     "img": "B",
+     "x": 540,
+     "y": 840,
+     "w": 560
+    },
+    {
+     "type": "speechBubble",
+     "x": 540,
+     "y": 1560,
+     "w": 760,
+     "h": 190,
+     "choices": [
+      "YES",
+      "NO"
+     ],
+     "at": [
+      "@siri7",
+      0,
+      -0.1
+     ]
+    }
+   ]
+  },
+  {
+   "endcard": true,
+   "bg": "sky",
+   "layers": [
+    {
+     "type": "wordmark",
+     "y": 900,
+     "score": 45,
+     "snapAt": 0.7
+    }
+   ]
+  }
+ ]
+}

@@ -3,7 +3,7 @@
 // crossMark (thick red ✕ with ink outline, slams in), questionStamp (round "?" stamp, slams + tilts),
 // arrowPointer (fat curved arrow; `angle` = direction it points, radians).
 const L = require('../../lib');
-const { C, clamp, lerp, easeOut, prog, font } = L;
+const { C, clamp, lerp, easeOut, prog, font, rr } = L;
 module.exports = (K) => {
 const slam = (lt, t0) => lt < t0 ? 0 : lerp(1.35, 1, easeOut(prog(lt, t0, t0 + 0.18)));
 
@@ -55,4 +55,25 @@ function fingerTap(ctx, lt, t0, { tapAt = null } = {}) {
 }
 
 Object.assign(K, { crossMark, questionStamp, arrowPointer, fingerTap });
+
+// hourglassBadge (sow048, poster emotion `hourglass`): white round badge (r 150) with a limit ring that is 2/3 drained (marigold
+// head, wreck-red tail), an ink-cased glass hourglass inside, marigold sand half run through with a falling stream; tilts + wobbles.
+function hourglassBadge(ctx, lt, t0 = 0) {
+  const e = K.spr(lt - t0, 15, 0.55); if (e <= 0) return; const TAU = Math.PI * 2 - 1e-4;
+  ctx.save(); ctx.scale(e, e); ctx.rotate(-0.1 + 0.05 * Math.sin(lt * 2.4)); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  ctx.fillStyle = 'rgba(21,19,18,0.18)'; ctx.beginPath(); ctx.arc(10, 16, 160, 0, TAU); ctx.fill();
+  ctx.beginPath(); ctx.arc(0, 0, 150, 0, TAU); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 10; ctx.strokeStyle = C.ink; ctx.stroke();
+  ctx.lineWidth = 20; ctx.strokeStyle = '#E4DED7'; ctx.beginPath(); ctx.arc(0, 0, 122, 0, TAU); ctx.stroke();
+  ctx.strokeStyle = C.wreck; ctx.beginPath(); ctx.arc(0, 0, 122, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * 0.34); ctx.stroke();
+  // hourglass
+  const g = () => { ctx.beginPath(); ctx.moveTo(-52, -78); ctx.lineTo(52, -78); ctx.quadraticCurveTo(52, -18, 8, 0); ctx.quadraticCurveTo(52, 18, 52, 78); ctx.lineTo(-52, 78); ctx.quadraticCurveTo(-52, 18, -8, 0); ctx.quadraticCurveTo(-52, -18, -52, -78); ctx.closePath(); };
+  g(); ctx.fillStyle = '#EAF4FF'; ctx.fill();
+  ctx.save(); g(); ctx.clip(); ctx.fillStyle = C.mari; ctx.fillRect(-60, -40, 120, 40); ctx.beginPath(); ctx.moveTo(-50, 78); ctx.lineTo(50, 78); ctx.lineTo(0, 34); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = C.mari; for (let i = 0; i < 4; i++) { const y = ((lt * 1.4 + i / 4) % 1) * 66; ctx.beginPath(); ctx.arc(0, y, 4, 0, TAU); ctx.fill(); } ctx.restore();
+  g(); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
+  ctx.fillStyle = 'rgba(255,255,255,0.8)'; ctx.fillRect(-38, -66, 8, 34);
+  for (const y of [-92, 92]) { rr(ctx, -72, y - 12, 144, 24, 10); ctx.fillStyle = '#C9775A'; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke(); }
+  ctx.restore();
+}
+Object.assign(K, { hourglassBadge });
 };

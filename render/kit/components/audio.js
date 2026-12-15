@@ -213,4 +213,65 @@ function dbMeter(ctx, lt, t0, { value = 0, max = 40, fillAt = null, toValue = nu
   ctx.restore();
 }
 Object.assign(K, { dacDongle, wiredHeadphones, jackPlug, earbudsCase, dbMeter });
+// ---- sow048: homepodMini ----
+// homepodMini: generic round smart speaker (own drawing, no logo), ~620 × 520 body at s 1, (0,0) = body centre; listen rings
+// rise to y ≈ −430. Squat sphere with a diamond-mesh fabric (`col` green/pink/blue/midnight/white or hex), glassy top disc with
+// − / + marks and a swirling multi-colour glow, short woven cable out of the back. `listenAt` = glow brightens + 3 sound rings
+// rise; `limitAt` = a ring meter round the top drains marigold → red (0.9 s), the glow greys out, − / + fade and a small
+// hourglass pops above; `resumeAt` = ring refills, glow returns with a burst; `label` under it.
+const HP = { green: ['#5B8A70', '#2F5241'], pink: ['#F1CBC6', '#C4918B'], blue: ['#4D6FA3', '#2A4470'], midnight: ['#3A3B42', '#1E1F24'], white: ['#F4F3F0', '#C9C6C0'] };
+function hpGlow(ctx, lt, g, rx, ry) { // swirling glow inside the top disc, level g 0..1
+  if (g <= 0) return; const cols = ['#FF5FA8', '#4FB4FF', '#9A6BFF', '#5FE0C8', '#FFB15C'];
+  ctx.save(); ctx.globalAlpha *= g; ctx.globalCompositeOperation = 'source-over';
+  for (let i = 0; i < cols.length; i++) { const a = lt * (1.3 + i * 0.17) + i * 1.26, bx = Math.cos(a) * rx * 0.45, by = Math.sin(a) * ry * 0.4, R = rx * 0.62;
+    const gr = ctx.createRadialGradient(bx, by, 0, bx, by, R); gr.addColorStop(0, cols[i] + 'CC'); gr.addColorStop(1, cols[i] + '00'); ctx.fillStyle = gr; ctx.fillRect(-rx, -ry, rx * 2, ry * 2); }
+  ctx.restore();
+}
+function homepodMini(ctx, lt, t0, { col = 'green', listenAt = null, limitAt = null, resumeAt = null, glow = 1, cable = true, label = '' } = {}) {
+  const f = K.pop(lt, t0); if (!f) return; const TAU = Math.PI * 2 - 1e-4, [base, dark] = HP[col] || [col, C.ink];
+  const TY = -228, RX = 182, RY = 38, IRX = 158, IRY = 29;
+  const lim = limitAt != null && lt >= limitAt, res = resumeAt != null && lt >= resumeAt;
+  const drain = lim ? easeInOut(prog(lt, limitAt, limitAt + 0.9)) : 0, back = res ? easeOut(prog(lt, resumeAt, resumeAt + 0.45)) : 0;
+  const off = lim ? clamp(prog(lt, limitAt + 0.6, limitAt + 1.0)) * (1 - back) : 0; // 1 = glow off
+  const listen = listenAt != null && lt >= listenAt && !(lim && !res);
+  const gl = glow * (1 - off) * (listen ? 1 + 0.25 * Math.sin((lt - listenAt) * 7) : 0.85);
+  ctx.save(); ctx.scale(f, f); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  shadow(ctx, 0, 250, 270, 30, 0.16);
+  if (cable) { ctx.beginPath(); ctx.moveTo(120, 200); ctx.bezierCurveTo(220, 250, 300, 262, 352, 236); ctx.lineWidth = 24; ctx.strokeStyle = C.ink; ctx.stroke();
+    ctx.lineWidth = 15; ctx.strokeStyle = base; ctx.stroke(); ctx.setLineDash([6, 8]); ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.stroke(); ctx.setLineDash([]);
+    ctx.save(); ctx.translate(352, 236); ctx.rotate(-0.45); rr(ctx, -6, -16, 44, 32, 9); ctx.fillStyle = '#E8E5E0'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.restore(); }
+  const body = () => { ctx.beginPath(); ctx.moveTo(-RX, TY); ctx.bezierCurveTo(-330, -175, -350, 140, -150, 236); ctx.quadraticCurveTo(0, 262, 150, 236); ctx.bezierCurveTo(350, 140, 330, -175, RX, TY); ctx.ellipse(0, TY, RX, RY, 0, 0, Math.PI, true); ctx.closePath(); };
+  body(); ctx.fillStyle = base; ctx.fill();
+  ctx.save(); body(); ctx.clip(); // diamond mesh + volume
+  for (const [k, c, w] of [[0, 'rgba(21,19,18,0.22)', 4], [3, 'rgba(255,255,255,0.22)', 2]]) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath();
+    for (let d = -700; d < 700; d += 22) { ctx.moveTo(d + k - 400, -300); ctx.lineTo(d + k + 400, 500); ctx.moveTo(d + k + 400, -300); ctx.lineTo(d + k - 400, 500); } ctx.stroke(); }
+  const sg = ctx.createRadialGradient(-110, -90, 30, -40, 0, 380); sg.addColorStop(0, 'rgba(255,255,255,0.30)'); sg.addColorStop(0.55, 'rgba(255,255,255,0)'); sg.addColorStop(1, dark + 'AA');
+  ctx.fillStyle = sg; ctx.fillRect(-360, -260, 720, 520); ctx.restore();
+  body(); ctx.lineWidth = 9; ctx.strokeStyle = C.ink; ctx.stroke();
+  K.sheen(ctx, body, -340, -244, 680, 500, lt, { every: 3.2, a: 0.16 });
+  // top: rim + glass disc + glow
+  ctx.beginPath(); ctx.ellipse(0, TY, RX, RY, 0, 0, TAU); ctx.fillStyle = dark; ctx.fill();
+  const disc = () => { ctx.beginPath(); ctx.ellipse(0, TY + 2, IRX, IRY, 0, 0, TAU); };
+  disc(); const dg = ctx.createLinearGradient(0, TY - IRY, 0, TY + IRY); dg.addColorStop(0, '#FFFFFF'); dg.addColorStop(1, off > 0.5 ? '#B9B4AE' : '#E7E4EE'); ctx.fillStyle = dg; ctx.fill();
+  ctx.save(); disc(); ctx.clip(); ctx.translate(0, TY + 2); hpGlow(ctx, lt, clamp(gl), IRX, IRY);
+  ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.beginPath(); ctx.ellipse(-50, -IRY * 0.55, IRX * 0.55, 7, -0.02, 0, TAU); ctx.fill(); ctx.restore(); // glass glint
+  disc(); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke();
+  ctx.save(); ctx.globalAlpha *= 0.75 * (1 - off * 0.85); ctx.strokeStyle = C.ink; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(-108, TY + 2); ctx.lineTo(-80, TY + 2); ctx.moveTo(80, TY + 2); ctx.lineTo(108, TY + 2); ctx.moveTo(94, TY - 11); ctx.lineTo(94, TY + 15); ctx.stroke(); ctx.restore();
+  // listen rings
+  if (listen) for (let i = 0; i < 3; i++) { const ph = ((lt - listenAt) * 0.8 + i / 3) % 1, y = TY - 60 - ph * 170, rx = 120 + ph * 110, ry = 22 + ph * 16;
+    ctx.save(); ctx.globalAlpha *= Math.sin(ph * Math.PI) * 0.9; ctx.beginPath(); ctx.ellipse(0, y, rx, ry, 0, Math.PI * 1.08, Math.PI * 1.92); ctx.lineWidth = 15; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.lineWidth = 8; ctx.strokeStyle = C.mari; ctx.stroke(); ctx.restore(); }
+  // limit meter
+  if (lim) { const appear = easeOut(prog(lt, limitAt - 0.15, limitAt + 0.1)), frac = res ? back : 1 - drain, cc = frac > 0.45 ? C.mari : C.wreck;
+    ctx.save(); ctx.globalAlpha *= appear; ctx.beginPath(); ctx.ellipse(0, TY, RX + 34, RY + 20, 0, 0, TAU); ctx.lineWidth = 22; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.lineWidth = 12; ctx.strokeStyle = '#D9D3CC'; ctx.stroke();
+    if (frac > 0.002) { ctx.beginPath(); ctx.ellipse(0, TY, RX + 34, RY + 20, 0, -Math.PI / 2, -Math.PI / 2 + frac * (Math.PI * 2 - 1e-3)); ctx.strokeStyle = cc; ctx.lineWidth = 12; ctx.stroke(); }
+    ctx.restore();
+    const he = K.spr(lt - limitAt - 0.85, 15, 0.55) * (1 - back); if (he > 0.01) { ctx.save(); ctx.translate(0, TY - 165); ctx.rotate(0.12 * Math.sin((lt - limitAt) * 3)); ctx.scale(0.38 * he, 0.38 * he);
+      ctx.beginPath(); ctx.arc(0, 0, 250, 0, TAU); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 16; ctx.strokeStyle = C.ink; ctx.stroke();
+      K.hourglass(ctx, 0, 0, lt, limitAt + 0.85, limitAt + 0.85, false); ctx.restore(); }
+    if (res) K.burst(ctx, lt, resumeAt, { n: 12, r0: 200, r1: 330, size: 10, col: C.mari, seed: 5 }); }
+  if (label) txt(ctx, label, 0, 330, 50, C.ink);
+  ctx.restore();
+}
+Object.assign(K, { homepodMini });
+
 };

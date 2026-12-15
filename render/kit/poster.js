@@ -4,7 +4,7 @@
 // cues.thumb: { "img": "cut_hero", "thumbImg": "cut_wide" (optional, wider asset for 16:9), "bg": "blush", "tilt": -4,
 //               "a": { "words": "SOLD OUT?", "num": "$1,349", "emotion": "x" },     // A = number-led
 //               "b": { "words": "TOO LATE?", "num": "$1,049", "emotion": "arrow", "img": "cut_other" (optional) } } // B = object/twist-led
-//   emotion: tap (fingerTap on the screen) · x (crossMark) · q (questionStamp) · arrow (arrowPointer at the product) · tag (priceTag with the number) · ear (earWaves: sound arcs into an ear) · sweater (knit sweater, pilled left / clean right) · magnet (horseshoe magnet + red ? + field arcs) · loupe (magnifier with a red ?!)
+//   emotion: tap (fingerTap on the screen) · x (crossMark) · q (questionStamp) · arrow (arrowPointer at the product) · tag (priceTag with the number) · ear (earWaves: sound arcs into an ear) · sweater (knit sweater, pilled left / clean right) · hourglass (hourglassBadge: drained limit ring + hourglass) · magnet (horseshoe magnet + red ? + field arcs) · loupe (magnifier with a red ?!)
 //   old keys still work: { img, bg, big → num, word → words, tag → emotion "tag" }.
 // render.js draws the same cover composition as layer {"type": "poster"} in scene 0, so frame 1 = cover.
 const { createCanvas } = require('@napi-rs/canvas');
@@ -95,6 +95,7 @@ function draw(ctx, fmt, th, v, IMG, K, { lt = 9, bg = true, omit = [], out = 0 }
   else if (p.emotion === 'sweater') K.sweater(ctx, lt, -10, { size: 190, split: true }); // pilled left half / clean right half (sow042)
   else if (p.emotion === 'magnet') K.magnetQ(ctx, lt, -10); // sow043
   else if (p.emotion === 'loupe') K.loupeQ(ctx, lt, -10); // sow047: magnifier with a red ?!
+  else if (p.emotion === 'hourglass') K.hourglassBadge(ctx, lt, -10); // sow048: limit ring + hourglass
   else if (p.emotion === 'tap') { ctx.translate(-pw * 0.42, -ph * 0.05); K.fingerTap(ctx, lt, 0); }
   else K.questionStamp(ctx, lt, 0);
   ctx.restore(); }

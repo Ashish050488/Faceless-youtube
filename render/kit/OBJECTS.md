@@ -25,8 +25,8 @@ Every object is drawn once, saved here, and reused by every future video. Before
 | `motion.js` | easing/spring helpers + detail helpers `sheen` (light sweep clipped to a shape), `hilite` (flat top highlight + bottom shade), `burst` (slam specks) — not objects |
 | `transitions.js` | scene transitions (not objects): matchCut, zoomThrough, whipVertical, maskWipe, objectMorph, splitReveal, flashSweep |
 | `compute.js` | chips and PC parts: chipDie, ramStick, fan, ssd, miniPc, consoleTower, coreGrid, gpuCard, dualTileChip, sharedPool |
-| `ui.js` | interface pieces: speechBubble, appTile, rankBadge, progressPips, pollingDots |
-| `emotion.js` | poster/scene emotion objects: crossMark, questionStamp, arrowPointer |
+| `ui.js` | interface pieces: speechBubble, appTile, rankBadge, progressPips, pollingDots, houseOutline |
+| `emotion.js` | poster/scene emotion objects: crossMark, questionStamp, arrowPointer, hourglassBadge |
 | `media.js` | discs, game cases, downloads: disc, gameCase, dvdStack, downloadBar |
 | `tracker.js` | keychains and item trackers: keyRing, trackerPing, filmSlide, coinCell, trackerDisc, photoStack, simCard, crowdFind |
 | `display.js` | refresh rate + resolution: frameStrip, pixelGrid, monitorOutline, phoneOutline, laptopOutline, tabletOutline |
@@ -41,7 +41,7 @@ Every object is drawn once, saved here, and reused by every future video. Before
 | `car.js` | cars and tyres: tyreGauge, carSocket, tyreNail |
 | `space.js` | satellites, orbital compute, space cooling: satelliteOrbit, serverRack, radiatorUnfold |
 | `ports.js` (add) | usbPort (A/C), audioJack, ethernetPort, hdmiPort |
-| `audio.js` | dongles, DACs, headphones, TWS earbuds: dacDongle, wiredHeadphones, jackPlug (helper), earbudsCase, bud (helper), dbMeter |
+| `audio.js` | dongles, DACs, headphones, TWS earbuds, smart speakers: dacDongle, wiredHeadphones, jackPlug (helper), earbudsCase, bud (helper), dbMeter, homepodMini |
 | `gaming.js` | controllers, store shelves, sell-outs: gamepad, soldOutShelf |
 | `voice.js` | always-listening / voice AI: squareWatch (helper + watchOutline `shape: square`), convoBuffer, earWaves |
 | `clothes.js` | fabric care: sweater, bladeWheel, sparkle (helper) |
@@ -50,6 +50,7 @@ Every object is drawn once, saved here, and reused by every future video. Before
 | `latency.js` | input lag, render pipeline, frame reprojection: latencyPipeline, frameWarpShift, inpaintFill, vrHeadset |
 
 ## Upgrade log (PRODUCTION_SPEC §10: each video upgrades ≥ 2 objects; newest first)
+- 2026-12-15 sow048: `phoneOutline` v5 — `screen: "chat"`: messages app (contact header, grey/blue bubbles with wavy lines pop in one by one and scroll up); the `chat` bubble (e.g. "FLIGHT #") lands 3rd and at `hlAt` a marigold highlighter sweeps across it + pulsing ember ring · `clock` (clockRing) v3 — `hands`: white face with 12 hour marks, hour + minute hands spin forward from 9:40 to 12:00 at `handsAt` (eased, burst + ring pulse on arrival), `label` pill under the ring. New: `homepodMini` (audio.js), `houseOutline` (ui.js), `hourglassBadge` (emotion.js, poster emotion `hourglass`). Kit fix: loop back now ends on the exact, unblurred poster (frame-aligned END; last frame vs frame 0 diff 14 → 2.5).
 - 2026-12-14 sow047: `loupe` v2 — magnifier handle (ink grip + marigold ferrule + highlight), white rim glint arcs, 12 marigold focus ticks rotating round the rim (shared `lensRig`/`lensFront`, also used by the new poster emotion `loupe` = `loupeQ`: tinted glass with a wreck-red "?!", wobbling) · `speechBubble` v3 — `choices` [a, b]: two pill answer buttons (green ✓ / red ✕) pop in, a marigold highlight hops between them like a live poll ("would you?" loop questions). New: `mmoMouse` (desk.js), `cursorSweep`, `loupeQ` (screen.js), `pollingDots` (ui.js).
 - 2026-12-13 sow046: `bars` v3 — `bracket` {from, to, text, at}: dashed ember dimension lines from the top of bar `from` to bar `to`, the bracket draws down with an arrow head, then an ember pill ("−74%") springs in beside it · `frameStrip` v3 — `mark` + `markAt`: ember dimension bracket over one frame cell (end ticks, arrow heads) + pill ("14 ms" = time per frame). New: `latencyPipeline`, `frameWarpShift`, `inpaintFill`, `vrHeadset` (latency.js).
 - 2026-12-11 sow044: `battery` v4 — `unknown: true` (no published figure): dashed ghost cells lit by a slow marigold scan + a big blinking wreck-red "?" with white halo that springs in and wobbles · `slider` v3 — `icons: "volume"` (speaker icons, quiet left / loud right with waves, instead of suns) + `readout` (live "n %" ink bubble above the knob that rolls with it and squashes on arrival). New: `keyboardFull`, `mouseFold`, `speakerCube` (desk.js).
@@ -229,3 +230,6 @@ Every object is drawn once, saved here, and reused by every future video. Before
 | frameWarpShift | latency.js | monitor (bezel, stand, LED) showing `img`; `w` = screen width | `shiftAt`: frame slides `dx` (× width) + `tilt`°, dashed marigold old outline, ember arrow; `holes` = checkerboard gap + pulsing wreck outline, `fillAt` fills it cell by cell; `cross` crosshair, `ghost` target where it was + dashed NOW ring; `label` | reprojection, frame shift, aim lag, missing pixels |
 | inpaintFill | latency.js | 3 earlier frames (CAMERA with frustum, COLOUR, DEPTH grey bands) + dashed arrows into a big frame with checkerboard holes (~1350×700) | `fillAt`: holes turn into pixels in random order (1.2 s) with sparkles, check badge pops | in-painting, AI fill, predictive rendering |
 | vrHeadset | latency.js | flat VR headset front view (visor sheen, 2 lenses, sensors, foam, strap) + view card above + dashed turn arc | `turnAt`: headset turns left/right (slides + squashes), view counter-shifts to stay steady | VR, reprojection, head tracking |
+| homepodMini | audio.js | generic round smart speaker (~620×520 at `s` 1, (0,0) = body centre; no logo): squat sphere with diamond-mesh fabric (`col` green/pink/blue/midnight/white or hex), glassy top disc with − / +, swirling multi-colour glow, woven cable (`cable`) | `listenAt` glow + 3 rising sound rings; `limitAt` ring meter drains marigold → red, glow greys, hourglass badge pops; `resumeAt` refill + burst; `label` | smart speakers, voice assistants, usage limits |
+| houseOutline | ui.js | house frame (`w`; walls ~0.62 w, roof +0.42 w): tiled roof, chimney with smoke, white walls with inner panel (put other layers inside with overlap: true), floor line, `label` pill | roof draws on, walls spring up; `tickAt` green ✓ on the roof | homes, "for X homes", smart home |
+| hourglassBadge | emotion.js | white round badge, 2/3-drained red limit ring, glass hourglass with running sand | springs in, wobbles | poster emotion `hourglass`: limits, waiting, time running out |

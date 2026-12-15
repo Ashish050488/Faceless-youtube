@@ -23,7 +23,7 @@ function dialScale(ctx, cx, top, w, lt, t0, value, { kg = 1000 } = {}) { // plat
   ctx.restore();
   return dy + r;
 }
-function clockRing(ctx, cx, cy, r, lt, t0, hours, { col = C.mari, ticks = 0 } = {}) { // ring sweeps to N hours (of 30). v2 (sow037): full circles drawn (1e-4 fix), drop shadow, `ticks` = n marks that light marigold as the sweep passes (12 = months), end knob with glint, echo pulse when full
+function clockRing(ctx, cx, cy, r, lt, t0, hours, { col = C.mari, ticks = 0, hands = false, handsAt = null, label = '' } = {}) { // v3 (sow048): `hands` = white clock face with 12 hour marks + hour/minute hands that spin forward to 12:00 at handsAt (minute hand 2 turns, ease, burst + ring pulse on arrival), `label` pill under the ring (e.g. MIDNIGHT). // ring sweeps to N hours (of 30). v2 (sow037): full circles drawn (1e-4 fix), drop shadow, `ticks` = n marks that light marigold as the sweep passes (12 = months), end knob with glint, echo pulse when full
   const p = easeOut(prog(lt, t0, t0 + 0.5)), sweep = (hours / 30) * Math.PI * 2 * p, TAU = Math.PI * 2 - 1e-4;
   ctx.save(); ctx.lineCap = 'round';
   ctx.save(); ctx.shadowColor = 'rgba(21,19,18,0.18)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6; ctx.strokeStyle = '#D9D3CC'; ctx.lineWidth = 22; ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU); ctx.stroke(); ctx.restore();
@@ -35,6 +35,16 @@ function clockRing(ctx, cx, cy, r, lt, t0, hours, { col = C.mari, ticks = 0 } = 
     ctx.beginPath(); ctx.arc(kx, ky, 17, 0, TAU); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = C.ink; ctx.stroke();
     ctx.beginPath(); ctx.arc(kx - 5, ky - 5, 5, 0, TAU); ctx.fillStyle = C.mari; ctx.fill(); }
   if (p >= 1 && hours >= 30) { const ph = ((lt - t0 - 0.5) % 1.6) / 1.6; ctx.save(); ctx.globalAlpha = 0.4 * (1 - ph); ctx.strokeStyle = col; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(cx, cy, (r + 14) * (1 + 0.25 * ph), 0, TAU); ctx.stroke(); ctx.restore(); }
+  if (hands) { const fe = K.spr(lt - t0, 14, 0.55); ctx.save(); ctx.translate(cx, cy); ctx.scale(fe, fe);
+    ctx.beginPath(); ctx.arc(0, 0, r - 18, 0, TAU); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = C.ink; ctx.stroke();
+    for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2, r0 = i % 3 ? r - 40 : r - 52; ctx.lineWidth = i % 3 ? 4 : 7; ctx.beginPath(); ctx.moveTo(Math.sin(a) * r0, -Math.cos(a) * r0); ctx.lineTo(Math.sin(a) * (r - 30), -Math.cos(a) * (r - 30)); ctx.stroke(); }
+    const q = handsAt != null ? easeInOut(prog(lt, handsAt, handsAt + 1.1)) : 0, mins = lerp(9 * 60 + 40, 24 * 60, q); // 9:40 PM → 12:00
+    const ha = (mins / 60 % 12) / 12 * Math.PI * 2, ma = (mins % 60) / 60 * Math.PI * 2;
+    for (const [a, len, lw, c] of [[ha, r * 0.42, 14, C.ink], [ma, r * 0.66, 9, C.ember]]) { ctx.save(); ctx.rotate(a); ctx.lineCap = 'round'; ctx.strokeStyle = c; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(0, 14); ctx.lineTo(0, -len); ctx.stroke(); ctx.restore(); }
+    ctx.beginPath(); ctx.arc(0, 0, 13, 0, TAU); ctx.fillStyle = C.mari; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = C.ink; ctx.stroke();
+    if (handsAt != null && lt > handsAt + 1.1) { K.burst(ctx, lt, handsAt + 1.1, { n: 10, r0: r * 0.3, r1: r * 0.9, size: 8, col: C.mari, seed: 4 }); const ph = ((lt - handsAt - 1.1) % 1.4) / 1.4; ctx.globalAlpha *= 0.5 * (1 - ph); ctx.strokeStyle = C.mari; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(0, 0, (r + 14) * (1 + 0.22 * ph), 0, TAU); ctx.stroke(); }
+    ctx.restore(); }
+  if (label) { const le = K.spr(lt - t0 - 0.2, 16, 0.55); if (le > 0) { ctx.save(); ctx.translate(cx, cy + r + 100); ctx.scale(lerp(0.6, 1, le), lerp(0.6, 1, le)); font(ctx, 56, 'head'); const tw = ctx.measureText(label).width + 60; rr(ctx, -tw / 2, -44, tw, 88, 44); ctx.fillStyle = C.ink; ctx.fill(); ctx.fillStyle = C.paper; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(label, 0, 2); ctx.restore(); } }
   ctx.restore();
 }
 function bars(ctx, cx, base, lt, items, Hmax = 520, bracket = null) { // v3 (sow046): `bracket` {from, to, text, at}: dimension bracket from the top of bar `from` down to bar `to` + ember pill ("−74%")

@@ -131,4 +131,32 @@ function pollingDots(ctx, lt, t0, { w = 900, rows = [], rowGap = 230, speed = 42
     ctx.restore(); });
 }
 Object.assign(K, { speechBubble, appTile, rankBadge, progressPips, pollingDots });
+// houseOutline (sow048): flat house frame for "homes" beats, (0,0) = centre of the wall box, `w` wide (walls ~0.62 w tall,
+// roof +0.42 w above). Roof with tiles + chimney puffing smoke, walls with a light inner panel (room for other layers drawn on
+// top with overlap: true), floor line, door + knob. Roof draws on, walls spring up; `tickAt` = green ✓ badge slams on the roof
+// peak (burst); `label` pill under the floor.
+function houseOutline(ctx, lt, t0, { w = 860, tickAt = null, label = '' } = {}) {
+  const e = K.spr(lt - t0, 14, 0.55); if (e <= 0) return; const TAU = Math.PI * 2 - 1e-4, hw = w / 2, wh = w * 0.62, top = -wh / 2, rh = w * 0.42;
+  ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.globalAlpha *= clamp(e * 1.5); ctx.translate(0, (1 - e) * 40);
+  ctx.fillStyle = 'rgba(21,19,18,0.12)'; ctx.beginPath(); ctx.ellipse(0, wh / 2 + 16, hw + 40, 22, 0, 0, TAU); ctx.fill();
+  for (let i = 0; i < 3; i++) { const ph = ((lt - t0) * 0.5 + i / 3) % 1; ctx.save(); ctx.globalAlpha *= 0.5 * (1 - ph); ctx.fillStyle = '#D9D3CC'; ctx.beginPath(); ctx.arc(hw * 0.55 + Math.sin(ph * 5) * 12, top - rh * 0.78 - ph * 110, 14 + ph * 18, 0, TAU); ctx.fill(); ctx.restore(); }
+  rr(ctx, hw * 0.45, top - rh * 0.72, w * 0.1, rh * 0.5, 6); ctx.fillStyle = '#C9775A'; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke(); // chimney
+  const roof = () => { ctx.beginPath(); ctx.moveTo(-hw - 50, top + 6); ctx.lineTo(0, top - rh); ctx.lineTo(hw + 50, top + 6); ctx.closePath(); };
+  roof(); ctx.fillStyle = C.wreck; ctx.fill(); ctx.save(); roof(); ctx.clip(); ctx.strokeStyle = 'rgba(21,19,18,0.18)'; ctx.lineWidth = 4;
+  for (let y = top - rh + 40; y < top; y += 34) { ctx.beginPath(); ctx.moveTo(-hw - 60, y); ctx.lineTo(hw + 60, y); ctx.stroke(); } ctx.restore();
+  K.hilite(ctx, roof, -hw - 50, top - rh, w + 100, rh, { a: 0.16, shade: 0.1 });
+  K.stroked(ctx, () => { ctx.moveTo(-hw - 50, top + 6); ctx.lineTo(0, top - rh); ctx.lineTo(hw + 50, top + 6); ctx.closePath(); }, w * 2.6, prog(lt, t0, t0 + 0.4), { lw: 10 });
+  const wall = () => { ctx.beginPath(); rr(ctx, -hw, top + 6, w, wh - 6, 10); };
+  wall(); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 10; ctx.strokeStyle = C.ink; ctx.stroke();
+  rr(ctx, -hw + 28, top + 34, w - 56, wh - 62, 18); ctx.fillStyle = '#F4EFE6'; ctx.fill(); // inner panel
+  ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(-hw - 70, wh / 2); ctx.lineTo(hw + 70, wh / 2); ctx.stroke(); // floor
+  if (tickAt != null && lt >= tickAt) { const te = K.spr(lt - tickAt, 16, 0.5); ctx.save(); ctx.translate(0, top - rh * 0.42); ctx.scale(lerp(1.6, 1, te), lerp(1.6, 1, te));
+    ctx.beginPath(); ctx.arc(0, 0, 58, 0, TAU); ctx.fillStyle = '#2E9E5B'; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
+    K.stroked(ctx, () => { ctx.moveTo(-26, 2); ctx.lineTo(-6, 22); ctx.lineTo(28, -20); }, 100, prog(lt, tickAt + 0.05, tickAt + 0.3), { lw: 13, col: '#FFFFFF' }); ctx.restore();
+    ctx.save(); ctx.translate(0, top - rh * 0.42); K.burst(ctx, lt, tickAt, { n: 10, r0: 70, r1: 150, size: 8, col: '#2E9E5B', seed: 2 }); ctx.restore(); }
+  if (label) { font(ctx, 52, 'head'); const tw = ctx.measureText(label).width + 60; rr(ctx, -tw / 2, wh / 2 + 44, tw, 84, 42); ctx.fillStyle = C.ink; ctx.fill(); ctx.fillStyle = C.paper; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(label, 0, wh / 2 + 88); }
+  ctx.restore();
+}
+Object.assign(K, { houseOutline });
+
 };

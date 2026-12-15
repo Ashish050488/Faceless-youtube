@@ -26,6 +26,7 @@ const PLAN = fs.existsSync(planPath) ? JSON.parse(fs.readFileSync(planPath)) : [
 const CUE = resolvePlan(words, PLAN);
 const CX = W / 2;
 const DURATION = Number(fs.readFileSync(path.join(work, 'voice_seconds.txt'), 'utf8'));
+const END = Math.round(DURATION * FPS) / FPS; // frame-aligned end: the loop back's last frame is the exact, unblurred poster (sow048 fix)
 const BG = Object.assign({ paper: C.paper, cool: '#EEF0F4', lav: '#ECE8FB', blush: '#FBE7E2', sand: '#EFE3CC', mari: C.mari, sky: '#CFE8FF', mint: '#D7F5E3' }, cues.palette || {});
 const COLS = { ink: C.ink, ember: C.ember, mari: C.mari, wreck: C.wreck, stone: C.stone, paper: C.paper };
 const col = c => COLS[c] || c || C.ink;
@@ -85,6 +86,7 @@ Object.assign(SFX_DEFAULT, { earbudsCase: [['at', 'pop', 0.35], ['openAt', 'clic
 Object.assign(SFX_DEFAULT, { tokenStream: [['at', 'pop', 0.35], ['startAt', 'tick', 0.4]], hbmPipe: [['at', 'pop', 0.35], ['widenAt', 'whoosh', 0.45], ['narrowAt', 'clunk', 0.5], ['hlAt', 'shimmer', 0.4]], chefFridge: [['at', 'pop', 0.35], ['walkAt', 'swish', 0.4], ['moveAt', 'zip', 0.55], ['waitAt', 'tick', 0.4]], prefillDecodeSplit: [['at', 'pop', 0.35], ['linkAt', 'zip', 0.45], ['promptAt', 'swish', 0.45], ['handAt', 'whoosh', 0.5], ['tokensAt', 'blip', 0.4]] });
 Object.assign(SFX_DEFAULT, { gamepad: [['at', 'pop', 0.4], ['pressAt', 'click', 0.6]], soldOutShelf: [['at', 'pop', 0.35], ['emptyAt', 'pop', 0.4], ['soldAt', 'thud', 0.8]] });
 Object.assign(SFX_DEFAULT, { latencyPipeline: [['at', 'pop', 0.4], ['queueAt', 'zip', 0.45], ['drawAt', 'zip', 0.4], ['latestAt', 'swish', 0.5], ['warpAt', 'click', 0.6], ['jitAt', 'blip', 0.4], ['oldAt', 'tick', 0.4]], frameWarpShift: [['at', 'pop', 0.4], ['shiftAt', 'whoosh', 0.5], ['fillAt', 'zip', 0.45]], inpaintFill: [['at', 'pop', 0.4], ['fillAt', 'shimmer', 0.5]], vrHeadset: [['at', 'pop', 0.4], ['turnAt', 'swish', 0.45]] });
+Object.assign(SFX_DEFAULT, { homepodMini: [['at', 'pop', 0.4], ['listenAt', 'shimmer', 0.4], ['limitAt', 'drain', 0.6], ['resumeAt', 'rise', 0.5]], houseOutline: [['at', 'pop', 0.4], ['tickAt', 'blip', 0.5]] });
 Object.assign(SFX_DEFAULT, { keyboardFull: [['at', 'pop', 0.4], ['waveAt', 'tick', 0.45], ['linkAt', 'blip', 0.4]], mouseFold: [['at', 'pop', 0.35], ['foldAt', 'click', 0.75], ['unfoldAt', 'click', 0.7]], speakerCube: [['at', 'pop', 0.4], ['pulseAt', 'thud', 0.5], ['rgbOffAt', 'scratch', 0.5]] });
 Object.assign(SFX_DEFAULT, { mmoMouse: [['at', 'pop', 0.35], ['buttonsAt', 'tick', 0.5], ['weightsAt', 'clunk', 0.6], ['dockAt', 'click', 0.75], ['handAt', 'swish', 0.4]], cursorSweep: [['at', 'pop', 0.35], ['moveAt', 'whoosh', 0.55]], pollingDots: [['at', 'pop', 0.35]] });
 const DRAWERS = {
@@ -136,7 +138,7 @@ const DRAWERS = {
   countryShape(ctx, l, lt, sc) { const o = k => l[k] !== undefined ? tref(sc, l[k]) : null; sc_(ctx, l, () => K.countryShape(ctx, lt, tref(sc, l.at, 0.05), { iso: l.iso, h: l.h || 520, fill: l.fill ? col(l.fill) : C.mari, label: l.label || '', price: l.price || '', priceAt: o('priceAt'), side: l.side || 1, hl: l.hl || '', hlAt: o('hlAt'), pinAt: o('pinAt'), pinLabel: l.pinLabel || '', pinSide: l.pinSide || -1 })); },
   bars(ctx, l, lt, sc) { K.bars(ctx, l.x ?? CX, l.base, lt, l.items.map(b => ({ ...b, col: col(b.col || 'mari'), t0: tref(sc, b.at, 0.1) })), l.h || 520, l.bracket ? { ...l.bracket, at: tref(sc, l.bracket.at) } : null); },
   stamp(ctx, l, lt, sc) { const t0 = tref(sc, l.at, 0.1); K.stamp(ctx, l.text, l.x ?? CX, l.y ?? 600, prog(lt, t0, t0 + 0.22), col(l.col || 'wreck'), l.px || 112, { since: lt >= t0 + 0.22 ? lt - t0 - 0.22 : -1 }); if (l.flash !== false && !CHECK && lt >= t0 + 0.22 && lt < t0 + 0.22 + FR) { ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.fillRect(0, 0, W, H); } },
-  clock(ctx, l, lt, sc) { K.clockRing(ctx, l.x, l.y, l.r || 86, lt, tref(sc, l.at, 0), l.hours, { ticks: l.ticks || 0 }); },
+  clock(ctx, l, lt, sc) { K.clockRing(ctx, l.x, l.y, l.r || 86, lt, tref(sc, l.at, 0), l.hours, { ticks: l.ticks || 0, hands: !!l.hands, handsAt: l.handsAt !== undefined ? tref(sc, l.handsAt) : null, label: l.label || '' }); },
   hourglass(ctx, l, lt, sc) { K.hourglass(ctx, l.x, l.y, lt, tref(sc, l.at, 0.05), tref(sc, l.flipAt), false); },
   toggle(ctx, l, lt, sc) { K.toggle(ctx, l.x, l.y, lt, tref(sc, l.flipAt), false, { label: l.label || '', words: l.words || null, s: l.s || 1, invert: !!l.invert }); },
   ecg(ctx, l, lt, sc) { K.ecg(ctx, l.x, l.y, lt, tref(sc, l.at, 0.05), false); },
@@ -215,7 +217,7 @@ const DRAWERS = {
   serverRack(ctx, l, lt, sc) { const o = k => l[k] !== undefined ? tref(sc, l[k]) : null; sc_(ctx, l, () => K.serverRack(ctx, lt, tref(sc, l.at, 0.05), { h: l.h || 860, w: l.w || 340, trays: l.trays || 9, shrinkAt: o('shrinkAt'), shrinkTo: l.shrinkTo || 1 / 3, gap: l.gap || 420, labels: l.labels || [], cables: !!l.cables, cutAt: o('cutAt'), midplaneAt: o('midplaneAt'), dark: !!l.dark })); },
   radiatorUnfold(ctx, l, lt, sc) { const o = k => l[k] !== undefined ? tref(sc, l[k]) : null; sc_(ctx, l, () => K.radiatorUnfold(ctx, lt, tref(sc, l.at, 0.05), { n: l.n || 3, unfoldAt: o('unfoldAt'), flowAt: o('flowAt'), heatAt: o('heatAt'), label: l.label || '', dark: !!l.dark })); },
   customsGate(ctx, l, lt, sc) { sc_(ctx, l, () => K.customsGate(ctx, lt, tref(sc, l.at, 0.05), { w: l.w || 760, dropAt: l.dropAt !== undefined ? tref(sc, l.dropAt) : null, label: l.label || '' })); },
-  phoneOutline(ctx, l, lt, sc) { const o = k => l[k] !== undefined ? tref(sc, l[k]) : null; sc_(ctx, l, () => K.phoneOutline(ctx, lt, tref(sc, l.at, 0.05), { h: l.h || 560, label: l.label || '', size: l.size || '', screen: l.screen || '', mark: l.mark || '', markAt: o('markAt'), alertAt: o('alertAt'), alert: l.alert || '', buzzAt: o('buzzAt') ?? o('alertAt'), cam: l.cam || 'punch', chargeAt: o('chargeAt'), rec: l.rec || '', fillAt: o('fillAt') })); },
+  phoneOutline(ctx, l, lt, sc) { const o = k => l[k] !== undefined ? tref(sc, l[k]) : null; sc_(ctx, l, () => K.phoneOutline(ctx, lt, tref(sc, l.at, 0.05), { h: l.h || 560, label: l.label || '', size: l.size || '', screen: l.screen || '', mark: l.mark || '', markAt: o('markAt'), alertAt: o('alertAt'), alert: l.alert || '', buzzAt: o('buzzAt') ?? o('alertAt'), cam: l.cam || 'punch', chargeAt: o('chargeAt'), rec: l.rec || '', fillAt: o('fillAt'), chat: l.chat || '', hlAt: o('hlAt') })); },
   ventGrid(ctx, l, lt, sc) { sc_(ctx, l, () => K.ventGrid(ctx, lt, tref(sc, l.at, 0.05), tref(sc, l.litAt ?? l.at, 0.3), { cols: l.cols, rows: l.rows, size: l.size, label: l.label || '', dur: l.dur })); },
   tokenStream(ctx, l, lt, sc) { const o = k => l[k] !== undefined ? tref(sc, l[k]) : null; sc_(ctx, l, () => K.tokenStream(ctx, lt, tref(sc, l.at, 0.05), { words: l.words, every: l.every, w: l.w, h: l.h, label: l.label || '', prompt: l.prompt !== false, startAt: o('startAt') })); },
   hbmPipe(ctx, l, lt, sc) { const o = k => l[k] !== undefined ? tref(sc, l[k]) : null; sc_(ctx, l, () => K.hbmPipe(ctx, lt, tref(sc, l.at, 0.05), { labels: l.labels, width: l.width, widenAt: o('widenAt'), widenTo: l.widenTo, narrowAt: o('narrowAt'), narrowTo: l.narrowTo, hlAt: o('hlAt'), label: l.label || '', stackLabel: l.stackLabel || 'HBM' })); },
@@ -234,6 +236,8 @@ const DRAWERS = {
   mmoMouse(ctx, l, lt, sc) { const o = k => l[k] !== undefined ? tref(sc, l[k]) : null; sc_(ctx, l, () => K.mmoMouse(ctx, lt, tref(sc, l.at, 0.05), { view: l.view || 'side', len: l.len || 560, buttonsAt: o('buttonsAt'), weightsAt: o('weightsAt'), configs: l.configs || 5, dockAt: o('dockAt'), hand: !!l.hand, handAt: o('handAt'), lenLabel: l.lenLabel || '', counter: l.counter !== false, label: l.label || '' })); },
   cursorSweep(ctx, l, lt, sc) { const o = k => l[k] !== undefined ? tref(sc, l[k]) : null; sc_(ctx, l, () => K.cursorSweep(ctx, lt, tref(sc, l.at, 0.05), { w: l.w || 860, moveAt: o('moveAt'), dur: l.dur || 1.5, laps: l.laps ?? 33.9, pxLabel: l.pxLabel || '1,920 PX', inLabel: l.inLabel || '1 IN', res: l.res || '1080P' })); },
   pollingDots(ctx, l, lt, sc) { sc_(ctx, l, () => K.pollingDots(ctx, lt, tref(sc, l.at, 0.05), { w: l.w || 900, rowGap: l.rowGap || 230, speed: l.speed || 420, rows: (l.rows || []).map(r => ({ ...r, at: tref(sc, r.at ?? l.at ?? 0.05) })) })); },
+  homepodMini(ctx, l, lt, sc) { const o = k => l[k] !== undefined ? tref(sc, l[k]) : null; sc_(ctx, l, () => K.homepodMini(ctx, lt, tref(sc, l.at, 0.05), { col: l.col || 'green', listenAt: o('listenAt'), limitAt: o('limitAt'), resumeAt: o('resumeAt'), glow: l.glow ?? 1, cable: l.cable !== false, label: l.label || '' })); },
+  houseOutline(ctx, l, lt, sc) { const o = k => l[k] !== undefined ? tref(sc, l[k]) : null; sc_(ctx, l, () => K.houseOutline(ctx, lt, tref(sc, l.at, 0.05), { w: l.w || 860, tickAt: o('tickAt'), label: l.label || '' })); },
   speakerCube(ctx, l, lt, sc) { const o = k => l[k] !== undefined ? tref(sc, l[k]) : null; sc_(ctx, l, () => K.speakerCube(ctx, lt, tref(sc, l.at, 0.05), { pulseAt: o('pulseAt'), rgbOffAt: o('rgbOffAt'), waves: l.waves !== false, label: l.label || '' })); },
   magSnap(ctx, l, lt, sc) { const o = k => l[k] !== undefined ? tref(sc, l[k]) : null; sc_(ctx, l, () => K.magSnap(ctx, lt, tref(sc, l.at, 0.05), { h: l.h || 620, kind: l.kind || 'ssd', snapAt: o('snapAt'), fail: !!l.fail, caseAt: o('caseAt'), tickAt: o('tickAt'), side: l.side || 1, label: l.label || '' })); },
   dropTest(ctx, l, lt, sc) { const o = k => l[k] !== undefined ? tref(sc, l[k]) : null; sc_(ctx, l, () => K.dropTest(ctx, lt, tref(sc, l.at, 0.05), { h: l.h || 900, m: l.m || 2, dropAt: o('dropAt'), tickAt: o('tickAt'), label: l.label || '' })); },
@@ -444,12 +448,12 @@ function frame(ctx, t) {
   if (INTRO && t < INTRO.end) { // scene 0 minus its hero/headline underneath, then the morph on top
     const s0 = S[0]; posterMorph(ctx, (t - HOLD) / MORPH, s0, c => { const keep = s0.layers; s0.layers = keep.filter(l => l !== INTRO.prod && l !== INTRO.head && l !== INTRO.fb); drawScene(c, s0, t, true); s0.layers = keep; });
     watermark(ctx, s0); return s0; }
-  if (LOOP_BACK && t >= DURATION - LOOP_BACK) { // loop back: end card hands over to the poster (reverse move), lands on frame 0
-    const last = sceneAt(DURATION - LOOP_BACK - FR), p = (t - (DURATION - LOOP_BACK)) / LOOP_BACK;
+  if (LOOP_BACK && t >= END - LOOP_BACK) { // loop back: end card hands over to the poster (reverse move), lands on frame 0
+    const last = sceneAt(END - LOOP_BACK - FR), p = (t - (END - LOOP_BACK)) / LOOP_BACK;
     if (!INTRO) { drawScene(ctx, S[0], 0); watermark(ctx, S[0]); return S[0]; }
     const q = clamp(p / 0.45); // the end card shrinks + fades away while the poster pieces fly back in
     posterMorph(ctx, 1 - easeInOut(p), last, c => { if (q < 1) { c.save(); c.globalAlpha = 1 - q; c.translate(W / 2, H / 2); c.scale(1 - 0.25 * q, 1 - 0.25 * q); c.translate(-W / 2, -H / 2); drawScene(c, last, t, true); c.restore(); } }, true);
-    if (p >= 1 - FR / LOOP_BACK) posterFull(ctx); return last; }
+    if (p >= 1 - FR / LOOP_BACK - 1e-6) posterFull(ctx); return last; }
   const tr = TRS.find(x => t >= x.t0 && t < x.t1); if (tr) { drawTransition(ctx, tr, t); watermark(ctx, S[tr.i]); return S[tr.i]; }
   const s = sceneAt(t), prev = S[s.i - 1], lt = t - s.start;
   if (prev && s.transition === 'xfade' && lt < 0.2) { drawScene(ctx, prev, t); ctx.save(); ctx.globalAlpha = easeInOut(lt / 0.2); drawScene(ctx, s, t); ctx.restore(); } else drawScene(ctx, s, t);
@@ -548,7 +552,7 @@ async function main() {
   // motion blur (PRODUCTION_SPEC §10): fast moves are drawn as the average of 3–5 sub-frames over half a frame (180° shutter):
   // every transition window (K.TRANSITION.BLUR), the intro morph, the loop back, product entrances and stamp slams (3).
   const FAST = []; for (const s of S) for (const l of s.layers || []) { const a = l.type === 'product' ? (l.show !== undefined ? tref(s, l.show) : 0) : l.type === 'stamp' ? tref(s, l.at, 0.1) : null; if (a !== null) FAST.push([s.start + a, s.start + a + 0.25]); }
-  const subN = t => { const tr = TRS.find(x => t >= x.t0 && t < x.t1); if (tr) return K.TRANSITION.BLUR[tr.name] || 3; if (INTRO && t >= HOLD && t < INTRO.end) return 4; if (LOOP_BACK && t >= DURATION - LOOP_BACK && t < DURATION - FR) return 4; return FAST.some(([a, b]) => t >= a && t < b) ? 3 : 1; };
+  const subN = t => { const tr = TRS.find(x => t >= x.t0 && t < x.t1); if (tr) return K.TRANSITION.BLUR[tr.name] || 3; if (INTRO && t >= HOLD && t < INTRO.end) return 4; if (LOOP_BACK && t >= END - LOOP_BACK && t < END - FR - 1e-6) return 4; return FAST.some(([a, b]) => t >= a && t < b) ? 3 : 1; };
   const cvS = createCanvas(W, H), cS = cvS.getContext('2d');
   function render(t) { const n = subN(t); if (n <= 1) { frame(ctx, t); return 1; }
     for (let k = 0; k < n; k++) { const tk = t + (k / (n - 1) - 0.5) * FR * 0.5; frame(cS, Math.max(0, tk)); ctx.globalAlpha = 1 / (k + 1); ctx.drawImage(cvS, 0, 0); } ctx.globalAlpha = 1; return n; }

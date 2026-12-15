@@ -1,0 +1,180 @@
+[
+ {
+  "cue": "hundred",
+  "line": 0,
+  "word": "hundred",
+  "offset": -0.1,
+  "sfx": "swing"
+ },
+ {
+  "cue": "siri0",
+  "line": 0,
+  "word": "siri",
+  "offset": -0.1,
+  "sfx": "shimmer"
+ },
+ {
+  "cue": "daily",
+  "line": 0,
+  "word": "daily",
+  "offset": -0.1,
+  "sfx": "tick"
+ },
+ {
+  "cue": "three1",
+  "line": 1,
+  "word": "three",
+  "offset": -0.1,
+  "sfx": "tick"
+ },
+ {
+  "cue": "catch1",
+  "line": 1,
+  "word": "catch",
+  "offset": -0.1,
+  "sfx": "tick"
+ },
+ {
+  "cue": "flight",
+  "line": 2,
+  "word": "flight",
+  "offset": -0.1
+ },
+ {
+  "cue": "ask",
+  "line": 2,
+  "word": "ask",
+  "offset": -0.1
+ },
+ {
+  "cue": "finds",
+  "line": 2,
+  "word": "finds",
+  "offset": -0.1,
+  "sfx": "blip"
+ },
+ {
+  "cue": "answers",
+  "line": 2,
+  "word": "answers",
+  "offset": -0.1
+ },
+ {
+  "cue": "anything",
+  "line": 2,
+  "word": "anything",
+  "offset": -0.1,
+  "sfx": "pop"
+ },
+ {
+  "cue": "one2",
+  "line": 2,
+  "word": "one",
+  "offset": -0.1
+ },
+ {
+  "cue": "lights",
+  "line": 2,
+  "word": "lights",
+  "offset": -0.1
+ },
+ {
+  "cue": "movie",
+  "line": 2,
+  "word": "movie",
+  "offset": -0.1,
+  "sfx": "whoosh"
+ },
+ {
+  "cue": "verdict",
+  "line": 3,
+  "word": "verdict",
+  "offset": -0.1,
+  "sfx": "pop"
+ },
+ {
+  "cue": "free",
+  "line": 4,
+  "word": "free",
+  "offset": -0.1,
+  "sfx": "blip"
+ },
+ {
+  "cue": "fifty",
+  "line": 4,
+  "word": "fifty",
+  "offset": -0.1,
+  "sfx": "thud"
+ },
+ {
+  "cue": "google",
+  "line": 4,
+  "word": "google",
+  "offset": -0.1
+ },
+ {
+  "cue": "amazon",
+  "line": 4,
+  "word": "amazon",
+  "offset": -0.1
+ },
+ {
+  "cue": "catch",
+  "line": 5,
+  "word": "catch",
+  "offset": -0.05,
+  "sfx": "stamp"
+ },
+ {
+  "cue": "limit",
+  "line": 5,
+  "word": "limit",
+  "offset": -0.1
+ },
+ {
+  "cue": "pause",
+  "line": 5,
+  "word": "pause",
+  "offset": -0.1
+ },
+ {
+  "cue": "midnight",
+  "line": 5,
+  "word": "midnight",
+  "offset": -0.1,
+  "sfx": "tick"
+ },
+ {
+  "cue": "icloud",
+  "line": 5,
+  "word": "icloud",
+  "offset": -0.1,
+  "sfx": "pop"
+ },
+ {
+  "cue": "forty6",
+  "line": 6,
+  "word": "forty",
+  "offset": -0.1,
+  "sfx": "tick"
+ },
+ {
+  "cue": "wreck",
+  "line": 6,
+  "word": "wreck",
+  "offset": -0.05,
+  "sfx": "thud"
+ },
+ {
+  "cue": "homes",
+  "line": 6,
+  "word": "homes",
+  "offset": -0.1
+ },
+ {
+  "cue": "siri7",
+  "line": 7,
+  "word": "siri",
+  "offset": -0.1
+ }
+]

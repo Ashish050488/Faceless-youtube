@@ -78,7 +78,9 @@ function monitorOutline(ctx, lt, t0, { w = 420, label = '' } = {}) { // screen c
   if (label) txt(ctx, label, 0, h / 2 + 210, 52, C.ink, fadeIn(lt, t0 + 0.1, 0.25));
 }
 
-function phoneOutline(ctx, lt, t0, { h = 560, label = '', size = '', screen = '', mark = '', markAt = null, alertAt = null, alert = '', buzzAt = null, cam = 'punch', chargeAt = null, rec = '', fillAt = null } = {}) {
+function phoneOutline(ctx, lt, t0, { h = 560, label = '', size = '', screen = '', mark = '', markAt = null, alertAt = null, alert = '', buzzAt = null, cam = 'punch', chargeAt = null, rec = '', fillAt = null, chat = '', hlAt = null } = {}) {
+  // v5 (sow048): screen 'chat' = messages app (contact header, grey/blue bubbles with wavy lines pop up one by one and scroll);
+  // the `chat` bubble (e.g. 'FLIGHT #') lands 3rd, at hlAt a marigold highlighter sweeps across it + pulsing ring.
   // v4 (sow043): screen 'rec' = camera viewfinder (thirds grid, focus brackets, blinking red REC dot + running timer, `rec` badge e.g. '4K 120', shutter ring);
   // screen 'storage' = 'STORAGE' bar on a light screen that fills red to 100 % from fillAt, warning triangle pulses when full.
   // generic unbranded slab phone, centre (0,0); `size` text in the screen, `label` under it.
@@ -92,7 +94,7 @@ function phoneOutline(ctx, lt, t0, { h = 560, label = '', size = '', screen = ''
   rr(ctx, -w / 2, -h / 2, w, h, r); ctx.fillStyle = '#2B2826'; ctx.fill(); ctx.shadowColor = 'transparent';
   ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke(); // body
   for (const [yy, hh] of [[-h * 0.28, h * 0.09], [-h * 0.14, h * 0.13]]) { rr(ctx, w / 2 - 2, yy, 9, hh, 4); ctx.fillStyle = '#8C847C'; ctx.fill(); } // side buttons
-  ctx.save(); rr(ctx, -w / 2 + 14, -h / 2 + 14, w - 28, h - 28, r * 0.72); ctx.clip(); ctx.fillStyle = screen === 'map' ? '#E8EEE4' : screen === 'charge' ? '#2B3140' : screen === 'rec' ? '#2F3A46' : screen === 'storage' ? '#F4F2EE' : '#4A4F5A'; ctx.fillRect(-w / 2, -h / 2, w, h); // screen
+  ctx.save(); rr(ctx, -w / 2 + 14, -h / 2 + 14, w - 28, h - 28, r * 0.72); ctx.clip(); ctx.fillStyle = screen === 'map' ? '#E8EEE4' : screen === 'charge' ? '#2B3140' : screen === 'rec' ? '#2F3A46' : screen === 'storage' || screen === 'chat' ? '#F4F2EE' : '#4A4F5A'; ctx.fillRect(-w / 2, -h / 2, w, h); // screen
   if (screen === 'map') { // our own drawn map: blocks, roads, park, river; pin + rings at the centre
     ctx.fillStyle = '#CFE3C4'; ctx.fillRect(-w * 0.45, h * 0.12, w * 0.4, h * 0.2); ctx.fillStyle = '#BFD9F2'; ctx.beginPath(); ctx.moveTo(-w / 2, -h * 0.3); ctx.bezierCurveTo(-w * 0.1, -h * 0.22, w * 0.1, -h * 0.4, w / 2, -h * 0.33); ctx.lineTo(w / 2, -h * 0.26); ctx.bezierCurveTo(w * 0.1, -h * 0.33, -w * 0.1, -h * 0.15, -w / 2, -h * 0.23); ctx.closePath(); ctx.fill();
     ctx.strokeStyle = '#FFFFFF'; ctx.lineCap = 'round'; for (const [x0, y0, x1, y1, lw] of [[-w / 2, -h * 0.05, w / 2, h * 0.02, 16], [-w * 0.12, -h / 2, -w * 0.02, h / 2, 14], [w * 0.25, -h / 2, w * 0.3, h / 2, 9], [-w / 2, h * 0.36, w / 2, h * 0.3, 9]]) { ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); }
@@ -116,6 +118,20 @@ function phoneOutline(ctx, lt, t0, { h = 560, label = '', size = '', screen = ''
     if (rec) { ctx.save(); font(ctx, Math.round(w * 0.1), 'head'); const tw = ctx.measureText(rec).width + 24; rr(ctx, w / 2 - 22 - tw, -h / 2 + 58, tw, w * 0.14, 10); ctx.fillStyle = 'rgba(21,19,18,0.6)'; ctx.fill(); ctx.fillStyle = C.mari; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(rec, w / 2 - 22 - tw / 2, -h / 2 + 58 + w * 0.07); ctx.restore(); }
     ctx.beginPath(); ctx.arc(0, h / 2 - 90, 34, 0, 2 * Math.PI - 1e-4); ctx.lineWidth = 7; ctx.strokeStyle = '#FFFFFF'; ctx.stroke(); rr(ctx, -15, h / 2 - 105, 30, 30, 7); ctx.fillStyle = C.wreck; ctx.fill();
   }
+  if (screen === 'chat') { ctx.save(); const sx = -w / 2 + 14, sw = w - 28, hy = -h / 2 + 14;
+    ctx.fillStyle = '#E6E1DA'; ctx.fillRect(sx, hy, sw, h * 0.14); ctx.beginPath(); ctx.arc(0, hy + h * 0.065, w * 0.07, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = '#B9B2AA'; ctx.fill();
+    ctx.beginPath(); ctx.arc(0, hy + h * 0.05, w * 0.025, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = '#F4F2EE'; ctx.fill();
+    const msgs = [[0, 0.55, ''], [1, 0.5, ''], [0, 0.62, chat || ''], [1, 0.42, '']], bh = h * 0.1, gap = h * 0.045, n = msgs.length;
+    const shown = (i) => K.spr(lt - t0 - 0.15 - i * 0.22, 16, 0.55), scroll = msgs.reduce((a, _, i) => a + shown(i), 0);
+    for (let i = 0; i < n; i++) { const e = shown(i); if (e <= 0) continue; const [right, ww, tx] = msgs[i], bw = sw * (tx ? 0.78 : ww), y = h / 2 - 40 - (scroll - i) * (bh + gap) - bh;
+      const bx = right ? w / 2 - 30 - bw : -w / 2 + 30; ctx.save(); ctx.translate(bx + (right ? bw : 0), y + bh); ctx.scale(e, e); ctx.translate(-(bx + (right ? bw : 0)), -(y + bh));
+      rr(ctx, bx, y, bw, bh, bh / 2); ctx.fillStyle = right ? '#4F8DF5' : '#DCD7D0'; ctx.fill();
+      if (tx) { const hp = hlAt != null ? easeOut(prog(lt, hlAt, hlAt + 0.35)) : 0; if (hp > 0) { rr(ctx, bx + 8, y + 8, (bw - 16) * hp, bh - 16, (bh - 16) / 2); ctx.fillStyle = C.mari; ctx.fill(); }
+        txt(ctx, tx, bx + bw / 2, y + bh / 2 + 2, Math.round(bh * 0.5), C.ink, 1);
+        if (hlAt != null && lt > hlAt + 0.3) { const ph = ((lt - hlAt - 0.3) * 1.2) % 1; ctx.save(); ctx.globalAlpha *= 0.8 * (1 - ph); rr(ctx, bx - 8 - ph * 14, y - 8 - ph * 14, bw + 16 + ph * 28, bh + 16 + ph * 28, bh / 2 + 10); ctx.lineWidth = 5; ctx.strokeStyle = C.ember; ctx.stroke(); ctx.restore(); } }
+      else { ctx.strokeStyle = right ? 'rgba(255,255,255,0.8)' : 'rgba(21,19,18,0.35)'; ctx.lineWidth = 5; ctx.beginPath(); for (let x = bx + 22; x < bx + bw - 22; x += 4) ctx.lineTo(x, y + bh / 2 + Math.sin(x * 0.12) * 5); ctx.stroke(); }
+      ctx.restore(); }
+  ctx.restore(); }
   if (screen === 'storage') { ctx.save(); ctx.textBaseline = 'middle'; const v = fillAt != null ? easeInOut(prog(lt, fillAt, fillAt + 1.0)) : 1, full = v >= 1, bw = w - 70, by = -h * 0.02;
     txt(ctx, 'STORAGE', 0, by - h * 0.12, Math.round(w * 0.12), C.ink, 1);
     rr(ctx, -bw / 2, by, bw, 46, 23); ctx.fillStyle = '#E2DED8'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = C.ink; ctx.stroke();
