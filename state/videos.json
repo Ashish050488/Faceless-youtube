@@ -978,10 +978,16 @@
   "slot": "day",
   "for_date": "2026-12-15",
   "scripted_at": "2026-12-15T06:20Z",
-  "status": "scripted",
+  "status": "uploaded",
   "title": "Apple's HomePod Mini 2 Just Got Siri AI… With a LIMIT 😳",
   "category": "core",
   "price": "$149 Apple US Store / ₹18,900 Apple India (15 Dec 2026)",
-  "verdict": "WRECK 45"
+  "verdict": "WRECK 45",
+  "id": "VmvImth9nUo",
+  "privacy": "private",
+  "uploaded_at": "2026-12-15T05:53:49Z",
+  "size_mb": 14.5,
+  "publish_at": "2026-12-15T13:00:00Z",
+  "comment_posted": false
  }
 ]
