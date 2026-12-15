@@ -2127,5 +2127,29 @@
       "slides": 7,
       "image": "logo"
     }
+  },
+  {
+    "date": "2026-12-15",
+    "slot": "13:43 IST",
+    "posted_at": "~1:46 PM IST",
+    "type": "single",
+    "category": "AI / copyright",
+    "topic": "Meta Project Vellum: unsealed court files show plan to spend up to $80M on 1M books in ~2 weeks, cut spines and scan for AI training",
+    "status": "published",
+    "postId": "beda2cc1-e45f-4ebb-8677-b1451417cb06",
+    "platformPostId": "17942787204127522",
+    "permalink": "https://www.instagram.com/p/Dg9k0TVFpRh/",
+    "sources": [
+      "https://www.engadget.com/2345900/court-docs-detail-meta-plan-to-buy-millions-of-dollars-worth-of-books-for-ai-training/",
+      "https://www.digitaltrends.com/cool-tech/meta-leak-reveals-plans-to-destroy-millions-of-books-for-ai-training-at-a-scale-that-shook-the-global-supply-of-scanners/"
+    ],
+    "images": [
+      "Meta logo (Wikimedia Commons, Meta_Platforms_Inc._logo.svg)"
+    ],
+    "test_vars": {
+      "hook": "price number highlighted",
+      "image": "logo"
+    },
+    "notes": "Dropped single-source items: 20M books total, Muse Spark models, spokesperson quote. Elektron price-rise story skipped (no confirmation)."
   }
 ]
