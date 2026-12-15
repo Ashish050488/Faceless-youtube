@@ -2101,5 +2101,31 @@
     "test_vars": {
       "ai_label": true
     }
+  },
+  {
+    "date": "2026-12-15",
+    "slot": "10:17 IST",
+    "posted_at": "~10:25 AM IST",
+    "type": "carousel",
+    "category": "phone software update",
+    "topic": "iOS 27.3 released: Siri advanced AI usage limits, redesigned Health app, iPhone Duo face unlock; Siri Recap/Live Rewind delayed",
+    "status": "published",
+    "postId": "fe09f9ba-0ee3-4138-910d-d748bb3142e4",
+    "platformPostId": "18007576248001804",
+    "permalink": "https://www.instagram.com/p/Dg9N3skllrx/",
+    "sources": [
+      "https://9to5mac.com/2026/12/14/ios-27-3-new-iphone-features/",
+      "https://www.engadget.com/2345672/apples-redesigned-health-app-is-here-as-ios-273-goes-live/",
+      "https://www.engadget.com/2345768/apple-is-delaing-siri-recap-and-live-rewind-audio-intelligence-apple-watch-features/",
+      "https://www.theverge.com/news/1055729/apple-is-delaying-siri-recap-and-live-rewind"
+    ],
+    "images": [
+      "Apple logo (Wikimedia Commons, Apple_logo_black.svg)"
+    ],
+    "test_vars": {
+      "hook": "catch in the headline",
+      "slides": 7,
+      "image": "logo"
+    }
   }
 ]
