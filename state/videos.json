@@ -997,18 +997,19 @@
   "slot": "day",
   "for_date": "2026-12-16",
   "scripted_at": "2026-12-16T06:25Z",
-  "status": "uploaded",
+  "status": "live",
   "title": "Lenovo Made a 2-Inch PC… for £3,200?! 😳",
   "category": "core",
   "subniche": null,
   "price": "£3,199.99 Lenovo UK / €3,259 Lenovo DE (16 Dec 2026)",
   "verdict": "WRECK 45",
   "id": "JNhN8DE5e9M",
-  "privacy": "private",
+  "privacy": "public",
   "uploaded_at": "2026-12-16T05:45:32Z",
   "size_mb": 9.9,
   "publish_at": "2026-12-16T13:00:00Z",
   "seconds": 51.3,
-  "comment_posted": false
+  "comment_posted": true,
+  "reel_requested": true
  }
 ]
