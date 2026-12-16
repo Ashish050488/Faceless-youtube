@@ -26,10 +26,11 @@ def check(slug):
     if m.get("madeForKids") is not False: bad.append("madeForKids must be false")
     fmt = m.get("format")
     if fmt in ("short", "long"):
-        lo, hi, label = (90, 150, "Shorts: 100–130") if fmt == "short" else (900, 1500, "long: 900–1,500")
+        lo, hi, label = (85, 125, "Shorts: 95–115, 40–48 s (2026-12-16)") if fmt == "short" else (900, 1500, "long: 900–1,500")
         words = len(re.findall(r"[A-Za-z0-9$']+", "\n".join(l for l in (d / "script.md").read_text().splitlines()
                                                              if l.strip() and not l.startswith(("#", "[")))))
         if not lo <= words <= hi: bad.append(f"script {words} words ({label})")
+        elif fmt == "short" and words > 115: warn.append(f"length: {words} words > 115 — aim for 95–115 (40–48 s; SCRIPT_STYLE.md)")
         txt = "\n".join(l for l in (d / "script.md").read_text().splitlines() if l.strip() and not l.startswith(("#", "[")))
         sents = [x for x in re.split(r"(?<=[.?!…])\s+", txt) if x.strip()]
         you = len(re.findall(r"\b(you|your|you'd|you're|you'll)\b", txt, re.I))

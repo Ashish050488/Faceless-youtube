@@ -39,6 +39,7 @@ watermark included.
 - an on-screen number missing from factsheet.md (a rounded decimal display passes: "27 h" for 27.08);
 - a counter hold under 1.2 s, or a headline on screen over 4 s;
 - hard cuts outside 8–12.5 per 75 s;
+- a Short longer than 60 s (WARN above 50 s; target 40–48 s, measured 2026-12-16);
 - no scene change between 10 % and 22 % of the video (re-hook beat: our retention drops most there; WARN when no
   `progressPips` shows in the first 30 %, and WARN when that scene brings no object/photo type that wasn't on screen before);
 - with a video: loudness outside −15 ± 1.5 LUFS, true peak above −1 dBTP, size ≥ 20 MB.
@@ -69,7 +70,9 @@ measure, map, screen. core.js loads them in that order.
   `objectMorph` (old hero becomes a marigold shape that flows onto the new hero) · `splitReveal` (frame splits at the
   middle, halves slide up/down) · `flashSweep` (light band + white flash; THE CATCH) · `crackSplit` (2026-12-09: a jagged crack draws out from the hero, the frame
   breaks along it — top piece up, bottom down, both tilt — new scene underneath; for "split in half", broken, failed, flaw beats;
-  never auto-picked) · `cut` · `xfade`. Missing → auto:
+  never auto-picked) · `xrayScan` (2026-12-16: a marigold scan bar runs down the frame, the new scene shows above it under a
+  lavender x-ray grid band, brackets clamp the old hero as the bar crosses it; for "what's inside" / teardown / spec-reveal beats;
+  never auto-picked — pair with `gpuCard` `xrayAt`, `chipDie` `delidAt`, `ssd` `peelAt`) · `cut` · `xfade`. Missing → auto:
   stamp in the first 0.6 s → flashSweep; `xfade` scenes → matchCut (both have a product/photo) else objectMorph; hard
   cuts rotate whip / zoom / mask / split. Never the same twice in a row (check.py warns). `transitionFrames` 8–14.
   Hero = first product (or fullbleed `keep` box), else the first 2-D object. matchCut / objectMorph / xfade do not

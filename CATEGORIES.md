@@ -36,6 +36,11 @@ rotation below now applies to Wed/Fri only. Wed (problem-solver) and Fri (audio/
 week 2 is decided 16 Dec.
 **2026-12-13 (weekly analysis):** Wed problem-solver lost week 2 too (sow042 57 vs sow043 646) → Wed = core from 16 Dec
 (state/schedule.md). Fri audio/desk is still open (sow044 333 vs sow045 309, both < 72 h) → decide 16 Dec.
+**2026-12-16 (weekly improvement, Data API lifetime 16 Dec):** Fri audio/desk week 2 is NOT a clear loss — sow044 337 vs the
+neighbouring core Shorts sow045 356 / sow043 662 (26.8 % vs 28.4 / 31.3 % viewed, 0 subs each) → kept; final decision with
+sow050 (Fri 18 Dec) on 23 Dec: replace if it is < 0.6× the same week's core median. Mon PC hardware pick week 1: sow047 275 at
+2 days vs sow048 core 247 at 1 day → even, keep. Category vs core this week: median 306 vs 356 views — slightly behind, no
+clear harm.
 
 Rotate the price caps (₹500 → ₹1,000 → ₹2,000) and the sub-niche (desk, car, travel, phone accessories, audio,
 smart home) so no category repeats the same sub-niche two weeks in a row. Log category + sub-niche in

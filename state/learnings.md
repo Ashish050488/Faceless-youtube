@@ -1,6 +1,25 @@
 # Learnings (newest first; only what still changes decisions — older notes are in git history)
 
 
+## 2026-12-16 — weekly improvement (state/analytics/2026-12-16.json; Analytics 9–16 Dec, data to 13 Dec)
+- MEASURED: 2,278 views, 343 watch min, 36.9 % avg viewed, subs +0 / −0 (3rd week ≈ 0). Views/day 181 / 691 / 622 / 511 / 273
+  (9–13 Dec). Per video: sow043 31.3 %, sow044 26.8 %, sow045 28.4 % viewed, avg view 15–17 s (was 40–43 % / 22 s in Nov).
+  Watch ratio 10 % → 20 % → 50 %: 0.87 → 0.51 → 0.18 / 0.83 → 0.47 → 0.14 / 0.88 → 0.41 → 0.13. The 9 Dec "new visual in the
+  re-hook" check did NOT lift the 20 % ratio (0.41–0.51 vs 0.54).
+- MEASURED (Data API lifetime 16 Dec): category vs core — Fri sow044 337 vs core 356 / 662 (not a clear loss → kept, decide
+  23 Dec); Mon PC pick sow047 275 (2 d) vs sow048 247 (1 d) → even. Category median 306 vs core 356 this week: slight lag,
+  no clear harm. Core Shorts fell too (662 → 356 → 247): the drop is channel-wide, not the categories.
+- Competitors (16 channels, 171 Shorts 9–16 Dec): Neural Stack 8-GPU rig 41×, Professor Decoded mechanism 21×,
+  healthxmunazir 10-item list 15×, PolyDash "built it before Apple" 13×. New BareMetal3D (animated "what's inside this PC
+  part", 6 Dec) 0 → 181K median in 10 days; "What's inside a cheap 16TB SSD" 1.3M. Median length 44 s.
+- CHANGED: (1) LENGTH: Shorts 95–115 words / 40–48 s (was 110–140 / 45–60) in SCRIPT_STYLE, PRODUCTION_SPEC §5,
+  check_package (FAIL outside 85–125 words, WARN > 115) and check.py (WARN > 50 s, FAIL > 60 s). INFERRED: viewers leave at
+  15–17 s whatever the length, so a shorter Short = higher % viewed + more loops (guessed, not proven). (2) kit: new transition
+  `xrayScan` (scan bar reveals the inside) + `chipDie` v3 delid/crack, `ssd` v3 peel/fake, `gpuCard` v3 x-ray/sag — for
+  what's-inside beats on PC Mondays and core GPU/PC stories.
+- WATCH NEXT WEEK: avg view % of the first 40–48 s Shorts vs 27–31 % (HYPOTHESIS ≥ 38 %; revert length if views/Short drop
+  below 200 for 3 Shorts running); 20 % watch ratio vs 0.47; first xrayScan Short; Fri sow050 vs core (decide 23 Dec); subs/day.
+
 ## 2026-12-13 — weekly analysis (state/analytics/2026-12-13.json; Analytics 17 Nov–10 Dec, data ≥ 72 h old)
 - MEASURED: 150 subs (+17 / −3 since 17 Nov; +2 in 7–10 Dec). 16,956 views, 3,300 watch min, 42.8 % avg viewed.
   Shorts views since 17 Nov 16,853 (Analytics 90-day 106,822, of which ~90K are deleted pre-17-Nov videos).

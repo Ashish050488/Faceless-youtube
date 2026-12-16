@@ -10,15 +10,33 @@ const { pop, DRAW, stroked, spr, easeIn } = K;
 const GREEN = '#76B900'; // NVIDIA green: only inside chipDie
 const box = (ctx, x, y, w, h, r, fill, lw = 9) => { ctx.beginPath(); rr(ctx, x, y, w, h, r); ctx.fillStyle = fill; ctx.fill(); ctx.lineWidth = lw; ctx.strokeStyle = C.ink; ctx.stroke(); };
 const enter = (ctx, lt, t0) => { const f = pop(lt, t0); ctx.scale(f || 0.001, f || 0.001); return f > 0; };
-function chipDie(ctx, lt, t0, fillAt, { n = 20, cols = 5, mode = 'cpu' } = {}) { // v2: SMD caps on the substrate, pin-1 marker, highlight + sheen on the heat spreader, lit cells glow then settle
+// chipDie v3 (2026-12-16, competitor "what's inside" / "split in half" outliers): `delidAt` = the heat spreader is a closed lid
+// (engraved border, no cells) until delidAt, then springs up-right and tilts away with a drop shadow, showing the bare violet
+// silicon die (lattice + the cells, solder-TIM specks); `crackAt` = a jagged crack draws across the package, then the two
+// halves shift apart 16 px with ink shards (broken / "split in half" beats; only when the facts say it broke).
+function chipDie(ctx, lt, t0, fillAt, { n = 20, cols = 5, mode = 'cpu', delidAt = null, crackAt = null } = {}) {
   ctx.save(); if (!enter(ctx, lt, t0)) { ctx.restore(); return; }
-  const S = 360;
+  const S = 360, cr = crackAt === null ? 0 : clamp((lt - crackAt) / 0.25), sep = crackAt === null ? 0 : easeOut(clamp((lt - crackAt - 0.22) / 0.35));
+  const crack = [[-S / 2 - 34, -60], [-110, -38], [-70, -70], [-10, -18], [40, -42], [90, 14], [140, -6], [S / 2 + 34, 40]];
+  const half = top => { ctx.beginPath(); crack.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); const y = top ? -S : S; ctx.lineTo(S / 2 + 50, y); ctx.lineTo(-S / 2 - 50, y); ctx.closePath(); };
+  if (cr > 0) { for (const top of [true, false]) { ctx.save(); const d = (top ? -1 : 1) * 16 * sep; ctx.translate(-d * 0.4, d); ctx.rotate((top ? -1 : 1) * 0.02 * sep); half(top); ctx.clip();
+      chipBody(ctx, lt, t0, fillAt, S, n, cols, mode, delidAt);
+      ctx.save(); ctx.beginPath(); ctx.rect(-S / 2 - 50, -S, (S + 100) * cr, 2 * S); ctx.clip(); ctx.beginPath(); crack.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+      ctx.lineJoin = 'miter'; ctx.lineWidth = 10; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.restore(); ctx.restore(); }
+    if (sep > 0 && sep < 1) { ctx.fillStyle = C.ink; for (let k = 0; k < 6; k++) { const [x, y] = crack[1 + (k % 6)], dy = (k % 2 ? -1 : 1) * (30 + k * 14) * sep;
+      ctx.globalAlpha = 1 - sep; ctx.beginPath(); ctx.moveTo(x, y + dy); ctx.lineTo(x + 16, y + dy + 5); ctx.lineTo(x + 5, y + dy + 17); ctx.closePath(); ctx.fill(); } ctx.globalAlpha = 1; }
+    ctx.restore(); return; }
+  chipBody(ctx, lt, t0, fillAt, S, n, cols, mode, delidAt);
+  ctx.restore();
+}
+function chipBody(ctx, lt, t0, fillAt, S, n, cols, mode, delidAt) {
   for (let i = 0; i < 9; i++) { const o = -S / 2 + 40 + i * (S - 80) / 8; // pins, four sides
     for (const [x, y, w, h] of [[o - 8, -S / 2 - 34, 16, 34], [o - 8, S / 2, 16, 34], [-S / 2 - 34, o - 8, 34, 16], [S / 2, o - 8, 34, 16]]) box(ctx, x, y, w, h, 4, C.mari, 5); }
   const pkg = () => rr(ctx, -S / 2, -S / 2, S, S, 28);
   ctx.save(); ctx.shadowColor = 'rgba(21,19,18,0.22)'; ctx.shadowBlur = 26; ctx.shadowOffsetY = 10; pkg(); ctx.fillStyle = C.inkSoft; ctx.fill(); ctx.restore(); pkg(); ctx.lineWidth = 9; ctx.strokeStyle = C.ink; ctx.stroke();
   for (const [x, y] of [[-S / 2 + 12, -S / 2 + 14], [S / 2 - 26, -S / 2 + 14], [-S / 2 + 12, S / 2 - 22], [S / 2 - 26, S / 2 - 22]]) { ctx.fillStyle = '#C9A15A'; ctx.fillRect(x, y, 14, 8); ctx.fillStyle = C.stone; ctx.fillRect(x + 3, y, 8, 8); } // SMD caps
-  const ihs = () => rr(ctx, -S / 2 + 36, -S / 2 + 36, S - 72, S - 72, 14); box(ctx, -S / 2 + 36, -S / 2 + 36, S - 72, S - 72, 14, C.paperSoft, 6);
+  const ihs = () => rr(ctx, -S / 2 + 36, -S / 2 + 36, S - 72, S - 72, 14); box(ctx, -S / 2 + 36, -S / 2 + 36, S - 72, S - 72, 14, delidAt === null ? C.paperSoft : '#6E6A9E', 6);
+  if (delidAt !== null) { ctx.save(); ihs(); ctx.clip(); ctx.strokeStyle = 'rgba(236,232,251,0.35)'; ctx.lineWidth = 2; for (let k = -S; k < S; k += 18) { ctx.beginPath(); ctx.moveTo(k, -S / 2); ctx.lineTo(k + S, S / 2); ctx.stroke(); } ctx.restore(); } // bare silicon lattice
   ctx.beginPath(); ctx.moveTo(-S / 2 + 48, -S / 2 + 48); ctx.lineTo(-S / 2 + 72, -S / 2 + 48); ctx.lineTo(-S / 2 + 48, -S / 2 + 72); ctx.closePath(); ctx.fillStyle = C.stone; ctx.fill(); // pin-1 marker
   const D = S - 112, x0 = -D / 2, y0 = -D / 2;
   if (mode === 'gpu') { // dense field: 24 × 24 cells sweep in from the centre
@@ -32,7 +50,16 @@ function chipDie(ctx, lt, t0, fillAt, { n = 20, cols = 5, mode = 'cpu' } = {}) {
       if (f > 0 && f < 1) { ctx.globalAlpha = 1 - f; box(ctx, x0 + i * cw, y0 + j * ch, cw, ch, 8, C.mari, 0); ctx.globalAlpha = 1; } } }
   K.hilite(ctx, ihs, -S / 2 + 36, -S / 2 + 36, S - 72, S - 72, { top: 0.12, a: 0.25, shade: 0 });
   K.sheen(ctx, ihs, -S / 2 + 36, -S / 2 + 36, S - 72, S - 72, lt, { every: 3.0, a: 0.4, phase: 1.1 - t0 });
-  ctx.restore();
+  if (delidAt !== null) { const q = lt < delidAt ? 0 : spr(lt - delidAt, 11, 0.55), I = S - 72;      // the lid: closed, then lifts away up-right
+    if (q > 0.02) { ctx.fillStyle = '#C9CDD3'; for (let k = 0; k < 26; k++) { const a = k * 2.4, r = 30 + (k * 37) % 120; ctx.globalAlpha = 0.8 * clamp(q); ctx.beginPath(); ctx.arc(Math.cos(a) * r, Math.sin(a) * r, 4 + (k % 3), 0, 2 * Math.PI - 1e-4); ctx.fill(); } ctx.globalAlpha = 1; } // solder-TIM specks
+    ctx.save(); ctx.translate(150 * q, -250 * q); ctx.rotate(0.22 * q);
+    if (q > 0.02) { ctx.save(); ctx.globalAlpha = 0.22 * clamp(q); ctx.fillStyle = C.ink; ctx.beginPath(); rr(ctx, -I / 2 + 14 * q, -I / 2 + 30 * q, I, I, 16); ctx.fill(); ctx.restore(); }
+    const lid = () => rr(ctx, -I / 2, -I / 2, I, I, 16); box(ctx, -I / 2, -I / 2, I, I, 16, '#D9DCE1', 8);
+    ctx.beginPath(); rr(ctx, -I / 2 + 22, -I / 2 + 22, I - 44, I - 44, 10); ctx.lineWidth = 3; ctx.strokeStyle = C.stone; ctx.stroke();               // engraved border
+    ctx.fillStyle = C.stone; for (let k = 0; k < 3; k++) ctx.fillRect(-I / 2 + 46, -20 + k * 22, I - 92 - k * 40, 8);                               // engraved print lines (no text)
+    ctx.beginPath(); ctx.moveTo(-I / 2 + 14, -I / 2 + 14); ctx.lineTo(-I / 2 + 40, -I / 2 + 14); ctx.lineTo(-I / 2 + 14, -I / 2 + 40); ctx.closePath(); ctx.fillStyle = C.ink; ctx.fill();
+    K.hilite(ctx, lid, -I / 2, -I / 2, I, I, { top: 0.2, a: 0.35, shade: 0.1 }); K.sheen(ctx, lid, -I / 2, -I / 2, I, I, lt, { every: 2.8, a: 0.45, phase: 0.6 - t0 });
+    ctx.restore(); }
 }
 // ramStick v2 (sow049): `soldered: true` = a board section (~640×380 at s 1): APU package (left) + `chips` memory chips flat ON the
 // board, each with silver solder blobs on its edges and traces to the APU, no gold contacts; chips light marigold one by one
@@ -181,7 +208,10 @@ function consoleTower(ctx, lt, t0, dark) { // generic unbranded games console: t
   box(ctx, -110, 186, 220, 30, 12, C.stone, 7);
   ctx.restore();
 }
-function ssd(ctx, lt, t0, { hotAt, label = '' } = {}) { // M.2 2280 SSD v2 (2026-12-09): spring slide-in with contact shadow, controller (pin-1 dot) + DRAM + 2 flash chips with highlights, SMD rows, copper traces, gold edge pins with key notch + sheen, screw half-moon; `hotAt` = chips glow ember and heat waves rise (throttling)
+// ssd v3 (2026-12-16, competitor "what's inside a cheap 16TB SSD" outlier): `peelAt` = a white label sticker (print bars, marigold
+// stripe, no text) covers the chips, then peels right → left with a curled back flap and flies off; `fakeAt` = both NAND
+// footprints empty into dashed outlines and ONE tiny chip springs into the first (fake-capacity beats; only when sourced).
+function ssd(ctx, lt, t0, { hotAt, label = '', peelAt, fakeAt } = {}) { // M.2 2280 SSD v2 (2026-12-09): spring slide-in with contact shadow, controller (pin-1 dot) + DRAM + 2 flash chips with highlights, SMD rows, copper traces, gold edge pins with key notch + sheen, screw half-moon; `hotAt` = chips glow ember and heat waves rise (throttling)
   if (lt < t0) return; const e = spr(lt - t0, 15, 0.6);
   ctx.save(); ctx.globalAlpha *= clamp((lt - t0) / 0.12); ctx.translate(lerp(140, 0, e), 0);
   ctx.save(); ctx.globalAlpha *= 0.18; ctx.fillStyle = C.ink; ctx.beginPath(); ctx.ellipse(0, 86, 300 * (0.8 + 0.2 * e), 14, 0, 0, 2 * Math.PI - 1e-4); ctx.fill(); ctx.restore();
@@ -193,12 +223,24 @@ function ssd(ctx, lt, t0, { hotAt, label = '' } = {}) { // M.2 2280 SSD v2 (2026
     ctx.fillStyle = 'rgba(255,255,255,0.16)'; ctx.fillRect(x + 5, y + 5, w - 10, h * 0.28); };
   chip(-210, 92, 76); ctx.beginPath(); ctx.arc(-196, -24, 5, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = C.stone; ctx.fill(); // controller + pin-1 dot
   chip(-100, 56, 40, -20);                                                                                              // DRAM
-  chip(-28, 150, 76); chip(136, 150, 76);                                                                              // NAND
+  const fk = fakeAt === undefined ? 0 : clamp((lt - fakeAt) / 0.3);
+  if (fk < 1) { ctx.save(); ctx.globalAlpha *= 1 - fk; chip(-28, 150, 76); chip(136, 150, 76); ctx.restore(); }               // NAND
+  if (fk > 0) { ctx.save(); ctx.setLineDash([12, 9]); ctx.lineWidth = 4; ctx.strokeStyle = C.ink; for (const x of [-28, 136]) { ctx.beginPath(); rr(ctx, x, -38, 150, 76, 6); ctx.globalAlpha = fk; ctx.stroke(); } ctx.restore();
+    const e = spr(lt - fakeAt - 0.25, 16, 0.5); if (e > 0) { ctx.save(); ctx.translate(47, 0); ctx.scale(e, e); box(ctx, -22, -16, 44, 32, 4, C.inkSoft, 4); ctx.strokeStyle = C.ember; ctx.lineWidth = 3; ctx.beginPath(); rr(ctx, -27, -21, 54, 42, 6); ctx.stroke(); ctx.restore(); } }
   ctx.fillStyle = C.stone; for (let i = 0; i < 9; i++) { ctx.fillRect(-106 + i * 8, 30, 5, 6); ctx.fillRect(-106 + i * 8, -46, 5, 6); } // SMD rows
   ctx.fillStyle = C.mari; for (let i = 0; i < 14; i++) if (i !== 4) ctx.fillRect(-296, -52 + i * 7.6, 22, 4.5);
   K.sheen(ctx, () => { ctx.beginPath(); ctx.rect(-298, -54, 26, 108); }, -298, -54, 26, 108, lt, { every: 2.4, a: 0.6, phase: 0.3 - t0 });
   ctx.beginPath(); ctx.arc(300, 0, 22, Math.PI / 2, Math.PI * 1.5); ctx.fillStyle = C.paper; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = C.ink; ctx.stroke();
   K.sheen(ctx, pcb, -300, -60, 600, 120, lt, { every: 3.3, a: 0.25, phase: 1.4 - t0 });
+  if (peelAt !== undefined) { const q = easeInOut(clamp((lt - peelAt) / 0.7)), off = clamp((lt - peelAt - 0.7) / 0.3), x0 = -236, x1 = lerp(282, x0, q);
+    if (off < 1 && x1 > x0 + 2) { ctx.save(); ctx.globalAlpha *= 1 - off;
+      ctx.save(); ctx.beginPath(); ctx.rect(x0, -54, x1 - x0, 108); ctx.clip(); box(ctx, x0, -54, 518, 108, 8, '#F4F1EA', 5);       // sticker
+      ctx.fillStyle = C.mari; ctx.fillRect(x0 + 4, -50, 30, 100); ctx.fillStyle = C.stone; for (let k = 0; k < 4; k++) ctx.fillRect(x0 + 56, -32 + k * 20, 300 - k * 60, 8);
+      ctx.fillStyle = C.ink; ctx.fillRect(x0 + 400, -32, 80, 64); ctx.fillStyle = '#F4F1EA'; for (let k = 0; k < 6; k++) ctx.fillRect(x0 + 406 + k * 12, -26, 5, 52);   // barcode
+      ctx.restore();
+      if (q > 0 && q < 1) { const fw = 70 * Math.sin(Math.PI * clamp(q * 1.4)); ctx.beginPath(); ctx.moveTo(x1, -54); ctx.quadraticCurveTo(x1 + fw * 0.7, -70, x1 + fw, -40); ctx.lineTo(x1 + fw, 66); ctx.quadraticCurveTo(x1 + fw * 0.7, 70, x1, 54); ctx.closePath();
+        ctx.fillStyle = C.paperLine; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = C.ink; ctx.stroke(); }                         // curled back flap
+      ctx.restore(); } }
   if (heat > 0) { ctx.strokeStyle = C.ember; ctx.lineWidth = 6; ctx.lineCap = 'round';                                   // heat waves rise off the chips
     for (let k = 0; k < 4; k++) { const ph = ((lt - hotAt) * 0.8 + k / 4) % 1, x = -170 + k * 110; ctx.globalAlpha = heat * (1 - ph);
       ctx.beginPath(); for (let j = 0; j <= 10; j++) { const yy = -70 - ph * 90 - j * 6; const xx = x + 10 * Math.sin(j * 0.9 + lt * 6); j ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); } ctx.stroke(); }
@@ -219,9 +261,16 @@ function coreGrid(ctx, lt, t0, fillAt, { cols = 40, rows = 24, w = 520, h = 320,
       if (off) { ctx.save(); ctx.setLineDash([8, 7]); rr(ctx, x + 4, y + 4, cw2 - 8, ch2 - 8, 6); ctx.lineWidth = 3; ctx.strokeStyle = C.stone; ctx.stroke(); ctx.restore(); } } }
   ctx.restore();
 }
-function gpuCard(ctx, lt, t0, { label = '', spinAt, glowAt, plug = true } = {}) { // v2 (2026-12-09): drop shadow, backplate edge with screws, shroud highlight/shade + sheen, heatsink fin stack between the fans, 16-pin power plug with cable, PCB edge with SMD row, gold PCIe fingers with sheen; fans idle slowly, spin up at `spinAt` (blur disc + ghost blades when fast); `glowAt` lights a marigold light bar along the top
+// gpuCard v3 (2026-12-16): `xrayAt` = shroud + fans fade to ghosts and the inside shows: green PCB, silver GPU die, 8 VRAM chips,
+// 4 copper heat pipes that light up one by one (what's-inside beats); `sagAt` = the card droops ~4.5° from its bracket with a
+// spring wobble while a dashed marigold level line stays where it was (GPU-sag beats).
+function gpuCard(ctx, lt, t0, { label = '', spinAt, glowAt, plug = true, xrayAt, sagAt } = {}) { // v2 (2026-12-09): drop shadow, backplate edge with screws, shroud highlight/shade + sheen, heatsink fin stack between the fans, 16-pin power plug with cable, PCB edge with SMD row, gold PCIe fingers with sheen; fans idle slowly, spin up at `spinAt` (blur disc + ghost blades when fast); `glowAt` lights a marigold light bar along the top
   const f = pop(lt, t0); if (!f) return;
   ctx.save(); ctx.scale(f, f);
+  const xr = xrayAt === undefined ? 0 : easeInOut(clamp((lt - xrayAt) / 0.5)), sag = sagAt === undefined ? 0 : spr(lt - sagAt, 7, 0.3);
+  if (sagAt !== undefined && lt > sagAt) { ctx.save(); ctx.setLineDash([16, 12]); ctx.lineWidth = 5; ctx.strokeStyle = C.mari; ctx.globalAlpha = clamp((lt - sagAt) / 0.3);
+    ctx.beginPath(); ctx.moveTo(-260, 112); ctx.lineTo(310, 112); ctx.stroke(); ctx.restore(); }                    // where the card should sit
+  ctx.translate(-280, -110); ctx.rotate(0.08 * sag); ctx.translate(280, 110);
   box(ctx, -300, -110, 40, 230, 6, C.stone, 6);                                   // bracket
   for (let i = 0; i < 3; i++) box(ctx, -293, -80 + i * 55, 26, 34, 4, C.ink, 0);    // ports
   box(ctx, -250, 84, 530, 22, 4, '#3F8F6B', 5);                                   // PCB edge under the shroud
@@ -232,7 +281,18 @@ function gpuCard(ctx, lt, t0, { label = '', spinAt, glowAt, plug = true } = {}) 
     ctx.beginPath(); ctx.moveTo(228, -158); ctx.bezierCurveTo(228, -200, 300, -190, 330, -230); ctx.lineWidth = 12; ctx.strokeStyle = C.ink; ctx.lineCap = 'round'; ctx.stroke(); }
   const sh = () => rr(ctx, -260, -120, 560, 220, 24);
   ctx.save(); ctx.shadowColor = 'rgba(21,19,18,0.25)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 14; sh(); ctx.fillStyle = C.inkSoft; ctx.fill(); ctx.restore();
+  if (xr > 0) { ctx.save(); ctx.globalAlpha *= xr; sh(); ctx.clip();                  // x-ray: the inside under the shroud
+    ctx.fillStyle = '#3F8F6B'; ctx.fillRect(-260, -120, 560, 220); ctx.strokeStyle = 'rgba(255,214,120,0.35)'; ctx.lineWidth = 2;
+    for (let k = 0; k < 9; k++) { ctx.beginPath(); ctx.moveTo(-240, -100 + k * 22); ctx.lineTo(280, -96 + k * 22); ctx.stroke(); }
+    for (const [x, y] of [[-70, -86], [-10, -86], [50, -86], [110, -86], [-70, 40], [-10, 40], [50, 40], [110, 40]]) box(ctx, x, y, 44, 38, 4, C.inkSoft, 3); // VRAM
+    box(ctx, -30, -40, 120, 74, 8, '#C9CDD3', 5); ctx.fillStyle = '#6E6A9E'; ctx.fillRect(-6, -24, 72, 42);                                         // GPU die
+    for (let k = 0; k < 4; k++) { const y = -70 + k * 40, on = lt > xrayAt + 0.35 + k * 0.12;                                                       // heat pipes
+      ctx.beginPath(); ctx.moveTo(-230, y + 10); ctx.quadraticCurveTo(-230, y, -200, y); ctx.lineTo(250, y); ctx.quadraticCurveTo(272, y, 272, y + 14);
+      ctx.lineWidth = 16; ctx.strokeStyle = C.ink; ctx.lineCap = 'round'; ctx.stroke(); ctx.lineWidth = 9; ctx.strokeStyle = on ? C.mari : '#B87333'; ctx.stroke();
+      ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.beginPath(); ctx.moveTo(-200, y - 2); ctx.lineTo(250, y - 2); ctx.stroke(); }
+    ctx.restore(); }
   sh(); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
+  const ghost = 1 - 0.75 * xr; ctx.save(); ctx.globalAlpha *= ghost;
   ctx.save(); ctx.beginPath(); rr(ctx, -12, -84, 44, 150, 8); ctx.fillStyle = C.ink; ctx.fill(); ctx.clip();      // fin stack window
   ctx.strokeStyle = C.stone; ctx.lineWidth = 3; for (let i = 0; i < 14; i++) { ctx.beginPath(); ctx.moveTo(-12, -80 + i * 11); ctx.lineTo(32, -76 + i * 11); ctx.stroke(); } ctx.restore();
   ctx.strokeStyle = C.inkLine; ctx.lineWidth = 4; for (const [x0, x1] of [[-240, -220], [280, 260]]) { ctx.beginPath(); ctx.moveTo(x0, -80); ctx.lineTo(x1, -40); ctx.lineTo(x1, 40); ctx.lineTo(x0, 80); ctx.stroke(); } // shroud facets
@@ -247,6 +307,7 @@ function gpuCard(ctx, lt, t0, { label = '', spinAt, glowAt, plug = true } = {}) 
     ctx.beginPath(); ctx.arc(0, 0, 20, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = C.stone; ctx.fill(); ctx.beginPath(); ctx.arc(0, 0, 9, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = C.inkSoft; ctx.fill();
     ctx.restore(); }
   K.hilite(ctx, sh, -260, -120, 560, 220, { top: 0.1, a: 0.14, shade: 0.12 });
+  ctx.restore();
   if (glowAt !== undefined && lt > glowAt) { const g = clamp((lt - glowAt) / 0.3);                           // light bar along the top edge
     ctx.save(); ctx.beginPath(); rr(ctx, -200, -116, 420, 12, 6); ctx.clip(); ctx.globalAlpha = g; ctx.fillStyle = C.mari; ctx.fillRect(-200, -116, 420, 12);
     const u = ((lt - glowAt) * 0.7) % 1, bx = lerp(-260, 280, u), gr = ctx.createLinearGradient(bx - 60, 0, bx + 60, 0);

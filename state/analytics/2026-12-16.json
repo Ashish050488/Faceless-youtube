@@ -1,0 +1,697 @@
+{
+"checked_at": "2026-12-16",
+"window": "Analytics 2026-12-09..12-16 (data to 12-13); per-video Analytics 30 Nov–16 Dec; Data API lifetime views 16 Dec; competitors' Shorts published 9–16 Dec (Data API)",
+"channel": {
+"views": 2278,
+"watch_min": 343,
+"avp": 36.9,
+"subs_gained": 0,
+"subs_lost": 0
+},
+"daily": {
+"12-06": 232,
+"12-07": 380,
+"12-08": 335,
+"12-09": 181,
+"12-10": 691,
+"12-11": 622,
+"12-12": 511,
+"12-13": 273
+},
+"watch_ratio_10_20_50": {
+"sow041": [
+1.37,
+1.1,
+0.77
+],
+"sow042": [
+0.71,
+0.29,
+0.06
+],
+"sow043": [
+0.87,
+0.51,
+0.18
+],
+"sow044": [
+0.83,
+0.47,
+0.14
+],
+"sow045": [
+0.88,
+0.41,
+0.13
+]
+},
+"videos": [
+{
+"slug": "sow039-ambrane-swift-tag",
+"date": "2026-12-07",
+"cat": "Under ₹X find",
+"life": 161,
+"av": 117,
+"avp": 50.8,
+"avd": 28,
+"subs": 0,
+"sec": 56.87
+},
+{
+"slug": "sow040-corsair-nautilus-ii-lea",
+"date": "2026-12-07",
+"cat": null,
+"life": 470,
+"av": 466,
+"avp": 34.1,
+"avd": 18,
+"subs": 2,
+"sec": null
+},
+{
+"slug": "sow041-apple-watch-siri-recap-",
+"date": "2026-12-08",
+"cat": "core",
+"life": 84,
+"av": 84,
+"avp": 86.9,
+"avd": 47,
+"subs": 0,
+"sec": 54.8
+},
+{
+"slug": "sow042-portronics-lint-x",
+"date": "2026-12-09",
+"cat": "Everyday problem-solver",
+"life": 58,
+"av": 57,
+"avp": 17.7,
+"avd": 9,
+"subs": 0,
+"sec": 55.07
+},
+{
+"slug": "sow043-samsung-p7-wanderer",
+"date": "2026-12-10",
+"cat": "core",
+"life": 662,
+"av": 650,
+"avp": 31.3,
+"avd": 17,
+"subs": 0,
+"sec": 55.8
+},
+{
+"slug": "sow044-3-desk-gadgets-under-10",
+"date": "2026-12-11",
+"cat": "3 audio / desk picks",
+"life": 337,
+"av": 333,
+"avp": 26.8,
+"avd": 15,
+"subs": 0,
+"sec": 57.27
+},
+{
+"slug": "sow045-hp-elitepad-g2i",
+"date": "2026-12-12",
+"cat": "core",
+"life": 356,
+"av": 340,
+"avp": 28.4,
+"avd": 15,
+"subs": 0,
+"sec": null
+},
+{
+"slug": "sow047-asus-rog-spatha-x-65k",
+"date": "2026-12-14",
+"cat": "PC hardware pick",
+"life": 275,
+"av": 0,
+"avp": 0,
+"avd": 0,
+"subs": 0,
+"sec": null
+},
+{
+"slug": "sow048-apple-homepod-mini-2-si",
+"date": "2026-12-15",
+"cat": "core",
+"life": 247,
+"av": 0,
+"avp": 0,
+"avd": 0,
+"subs": 0,
+"sec": null
+},
+{
+"slug": "sow049-lenovo-thinkcentre-x-ul",
+"date": "2026-12-16",
+"cat": "core",
+"life": 31,
+"av": 0,
+"avp": 0,
+"avd": 0,
+"subs": 0,
+"sec": 51.3
+}
+],
+"competitors": {
+"channels": {
+"Techy or Not": {
+"id": "UC5lOPAwhZ6buYsbWK257YJg",
+"subs": 25100,
+"n7": 19,
+"med50": 8175.0,
+"med7": 4082,
+"medlen": 95,
+"ist": [
+"Wed 07:30",
+"Tue 21:44",
+"Tue 07:30",
+"Mon 20:50",
+"Mon 07:30",
+"Mon 00:59",
+"Sun 20:18",
+"Sun 09:30",
+"Sat 19:56",
+"Sat 14:18",
+"Sat 02:53",
+"Fri 19:29",
+"Fri 14:44",
+"Thu 23:41",
+"Thu 19:21",
+"Thu 09:30",
+"Thu 07:30",
+"Thu 00:17",
+"Wed 17:10"
+]
+},
+"Neural Stack": {
+"id": "UCToFxQ5_N2Rr-m5xbhcet6w",
+"subs": 82800,
+"n7": 19,
+"med50": 61699.0,
+"med7": 61258,
+"medlen": 10,
+"ist": [
+"Wed 18:00",
+"Wed 09:30",
+"Tue 19:56",
+"Tue 13:30",
+"Tue 09:30",
+"Mon 19:30",
+"Mon 13:45",
+"Mon 09:30",
+"Sun 18:00",
+"Sun 09:30",
+"Sat 18:00",
+"Sat 09:30",
+"Fri 18:00",
+"Fri 09:30",
+"Thu 19:30",
+"Thu 14:30",
+"Thu 10:00",
+"Wed 18:00",
+"Wed 09:45"
+]
+},
+"Venom's Tech Shorts": {
+"id": "UCPjTlVpRM98uyVKLDJKpRrQ",
+"subs": 236000,
+"n7": 7,
+"med50": 36294.0,
+"med7": 19006,
+"medlen": 49,
+"ist": [
+"Tue 20:26",
+"Mon 20:52",
+"Sat 20:13",
+"Fri 21:26",
+"Thu 20:40",
+"Wed 20:50",
+"Wed 19:56"
+]
+},
+"Techno Ruhez": {
+"id": "UC8vlDm5xvbxOrCvdu9UNOiA",
+"subs": 4360000,
+"n7": 7,
+"med50": 231521.0,
+"med7": 100039,
+"medlen": 111,
+"ist": [
+"Wed 12:00",
+"Tue 12:00",
+"Mon 12:17",
+"Sun 12:00",
+"Sat 12:00",
+"Fri 12:00",
+"Thu 12:00"
+]
+},
+"MSquare Tech": {
+"id": "UCejs-rXRR0Qnj8L-X28CDRA",
+"subs": 81500,
+"n7": 4,
+"med50": 131665.0,
+"med7": 93034.0,
+"medlen": 28.5,
+"ist": [
+"Tue 19:38",
+"Sun 18:20",
+"Sat 19:00",
+"Fri 17:35"
+]
+},
+"Sillycorns": {
+"id": "UCKk9JCBLDy6bOp5cUAQYrUQ",
+"subs": 802000,
+"n7": 3,
+"med50": 323771,
+"med7": 163106,
+"medlen": 36,
+"ist": [
+"Wed 16:12",
+"Fri 12:25",
+"Wed 19:10"
+]
+},
+"TechWiser": {
+"id": "UCdp6GUwjKscp5ST4M4WgIpw",
+"subs": 2600000,
+"n7": 3,
+"med50": 389328.0,
+"med7": 275983,
+"medlen": 66,
+"ist": [
+"Tue 19:08",
+"Mon 18:18",
+"Fri 19:20"
+]
+},
+"Classy Dash": {
+"id": "UCB8x3bK08r9wRGJ1PD7vVrg",
+"subs": 927000,
+"n7": 15,
+"med50": 2969343.5,
+"med7": 110271,
+"medlen": 14,
+"ist": [
+"Wed 19:30",
+"Wed 10:00",
+"Tue 19:30",
+"Tue 10:00",
+"Mon 10:00",
+"Sun 19:30",
+"Sun 10:00",
+"Sat 19:30",
+"Sat 10:00",
+"Fri 19:31",
+"Fri 10:00",
+"Thu 20:30",
+"Thu 10:00",
+"Wed 20:00",
+"Wed 10:00"
+]
+},
+"MT GADGET": {
+"id": "UCxSg2iryonaSrspGIgtSuxw",
+"subs": 629000,
+"n7": 0,
+"med50": 44409.5,
+"med7": null,
+"medlen": null,
+"ist": []
+},
+"Dere Forge": {
+"id": "UCFX2PkSINXlxrH_y_Ti5VEA",
+"subs": 474000,
+"n7": 0,
+"med50": 31979.0,
+"med7": null,
+"medlen": null,
+"ist": []
+},
+"Professor Decoded": {
+"id": "UCqVvMQMpUqkhCkJawOKuuDw",
+"subs": 23100,
+"n7": 22,
+"med50": 13503.0,
+"med7": 955.0,
+"medlen": 16.0,
+"ist": [
+"Wed 10:30",
+"Wed 02:00",
+"Wed 00:00",
+"Tue 10:30",
+"Tue 02:00",
+"Tue 00:00",
+"Mon 10:30",
+"Mon 02:00",
+"Mon 00:00",
+"Sun 10:30",
+"Sun 02:00",
+"Sun 00:00",
+"Sat 10:30",
+"Sat 02:00",
+"Sat 00:00",
+"Fri 10:30",
+"Fri 02:00",
+"Fri 00:00",
+"Thu 10:30",
+"Thu 02:00",
+"Thu 00:00",
+"Wed 10:30"
+]
+},
+"healthxmunazir": {
+"id": "UCNJTKWiYJfuVoJbfqcrA-nQ",
+"subs": 446000,
+"n7": 16,
+"med50": 37088.0,
+"med7": 19375.5,
+"medlen": 148.0,
+"ist": [
+"Wed 18:00",
+"Wed 09:27",
+"Tue 18:00",
+"Tue 09:00",
+"Mon 18:00",
+"Mon 09:00",
+"Sun 18:00",
+"Sun 09:00",
+"Sat 18:00",
+"Sat 09:00",
+"Fri 18:00",
+"Fri 09:00",
+"Thu 18:00",
+"Thu 09:00",
+"Wed 18:16",
+"Wed 09:00"
+]
+},
+"Idhu Factu": {
+"id": "UCzGODBRse_5zr581pSp4rSg",
+"subs": 248000,
+"n7": 4,
+"med50": 1117903.0,
+"med7": 768116.5,
+"medlen": 53.5,
+"ist": [
+"Tue 18:05",
+"Sun 12:10",
+"Sat 18:05",
+"Fri 18:10"
+]
+},
+"BareMetal3D": {
+"id": "UCbEHqdviHY7_IPF3avjilVQ",
+"subs": 1630,
+"n7": 15,
+"med50": 181346,
+"med7": 181346,
+"medlen": 38,
+"ist": [
+"Wed 19:30",
+"Wed 06:30",
+"Tue 22:50",
+"Tue 06:00",
+"Mon 22:30",
+"Mon 19:00",
+"Mon 06:30",
+"Sun 23:30",
+"Sun 17:19",
+"Sun 05:30",
+"Sat 19:00",
+"Fri 20:39",
+"Thu 20:30",
+"Thu 08:30",
+"Wed 20:30"
+]
+},
+"The Unofficial Fix": {
+"id": "UCIBInEL3EmL556rnU0Y8YTA",
+"subs": 1030,
+"n7": 14,
+"med50": 37743,
+"med7": 24665.5,
+"medlen": 56.5,
+"ist": [
+"Wed 03:00",
+"Wed 01:30",
+"Tue 03:00",
+"Tue 01:30",
+"Mon 03:00",
+"Mon 01:30",
+"Sun 03:00",
+"Sun 01:30",
+"Sat 03:00",
+"Sat 01:00",
+"Fri 03:00",
+"Fri 01:00",
+"Thu 03:00",
+"Thu 01:30"
+]
+},
+"PolyDash": {
+"id": "UCLPEYg2RuDf3UTUYmQO-Tsw",
+"subs": 10700,
+"n7": 23,
+"med50": 15203.0,
+"med7": 9595,
+"medlen": 44,
+"ist": [
+"Wed 11:08",
+"Wed 00:06",
+"Tue 10:40",
+"Tue 00:00",
+"Mon 10:48",
+"Mon 00:03",
+"Sun 10:44",
+"Sun 04:29",
+"Sun 00:00",
+"Sat 17:55",
+"Sat 10:42",
+"Sat 04:29",
+"Sat 00:05",
+"Fri 17:55",
+"Fri 10:43",
+"Fri 04:29",
+"Fri 00:00",
+"Thu 17:55",
+"Thu 10:43",
+"Thu 04:29",
+"Thu 00:14",
+"Wed 17:55",
+"Wed 11:10"
+]
+}
+},
+"outliers": [
+[
+41.4,
+2551505,
+14,
+"Neural Stack",
+"Building an Insane 8-GPU RTX Monster Rig! 🔥",
+"Sat 18:00"
+],
+[
+20.7,
+279013,
+17,
+"Professor Decoded",
+"This Science Experiment Makes Water Defy Gravity!!! 🧪🤯 #shorts",
+"Fri 02:00"
+],
+[
+15.3,
+568638,
+161,
+"healthxmunazir",
+"10 Amazing Gadgets You Need to See! 😱🔥#shorts #home #kitchen #gadgets",
+"Wed 09:00"
+],
+[
+13.0,
+197651,
+44,
+"PolyDash",
+"They Built a Folding iPhone Almost 4 Years Before Apple Did! 📱",
+"Sat 10:42"
+],
+[
+10.3,
+383598,
+170,
+"healthxmunazir",
+"10 Amazing Kitchen Gadgets You Need in Your Home! 😱🔥 | Smart Kitchen T",
+"Fri 18:00"
+],
+[
+7.2,
+442257,
+11,
+"Neural Stack",
+"Using Nutella as CPU Thermal Paste! 😱",
+"Mon 09:30"
+],
+[
+7.2,
+1311327,
+44,
+"BareMetal3D",
+"What's inside a cheap 16TB SSD",
+"Thu 20:30"
+],
+[
+6.7,
+414195,
+41,
+"Neural Stack",
+"IShowSpeed vs Chinese Robot Balance Test 😭",
+"Fri 09:30"
+],
+[
+6.7,
+247839,
+156,
+"healthxmunazir",
+"10 Amazing Home Gadgets You Must See! 😱🔥#shorts #kitchen #home #gadget",
+"Sat 18:00"
+],
+[
+6.4,
+97656,
+44,
+"PolyDash",
+"This iPad Looks Blank... Until He Puts On His Glasses! 🕶️",
+"Fri 10:43"
+],
+[
+5.1,
+929742,
+34,
+"BareMetal3D",
+"Corsair Sells Fake RAM",
+"Sun 17:19"
+],
+[
+3.8,
+683611,
+49,
+"BareMetal3D",
+"They downloaded more graphics memory",
+"Wed 20:30"
+],
+[
+3.7,
+30397,
+79,
+"Techy or Not",
+"What Can You Do With This $40 Knob?",
+"Tue 07:30"
+],
+[
+3.7,
+228830,
+10,
+"Neural Stack",
+"Pray for my AMD Ryzen processor! 😭",
+"Wed 18:00"
+],
+[
+3.1,
+190613,
+7,
+"Neural Stack",
+"16TB of Pure Gold 🤯 #ssd",
+"Wed 09:45"
+],
+[
+3.0,
+24546,
+53,
+"Techy or Not",
+"A Camera Small Enough to Be a Keychain?",
+"Thu 09:30"
+],
+[
+3.0,
+186438,
+6,
+"Neural Stack",
+"Gaming Laptop Smoked on First Charge 💀",
+"Sat 09:30"
+],
+[
+3.0,
+40301,
+16,
+"Professor Decoded",
+"Why Did This 1957 Calculator Weigh Over 300 Pounds?! 🤯 #shorts",
+"Mon 00:00"
+],
+[
+2.7,
+167090,
+11,
+"Neural Stack",
+"iMac vs RTX 3050 Gaming Laptop GPU Stress Test 💀",
+"Mon 19:30"
+],
+[
+2.7,
+166912,
+13,
+"Neural Stack",
+"Human vs Humanoid Robot Boxing Match! 🤖🥊",
+"Mon 13:45"
+],
+[
+2.6,
+472122,
+36,
+"BareMetal3D",
+"Is an RTX 5060 a Downgrade From a 3090?",
+"Tue 06:00"
+],
+[
+2.5,
+451541,
+30,
+"BareMetal3D",
+"How They Doubled the RTX 4090’s Memory",
+"Mon 19:00"
+],
+[
+2.4,
+37236,
+57,
+"PolyDash",
+"Why a Screw Holds Where a Nail Fails",
+"Mon 10:48"
+],
+[
+2.2,
+33975,
+43,
+"PolyDash",
+"He Played Minecraft Across 16 Monitors at Once! 🖥️",
+"Sun 04:29"
+],
+[
+2.1,
+281617,
+22,
+"MSquare Tech",
+"Whatsapp Secret Feature #tech #technology #shorts",
+"Sun 18:20"
+]
+],
+"n": 171,
+"medlen": 44
+}
+}

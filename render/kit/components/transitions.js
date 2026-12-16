@@ -92,10 +92,36 @@ const T = {
         ctx.globalAlpha = 1 - sep; ctx.beginPath(); ctx.moveTo(x0 + dx, y0 + dy); ctx.lineTo(x0 + dx + 18, y0 + dy + 6); ctx.lineTo(x0 + dx + 6, y0 + dy + 20); ctx.closePath(); ctx.fill(); }
       ctx.restore(); }
   },
+  // 2026-12-16 (competitor outliers "what's inside" cutaways, 5–7× own median): a marigold scan bar runs down the frame;
+  // below it A, above it B; a lavender x-ray band with an ink grid trails the bar, and two brackets clamp A's hero as the
+  // bar crosses it. For "what's inside" / teardown / spec-reveal beats; never auto-picked. Vertical move only.
+  xrayScan(ctx, p, A, B, o) {
+    const e = easeInOut(p), y = lerp(-60, H + 60, e), band = 240, a = o.a, accent = o.accent || C.mari;
+    ctx.save(); ctx.beginPath(); ctx.rect(0, y, W, H - y + 1); ctx.clip(); A(ctx, cam({ z: 1 + 0.03 * e })); ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, Math.max(0, y)); ctx.clip(); B(ctx, cam({ z: lerp(1.08, 1, easeOut(p)) }));
+    const y0 = Math.max(0, y - band);                                                       // x-ray band: lavender wash + ink grid, fades upward
+    const g = ctx.createLinearGradient(0, y - band, 0, y); g.addColorStop(0, 'rgba(236,232,251,0)'); g.addColorStop(1, 'rgba(236,232,251,0.85)');
+    ctx.fillStyle = g; ctx.fillRect(0, y0, W, y - y0);
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 2;
+    for (let gx = 0; gx <= W; gx += 40) { ctx.globalAlpha = 0.18; ctx.beginPath(); ctx.moveTo(gx, y0); ctx.lineTo(gx, y); ctx.stroke(); }
+    for (let gy = y - (y % 40); gy > y0; gy -= 40) { ctx.globalAlpha = 0.18 * (1 - (y - gy) / band); ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
+    ctx.restore();
+    if (y > -20 && y < H + 20) { ctx.save();                                                 // the bar: glow, ink-cased marigold, edge ticks
+      ctx.globalAlpha = 0.35; ctx.fillStyle = accent; ctx.fillRect(0, y - 26, W, 52); ctx.globalAlpha = 1;
+      ctx.fillStyle = C.ink; ctx.fillRect(0, y - 11, W, 22); ctx.fillStyle = accent; ctx.fillRect(0, y - 6, W, 12);
+      ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.fillRect(0, y - 6, W, 3);
+      for (let k = 0; k < 8; k++) { const tx = 20 + k * 6; ctx.fillStyle = C.ink; ctx.fillRect(tx, y - 30, 3, 60); ctx.fillRect(W - tx - 3, y - 30, 3, 60); }
+      if (y > a.y0 - 40 && y < a.y0 + a.h + 40) { const k = sm(a.y0 - 40, a.y0 + 30, y) * (1 - sm(a.y0 + a.h - 30, a.y0 + a.h + 40, y)), pad = lerp(90, 18, k);
+        ctx.globalAlpha = k; ctx.strokeStyle = C.ink; ctx.lineWidth = 9; ctx.lineCap = 'round';
+        for (const [x, d] of [[Math.max(30, a.x0 - pad), 1], [Math.min(W - 30, a.x0 + a.w + pad), -1]]) {
+          ctx.beginPath(); ctx.moveTo(x + d * 36, y - 54); ctx.lineTo(x, y - 54); ctx.lineTo(x, y + 54); ctx.lineTo(x + d * 36, y + 54); ctx.stroke();
+          ctx.save(); ctx.strokeStyle = accent; ctx.lineWidth = 4; ctx.stroke(); ctx.restore(); } }
+      ctx.restore(); }
+  },
 };
-const FRAMES = { matchCut: 12, zoomThrough: 12, whipVertical: 10, maskWipe: 14, objectMorph: 14, splitReveal: 12, flashSweep: 10, crackSplit: 14 };
-const SFX = { matchCut: [['move', 0.35]], zoomThrough: [['whoosh', 0.5]], whipVertical: [['whoosh', 0.55]], maskWipe: [['wipe', 0.45]], objectMorph: [['zip', 0.3], ['move', 0.3]], splitReveal: [['swish', 0.5], ['whoosh', 0.3]], flashSweep: [['whoosh', 0.45], ['shimmer', 0.45]], crackSplit: [['scratch', 0.5], ['thud', 0.6]] };
-const BLUR = { whipVertical: 5, zoomThrough: 5, splitReveal: 4, matchCut: 3, maskWipe: 3, objectMorph: 3, flashSweep: 3, crackSplit: 4 }; // motion-blur sub-frames
+const FRAMES = { matchCut: 12, zoomThrough: 12, whipVertical: 10, maskWipe: 14, objectMorph: 14, splitReveal: 12, flashSweep: 10, crackSplit: 14, xrayScan: 14 };
+const SFX = { matchCut: [['move', 0.35]], zoomThrough: [['whoosh', 0.5]], whipVertical: [['whoosh', 0.55]], maskWipe: [['wipe', 0.45]], objectMorph: [['zip', 0.3], ['move', 0.3]], splitReveal: [['swish', 0.5], ['whoosh', 0.3]], flashSweep: [['whoosh', 0.45], ['shimmer', 0.45]], crackSplit: [['scratch', 0.5], ['thud', 0.6]], xrayScan: [['zip', 0.45], ['shimmer', 0.4]] };
+const BLUR = { whipVertical: 5, zoomThrough: 5, splitReveal: 4, matchCut: 3, maskWipe: 3, objectMorph: 3, flashSweep: 3, crackSplit: 4, xrayScan: 3 }; // motion-blur sub-frames
 function draw(name, ctx, p, A, B, o) { const f = T[name]; if (!f) throw new Error('unknown transition ' + name + ' (have: ' + Object.keys(T).join(', ') + ')'); f(ctx, clamp(p), A, B, o); }
 K.TRANSITION = { names: Object.keys(T), draw, FRAMES, SFX, BLUR };
 };

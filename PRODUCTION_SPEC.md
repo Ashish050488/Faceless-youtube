@@ -79,7 +79,7 @@ Benchmark for Shorts = Techy or Not (measured: state/competitor_watch/). Long vi
   (`audio/narrate.py <script.md> af_heart 0.795 out.wav 0.30 0.42`); `voice_engine.txt` in the handoff says which.
 - Mix: `audio/mix.sh voice.wav bed.wav out.mp3` (bed −11 dB + sidechain, −14 LUFS, TP −1, keeps full tail).
 - Verify: `audio/measure_timing.py file` → articulation ~185–205 wpm (Chatterbox ×1.09; Kokoro fallback 168–180), sentence gap 0.55–0.75 s, tail ≥ 2 s, last words present.
-- Script for the ear: short sentences, contractions, one natural reaction per beat, numbers as spoken. **100–130 words per Short (45–60 s)** — owner 2026-11-17, competitor data: fastest-growing faceless channel ≈ 43 s.
+- Script for the ear: short sentences, contractions, one natural reaction per beat, numbers as spoken. **95–115 words per Short (40–48 s)** — 2026-12-16 weekly data: avg view duration 15–17 s whatever the length (55–57 s Shorts fell to 27–31 % viewed); 171 competitor Shorts median 44 s (was 100–130 / 45–60 s).
 - Pronunciation: Chatterbox ignores config/pronunciations.json (that is Kokoro-only). If a brand name is hard to say, write it
   the way it sounds in script.md (e.g. "Ny-kon" only if the plain spelling gets misread) and keep the real spelling in metadata.
 
@@ -156,7 +156,7 @@ Owner feedback: images get cut inside boxes; transitions are plain; want clips, 
 - **Transition library (pick per beat, never the same twice in a row):** match-cut on the product (same position/size
   across scenes), zoom-through (push into a part → it becomes the next scene), vertical whip with motion blur, shape/
   mask wipe in the accent colour, object morph (price tag → bar chart), split-reveal, light-sweep flash on THE CATCH, crack-split (2026-12-09: frame breaks along a jagged crack — broken /
-  failed / "split in half" beats).
+  failed / "split in half" beats), x-ray scan (2026-12-16: scan bar reveals the inside — "what's inside" / teardown beats).
   Every transition 8–14 frames, eased (no linear moves), with a whoosh on the same frame.
 - **Camera feel:** slow push-in on every hold (1–3 %), parallax between background / product / text layers, subtle
   2-D depth (shadow grows when the product lifts), motion blur on fast moves (3–5 sub-frames).

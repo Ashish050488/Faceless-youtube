@@ -35,7 +35,7 @@ Read before writing script.md. The voice engine (Kokoro) reads exactly what we w
     Good: "Sixty-eight out of a hundred. It's a spec. Grab it if photos matter more to you than finding keys to the inch."
 
 ## Structure v2 — every Short (owner 2026-11-30, learned from top gadget Shorts; patterns only, never their lines)
-Beat by beat (45–60 s, 110–140 words):
+Beat by beat (40–48 s, 95–115 words — 2026-12-16: viewers stay 15–17 s whatever the length, so cut context, keep the beats):
 1. **Claim in the first 3 s:** product + price or superlative + why you should care. ("This ₹499 thing fixes the cable
    mess on your desk.") No intro, no "hey guys", no channel name.
 2. **Open loop in the next sentence:** promise something later — "and the best one's last", "guess the price before I

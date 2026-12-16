@@ -13,7 +13,7 @@ Reads <work_dir>/check.json (from `render.js ... --check`) and counters.json / t
 3. counters hold ≥ 1.2 s; headlines ≤ 4 s; hard cuts 8–12 per 75 s (every transition except matchCut / objectMorph / xfade counts);
    WARN when the same transition runs twice in a row (§10); real-image screen time % (info)
    FAIL when no scene change lands at 10–22 % of the video (re-hook, measured drop zone); WARN when that scene adds no new
-   object/photo type (2026-12-09); WARN without progressPips in the first 30 %
+   object/photo type (2026-12-09); WARN without progressPips in the first 30 %; Short length WARN > 50 s, FAIL > 60 s (2026-12-16)
 4. (with final.mp4) loudness −15 ± 1.5 LUFS integrated, true peak ≤ −1 dBTP, size < 20 MB, mean frame change 2.5–6,
    longest calm hold ≤ 2.5 s (these two warn only), content centre-x range (info). Paste the printed lines into qa.md.
 4a. (with final.mp4) frame 0 and the frame at 0.2 s match cover.jpg (long: thumbnail.jpg) next to the video: mean grey
@@ -70,6 +70,11 @@ def main():
     dur = tl[-1]["end"]
     per75 = hard * 75 / dur
     (fails if not 8 <= per75 <= 12.5 else notes).append(f"hard cuts {hard} in {dur:.1f} s = {per75:.1f}/75 s")
+    # Length (improvement job 2026-12-16): avg view duration is 15–17 s whatever the length (sow043–045 at 55–57 s → 27–31 % viewed);
+    # competitors' 171 Shorts (9–16 Dec) median 44 s. Target 40–48 s; WARN above 50 s, FAIL above 60 s (Shorts only).
+    if os.environ.get("SOW_FMT") != "long":
+        if dur > 60: fails.append(f"Short is {dur:.1f} s > 60 s (target 40–48 s, SCRIPT_STYLE.md)")
+        elif dur > 50: notes.append(f"WARN Short is {dur:.1f} s > 50 s — target 40–48 s (95–115 words; measured 2026-12-16)")
     cj = os.path.join(work, "clips.json")  # official clips (PRODUCTION_SPEC §1/§10): ≤ 3 s each, ≤ 20 % of the video in total
     if os.path.exists(cj):
         clips = json.load(open(cj))
