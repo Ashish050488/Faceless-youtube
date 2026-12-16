@@ -2176,5 +2176,31 @@
     "test_vars": {
       "ai_label": true
     }
+  },
+  {
+    "date": "2026-12-16",
+    "slot": "10:17 IST",
+    "posted_at": "~10:24 AM IST",
+    "type": "carousel",
+    "category": "AI assistants",
+    "topic": "Google's free Gemini agent: calls businesses, Google Pay purchases (US), one ongoing thread; US/CA/AU/KR only, not India",
+    "status": "published",
+    "postId": "00afee21-9d5c-4002-9fe3-8f2e9b1b9923",
+    "platformPostId": "18117851759163814",
+    "permalink": "https://www.instagram.com/p/Dg_yjXKFi5k/",
+    "sources": [
+      "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+      "https://9to5google.com/2026/12/14/gemini-app-agent/",
+      "https://www.engadget.com/2345654/google-gemini-agent-takes-a-page-from-the-muse-playbook/"
+    ],
+    "images": [
+      "Google Gemini logo (Wikimedia Commons, Google_Gemini_logo.svg)"
+    ],
+    "test_vars": {
+      "hook": "what it does for you + India angle",
+      "slides": 7,
+      "image": "logo"
+    },
+    "notes": "Call countries conflict (9to5: US; Google blog: US, CA, AU, NZ) so no country named for calls."
   }
 ]
