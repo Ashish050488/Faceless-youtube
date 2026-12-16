@@ -47,6 +47,7 @@ function draw(ctx, fmt, th, v, IMG, K, { lt = 9, bg = true, omit = [], out = 0 }
   let pw, ph, cx, cy; const sn = Math.abs(Math.sin(tilt)), cs = Math.abs(Math.cos(tilt)), ext = () => [(pw * cs + ph * sn) / 2, (pw * sn + ph * cs) / 2]; // half extents of the tilted product
   // safe space (owner 2026-11-30: nothing touches an edge): cover = the Short's margins (54 sides / 54 bottom), thumbnail ≥ 24 px every side
   if (fmt === 'cover') { const wide = im.width > im.height * 1.1, maxW = W - 2 * 54 - (wide ? 16 : 90), maxH = H * 0.64; /* − room for the tilt */ ph = maxH; pw = ph * im.width / im.height; if (pw > maxW) { pw = maxW; ph = pw * im.height / im.width; }
+    if (pw > im.width) { ph *= im.width / pw; pw = im.width; } // never upscale past the asset's native size (owner: no upscaled store images)
     let [ex, ey] = ext(); if (ex > W / 2 - 54 - 6) { const k = (W / 2 - 60) / ex; pw *= k; ph *= k; [ex, ey] = ext(); } cx = W / 2;
     // owner 2026-12-07: a wide product pinned to the bottom left a big empty band under the words. Centre it in the free
     // space between the words/number block (~36 % of the height) and the bottom margin; tall products still fill down to it.

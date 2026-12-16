@@ -1,0 +1,241 @@
+[
+ {
+  "cue": "lenovo0",
+  "line": 0,
+  "word": "lenovo",
+  "offset": -0.1
+ },
+ {
+  "cue": "two0",
+  "line": 0,
+  "word": "two",
+  "offset": -0.1,
+  "sfx": "swish"
+ },
+ {
+  "cue": "tall",
+  "line": 0,
+  "word": "tall",
+  "offset": -0.1
+ },
+ {
+  "cue": "guess",
+  "line": 0,
+  "word": "guess",
+  "offset": -0.1,
+  "sfx": "swing"
+ },
+ {
+  "cue": "price0",
+  "line": 0,
+  "word": "price",
+  "offset": -0.1
+ },
+ {
+  "cue": "three1",
+  "line": 1,
+  "word": "three",
+  "offset": -0.1,
+  "sfx": "tick"
+ },
+ {
+  "cue": "catch1",
+  "line": 1,
+  "word": "catch",
+  "offset": -0.1,
+  "sfx": "tick"
+ },
+ {
+  "cue": "wait",
+  "line": 2,
+  "word": "wait",
+  "offset": -0.1,
+  "sfx": "whoosh"
+ },
+ {
+  "cue": "sixteen",
+  "line": 2,
+  "word": "sixteen",
+  "offset": -0.1,
+  "sfx": "blip"
+ },
+ {
+  "cue": "seven",
+  "line": 2,
+  "word": "seven",
+  "offset": -0.1
+ },
+ {
+  "cue": "box",
+  "line": 2,
+  "word": "box",
+  "offset": -0.1
+ },
+ {
+  "cue": "plus",
+  "line": 2,
+  "word": "plus",
+  "offset": -0.1
+ },
+ {
+  "cue": "hundred",
+  "line": 2,
+  "word": "hundred",
+  "offset": -0.1
+ },
+ {
+  "cue": "gigs",
+  "line": 2,
+  "word": "gigs",
+  "offset": -0.1,
+  "sfx": "tick"
+ },
+ {
+  "cue": "stack",
+  "line": 2,
+  "word": "stack",
+  "offset": -0.1
+ },
+ {
+  "cue": "four",
+  "line": 2,
+  "word": "four",
+  "offset": -0.1
+ },
+ {
+  "cue": "cluster",
+  "line": 2,
+  "word": "cluster",
+  "offset": -0.1,
+  "sfx": "shimmer"
+ },
+ {
+  "cue": "follow",
+  "line": 3,
+  "word": "follow",
+  "offset": -0.1
+ },
+ {
+  "cue": "verdict",
+  "line": 3,
+  "word": "verdict",
+  "offset": -0.1,
+  "sfx": "pop"
+ },
+ {
+  "cue": "ready",
+  "line": 4,
+  "word": "ready",
+  "offset": -0.1
+ },
+ {
+  "cue": "thousand",
+  "line": 4,
+  "word": "thousand",
+  "offset": -0.1
+ },
+ {
+  "cue": "pounds",
+  "line": 4,
+  "word": "pounds",
+  "offset": -0.1,
+  "sfx": "thud"
+ },
+ {
+  "cue": "eight",
+  "line": 4,
+  "word": "eight",
+  "offset": -0.1
+ },
+ {
+  "cue": "catch",
+  "line": 5,
+  "word": "catch",
+  "offset": -0.1
+ },
+ {
+  "cue": "soldered",
+  "line": 5,
+  "word": "soldered",
+  "offset": -0.1
+ },
+ {
+  "cue": "upgrade",
+  "line": 5,
+  "word": "upgrade",
+  "offset": -0.1
+ },
+ {
+  "cue": "rivals",
+  "line": 5,
+  "word": "rivals",
+  "offset": -0.1
+ },
+ {
+  "cue": "way",
+  "line": 5,
+  "word": "way",
+  "offset": -0.1
+ },
+ {
+  "cue": "less",
+  "line": 5,
+  "word": "less",
+  "offset": -0.1,
+  "sfx": "thud"
+ },
+ {
+  "cue": "score",
+  "line": 6,
+  "word": "score",
+  "offset": -0.1
+ },
+ {
+  "cue": "forty",
+  "line": 6,
+  "word": "forty",
+  "offset": -0.1
+ },
+ {
+  "cue": "wreck",
+  "line": 6,
+  "word": "wreck",
+  "offset": -0.1
+ },
+ {
+  "cue": "offices",
+  "line": 6,
+  "word": "offices",
+  "offset": -0.1
+ },
+ {
+  "cue": "security",
+  "line": 6,
+  "word": "security",
+  "offset": -0.1
+ },
+ {
+  "cue": "honest",
+  "line": 7,
+  "word": "honest",
+  "offset": -0.1
+ },
+ {
+  "cue": "would",
+  "line": 7,
+  "word": "would",
+  "offset": -0.1
+ },
+ {
+  "cue": "pay",
+  "line": 7,
+  "word": "pay",
+  "offset": -0.1
+ },
+ {
+  "cue": "tiny",
+  "line": 7,
+  "word": "tiny",
+  "offset": -0.1
+ }
+]

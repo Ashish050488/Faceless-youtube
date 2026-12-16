@@ -1,0 +1,938 @@
+{
+ "slug": "sow049-lenovo-thinkcentre-x-ultra",
+ "plan": "plan.json",
+ "thumb": {
+  "img": "E",
+  "bg": "sky",
+  "tilt": -4,
+  "a": {
+   "words": "FOR 8 CORES?",
+   "num": "£3,199.99",
+   "emotion": "q"
+  },
+  "b": {
+   "words": "RAM LOCKED?",
+   "num": "128 GB",
+   "emotion": "x",
+   "img": "C"
+  }
+ },
+ "scenes": [
+  {
+   "line": 0,
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "poster",
+     "overlap": true
+    },
+    {
+     "type": "product",
+     "img": "E",
+     "x": 540,
+     "y": 1180,
+     "w": 600,
+     "id": "hero"
+    },
+    {
+     "type": "headline",
+     "text": "LENOVO PC",
+     "at": 0.05,
+     "acc": [
+      "PC"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 0,
+   "from": "two",
+   "xfade": true,
+   "transition": "matchCut",
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "fullbleed",
+     "img": "A",
+     "fit": "width",
+     "anchor": "center",
+     "dy": 120,
+     "keep": [
+      0.06,
+      0.03,
+      0.93,
+      0.97
+     ],
+     "push": 0.02
+    },
+    {
+     "type": "headline",
+     "text": "2 INCHES",
+     "at": 0.05,
+     "acc": [
+      "2"
+     ]
+    },
+    {
+     "type": "ruler",
+     "x": 185,
+     "y": 1018,
+     "w": 450,
+     "n": 3,
+     "unit": "in",
+     "vertical": true,
+     "mark": 2,
+     "markAt": [
+      "@tall",
+      0,
+      -0.05
+     ],
+     "label": "2\"",
+     "at": 0.05
+    }
+   ]
+  },
+  {
+   "line": 0,
+   "from": "guess",
+   "transition": "whipVertical",
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "headline",
+     "text": "PRICE?",
+     "at": 0.05,
+     "acc": [
+      "PRICE?"
+     ]
+    },
+    {
+     "type": "priceTag",
+     "x": 540,
+     "y": 640,
+     "s": 1.2,
+     "text": "?",
+     "at": [
+      "@guess",
+      0,
+      0.05
+     ]
+    },
+    {
+     "type": "product",
+     "img": "E",
+     "x": 540,
+     "y": 1560,
+     "w": 600
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "xfade": true,
+   "transition": "matchCut",
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "headline",
+     "text": "3 NUMBERS",
+     "at": 0.05,
+     "until": [
+      "@catch1",
+      0,
+      -0.12
+     ],
+     "acc": [
+      "3"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "1 CATCH",
+     "at": [
+      "@catch1",
+      0,
+      0
+     ],
+     "acc": [
+      "CATCH"
+     ],
+     "col": "wreck"
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 720,
+     "s": 0.9,
+     "n": 4,
+     "r": 60,
+     "gap": 165,
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "?"
+     ],
+     "last": "?",
+     "at": [
+      "@three1",
+      0,
+      0
+     ],
+     "fills": [
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "type": "product",
+     "img": "C",
+     "x": 540,
+     "y": 1120,
+     "w": 600
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "transition": "splitReveal",
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "headline",
+     "text": "16 CORES",
+     "at": 0.05,
+     "until": [
+      "@seven",
+      0,
+      -0.12
+     ],
+     "acc": [
+      "16"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "TINY BOX",
+     "at": [
+      "@seven",
+      0,
+      -0.05
+     ],
+     "acc": [
+      "TINY"
+     ]
+    },
+    {
+     "type": "coreGrid",
+     "x": 540,
+     "y": 700,
+     "cols": 4,
+     "rows": 4,
+     "w": 320,
+     "h": 320,
+     "at": 0.05,
+     "fillAt": [
+      "@sixteen",
+      0,
+      0
+     ]
+    },
+    {
+     "type": "product",
+     "img": "C",
+     "x": 540,
+     "y": 1110,
+     "w": 600
+    },
+    {
+     "type": "ruler",
+     "x": 573,
+     "y": 1470,
+     "w": 667,
+     "n": 8,
+     "unit": "in",
+     "mark": 7.2,
+     "markAt": [
+      "@seven",
+      0,
+      0
+     ],
+     "label": "7.2 IN",
+     "at": [
+      "@seven",
+      0,
+      -0.3
+     ]
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1800,
+     "s": 0.62,
+     "n": 4,
+     "r": 60,
+     "gap": 165,
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "?"
+     ],
+     "last": "?",
+     "at": -1,
+     "fills": [
+      [
+       "@sixteen",
+       0,
+       0.3
+      ],
+      null,
+      null,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": "plus",
+   "transition": "maskWipe",
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "number",
+     "value": 128,
+     "unit": " GB",
+     "at": [
+      "@hundred",
+      0,
+      -0.2
+     ],
+     "y": 330
+    },
+    {
+     "type": "ramStick",
+     "x": 540,
+     "y": 820,
+     "s": 0.95,
+     "soldered": true,
+     "chips": 8,
+     "litAt": [
+      "@hundred",
+      0,
+      0
+     ],
+     "at": 0.05
+    },
+    {
+     "type": "product",
+     "img": "F",
+     "x": 540,
+     "y": 1420,
+     "w": 480
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1800,
+     "s": 0.62,
+     "n": 4,
+     "r": 60,
+     "gap": 165,
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "?"
+     ],
+     "last": "?",
+     "at": -1,
+     "fills": [
+      -1,
+      [
+       "@gigs",
+       0,
+       0.2
+      ],
+      null,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": "and",
+   "transition": "zoomThrough",
+   "bg": "paper",
+   "layers": [
+    {
+     "type": "headline",
+     "text": "×4 CLUSTER",
+     "at": 0.05,
+     "acc": [
+      "×4"
+     ]
+    },
+    {
+     "type": "miniPc",
+     "x": 440,
+     "y": 980,
+     "s": 0.9,
+     "slim": true,
+     "stack": 4,
+     "at": [
+      "@stack",
+      0,
+      0
+     ],
+     "every": 0.2,
+     "ledAt": [
+      "@four",
+      0,
+      0.2
+     ],
+     "clusterAt": [
+      "@cluster",
+      0,
+      0
+     ],
+     "label": "AI CLUSTER"
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1800,
+     "s": 0.62,
+     "n": 4,
+     "r": 60,
+     "gap": 165,
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "?"
+     ],
+     "last": "?",
+     "at": -1,
+     "fills": [
+      -2,
+      -1,
+      [
+       "@cluster",
+       0,
+       0.2
+      ],
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "transition": "whipVertical",
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "fullbleed",
+     "img": "Bstack",
+     "fit": "cover",
+     "focus": [
+      0.5,
+      0.62
+     ],
+     "keep": [
+      0.14,
+      0.42,
+      0.9,
+      0.94
+     ],
+     "dy": 0
+    },
+    {
+     "type": "headline",
+     "text": "FOLLOW",
+     "at": 0.05,
+     "acc": [
+      "FOLLOW"
+     ]
+    },
+    {
+     "type": "speechBubble",
+     "x": 540,
+     "y": 560,
+     "w": 800,
+     "h": 170,
+     "text": "1 VERDICT A DAY",
+     "at": [
+      "@verdict",
+      0,
+      -0.3
+     ]
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "xfade": true,
+   "transition": "matchCut",
+   "bg": "lav",
+   "real": true,
+   "layers": [
+    {
+     "type": "headline",
+     "text": "THE PRICE",
+     "at": 0.05,
+     "until": [
+      "@eight",
+      0,
+      -0.12
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "8 CORES",
+     "at": [
+      "@eight",
+      0,
+      -0.05
+     ],
+     "acc": [
+      "8"
+     ],
+     "col": "ember"
+    },
+    {
+     "type": "priceTag",
+     "x": 540,
+     "y": 560,
+     "s": 1.3,
+     "text": "?",
+     "reveal": "£3,199.99",
+     "revealAt": [
+      "@thousand",
+      0,
+      0
+     ],
+     "at": 0.05
+    },
+    {
+     "type": "product",
+     "img": "E",
+     "x": 540,
+     "y": 1560,
+     "w": 560
+    },
+    {
+     "type": "coreGrid",
+     "x": 540,
+     "y": 1170,
+     "cols": 4,
+     "rows": 4,
+     "w": 200,
+     "h": 200,
+     "at": 0.1,
+     "fillAt": 0.15,
+     "keep": 8,
+     "offAt": [
+      "@eight",
+      0,
+      0
+     ]
+    },
+    {
+     "type": "label",
+     "text": "LENOVO UK · 16 DEC 2026",
+     "x": 540,
+     "y": 1775,
+     "px": 40,
+     "col": "ink",
+     "at": [
+      "@pounds",
+      0,
+      0.2
+     ]
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "transition": "flashSweep",
+   "bg": "blush",
+   "real": true,
+   "shake": [
+    "@catch",
+    0,
+    0
+   ],
+   "layers": [
+    {
+     "type": "stamp",
+     "text": "THE CATCH",
+     "y": 490,
+     "px": 104,
+     "at": [
+      "@catch",
+      0,
+      0
+     ],
+     "hide": [
+      "@soldered",
+      0,
+      -0.2
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "NO UPGRADE",
+     "at": [
+      "@soldered",
+      0,
+      -0.1
+     ],
+     "acc": [
+      "NO"
+     ],
+     "col": "wreck",
+     "y": 490
+    },
+    {
+     "type": "ramStick",
+     "x": 540,
+     "y": 1000,
+     "s": 0.85,
+     "soldered": true,
+     "chips": 8,
+     "litAt": -5,
+     "lockAt": [
+      "@soldered",
+      0,
+      0.1
+     ],
+     "at": 0.05
+    },
+    {
+     "type": "product",
+     "img": "D",
+     "x": 540,
+     "y": 1520,
+     "w": 520
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1800,
+     "s": 0.62,
+     "n": 4,
+     "r": 60,
+     "gap": 165,
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "?"
+     ],
+     "last": "?",
+     "at": -1,
+     "fills": [
+      -3,
+      -2,
+      -1,
+      [
+       "@catch",
+       0,
+       0.2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "from": "and",
+   "xfade": true,
+   "transition": "objectMorph",
+   "bg": "blush",
+   "layers": [
+    {
+     "type": "headline",
+     "text": "WAY LESS",
+     "at": 0.05,
+     "acc": [
+      "LESS"
+     ]
+    },
+    {
+     "type": "bars",
+     "x": 470,
+     "base": 1430,
+     "h": 620,
+     "items": [
+      {
+       "value": 3199.99,
+       "label": "£3,199.99",
+       "sub": "LENOVO",
+       "col": "wreck",
+       "at": 0.05
+      },
+      {
+       "value": 2015.99,
+       "label": "£2,015.99",
+       "sub": "HP Z2",
+       "col": "stone",
+       "at": [
+        "@rivals",
+        0,
+        0.1
+       ]
+      }
+     ],
+     "bracket": {
+      "from": 0,
+      "to": 1,
+      "text": "+£1,184",
+      "at": [
+       "@way",
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "type": "label",
+     "text": "UK LAUNCH PRICES",
+     "x": 540,
+     "y": 1640,
+     "px": 44,
+     "col": "ink",
+     "at": [
+      "@rivals",
+      0,
+      0.4
+     ]
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "xfade": true,
+   "transition": "xfade",
+   "bg": "paper",
+   "layers": [
+    {
+     "type": "headline",
+     "text": "OUR SCORE",
+     "at": 0.05
+    },
+    {
+     "type": "scoreTable",
+     "x": 540,
+     "y": 900,
+     "w": 940,
+     "total": "45/100",
+     "totalAt": [
+      "@forty",
+      0,
+      0.4
+     ],
+     "rows": [
+      {
+       "label": "PRICE",
+       "score": 0,
+       "max": 25,
+       "at": -0.3
+      },
+      {
+       "label": "CLAIM",
+       "score": 12,
+       "max": 20,
+       "at": -0.2
+      },
+      {
+       "label": "NEW",
+       "score": 8,
+       "max": 15,
+       "at": -0.1
+      },
+      {
+       "label": "LASTS",
+       "score": 7,
+       "max": 15,
+       "at": 0.0
+      },
+      {
+       "label": "CATCH",
+       "score": 8,
+       "max": 15,
+       "at": 0.1
+      },
+      {
+       "label": "BUY",
+       "score": 10,
+       "max": 10,
+       "at": 0.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "from": "it's",
+   "xfade": true,
+   "transition": "objectMorph",
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "wordmark",
+     "y": 700,
+     "score": 45,
+     "scoreAt": 0.1,
+     "snapAt": [
+      "@wreck",
+      0,
+      -0.05
+     ],
+     "px": 125
+    },
+    {
+     "type": "headline",
+     "text": "WRECK",
+     "at": [
+      "@wreck",
+      0,
+      0
+     ],
+     "acc": [
+      "WRECK"
+     ],
+     "col": "wreck"
+    },
+    {
+     "type": "product",
+     "img": "E",
+     "x": 540,
+     "y": 1560,
+     "w": 600
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "from": "only",
+   "xfade": true,
+   "transition": "matchCut",
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "headline",
+     "text": "OFFICES ONLY",
+     "at": 0.05,
+     "acc": [
+      "OFFICES"
+     ]
+    },
+    {
+     "type": "shieldLock",
+     "x": 540,
+     "y": 760,
+     "w": 320,
+     "at": 0.05,
+     "lockAt": [
+      "@security",
+      0,
+      0
+     ],
+     "label": "SECURITY TOOLS"
+    },
+    {
+     "type": "product",
+     "img": "C",
+     "x": 540,
+     "y": 1470,
+     "w": 600
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "transition": "zoomThrough",
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "headline",
+     "text": "BE HONEST",
+     "at": 0.05,
+     "until": [
+      "@would",
+      0,
+      -0.12
+     ],
+     "acc": [
+      "HONEST"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "WOULD YOU?",
+     "at": [
+      "@would",
+      0,
+      -0.05
+     ],
+     "acc": [
+      "YOU?"
+     ]
+    },
+    {
+     "type": "product",
+     "img": "E",
+     "x": 540,
+     "y": 880,
+     "w": 600
+    },
+    {
+     "type": "speechBubble",
+     "x": 540,
+     "y": 1520,
+     "w": 760,
+     "h": 190,
+     "choices": [
+      "YES",
+      "NO"
+     ],
+     "at": [
+      "@pay",
+      0,
+      -0.1
+     ]
+    }
+   ]
+  },
+  {
+   "endcard": true,
+   "bg": "sky",
+   "layers": [
+    {
+     "type": "wordmark",
+     "y": 900,
+     "score": 45,
+     "snapAt": 0.7
+    }
+   ]
+  }
+ ]
+}

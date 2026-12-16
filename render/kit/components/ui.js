@@ -159,4 +159,24 @@ function houseOutline(ctx, lt, t0, { w = 860, tickAt = null, label = '' } = {}) 
 }
 Object.assign(K, { houseOutline });
 
+// shieldLock (sow049): generic security shield (no brand mark) ~ `w` wide (default 360, height 1.2 w): white face with an ink rim,
+// inner marigold rim, flat highlight, sheen; the outline draws on from `at`, the face fills, then at `lockAt` a padlock drops onto it
+// with a burst and a green ✓ pops at the lower right; `label` pill under it. Use for business security / management / "for offices".
+function shieldLock(ctx, lt, t0, { w = 360, lockAt = null, label = '' } = {}) {
+  if (lt < t0) return; const h = w * 1.2, p = clamp((lt - t0) / 0.4), f = clamp((lt - t0 - 0.25) / 0.25);
+  const path = () => { ctx.beginPath(); ctx.moveTo(0, -h / 2); ctx.bezierCurveTo(w * 0.28, -h * 0.36, w * 0.42, -h * 0.4, w / 2, -h * 0.42); ctx.bezierCurveTo(w * 0.52, h * 0.05, w * 0.36, h * 0.32, 0, h / 2);
+    ctx.bezierCurveTo(-w * 0.36, h * 0.32, -w * 0.52, h * 0.05, -w / 2, -h * 0.42); ctx.bezierCurveTo(-w * 0.42, -h * 0.4, -w * 0.28, -h * 0.36, 0, -h / 2); ctx.closePath(); };
+  ctx.save(); ctx.globalAlpha *= f; ctx.shadowColor = 'rgba(21,19,18,0.25)'; ctx.shadowBlur = 28; ctx.shadowOffsetY = 12; path(); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.restore();
+  if (f > 0) { ctx.save(); ctx.globalAlpha *= f; K.hilite(ctx, path, -w / 2, -h / 2, w, h, { a: 0.12 }); ctx.translate(0, h * 0.02); ctx.scale(0.84, 0.84); path(); ctx.lineWidth = 10; ctx.strokeStyle = C.mari; ctx.stroke(); ctx.restore(); }
+  ctx.save(); ctx.setLineDash([3.2 * w * p, 4 * w]); path(); ctx.lineWidth = 9; ctx.lineJoin = 'round'; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.restore();
+  if (f >= 1) K.sheen(ctx, path, -w / 2, -h / 2, w, h, lt, { every: 3, a: 0.3, phase: 0.5 - t0 });
+  if (lockAt !== null && lt >= lockAt) { const e = K.spr(lt - lockAt, 13, 0.45), sw = 0.22 * Math.exp(-(lt - lockAt) * 4) * Math.sin((lt - lockAt) * 14);
+    ctx.save(); ctx.translate(0, lerp(-h, 0, clamp(e)) + h * 0.06); ctx.rotate(sw); ctx.globalAlpha *= clamp(e * 3); K.padlock(ctx, w / 300); ctx.restore();
+    if (lt - lockAt < 0.45) { ctx.save(); ctx.translate(0, h * 0.06); K.burst(ctx, lt, lockAt + 0.12, { n: 10, r0: w * 0.25, r1: w * 0.7, size: 8, col: C.ink, seed: 5 }); ctx.restore(); }
+    const tk = lockAt + 0.3; if (lt >= tk) { const te = K.spr(lt - tk, 16, 0.5); ctx.save(); ctx.translate(w * 0.36, h * 0.3); ctx.scale(te, te); ctx.beginPath(); ctx.arc(0, 0, w * 0.13, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = '#2FA36B'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-w * 0.06, 0); ctx.lineTo(-w * 0.015, w * 0.045); ctx.lineTo(w * 0.065, -w * 0.045); ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#FFFFFF'; ctx.stroke(); ctx.restore(); } }
+  if (label && lt >= t0 + 0.3) { const e = K.spr(lt - t0 - 0.3, 16, 0.55); font(ctx, 54, 'head'); const tw = ctx.measureText(label).width + 60, th = 84;
+    ctx.save(); ctx.translate(0, h / 2 + 80 + (1 - e) * 18); ctx.globalAlpha *= clamp(e * 1.6); K.pill2(ctx, -tw / 2, -th / 2, tw, th, C.ink, { lt, t0 }); font(ctx, 54, 'head'); ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(label, 0, 3); ctx.restore(); }
+}
+Object.assign(K, { shieldLock });
 };

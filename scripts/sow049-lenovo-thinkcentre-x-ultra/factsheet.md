@@ -47,3 +47,9 @@ Verdict line: "By our score, forty-five out of a hundred. It's a wreck. It's onl
 - Lenovo press release (IFA 2026): https://news.lenovo.com/pressroom/press-releases/hybrid-ai-for-business-devices-displays-solutions/
 - Notebookcheck (16 Dec 2026): https://www.notebookcheck.net/Lenovo-releases-powerful-new-mini-PC-internationally-with-128-GB-RAM-10-GbE-and-AMD-Gorgon-Halo.1479831.0.html
 - Rivals: https://www.notebookcheck.net/Z2-Mini-G1a-HP-s-AMD-Strix-Halo-mini-PC-becomes-available-to-purchase.1070148.0.html · https://www.tweaktown.com/news/105712/hps-new-z2-mini-g1a-workstation-packs-amds-flagship-strix-halo-apu-starts-at-1999/index.html · https://heise.de/-10295743 · https://www.pcgameshardware.de/CPU-CPU-154106/News/Framework-Computer-mit-AMD-Strix-Halo-1466906/
+
+## Derived on-screen numbers (video build, 16 Dec 2026)
+| Shown | How | Inputs |
+|---|---|---|
+| +£1,184 | £3,199.99 − £2,015.99 (bracket on the launch-price bars, labelled "UK launch prices") | Lenovo UK store price; HP UK launch price (rows above) |
+| 7.2 in, 2 in | 183 mm and 51 mm in inches (ruler marks) | Size row above |

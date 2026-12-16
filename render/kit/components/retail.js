@@ -82,5 +82,5 @@ function bundleBox(ctx, lt, t0, { w = 620, h = 560, items = [], label = 'BUNDLE 
   }
   ctx.restore();
 }
-Object.assign(K, { colorSwatchRow, bundleBox });
+Object.assign(K, { colorSwatchRow, bundleBox, padlock });
 };

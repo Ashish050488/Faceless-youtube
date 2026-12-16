@@ -107,12 +107,31 @@ function slider(ctx, cx, y, w, lt, t0, from, to, { steps = 0, words = null, icon
   ctx.restore(); }
 const box_ = (ctx, x, y, w, h, r, fill, lw = 9) => { ctx.beginPath(); rr(ctx, x, y, w, h, r); ctx.fillStyle = fill; ctx.fill(); ctx.lineWidth = lw; ctx.strokeStyle = C.ink; ctx.stroke(); };
 const enter_ = (ctx, lt, t0) => { const f = K.pop(lt, t0); ctx.scale(f || 0.001, f || 0.001); return f > 0; };
-function ruler(ctx, lt, t0, w, n) { // ruler body slides up; n cm ticks across w px, major every 5
+// ruler v2 (sow049): default = cm ruler (n ticks, major every 5). `unit: 'in'` = n inches, 1/8-inch ticks (½ and whole longer),
+// inch numbers; `vertical` stands it up (0 at the bottom, numbers stay upright); `mark` (inches) + `markAt` = a marigold
+// bracket runs from 0 to `mark` along the edge, end tick snaps + burst, then the `label` pill (e.g. 2") springs in beside it.
+function ruler(ctx, lt, t0, w, n, { unit = 'cm', vertical = false, mark = null, markAt = null, label = '' } = {}) {
   if (lt < t0) return; const e = easeOut(prog(lt, t0, t0 + 0.3));
-  ctx.save(); ctx.globalAlpha = clamp(e * 2); ctx.translate(0, lerp(60, 0, e));
-  box_(ctx, -w / 2 - 30, -45, w + 60, 90, 12, C.mari, 7);
-  for (let i = 0; i <= n; i++) { const x = -w / 2 + i * w / n, l = i % 5 ? 22 : 44; ctx.beginPath(); ctx.moveTo(x, -45); ctx.lineTo(x, -45 + l); ctx.lineWidth = i % 5 ? 4 : 6; ctx.strokeStyle = C.ink; ctx.stroke();
-    if (i < n) { ctx.beginPath(); ctx.moveTo(x + w / n / 2, -45); ctx.lineTo(x + w / n / 2, -33); ctx.lineWidth = 3; ctx.stroke(); } }
+  ctx.save(); ctx.globalAlpha = clamp(e * 2); if (vertical) { ctx.rotate(-Math.PI / 2); ctx.translate(lerp(-60, 0, e), 0); } else ctx.translate(0, lerp(60, 0, e));
+  if (unit !== 'in') { box_(ctx, -w / 2 - 30, -45, w + 60, 90, 12, C.mari, 7);
+    for (let i = 0; i <= n; i++) { const x = -w / 2 + i * w / n, l = i % 5 ? 22 : 44; ctx.beginPath(); ctx.moveTo(x, -45); ctx.lineTo(x, -45 + l); ctx.lineWidth = i % 5 ? 4 : 6; ctx.strokeStyle = C.ink; ctx.stroke();
+      if (i < n) { ctx.beginPath(); ctx.moveTo(x + w / n / 2, -45); ctx.lineTo(x + w / n / 2, -33); ctx.lineWidth = 3; ctx.stroke(); } }
+    ctx.restore(); return; }
+  const H = 104, y0 = -H / 2, pin = w / n, path = () => rr(ctx, -w / 2 - 28, y0, w + 56, H, 14);
+  ctx.save(); ctx.shadowColor = 'rgba(21,19,18,0.22)'; ctx.shadowBlur = 22; ctx.shadowOffsetY = 8; path(); ctx.fillStyle = '#FFF4DC'; ctx.fill(); ctx.restore();
+  K.hilite(ctx, path, -w / 2 - 28, y0, w + 56, H, { a: 0.25 }); path(); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke();
+  ctx.strokeStyle = C.ink; ctx.lineCap = 'butt';
+  for (let i = 0; i <= n * 8; i++) { const x = -w / 2 + i * pin / 8, l = i % 8 === 0 ? 42 : i % 4 === 0 ? 30 : i % 2 === 0 ? 20 : 13; ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y0 + l); ctx.lineWidth = i % 8 === 0 ? 5 : 3; ctx.stroke(); }
+  font(ctx, 34, 'head'); ctx.fillStyle = C.ink; ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
+  for (let i = 0; i <= n; i++) { const x = -w / 2 + i * pin; ctx.save(); ctx.translate(x + (i === 0 ? 12 : i === n ? -12 : 0), y0 + 70); if (vertical) ctx.rotate(Math.PI / 2); ctx.fillText(String(i), 0, 0); ctx.restore(); }
+  K.sheen(ctx, path, -w / 2 - 28, y0, w + 56, H, lt, { every: 3, a: 0.35, phase: 0.4 - t0 });
+  if (mark !== null && markAt !== null && lt >= markAt) { const p = easeInOut(clamp((lt - markAt) / 0.45)), xe = -w / 2 + mark * pin * p, yb = y0 - 26;
+    ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = C.ink; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(-w / 2, yb); ctx.lineTo(xe, yb); ctx.stroke(); ctx.strokeStyle = C.mari; ctx.lineWidth = 9; ctx.stroke();
+    for (const [x, on] of [[-w / 2, true], [xe, p >= 1]]) if (on) { ctx.beginPath(); ctx.moveTo(x, yb - 22); ctx.lineTo(x, y0 + 4); ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke(); }
+    ctx.restore(); if (p >= 1 && lt - markAt < 0.8) { ctx.save(); ctx.translate(xe, yb); K.burst(ctx, lt, markAt + 0.45, { n: 8, r0: 16, r1: 90, size: 6, col: C.ember, seed: 4 }); ctx.restore(); }
+    if (label && lt >= markAt + 0.45) { const le = K.spr(lt - markAt - 0.45, 16, 0.55); font(ctx, 64, 'head'); const tw = ctx.measureText(label).width + 60, th = 92;
+      ctx.save(); if (vertical) { ctx.translate(-w / 2 + mark * pin / 2, H / 2 + 26); ctx.rotate(Math.PI / 2); ctx.translate(tw / 2, 0); } else ctx.translate(-w / 2 + mark * pin / 2, yb - 86); ctx.scale(lerp(0.6, 1, le), lerp(0.6, 1, le)); ctx.globalAlpha *= clamp(le * 1.6);
+      K.pill2(ctx, -tw / 2, -th / 2, tw, th, C.ink, { lt, t0: markAt }); font(ctx, 64, 'head'); ctx.fillStyle = C.mari; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(label, 0, 3); ctx.restore(); } }
   ctx.restore();
 }
 function gauge(ctx, lt, t0, frac, markFrac, col, { steps = 0, stepEvery = 0.32 } = {}) { // v3 (sow042): `steps` n = needle clicks through n numbered stops (one per `stepEvery` s, spring each), stop numbers light ember when reached, burst per click

@@ -6,7 +6,7 @@
 const L = require('../../lib');
 const { C, clamp, lerp, easeOut, easeInOut, prog, rr, font } = L;
 module.exports = (K) => {
-const { pop, DRAW, stroked, spr } = K;
+const { pop, DRAW, stroked, spr, easeIn } = K;
 const GREEN = '#76B900'; // NVIDIA green: only inside chipDie
 const box = (ctx, x, y, w, h, r, fill, lw = 9) => { ctx.beginPath(); rr(ctx, x, y, w, h, r); ctx.fillStyle = fill; ctx.fill(); ctx.lineWidth = lw; ctx.strokeStyle = C.ink; ctx.stroke(); };
 const enter = (ctx, lt, t0) => { const f = pop(lt, t0); ctx.scale(f || 0.001, f || 0.001); return f > 0; };
@@ -34,7 +34,46 @@ function chipDie(ctx, lt, t0, fillAt, { n = 20, cols = 5, mode = 'cpu' } = {}) {
   K.sheen(ctx, ihs, -S / 2 + 36, -S / 2 + 36, S - 72, S - 72, lt, { every: 3.0, a: 0.4, phase: 1.1 - t0 });
   ctx.restore();
 }
-function ramStick(ctx, lt, t0, n = 4) { // sticks drop in one by one and stack; v2: spring drop with bounce, gold traces, SMD row, chip highlights, notch gap, sheen per stick
+// ramStick v2 (sow049): `soldered: true` = a board section (~640×380 at s 1): APU package (left) + `chips` memory chips flat ON the
+// board, each with silver solder blobs on its edges and traces to the APU, no gold contacts; chips light marigold one by one
+// from `litAt` (every 0.09 s); `lockAt` = a padlock drops onto the chips and swings, then an empty dashed SO-DIMM slot outline
+// (beside, at `slotSide` 'right'/'below') gets a red crossMark = no upgrade slot; `label` pill under it. Default = old sticks.
+function ramStick(ctx, lt, t0, n = 4, { soldered = false, chips = 8, litAt = null, lockAt = null, slot = true, label = '' } = {}) {
+  if (!soldered) return ramStickOld(ctx, lt, t0, n);
+  if (lt < t0) return; const e = spr(lt - t0, 15, 0.6);
+  ctx.save(); ctx.globalAlpha *= clamp((lt - t0) / 0.12); ctx.translate(0, lerp(120, 0, e));
+  const bw = 640, bh = 380, x0 = -bw / 2, y0 = -bh / 2, brd = () => rr(ctx, x0, y0, bw, bh, 22);
+  ctx.save(); ctx.shadowColor = 'rgba(21,19,18,0.25)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 14; brd(); ctx.fillStyle = '#3F8F6B'; ctx.fill(); ctx.restore();
+  ctx.save(); brd(); ctx.clip(); ctx.strokeStyle = 'rgba(255,214,120,0.32)'; ctx.lineWidth = 2.5;
+  for (let i = 0; i < 18; i++) { const yy = y0 + 30 + i * 18; ctx.beginPath(); ctx.moveTo(x0 + 70, yy); ctx.lineTo(x0 + 200, yy); ctx.lineTo(x0 + 215, yy + (i % 2 ? 8 : -8)); ctx.lineTo(x0 + bw - 20, yy + (i % 2 ? 8 : -8)); ctx.stroke(); } // traces
+  ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fillRect(x0, y0, bw, bh * 0.4); ctx.restore();
+  ctx.fillStyle = '#C9C3BC'; for (const [hx, hy] of [[x0 + 26, y0 + 26], [x0 + bw - 26, y0 + 26], [x0 + 26, y0 + bh - 26], [x0 + bw - 26, y0 + bh - 26]]) { ctx.beginPath(); ctx.arc(hx, hy, 11, 0, 2 * Math.PI - 1e-4); ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = C.ink; ctx.stroke(); } // mount holes
+  // APU package
+  box(ctx, x0 + 46, -95, 190, 190, 14, '#2E7A5A', 6); box(ctx, x0 + 76, -65, 130, 130, 10, '#BFC3C9', 5);
+  K.hilite(ctx, () => rr(ctx, x0 + 76, -65, 130, 130, 10), x0 + 76, -65, 130, 130, { a: 0.3 });
+  font(ctx, 34, 'head'); ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('APU', x0 + 141, 2);
+  // memory chips: 2 rows of chips/2, flat on the board, solder blobs on the long edges
+  const per = Math.ceil(chips / 2), cw = 76, ch = 96, gx = 14, cx0 = x0 + 280;
+  for (let i = 0; i < chips; i++) { const r = Math.floor(i / per), c = i % per, x = cx0 + c * (cw + gx), y = r ? 22 : -22 - ch;
+    const on = litAt !== null && lt >= litAt + i * 0.09, g = on ? clamp((lt - litAt - i * 0.09) / 0.15) : 0;
+    ctx.fillStyle = '#D7D9DD'; for (let j = 0; j < 6; j++) { const yy = y + 10 + j * 15; ctx.beginPath(); ctx.arc(x - 3, yy, 4.2, 0, 2 * Math.PI - 1e-4); ctx.arc(x + cw + 3, yy, 4.2, 0, 2 * Math.PI - 1e-4); ctx.fill(); } // solder
+    ctx.save(); if (g > 0) { ctx.shadowColor = C.mari; ctx.shadowBlur = 22 * g; }
+    box(ctx, x, y, cw, ch, 6, g > 0 ? `rgb(${Math.round(lerp(47, 255, g))},${Math.round(lerp(44, 178, g))},${Math.round(lerp(42, 36, g))})` : C.inkSoft, 4); ctx.restore();
+    ctx.fillStyle = 'rgba(255,255,255,0.16)'; ctx.fillRect(x + 6, y + 6, cw - 12, ch * 0.22); ctx.beginPath(); ctx.arc(x + 12, y + ch - 12, 4, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = C.stone; ctx.fill(); // pin-1 dot
+    if (g > 0 && lt - litAt - i * 0.09 < 0.3) { ctx.save(); ctx.translate(x + cw / 2, y + ch / 2); K.burst(ctx, lt, litAt + i * 0.09, { n: 6, r0: 20, r1: 80, size: 5, col: C.mari, seed: i }); ctx.restore(); } }
+  brd(); ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke(); K.sheen(ctx, brd, x0, y0, bw, bh, lt, { every: 3.4, a: 0.22, phase: 0.8 - t0 });
+  if (lockAt !== null && lt >= lockAt) { const le = spr(lt - lockAt, 13, 0.45), sw = 0.25 * Math.exp(-(lt - lockAt) * 4) * Math.sin((lt - lockAt) * 14);
+    ctx.save(); ctx.translate(cx0 + (per * (cw + gx) - gx) / 2, lerp(-300, 0, clamp(le)) + 10); ctx.rotate(sw); ctx.globalAlpha *= clamp(le * 3); ctx.shadowColor = 'rgba(21,19,18,0.3)'; ctx.shadowBlur = 20; ctx.shadowOffsetY = 8; K.padlock(ctx, 1.25); ctx.restore();
+    if (lt - lockAt < 0.4) { ctx.save(); ctx.translate(cx0 + (per * (cw + gx) - gx) / 2, 10); K.burst(ctx, lt, lockAt + 0.12, { n: 10, r0: 70, r1: 220, size: 8, col: C.ink, seed: 7 }); ctx.restore(); }
+    if (slot) { const st = lockAt + 0.35; if (lt >= st) { const se = spr(lt - st, 15, 0.6), sy = bh / 2 + 70; ctx.save(); ctx.globalAlpha *= clamp((lt - st) / 0.15); ctx.translate(0, sy + (1 - se) * 30);
+      ctx.setLineDash([16, 12]); rr(ctx, -240, -26, 480, 52, 10); ctx.lineWidth = 6; ctx.strokeStyle = C.stone; ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = 'rgba(140,132,124,0.35)'; for (let i = 0; i < 24; i++) if (i !== 9) ctx.fillRect(-218 + i * 18, -10, 9, 20); // empty slot pins
+      ctx.restore();
+      ctx.save(); ctx.translate(0, sy); ctx.scale(0.5, 0.5); K.crossMark(ctx, lt, st + 0.25); ctx.restore(); } } }
+  if (label) tagPill(ctx, label, 0, bh / 2 + (lockAt !== null && slot ? 190 : 80), 54, lt, (lockAt ?? litAt ?? t0) + 0.2);
+  ctx.restore();
+}
+function ramStickOld(ctx, lt, t0, n = 4) { // sticks drop in one by one and stack; v2: spring drop with bounce, gold traces, SMD row, chip highlights, notch gap, sheen per stick
   for (let k = 0; k < n; k++) { const tk = t0 + k * 0.12; if (lt < tk) continue;
     const e = spr(lt - tk, 16, 0.55), y = lerp(-200, 0, e) + k * 92 - (n - 1) * 46;
     ctx.save(); ctx.globalAlpha *= clamp(e * 2); ctx.translate(0, y);
@@ -78,14 +117,59 @@ function fan(ctx, lt, t0, { spinAt, ring = false, label = '' } = {}) { // v2 (20
   if (label) { font(ctx, 60, 'head'); ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(label, 0, 250); }
   ctx.restore();
 }
-function miniPc(ctx, lt, t0) { // generic unbranded mini PC: flat box, top face, dot grille, power button
-  ctx.save(); if (!enter(ctx, lt, t0)) { ctx.restore(); return; }
-  ctx.beginPath(); ctx.moveTo(-200, -70); ctx.lineTo(-150, -130); ctx.lineTo(250, -130); ctx.lineTo(200, -70); ctx.closePath(); ctx.fillStyle = '#D9D4CE'; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(200, -70); ctx.lineTo(250, -130); ctx.lineTo(250, 30); ctx.lineTo(200, 90); ctx.closePath(); ctx.fillStyle = C.stone; ctx.fill(); ctx.stroke();
-  box(ctx, -200, -70, 400, 160, 10, '#C9C3BC', 8);
-  ctx.fillStyle = C.stone; for (let i = 0; i < 14; i++) for (let j = 0; j < 4; j++) ctx.fillRect(-176 + i * 22, -44 + j * 26, 10, 10);
-  ctx.beginPath(); ctx.arc(160, 10, 16, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = C.paper; ctx.fill(); ctx.lineWidth = 5; ctx.stroke();
-  ctx.restore();
+const tagPill = (ctx, text, x, y, px, lt, t0) => { if (!text || lt < t0) return; const e = spr(lt - t0, 16, 0.55); font(ctx, px, 'head'); const w = ctx.measureText(text).width + px * 1.1, h = px * 1.5;
+  ctx.save(); ctx.globalAlpha *= clamp(e * 1.6); ctx.translate(x, y + (1 - e) * 18); ctx.scale(lerp(0.7, 1, e), lerp(0.7, 1, e)); K.pill2(ctx, -w / 2, -h / 2, w, h, C.ink, { lt, t0 });
+  font(ctx, px, 'head'); ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 0, 2); ctx.restore(); };
+const SKY = '#7CC4FF';
+function slimBox(ctx, lt, { led = 0, ledCol = SKY, glow = 0, seed = 0 } = {}) { // v2 low-profile mini PC, 3/4 front view: (0,0) = front-face centre, front 520×144, top face 64 px deep
+  const w = 520, h = 144, dx = 58, dy = -58, x0 = -w / 2, y0 = -h / 2;
+  const top = () => { ctx.beginPath(); ctx.moveTo(x0 + 10, y0); ctx.lineTo(x0 + dx + 10, y0 + dy); ctx.lineTo(x0 + w + dx - 10, y0 + dy); ctx.lineTo(x0 + w - 10, y0); ctx.closePath(); };
+  top(); ctx.fillStyle = '#5E5E66'; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.lineJoin = 'round'; ctx.stroke();
+  ctx.save(); top(); ctx.clip(); ctx.fillStyle = 'rgba(255,255,255,0.10)'; ctx.fillRect(x0, y0 + dy, w + dx, -dy * 0.45); ctx.restore(); // brushed top highlight
+  ctx.beginPath(); ctx.moveTo(x0 + w - 10, y0); ctx.lineTo(x0 + w + dx - 10, y0 + dy); ctx.lineTo(x0 + w + dx - 10, y0 + dy + h - 14); ctx.lineTo(x0 + w - 10, y0 + h); ctx.closePath(); ctx.fillStyle = '#34343A'; ctx.fill(); ctx.stroke(); // side
+  ctx.fillStyle = 'rgba(0,0,0,0.35)'; for (let i = 0; i < 5; i++) for (let j = 0; j < 3; j++) { ctx.beginPath(); ctx.arc(x0 + w + 6 + i * 9 + j * 3, y0 + 18 + j * 30 - i * 9 + 30, 2.6, 0, 2 * Math.PI - 1e-4); ctx.fill(); } // side perforation
+  const front = () => rr(ctx, x0, y0, w, h, 18);
+  front(); ctx.fillStyle = '#46464D'; ctx.fill(); K.hilite(ctx, front, x0, y0, w, h, { top: 0.3, a: 0.14, shade: 0.16 });
+  for (let i = 0; i < 4; i++) { const sy = y0 + 22 + i * 24; rr(ctx, x0 + 26, sy, w * 0.78, 13, 6.5); ctx.fillStyle = '#1E1E22'; ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,0.13)'; ctx.fillRect(x0 + 32, sy + 11, w * 0.78 - 12, 2); } // grille slats
+  ctx.fillStyle = '#1E1E22'; rr(ctx, x0 + w - 78, y0 + 96, 18, 9, 3); ctx.fill(); rr(ctx, x0 + w - 54, y0 + 96, 18, 9, 3); ctx.fill(); // front ports
+  ctx.beginPath(); ctx.arc(x0 + w - 24, y0 + 100, 7, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = led > 0.5 ? ledCol : '#2A2A2F'; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = C.ink; ctx.stroke(); // power button
+  const ly = y0 + h - 18; rr(ctx, x0 + 26, ly, w * 0.78, 6, 3); ctx.fillStyle = '#26262B'; ctx.fill(); // LED strip
+  if (led > 0) { const lw = w * 0.78 * clamp(led); ctx.save(); ctx.shadowColor = ledCol; ctx.shadowBlur = 18 + 14 * glow; rr(ctx, x0 + 26, ly, lw, 6, 3); ctx.fillStyle = ledCol; ctx.fill(); ctx.restore(); }
+  front(); ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke();
+  K.sheen(ctx, front, x0, y0, w, h, lt, { every: 3.2, a: 0.22, phase: 0.6 + seed });
+}
+// miniPc v2 (sow049): default = old generic box; `slim` = low-profile box (front 520×144, grille slats, LED strip that lights at
+// `ledAt` marigold → sky); `stack` n = n slim boxes drop one by one (`every` s) and stack with a squash on landing; `clusterAt` =
+// glowing cables draw down the right side between them and a pulse runs through all n (their LEDs flash as it passes); `label` pill under it.
+function miniPc(ctx, lt, t0, { slim = false, stack = 0, ledAt = null, clusterAt = null, every = 0.24, label = '' } = {}) {
+  if (!slim && !stack) { ctx.save(); if (!enter(ctx, lt, t0)) { ctx.restore(); return; }
+    ctx.beginPath(); ctx.moveTo(-200, -70); ctx.lineTo(-150, -130); ctx.lineTo(250, -130); ctx.lineTo(200, -70); ctx.closePath(); ctx.fillStyle = '#D9D4CE'; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(200, -70); ctx.lineTo(250, -130); ctx.lineTo(250, 30); ctx.lineTo(200, 90); ctx.closePath(); ctx.fillStyle = C.stone; ctx.fill(); ctx.stroke();
+    box(ctx, -200, -70, 400, 160, 10, '#C9C3BC', 8);
+    ctx.fillStyle = C.stone; for (let i = 0; i < 14; i++) for (let j = 0; j < 4; j++) ctx.fillRect(-176 + i * 22, -44 + j * 26, 10, 10);
+    ctx.beginPath(); ctx.arc(160, 10, 16, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = C.paper; ctx.fill(); ctx.lineWidth = 5; ctx.stroke();
+    ctx.restore(); return; }
+  if (lt < t0) return;
+  const n = Math.max(1, stack || 1), pitch = 150, base = (n - 1) * pitch / 2; // (0,0) = centre of the stack's fronts
+  const ledT = k => { const a = ledAt === null ? null : ledAt + k * 0.08; return a === null || lt < a ? 0 : clamp((lt - a) / 0.35); };
+  const pulseY = clusterAt === null || lt < clusterAt + 0.5 ? null : ((lt - clusterAt - 0.5) % 1.1) / 1.1; // 0 top → 1 bottom
+  ctx.save(); ctx.globalAlpha *= 0.2; ctx.fillStyle = C.ink; ctx.beginPath(); ctx.ellipse(28, base + 86, 330, 16, 0, 0, 2 * Math.PI - 1e-4); ctx.fill(); ctx.restore(); // contact shadow
+  for (let k = 0; k < n; k++) { const tk = t0 + k * every; if (lt < tk) continue; const yk = base - k * pitch; // k = 0 bottom box, drawn first
+    const f = clamp((lt - tk) / 0.28), fall = easeIn(f), land = lt - tk - 0.28, sq = land > 0 ? 0.07 * Math.exp(-land * 12) * Math.cos(land * 30) : 0;
+    ctx.save(); ctx.globalAlpha *= clamp(f * 3); ctx.translate(0, lerp(yk - 260, yk, fall) + 72); ctx.scale(1 + sq, 1 - sq); ctx.translate(0, -72);
+    const lit = pulseY !== null && Math.abs(pulseY - (n - 1 - k + 0.5) / n) < 0.5 / n;
+    const lc = ledAt === null ? SKY : (ltk => ltk < 0.5 ? C.mari : SKY)(lt - (ledAt + k * 0.08));
+    slimBox(ctx, lt, { led: Math.max(ledT(k), lit ? 1 : 0), ledCol: lit ? C.mari : lc, glow: lit ? 1 : 0, seed: k * 0.37 });
+    ctx.restore();
+    if (land > 0 && land < 0.3) { ctx.save(); ctx.translate(0, yk + 72); K.burst(ctx, lt, tk + 0.28, { n: 8, r0: 40, r1: 300, size: 7, col: C.stone, seed: k + 3 }); ctx.restore(); } }
+  if (clusterAt !== null && lt >= clusterAt && n > 1) { // cables down the right side, box k → k+1, then the pulse
+    const p = clamp((lt - clusterAt) / 0.45);
+    for (let k = 0; k < n - 1; k++) { const ya = base - k * pitch + 20, yb = ya - pitch, xr = 318, seg = clamp(p * (n - 1) - k); if (seg <= 0) continue;
+      const path = () => { ctx.beginPath(); ctx.moveTo(xr - 8, ya); ctx.bezierCurveTo(xr + 80, ya - 10, xr + 80, yb + 10, xr - 8, yb); };
+      ctx.save(); ctx.lineCap = 'round'; ctx.setLineDash([400 * seg, 400]); path(); ctx.lineWidth = 15; ctx.strokeStyle = C.ink; ctx.stroke(); path(); ctx.lineWidth = 7; ctx.strokeStyle = C.mari; ctx.shadowColor = C.mari; ctx.shadowBlur = 16; ctx.stroke(); ctx.restore();
+      ctx.fillStyle = C.ink; for (const yy of [ya, yb]) { rr(ctx, xr - 18, yy - 9, 22, 18, 4); ctx.fill(); } }
+    if (pulseY !== null) { const yy = base + 20 - pulseY * (n - 1) * pitch; ctx.save(); ctx.shadowColor = C.mari; ctx.shadowBlur = 26; ctx.beginPath(); ctx.arc(318 + 60 * Math.sin(Math.PI * ((pulseY * (n - 1)) % 1)), yy, 13, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = C.mari; ctx.stroke(); ctx.restore(); } }
+  if (label) tagPill(ctx, label, 0, base + 160, 56, lt, (clusterAt ?? (t0 + n * every)) + 0.15);
 }
 function consoleTower(ctx, lt, t0, dark) { // generic unbranded games console: tall body, vent slots, power light, stand
   ctx.save(); if (!enter(ctx, lt, t0)) { ctx.restore(); return; }
@@ -122,11 +206,17 @@ function ssd(ctx, lt, t0, { hotAt, label = '' } = {}) { // M.2 2280 SSD v2 (2026
   if (label) { font(ctx, 60, 'head'); ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(label, 0, 160); }
   ctx.restore();
 }
-function coreGrid(ctx, lt, t0, fillAt, { cols = 40, rows = 24, w = 520, h = 320, col = C.mari } = {}) { // tiny core cells sweep-fill left→right from fillAt
-  if (lt < t0) return; const a = clamp((lt - t0) / 0.2), cw = w / cols, ch = h / rows;
+function coreGrid(ctx, lt, t0, fillAt, { cols = 40, rows = 24, w = 520, h = 320, col = C.mari, keep = 0, offAt = null } = {}) { // tiny core cells sweep-fill left→right from fillAt; v2 (sow049): big cells (≤ 8 cols) get a bevel, highlight + burst when lit; `keep` k + `offAt` = from offAt every cell after the first k (row-major) switches off and greys, dashed (e.g. "8 of 16 cores")
+  if (lt < t0) return; const a = clamp((lt - t0) / 0.2), cw = w / cols, ch = h / rows, big = cols <= 8;
   ctx.save(); ctx.globalAlpha = a; box(ctx, -w / 2 - 14, -h / 2 - 14, w + 28, h + 28, 14, C.inkSoft, 7);
-  for (let i = 0; i < cols; i++) { const on = lt > fillAt + (i / cols) * 0.8 + ((i * 7919) % 13) * 0.004;
-    for (let j = 0; j < rows; j++) { ctx.fillStyle = on ? ((i + j * 3) % 11 ? col : C.paper) : C.inkLine; ctx.fillRect(-w / 2 + i * cw + 1, -h / 2 + j * ch + 1, cw - 2, ch - 2); } }
+  for (let i = 0; i < cols; i++) { const tOn = fillAt + (i / cols) * 0.8 + ((i * 7919) % 13) * 0.004, on = lt > tOn;
+    for (let j = 0; j < rows; j++) { const idx = j * cols + i, off = keep && offAt !== null && lt > offAt + (idx - keep) * 0.04 && idx >= keep;
+      const x = -w / 2 + i * cw + (big ? 5 : 1), y = -h / 2 + j * ch + (big ? 5 : 1), cw2 = cw - (big ? 10 : 2), ch2 = ch - (big ? 10 : 2);
+      if (!big) { ctx.fillStyle = on && !off ? ((i + j * 3) % 11 ? col : C.paper) : C.inkLine; ctx.fillRect(x, y, cw2, ch2); continue; }
+      rr(ctx, x, y, cw2, ch2, 8); ctx.fillStyle = off ? '#5A544F' : on ? col : C.inkLine; ctx.fill();
+      if (on && !off) { ctx.fillStyle = 'rgba(255,255,255,0.32)'; ctx.fillRect(x + 6, y + 5, cw2 - 12, ch2 * 0.22); ctx.fillStyle = 'rgba(21,19,18,0.16)'; ctx.fillRect(x + 4, y + ch2 * 0.8, cw2 - 8, ch2 * 0.14);
+        if (lt - tOn < 0.3) { ctx.save(); ctx.translate(x + cw2 / 2, y + ch2 / 2); K.burst(ctx, lt, tOn, { n: 5, r0: 10, r1: cw * 0.7, size: 5, col: '#FFFFFF', seed: idx }); ctx.restore(); } }
+      if (off) { ctx.save(); ctx.setLineDash([8, 7]); rr(ctx, x + 4, y + 4, cw2 - 8, ch2 - 8, 6); ctx.lineWidth = 3; ctx.strokeStyle = C.stone; ctx.stroke(); ctx.restore(); } } }
   ctx.restore();
 }
 function gpuCard(ctx, lt, t0, { label = '', spinAt, glowAt, plug = true } = {}) { // v2 (2026-12-09): drop shadow, backplate edge with screws, shroud highlight/shade + sheen, heatsink fin stack between the fans, 16-pin power plug with cable, PCB edge with SMD row, gold PCIe fingers with sheen; fans idle slowly, spin up at `spinAt` (blur disc + ghost blades when fast); `glowAt` lights a marigold light bar along the top
@@ -215,5 +305,5 @@ function sharedPool(ctx, lt, t0, { level = 1, fillAt, label = '', split = false,
   if (label) { font(ctx, 64, 'head'); ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(label, 0, 340); }
   ctx.restore();
 }
-Object.assign(K, { chipDie, ramStick, fan, miniPc, consoleTower, ssd, coreGrid, gpuCard, dualTileChip, sharedPool });
+Object.assign(K, { chipDie, ramStick, fan, miniPc, slimBox, consoleTower, ssd, coreGrid, gpuCard, dualTileChip, sharedPool });
 };
