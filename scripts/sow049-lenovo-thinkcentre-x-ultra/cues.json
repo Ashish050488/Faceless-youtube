@@ -1,0 +1,149 @@
+{
+ "id": "sow049-lenovo-thinkcentre-x-ultra",
+ "format": "short",
+ "export": "PRODUCTION_SPEC §6 (1080×1920, ≤ 20 MB)",
+ "rules": "PRODUCTION_SPEC §1/§3/§9/§10; brand palette (state/brand.md); 1–3 words on screen; a detailed 2-D object in every shot; watermark below content; logo end card; audio LOCKED. Length 45–55 s, HARD CAP 58 s. Never upscale images beyond native (A 5000×3000, B 7680×4320; C–F ≈ 1000 px → keep ≤ 60 % frame width). Draw no Lenovo/AMD logo (plain text 'Lenovo'). Prices always '£3,199.99 · Lenovo UK, 16 Dec 2026' (EU '€3,259 DE' only as fine print). Never show 'US', 'India', a top-model price, or rival prices as exact current prices (rival bars = 'launch price').",
+ "numbers_shown": [
+  "2\"",
+  "7.2\"",
+  "16 cores",
+  "128 GB",
+  "×4",
+  "£3,199.99",
+  "8 cores",
+  "£2,016",
+  "45/100",
+  "+£1,184"
+ ],
+ "official_clips": "none (no downloadable official product film; stills only)",
+ "palette_for_this_video": "sky for hook/question/score; paper for the three numbers; lavender for the price; blush for THE CATCH; sky for WRECK landing",
+ "assets": "assets_sources.md (A press LED close-up 5000×3000 = hero; B press stack of four 7680×4320; C front, D rear ports, E 3/4 top, F exploded fan — store images ~1000 px)",
+ "new_objects": "UPGRADE miniPc v2 (compute.js, update OBJECTS.md): `slim` low-profile box (w:h ≈ 3.6:1) with horizontal grille slats + thin LED strip (`ledAt` lights marigold→sky); `stack: n` = n boxes drop one by one and stack (squash on land), then `clusterAt`: glowing cables draw between them and a 'pulse' runs through all four, label pill under the stack. UPGRADE ramStick v2: `soldered: true` = chips sit flat ON a board (no gold contacts, little solder blobs at each chip), `lockAt` = a padlock snaps on + an empty dashed 'slot' outline with crossMark (no upgrade). Reuse: ruler (inches mode, `unit: 'in'`), coreGrid (16 cells), chipDie, priceTag (reveal), bars (+bracket), progressPips, finePrint, pill, fingerTap, scoreTable, questionStamp, crossMark, billStack.",
+ "scenes": [
+  {
+   "n": 1,
+   "anchor": "This Lenovo PC is two inches tall.",
+   "bg": "sky",
+   "image": "A centre, 90% width (≤ native), crop black + AMD mark, slow scale 1.00→1.04",
+   "object": "ruler (unit in) rises vertically beside the box's front edge, a marigold bracket snaps to the box height → pill '2\"'",
+   "text": "2 INCHES",
+   "sfx": "ruler slide + snap",
+   "note": "frame 0 = 9:16 poster (A big + '2 INCHES… £3,200?' + questionStamp), held 6–8 frames"
+  },
+  {
+   "n": 2,
+   "anchor": "Guess the price!",
+   "bg": "sky",
+   "image": "A 70% centre",
+   "object": "priceTag swings in on a string from the box's top edge showing '?' (reveal later in scene 8)",
+   "text": "PRICE?",
+   "sfx": "tag swing"
+  },
+  {
+   "n": 3,
+   "anchor": "Three numbers, then one catch.",
+   "bg": "sky",
+   "image": "A small 35% top",
+   "object": "progressPips 3 marigold (numbers) + 1 red '?' (catch); pinned top through scenes 4–10",
+   "text": "3 + 1",
+   "sfx": "tick ×4"
+  },
+  {
+   "n": 4,
+   "anchor": "Wait. Up to sixteen cores, in a seven-inch box?",
+   "bg": "paper",
+   "image": "C 55% top (≤ native)",
+   "object": "coreGrid 4×4 sweep-fills to '16'; ruler (in) slides under C and stops at 7.2; finePrint 'Ryzen AI Max+ PRO 495 · 183 × 183 × 51 mm'",
+   "text": "16 CORES",
+   "sfx": "tick roll + ding",
+   "pip": 1
+  },
+  {
+   "n": 5,
+   "anchor": "Plus up to a hundred twenty-eight gigs of memory.",
+   "bg": "paper",
+   "image": "F 45% top (≤ native)",
+   "object": "ramStick v2 soldered: 8 chips light up one by one on a board, counter rolls 0→128 GB",
+   "text": "128 GB",
+   "sfx": "click ×8 + ding",
+   "pip": 2
+  },
+  {
+   "n": 6,
+   "anchor": "And you can stack four into one AI cluster!",
+   "bg": "paper",
+   "image": "B 85% centre (crop to the stack + monitor, ≤ native)",
+   "object": "miniPc v2 slim stack:4 drops beside/over B, then clusterAt: cables glow, a pulse runs through all four; pill '×4'",
+   "text": "×4 CLUSTER",
+   "sfx": "thud ×4 + power hum",
+   "pip": 3
+  },
+  {
+   "n": 7,
+   "anchor": "Quick, follow for one honest verdict a day.",
+   "bg": "sky",
+   "image": "A small 40% centre",
+   "object": "pill 'FOLLOW' with fingerTap; speechBubble '1 verdict / day'",
+   "text": "FOLLOW",
+   "sfx": "pop"
+  },
+  {
+   "n": 8,
+   "anchor": "Ready? Three thousand two hundred pounds, for eight cores!",
+   "bg": "lavender",
+   "image": "E 50% top (≤ native)",
+   "object": "priceTag reveal: '?' slot-rolls to '£3,199.99'; billStack n=4 drops under it; coreGrid shrinks to 8 lit cells (8 of 16, rest dim); finePrint 'Lenovo UK, 16 Dec 2026 · €3,259 DE · 64 GB / 1 TB · incl. VAT'",
+   "text": "£3,199.99",
+   "sfx": "slot roll + ka-ching"
+  },
+  {
+   "n": 9,
+   "anchor": "Here's the catch. The memory's soldered, so you can't upgrade it.",
+   "bg": "blush",
+   "image": "D 45% top (≤ native)",
+   "object": "ramStick v2 soldered lockAt: padlock snaps on; dashed empty slot + crossMark; finePrint 'Lenovo PSREF: soldered, not upgradable'",
+   "text": "NO UPGRADE",
+   "sfx": "lock clunk",
+   "pip": 4
+  },
+  {
+   "n": 10,
+   "anchor": "And rivals with this chip family launched for way less.",
+   "bg": "blush",
+   "image": "none",
+   "object": "bars (same market, same currency): Lenovo X Ultra '£3,199.99' (8 cores, 64 GB) vs HP Z2 Mini G1a '£2,016' (16 cores, 64 GB) — plain text names, generic miniPc icons, no logos; bracket HP→Lenovo '+£1,184'; finePrint 'UK prices incl. VAT · HP = launch price (2025)'",
+   "text": "WAY LESS",
+   "sfx": "thud + whoosh"
+  },
+  {
+   "n": 11,
+   "anchor": "By our score, forty-five out of a hundred. It's a wreck.",
+   "bg": "sky",
+   "image": "A 45% top",
+   "object": "scoreTable rows fill (price 0, claim 12, new 8, fix 7, catch 8, buy 10) → total '45/100'; k falls (WRECK end mark per brand)",
+   "text": "45/100 WRECK",
+   "sfx": "tally + fall"
+  },
+  {
+   "n": 12,
+   "anchor": "It's only for offices that need Lenovo's security tools.",
+   "bg": "paper",
+   "image": "B 60% centre",
+   "object": "shield outline (drawn, no ThinkShield logo) locks over the stack; pill 'OFFICES'; finePrint 'ThinkShield · AMD PRO · DASH'",
+   "text": "OFFICES ONLY",
+   "sfx": "whoosh + ding"
+  },
+  {
+   "n": 13,
+   "anchor": "Be honest. Would you pay that for this tiny box?",
+   "bg": "sky",
+   "image": "A 85% centre (loops back to the poster look)",
+   "object": "questionStamp + priceTag '£3,199.99' swinging; speechBubble 'yes / no?'",
+   "text": "WOULD YOU?",
+   "sfx": "pop",
+   "note": "end card: SPEC SCORE 45 · WRECK + logo; last frame loops to the poster"
+  }
+ ],
+ "thumbnail": "1280×720 + 9:16 poster: A (X Ultra front 3/4 with LED strip, whole box) BIG, centred under the words, filling the frame to the bottom (no empty band; ≤ native px; crop black bg rather than shrink); words: '2 INCHES… £3,200?' HUGE (title says it's a 2-inch PC — thumb adds the price shock); number pill: '£3,199.99'; emotion object: questionStamp + a ruler bracket on the box height; readable at 168×94. Poster B: B stack of four + '×4 = ?'.",
+ "credits": "Images: Lenovo. Sources: Lenovo (PSREF, UK/DE/IE stores, press release), Notebookcheck, HP UK via Notebookcheck/TweakTown, heise, PC Games Hardware."
+}
