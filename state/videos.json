@@ -1011,5 +1011,18 @@
   "seconds": 51.3,
   "comment_posted": true,
   "reel_requested": true
+ },
+ {
+  "slug": "sow050-lg-g6-rtings-test-pattern",
+  "format": "short",
+  "slot": "day",
+  "for_date": "2026-12-17",
+  "scripted_at": "2026-12-17T05:24Z",
+  "status": "scripted",
+  "title": "LG's $2,000 TV Could SPOT a Reviewer's Test 😳",
+  "category": "core",
+  "subniche": null,
+  "price": "$1,999.99 LG.com US, 65\" (17 Dec 2026)",
+  "verdict": "SPEC 61"
  }
 ]
