@@ -2285,5 +2285,21 @@
       "image": "official product screenshot",
       "cta": "would you turn it off?"
     }
+  },
+  {
+    "date": "2026-12-17",
+    "slot": "reel",
+    "posted_at": "~6:45 PM IST",
+    "type": "reel_crosspost",
+    "category": "TVs",
+    "topic": "LG G6 OLED firmware named RTINGS judder test; LG 1 Dec fix; 61/100 SPEC; $1,999.99 65in",
+    "company": "LG",
+    "youtube_id": "LWapc-TQAws",
+    "youtube_url": "https://youtube.com/shorts/LWapc-TQAws",
+    "status": "published",
+    "permalink": "https://www.instagram.com/reel/DhDQnRjhyLP/",
+    "postId": "f76fb0ae-382a-42cf-b5fb-eb8ec90e9ed5",
+    "platformPostId": "17892494796485131",
+    "notes": "Posted via vidiq_video_upload (YouTube import) + draft_create isAiGenerated=true, since vidiq_instagram_publish_reel is missing"
   }
 ]
