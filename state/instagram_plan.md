@@ -77,6 +77,7 @@ After 3 weeks, re-weight formats and slot times by saves + shares per reach (vid
 - Never: black backgrounds, password/browser logins to Instagram (bot login, ban risk; owner offered — declined), music
   (API can't; suggest a track and the owner adds it in the app), Reels (script session cross-posts Shorts).
 - Coordination: the script session (session_01L2u12EcPjN9Ak5KYWXRbbm) posts YouTube Shorts as Reels. Don't post Reels.
+- Reel fallback (17 Dec 2026): if vidiq_instagram_publish_reel is missing, use vidiq_video_upload(url=YouTube Shorts link) → job_poll → uploadId → vidiq_social_post_draft_create(media video, isAiGenerated true) → publish → post_status. Same AI label.
   When it relays "owner rules", confirm with the owner if they conflict with what the owner told this chat.
 - Shell: removing globs after `cd` is blocked by a safety check; just overwrite outputs instead.
 - Photos of people: never in the wide 900×580 card (faces get cut). Use `"portrait": true` on fact slides (tall card,

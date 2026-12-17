@@ -2301,5 +2301,21 @@
     "postId": "f76fb0ae-382a-42cf-b5fb-eb8ec90e9ed5",
     "platformPostId": "17892494796485131",
     "notes": "Posted via vidiq_video_upload (YouTube import) + draft_create isAiGenerated=true, since vidiq_instagram_publish_reel is missing"
+  },
+  {
+    "date": "2026-12-17",
+    "slot": "reel",
+    "posted_at": "~7:48 PM IST",
+    "type": "reel_crosspost",
+    "category": "PCs (mini PC)",
+    "topic": "Lenovo ThinkCentre X Ultra mini PC from £3,199.99; 45/100 WRECK (handed off 16 Dec, delayed by missing Reel tool)",
+    "company": "Lenovo",
+    "youtube_id": "JNhN8DE5e9M",
+    "youtube_url": "https://youtube.com/shorts/JNhN8DE5e9M",
+    "status": "published",
+    "permalink": "https://www.instagram.com/reel/DhDXqvOxbaz/",
+    "postId": "f9040387-8d4f-4b55-8249-39c5043a9ffa",
+    "platformPostId": "18477913696139996",
+    "notes": "Posted via vidiq_video_upload (YouTube import) + draft_create isAiGenerated=true"
   }
 ]
