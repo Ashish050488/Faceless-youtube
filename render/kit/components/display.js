@@ -11,7 +11,9 @@ const fadeIn = (lt, t0, d = 0.15) => clamp((lt - t0) / d);
 const txt = (ctx, t, x, y, px, col, a = 1) => { ctx.save(); ctx.globalAlpha *= a; font(ctx, px, 'head'); ctx.fillStyle = col; ctx.textAlign = 'center'; ctx.fillText(t, x, y); ctx.restore(); }; // local (K.label's side-margin fit assumes page coords)
 const SUB = ['#E5484D', '#30A46C', '#3E63DD'];
 
-function frameStrip(ctx, lt, t0, { w = 900, hz = 1100, label = '', n = 4, k = 0.32, hzTo = null, slowAt = null, labelTo = null, mark = '', markAt = null } = {}) {
+function frameStrip(ctx, lt, t0, { w = 900, hz = 1100, label = '', n = 4, k = 0.32, hzTo = null, slowAt = null, labelTo = null, mark = '', markAt = null, uneven = null, unevenAt = null } = {}) {
+  // v4 (sow050): `uneven` cadence (e.g. [3,2,3,2,2] = 25 fps on a 60 Hz signal) + `unevenAt`: cells morph from even widths to
+  // widths ∝ the cadence over 0.4 s, the strip steps (judder), odd cells turn pale wreck and a wreck frame rings the strip.
   // v3 (sow046): `mark` + `markAt`: an ember dimension bracket over one frame cell (end ticks, arrow heads) with a pill ("14 ms" = time per frame)
   if (mark && markAt !== null && lt >= markAt) { const cw = (w - 40) / n, p = easeOut(prog(lt, markAt, markAt + 0.4)), y = -125 - 46, hw = cw / 2 * p; ctx.save(); ctx.strokeStyle = C.ember; ctx.fillStyle = C.ember; ctx.lineWidth = 6; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(-hw, y); ctx.lineTo(hw, y); ctx.moveTo(-cw / 2, y - 18); ctx.lineTo(-cw / 2, y + 18); ctx.moveTo(cw / 2, y - 18); ctx.lineTo(cw / 2, y + 18); ctx.stroke();
@@ -30,19 +32,22 @@ function frameStrip(ctx, lt, t0, { w = 900, hz = 1100, label = '', n = 4, k = 0.
   ctx.shadowColor = 'rgba(21,19,18,0.18)'; ctx.shadowBlur = 26; ctx.shadowOffsetY = 10;
   rr(ctx, -w / 2, -h / 2, w, h, 22); ctx.fillStyle = C.ink; ctx.fill(); ctx.shadowColor = 'transparent';
   ctx.save(); rr(ctx, -w / 2, -h / 2, w, h, 22); ctx.clip();
-  const step = slow && u >= D ? Math.floor(pos / (cw / 2)) * (cw / 2) : pos; // stutter: low rate = visible steps
-  const off = step % cw;
-  for (let kk = -1; kk <= n + 1; kk++) { const x = -w / 2 + 20 + kk * cw - off; // sprocket holes, then the frame cell
+  const un = uneven && unevenAt !== null && lt >= unevenAt, um = un ? easeOut(prog(lt, unevenAt, unevenAt + 0.4)) : 0;
+  const step = (slow && u >= D) || un ? Math.floor(pos / (cw / 2)) * (cw / 2) : pos; // stutter: low rate = visible steps
+  const cells = []; if (un) { const mean = uneven.reduce((x, y) => x + y, 0) / uneven.length, per = cw * uneven.length; let x = -w / 2 + 20 - (step % per) - per;
+    for (let i = 0; x < w / 2 + cw; i++) { const ci = lerp(cw, cw * uneven[i % uneven.length] / mean, um); cells.push([x, ci, i]); x += ci; } }
+  else { const off = step % cw; for (let kk = -1; kk <= n + 1; kk++) cells.push([-w / 2 + 20 + kk * cw - off, cw, kk]); }
+  for (const [x, cw, kk] of cells) { // sprocket holes, then the frame cell
     for (const yy of [-h / 2 + 14, h / 2 - 34]) for (let j = 0; j < 3; j++) { rr(ctx, x + 14 + j * (cw / 3), yy, cw / 3 - 26, 20, 5); ctx.fillStyle = C.paper; ctx.fill(); }
     if (!slow && sp > 150) { ctx.save(); ctx.globalAlpha *= Math.min(0.35, sp / 1500); rr(ctx, x + 8 + 26, -h / 2 + 58, cw - 16, h - 116, 10); ctx.fillStyle = C.mari; ctx.fill(); ctx.restore(); } // motion streak
-    rr(ctx, x + 8, -h / 2 + 50, cw - 16, h - 100, 10); ctx.fillStyle = kk % 2 ? '#FFE2A8' : C.mari; ctx.fill();
+    rr(ctx, x + 8, -h / 2 + 50, cw - 16, h - 100, 10); ctx.fillStyle = kk % 2 ? (un ? '#F6C2BF' : '#FFE2A8') : C.mari; ctx.fill();
     ctx.lineWidth = 4; ctx.strokeStyle = C.ink; ctx.stroke();
     if (label) { font(ctx, 44, 'head'); const tw = ctx.measureText(label).width / 2 + 4, lx = x + cw / 2; if (lx - tw < -w / 2 || lx + tw > w / 2) continue; // only labels fully inside the strip (clip would hide the rest)
       const lb = slow && labelTo !== null ? 1 + 0.25 * Math.exp(-(lt - slowAt) * 7) * Math.cos((lt - slowAt) * 16) : 1; ctx.save(); ctx.translate(x + cw / 2, 2); ctx.scale(lb, 2 - lb); ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(label, 0, 0); ctx.restore(); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; }
   }
   ctx.restore();
   rr(ctx, -w / 2, -h / 2, w, h, 22); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
-  if (slow) { ctx.save(); ctx.globalAlpha *= easeOut(prog(lt, slowAt, slowAt + 0.3)); rr(ctx, -w / 2 - 10, -h / 2 - 10, w + 20, h + 20, 28); ctx.lineWidth = 8; ctx.strokeStyle = C.wreck; ctx.stroke(); ctx.restore(); }
+  if (slow || un) { ctx.save(); ctx.globalAlpha *= easeOut(prog(lt, un ? unevenAt : slowAt, (un ? unevenAt : slowAt) + 0.3)); rr(ctx, -w / 2 - 10, -h / 2 - 10, w + 20, h + 20, 28); ctx.lineWidth = 8; ctx.strokeStyle = C.wreck; ctx.stroke(); ctx.restore(); }
   ctx.restore();
 }
 

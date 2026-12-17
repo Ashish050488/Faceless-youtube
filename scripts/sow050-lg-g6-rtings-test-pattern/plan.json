@@ -1,0 +1,231 @@
+[
+ {
+  "cue": "could",
+  "line": 0,
+  "word": "could",
+  "offset": -0.1
+ },
+ {
+  "cue": "test0",
+  "line": 0,
+  "word": "test",
+  "offset": -0.1
+ },
+ {
+  "cue": "spec0",
+  "line": 0,
+  "word": "spec",
+  "offset": -0.1
+ },
+ {
+  "cue": "two1",
+  "line": 1,
+  "word": "two",
+  "offset": -0.1,
+  "sfx": "tick"
+ },
+ {
+  "cue": "catch1",
+  "line": 1,
+  "word": "catch",
+  "offset": -0.1,
+  "sfx": "tick"
+ },
+ {
+  "cue": "wait",
+  "line": 2,
+  "word": "wait",
+  "offset": -0.1,
+  "sfx": "whoosh"
+ },
+ {
+  "cue": "firm",
+  "line": 2,
+  "word": "firmware",
+  "offset": -0.1
+ },
+ {
+  "cue": "pattern",
+  "line": 2,
+  "word": "pattern",
+  "offset": -0.1
+ },
+ {
+  "cue": "their",
+  "line": 2,
+  "word": "their",
+  "offset": -0.1
+ },
+ {
+  "cue": "square",
+  "line": 2,
+  "word": "square",
+  "offset": -0.1
+ },
+ {
+  "cue": "smooth",
+  "line": 2,
+  "word": "smooth",
+  "offset": -0.1
+ },
+ {
+  "cue": "tint",
+  "line": 2,
+  "word": "tint",
+  "offset": -0.1
+ },
+ {
+  "cue": "gray",
+  "line": 2,
+  "word": "gray",
+  "offset": -0.1
+ },
+ {
+  "cue": "back",
+  "line": 2,
+  "word": "back",
+  "offset": -0.1
+ },
+ {
+  "cue": "real",
+  "line": 2,
+  "word": "real",
+  "offset": -0.1
+ },
+ {
+  "cue": "same",
+  "line": 2,
+  "word": "same",
+  "offset": -0.1,
+  "sfx": "thud"
+ },
+ {
+  "cue": "follow",
+  "line": 3,
+  "word": "follow",
+  "offset": -0.1
+ },
+ {
+  "cue": "verdict",
+  "line": 3,
+  "word": "verdict",
+  "offset": -0.1,
+  "sfx": "pop"
+ },
+ {
+  "cue": "honest3",
+  "line": 3,
+  "word": "honest",
+  "offset": -0.1
+ },
+ {
+  "cue": "good",
+  "line": 4,
+  "word": "good",
+  "offset": -0.1
+ },
+ {
+  "cue": "dec",
+  "line": 4,
+  "word": "december",
+  "offset": -0.1
+ },
+ {
+  "cue": "fixes",
+  "line": 4,
+  "word": "fixes",
+  "offset": -0.1
+ },
+ {
+  "cue": "lgsays",
+  "line": 4,
+  "word": "says",
+  "offset": -0.1,
+  "nth": 1
+ },
+ {
+  "cue": "never",
+  "line": 4,
+  "word": "never",
+  "offset": -0.1
+ },
+ {
+  "cue": "catch",
+  "line": 5,
+  "word": "catch",
+  "offset": -0.1
+ },
+ {
+  "cue": "bright",
+  "line": 5,
+  "word": "brightness",
+  "offset": -0.1
+ },
+ {
+  "cue": "white",
+  "line": 5,
+  "word": "white",
+  "offset": -0.1
+ },
+ {
+  "cue": "names",
+  "line": 5,
+  "word": "names",
+  "offset": -0.1,
+  "sfx": "thud"
+ },
+ {
+  "cue": "score",
+  "line": 6,
+  "word": "score",
+  "offset": -0.1
+ },
+ {
+  "cue": "sixty",
+  "line": 6,
+  "word": "sixty",
+  "offset": -0.1
+ },
+ {
+  "cue": "spec6",
+  "line": 6,
+  "word": "spec",
+  "offset": -0.1
+ },
+ {
+  "cue": "buy",
+  "line": 6,
+  "word": "buy",
+  "offset": -0.1
+ },
+ {
+  "cue": "updates",
+  "line": 6,
+  "word": "updates",
+  "offset": -0.1
+ },
+ {
+  "cue": "honest",
+  "line": 7,
+  "word": "honest",
+  "offset": -0.1
+ },
+ {
+  "cue": "would",
+  "line": 7,
+  "word": "would",
+  "offset": -0.1
+ },
+ {
+  "cue": "trust",
+  "line": 7,
+  "word": "trust",
+  "offset": -0.1
+ },
+ {
+  "cue": "scores",
+  "line": 7,
+  "word": "scores",
+  "offset": -0.1
+ }
+]

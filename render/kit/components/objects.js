@@ -89,14 +89,31 @@ function waves(ctx, cx, cy, lt, t0, dark) { dark = false; // swim waves icon
 }
 const box_ = (ctx, x, y, w, h, r, fill, lw = 9) => { ctx.beginPath(); rr(ctx, x, y, w, h, r); ctx.fillStyle = fill; ctx.fill(); ctx.lineWidth = lw; ctx.strokeStyle = C.ink; ctx.stroke(); };
 const enter_ = (ctx, lt, t0) => { const f = K.pop(lt, t0); ctx.scale(f || 0.001, f || 0.001); return f > 0; };
-function reviewCard(ctx, lt, t0, tickAt) { // paper card with headline bar + text lines; green-free tick in a circle
+function reviewCard(ctx, lt, t0, tickAt, { stars = 0, doubtAt = null, label = '' } = {}) { // paper card with headline bar + text lines; tick in a circle
+  // v2 (sow050): drop shadow, flat hilite + sheen; `stars` n marigold stars pop in one by one (score row); `doubtAt`: the stars
+  // drain to grey dashed outlines right→left and the tick badge flips to a wreck-red "?" that wobbles (trust in a review score);
+  // `label` pill under the card.
   ctx.save(); if (!enter_(ctx, lt, t0)) { ctx.restore(); return; }
-  box_(ctx, -130, -160, 260, 320, 22, C.paper);
+  ctx.save(); ctx.shadowColor = 'rgba(21,19,18,0.18)'; ctx.shadowBlur = 26; ctx.shadowOffsetY = 12; ctx.beginPath(); rr(ctx, -130, -160, 260, 320, 22); ctx.fillStyle = C.paper; ctx.fill(); ctx.restore();
+  box_(ctx, -130, -160, 260, 320, 22, '#FFFFFF');
+  K.hilite(ctx, () => { ctx.beginPath(); rr(ctx, -130, -160, 260, 320, 22); }, -130, -160, 260, 320, { top: 0.2, a: 0.5, shade: 0.05 });
   box_(ctx, -96, -124, 192, 30, 8, C.ink, 0);
-  for (let i = 0; i < 5; i++) { ctx.fillStyle = C.paperLine; ctx.fillRect(-96, -70 + i * 28, i === 4 ? 120 : 192, 12); }
-  if (lt >= tickAt) { ctx.beginPath(); ctx.arc(70, 110, 54, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = C.mari; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke();
+  const nl = stars ? 3 : 5; for (let i = 0; i < nl; i++) { ctx.fillStyle = C.paperLine; ctx.fillRect(-96, -70 + i * 28, i === nl - 1 ? 120 : 192, 12); }
+  if (stars) for (let i = 0; i < stars; i++) { const at = t0 + 0.2 + i * 0.07, e = K.spr(lt - at, 18, 0.5); if (e <= 0) continue;
+    const dq = doubtAt !== null ? clamp((lt - doubtAt - (stars - 1 - i) * 0.08) / 0.15) : 0, x = -84 + i * 40, y = 30;
+    ctx.save(); ctx.translate(x, y); ctx.scale(e, e); ctx.beginPath(); for (let k = 0; k < 10; k++) { const r = k % 2 ? 7.5 : 17, a = -Math.PI / 2 + k * Math.PI / 5; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); } ctx.closePath();
+    ctx.fillStyle = dq >= 1 ? C.paperLine : C.mari; ctx.globalAlpha *= 1 - 0.5 * dq; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = C.ink; if (dq >= 1) ctx.setLineDash([5, 5]); ctx.stroke(); ctx.restore(); }
+  K.sheen(ctx, () => { ctx.beginPath(); rr(ctx, -130, -160, 260, 320, 22); }, -130, -160, 260, 320, lt, { every: 2.8, a: 0.35 });
+  const doubt = doubtAt !== null && lt >= doubtAt + 0.2;
+  if (lt >= tickAt && !doubt) { ctx.beginPath(); ctx.arc(70, 110, 54, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = C.mari; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke();
     stroked(ctx, () => { ctx.moveTo(44, 110); ctx.lineTo(64, 132); ctx.lineTo(98, 88); }, 90, prog(lt, tickAt, tickAt + DRAW), { lw: 12, col: C.ink }); }
+  if (doubt) { const e = K.spr(lt - doubtAt - 0.2, 15, 0.45), wob = 0.12 * Math.sin((lt - doubtAt) * 5); ctx.save(); ctx.translate(70, 110); ctx.rotate(wob); ctx.scale(e, e);
+    ctx.beginPath(); ctx.arc(0, 0, 58, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = C.wreck; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke();
+    font(ctx, 78, 'logo'); ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('?', 2, 4); ctx.restore();
+    K.burst(ctx, lt, doubtAt + 0.2, { n: 9, r0: 40, r1: 120, size: 8, col: C.wreck, seed: 5 }); }
   ctx.restore();
+  if (label && lt >= t0 + 0.3) { const e = K.spr(lt - t0 - 0.3, 16, 0.55); font(ctx, 44, 'head'); const tw = ctx.measureText(label).width + 56;
+    ctx.save(); ctx.translate(0, 230 + (1 - e) * 16); ctx.globalAlpha *= clamp(e * 1.6); K.pill2(ctx, -tw / 2, -34, tw, 68, C.ink, { lt, t0 }); font(ctx, 44, 'head'); ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(label, 0, 3); ctx.restore(); }
 }
 function slash(ctx, lt, at, len) { if (lt < at) return; stroked(ctx, () => { ctx.moveTo(-len / 2, len * 0.18); ctx.lineTo(len / 2, -len * 0.18); }, len * 1.1, prog(lt, at, at + DRAW), { lw: 14, col: C.wreck }); }
 Object.assign(K, { sun, priceTag, calipers, scale, waterDrop, waves , reviewCard, slash });

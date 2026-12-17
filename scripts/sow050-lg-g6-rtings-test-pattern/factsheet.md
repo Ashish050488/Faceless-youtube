@@ -38,7 +38,7 @@ current price (sources conflict: $2,298–$2,798), RTINGS footage/screens (other
 | 4 | Lasts / fixable | No iFixit score, no confirmed update or parts promise found → no data, half points | 8 |
 | 5 | The catch | RTINGS found test-pattern-specific code; judder now fixed (Dec 1 update) but brightness/white-balance functions still name RTINGS → moderate (big claim needs fine print) | 8 |
 | 6 | Can people buy it | On sale in the US now (LG.com, Best Buy) | 10 |
-| | **Total** | | **61 → SPEC** |
+| | **Total** | | **61/100 → SPEC** |
 
 Spec — if you keep firmware updates on (the real-world judder fix came in the 1 Dec update).
 

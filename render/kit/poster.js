@@ -4,6 +4,7 @@
 // cues.thumb: { "img": "cut_hero", "thumbImg": "cut_wide" (optional, wider asset for 16:9), "bg": "blush", "tilt": -4,
 //               "a": { "words": "SOLD OUT?", "num": "$1,349", "emotion": "x" },     // A = number-led
 //               "b": { "words": "TOO LATE?", "num": "$1,049", "emotion": "arrow", "img": "cut_other" (optional) } } // B = object/twist-led
+//   per variant, optional: "coverEmotionAt": [u, v] — emotion object offset from the product centre (product widths/heights), cover only
 //   emotion: tap (fingerTap on the screen) · x (crossMark) · q (questionStamp) · arrow (arrowPointer at the product) · tag (priceTag with the number) · ear (earWaves: sound arcs into an ear) · sweater (knit sweater, pilled left / clean right) · hourglass (hourglassBadge: drained limit ring + hourglass) · magnet (horseshoe magnet + red ? + field arcs) · loupe (magnifier with a red ?!)
 //   old keys still work: { img, bg, big → num, word → words, tag → emotion "tag" }.
 // render.js draws the same cover composition as layer {"type": "poster"} in scene 0, so frame 1 = cover.
@@ -87,7 +88,8 @@ function draw(ctx, fmt, th, v, IMG, K, { lt = 9, bg = true, omit = [], out = 0 }
     M.numCap = Math.round(cap);
   }
   // ---- ONE emotion object
-  const ex = Math.min(W - 54 - (fmt === 'cover' ? 175 : 110), cx + pw * (fmt === 'cover' ? 0.36 : 0.30)), ey = cy + ph * (fmt === 'cover' ? 0.18 : 0.02), es = fmt === 'cover' ? 1.0 : 0.62;
+  const eAt = fmt === 'cover' && p.coverEmotionAt ? p.coverEmotionAt : null, eR = (p.emotion === 'loupe' ? 195 : 175) * (fmt === 'cover' ? 1 : 0.63); // sow050: coverEmotionAt [u, v] = offset from the product centre in product widths/heights; the loupe handle needs more room
+  const ex = Math.min(W - 54 - eR, cx + pw * (eAt ? eAt[0] : fmt === 'cover' ? 0.36 : 0.30)), ey = cy + ph * (eAt ? eAt[1] : fmt === 'cover' ? 0.18 : 0.02), es = fmt === 'cover' ? 1.0 : 0.62;
   if (!gone('emotion')) { ctx.save(); ctx.translate(ex, ey); ctx.scale(es, es); if (out > 0) { ctx.rotate(out * 0.6); ctx.scale(Math.max(0.001, outS), Math.max(0.001, outS)); }
   if (p.emotion === 'x') K.crossMark(ctx, lt, 0);
   else if (p.emotion === 'arrow') K.arrowPointer(ctx, lt, 0, Math.PI * 1.22) // from the lower right, pointing back at the product;

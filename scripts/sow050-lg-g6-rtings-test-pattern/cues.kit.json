@@ -1,0 +1,1151 @@
+{
+ "slug": "sow050-lg-g6-rtings-test-pattern",
+ "plan": "plan.json",
+ "thumb": {
+  "img": "Adet",
+  "bg": "sky",
+  "tilt": -4,
+  "a": {
+   "words": "TEST MODE?",
+   "num": "$1,999.99",
+   "emotion": "loupe",
+   "coverEmotionAt": [
+    0.3,
+    0.22
+   ]
+  },
+  "b": {
+   "words": "IN THE CODE?!",
+   "num": "$1,999.99",
+   "emotion": "q"
+  }
+ },
+ "scenes": [
+  {
+   "line": 0,
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "poster",
+     "overlap": true
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 880,
+     "w": 880,
+     "id": "hero"
+    },
+    {
+     "type": "headline",
+     "text": "$1,999.99 TV",
+     "at": 0.05,
+     "acc": [
+      "$1,999.99"
+     ],
+     "until": [
+      "@could",
+      0,
+      -0.12
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "SPOTS THE TEST?",
+     "at": [
+      "@could",
+      0,
+      0
+     ],
+     "acc": [
+      "TEST?"
+     ]
+    },
+    {
+     "type": "label",
+     "text": "65\" \u00b7 LG.COM \u00b7 17 DEC 2026",
+     "x": 540,
+     "y": 1420,
+     "px": 44,
+     "col": "ink",
+     "at": [
+      "@could",
+      0,
+      0.2
+     ]
+    },
+    {
+     "type": "reviewCard",
+     "x": 540,
+     "y": 1650,
+     "s": 0.7,
+     "at": [
+      "@test0",
+      0,
+      -0.2
+     ],
+     "tickAt": [
+      "@test0",
+      0,
+      0.2
+     ]
+    }
+   ]
+  },
+  {
+   "line": 0,
+   "from": "spec",
+   "xfade": true,
+   "transition": "matchCut",
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "headline",
+     "text": "SPEC OR WRECK?",
+     "at": 0.05,
+     "acc": [
+      "WRECK?"
+     ]
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 880,
+     "w": 880
+    },
+    {
+     "type": "questionStamp",
+     "x": 540,
+     "y": 1520,
+     "s": 0.9,
+     "at": [
+      "@spec0",
+      0,
+      0.25
+     ]
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "transition": "maskWipe",
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "headline",
+     "text": "2 FINDINGS",
+     "at": 0.05,
+     "until": [
+      "@catch1",
+      0,
+      -0.12
+     ],
+     "acc": [
+      "2"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "1 CATCH",
+     "at": [
+      "@catch1",
+      0,
+      0
+     ],
+     "acc": [
+      "CATCH"
+     ],
+     "col": "wreck"
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 640,
+     "s": 0.9,
+     "n": 3,
+     "r": 60,
+     "gap": 165,
+     "labels": [
+      "1",
+      "2",
+      "!"
+     ],
+     "last": "!",
+     "at": [
+      "@two1",
+      0,
+      0
+     ],
+     "fills": [
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "type": "product",
+     "img": "C",
+     "x": 540,
+     "y": 1000,
+     "w": 820
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "transition": "zoomThrough",
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "headline",
+     "text": "IN THE CODE",
+     "at": 0.05,
+     "acc": [
+      "CODE"
+     ]
+    },
+    {
+     "type": "firmwareLine",
+     "x": 540,
+     "y": 720,
+     "w": 940,
+     "lines": [
+      "RTINGS pattern(%u) 25to60(%u) 5554(%u)"
+     ],
+     "typeAt": [
+      "@firm",
+      0,
+      0
+     ],
+     "cps": 30,
+     "hl": [
+      "RTINGS pattern"
+     ],
+     "hiliteAt": [
+      "@pattern",
+      0,
+      0.1
+     ],
+     "title": "LG firmware strings",
+     "wrap": 52
+    },
+    {
+     "type": "pill",
+     "text": "PER RTINGS",
+     "x": 540,
+     "y": 1010,
+     "w": 330,
+     "h": 64,
+     "px": 36,
+     "fill": "ink",
+     "col": "mari",
+     "at": [
+      "@pattern",
+      0,
+      0.3
+     ]
+    },
+    {
+     "type": "product",
+     "img": "C",
+     "x": 540,
+     "y": 1530,
+     "w": 600
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1800,
+     "s": 0.62,
+     "n": 3,
+     "r": 60,
+     "gap": 165,
+     "labels": [
+      "1",
+      "2",
+      "!"
+     ],
+     "last": "!",
+     "at": -1,
+     "fills": [
+      [
+       "@pattern",
+       0,
+       0.4
+      ],
+      null,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": "their",
+   "transition": "splitReveal",
+   "bg": "paper",
+   "layers": [
+    {
+     "type": "headline",
+     "text": "JUDDER TEST",
+     "at": 0.05,
+     "until": [
+      "@smooth",
+      0,
+      -0.12
+     ],
+     "acc": [
+      "TEST"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "SMOOTH",
+     "at": [
+      "@smooth",
+      0,
+      0
+     ],
+     "acc": [
+      "SMOOTH"
+     ]
+    },
+    {
+     "type": "testPattern",
+     "x": 540,
+     "y": 690,
+     "w": 820,
+     "at": 0.05,
+     "scanAt": [
+      "@square",
+      0,
+      0
+     ],
+     "matchAt": [
+      "@smooth",
+      0,
+      0
+     ],
+     "stand": false
+    },
+    {
+     "type": "frameStrip",
+     "x": 540,
+     "y": 1090,
+     "w": 860,
+     "n": 4,
+     "hz": 60,
+     "k": 3,
+     "label": "25 FPS",
+     "at": 0.15
+    },
+    {
+     "type": "label",
+     "text": "ON 60 HZ",
+     "x": 540,
+     "y": 1420,
+     "px": 60,
+     "col": "ink",
+     "at": 0.4
+    },
+    {
+     "type": "pill",
+     "text": "PER RTINGS",
+     "x": 540,
+     "y": 1560,
+     "w": 330,
+     "h": 64,
+     "px": 36,
+     "fill": "ink",
+     "col": "mari",
+     "at": 0.5
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1800,
+     "s": 0.62,
+     "n": 3,
+     "r": 60,
+     "gap": 165,
+     "labels": [
+      "1",
+      "2",
+      "!"
+     ],
+     "last": "!",
+     "at": -1,
+     "fills": [
+      -1,
+      null,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": "tint",
+   "xfade": true,
+   "transition": "matchCut",
+   "bg": "paper",
+   "layers": [
+    {
+     "type": "headline",
+     "text": "DARK GREY",
+     "at": 0.05,
+     "until": [
+      "@back",
+      0,
+      -0.4
+     ],
+     "acc": [
+      "GREY"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "JUDDER",
+     "at": [
+      "@back",
+      0,
+      -0.3
+     ],
+     "acc": [
+      "JUDDER"
+     ],
+     "col": "wreck"
+    },
+    {
+     "type": "testPattern",
+     "x": 540,
+     "y": 690,
+     "w": 820,
+     "at": -1,
+     "greyAt": [
+      "@gray",
+      0,
+      0
+     ],
+     "judderAt": [
+      "@back",
+      0,
+      -0.3
+     ],
+     "matchAt": -1,
+     "missAt": [
+      "@gray",
+      0,
+      0.2
+     ],
+     "stand": false
+    },
+    {
+     "type": "frameStrip",
+     "x": 540,
+     "y": 1090,
+     "w": 860,
+     "n": 4,
+     "hz": 60,
+     "k": 3,
+     "label": "25 FPS",
+     "at": -1,
+     "uneven": [
+      3,
+      2,
+      3,
+      2,
+      2
+     ],
+     "unevenAt": [
+      "@back",
+      0,
+      -0.3
+     ]
+    },
+    {
+     "type": "pill",
+     "text": "PER RTINGS",
+     "x": 540,
+     "y": 1420,
+     "w": 330,
+     "h": 64,
+     "px": 36,
+     "fill": "ink",
+     "col": "mari",
+     "at": -1
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1800,
+     "s": 0.62,
+     "n": 3,
+     "r": 60,
+     "gap": 165,
+     "labels": [
+      "1",
+      "2",
+      "!"
+     ],
+     "last": "!",
+     "at": -1,
+     "fills": [
+      -2,
+      [
+       "@back",
+       0,
+       0
+      ],
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": "real",
+   "xfade": true,
+   "transition": "xfade",
+   "bg": "paper",
+   "layers": [
+    {
+     "type": "headline",
+     "text": "REAL MOVIES",
+     "at": 0.05,
+     "until": [
+      "@same",
+      0,
+      -0.12
+     ],
+     "acc": [
+      "MOVIES"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "SAME!",
+     "at": [
+      "@same",
+      0,
+      0
+     ],
+     "acc": [
+      "SAME!"
+     ],
+     "col": "wreck"
+    },
+    {
+     "type": "testPattern",
+     "x": 540,
+     "y": 690,
+     "w": 820,
+     "at": -1,
+     "judder": 1,
+     "content": "movie",
+     "movieAt": 0.05,
+     "stand": false
+    },
+    {
+     "type": "frameStrip",
+     "x": 540,
+     "y": 1090,
+     "w": 860,
+     "n": 4,
+     "hz": 60,
+     "k": 3,
+     "label": "25 FPS",
+     "at": -1,
+     "uneven": [
+      3,
+      2,
+      3,
+      2,
+      2
+     ],
+     "unevenAt": -1
+    },
+    {
+     "type": "pill",
+     "text": "PER RTINGS",
+     "x": 540,
+     "y": 1420,
+     "w": 330,
+     "h": 64,
+     "px": 36,
+     "fill": "ink",
+     "col": "mari",
+     "at": -1
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1800,
+     "s": 0.62,
+     "n": 3,
+     "r": 60,
+     "gap": 165,
+     "labels": [
+      "1",
+      "2",
+      "!"
+     ],
+     "last": "!",
+     "at": -1,
+     "fills": [
+      -2,
+      -1,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "transition": "whipVertical",
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "headline",
+     "text": "FOLLOW",
+     "at": 0.05,
+     "acc": [
+      "FOLLOW"
+     ],
+     "until": [
+      "@honest3",
+      0,
+      -0.12
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "HONEST VERDICTS",
+     "at": [
+      "@honest3",
+      0,
+      0
+     ],
+     "acc": [
+      "HONEST"
+     ]
+    },
+    {
+     "type": "speechBubble",
+     "x": 540,
+     "y": 1470,
+     "w": 640,
+     "h": 160,
+     "text": "1 A DAY",
+     "at": [
+      "@verdict",
+      0,
+      -0.3
+     ]
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 800,
+     "w": 780
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "transition": "maskWipe",
+   "bg": "lav",
+   "real": false,
+   "layers": [
+    {
+     "type": "headline",
+     "text": "GOOD NEWS?",
+     "at": 0.05,
+     "until": [
+      "@fixes",
+      0,
+      -0.12
+     ],
+     "acc": [
+      "GOOD"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "FIXED",
+     "at": [
+      "@fixes",
+      0,
+      0
+     ],
+     "acc": [
+      "FIXED"
+     ]
+    },
+    {
+     "type": "calendar",
+     "x": 300,
+     "y": 620,
+     "month": "DEC",
+     "year": "2026",
+     "from": [
+      "NOV",
+      "2026"
+     ],
+     "at": [
+      "@dec",
+      0,
+      0
+     ]
+    },
+    {
+     "type": "label",
+     "text": "DEC 1",
+     "x": 720,
+     "y": 600,
+     "px": 84,
+     "col": "ember",
+     "at": [
+      "@dec",
+      0,
+      0.2
+     ]
+    },
+    {
+     "type": "downloadBar",
+     "x": 540,
+     "y": 900,
+     "w": 760,
+     "at": 0.1,
+     "fillAt": [
+      "@dec",
+      0,
+      0.1
+     ],
+     "to": 1
+    },
+    {
+     "type": "label",
+     "text": "UPDATE 43.22.38",
+     "x": 540,
+     "y": 1030,
+     "px": 52,
+     "col": "ink",
+     "at": [
+      "@dec",
+      0,
+      0.3
+     ]
+    },
+    {
+     "type": "testPattern",
+     "x": 540,
+     "y": 1500,
+     "w": 520,
+     "stand": false,
+     "judder": 1,
+     "content": "movie",
+     "fixAt": [
+      "@fixes",
+      0,
+      0
+     ],
+     "at": 0.2
+    },
+    {
+     "type": "pill",
+     "text": "PER RTINGS",
+     "x": 540,
+     "y": 1800,
+     "w": 330,
+     "h": 64,
+     "px": 36,
+     "fill": "ink",
+     "col": "mari",
+     "at": 0.4
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "from": [
+    "lg",
+    1
+   ],
+   "xfade": true,
+   "transition": "matchCut",
+   "bg": "lav",
+   "real": true,
+   "layers": [
+    {
+     "type": "headline",
+     "text": "LG SAYS",
+     "at": 0.05,
+     "acc": [
+      "LG"
+     ]
+    },
+    {
+     "type": "speechBubble",
+     "x": 540,
+     "y": 520,
+     "w": 780,
+     "h": 170,
+     "text": "NOT TEST-ONLY",
+     "at": [
+      "@never",
+      0,
+      -0.2
+     ]
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 990,
+     "w": 640
+    },
+    {
+     "type": "label",
+     "text": "LG STATEMENT",
+     "x": 540,
+     "y": 1480,
+     "px": 44,
+     "col": "ink",
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "transition": "flashSweep",
+   "bg": "blush",
+   "real": true,
+   "shake": [
+    "@catch",
+    0,
+    0
+   ],
+   "layers": [
+    {
+     "type": "stamp",
+     "text": "THE CATCH",
+     "y": 480,
+     "px": 104,
+     "at": [
+      "@catch",
+      0,
+      0
+     ],
+     "hide": [
+      "@bright",
+      0,
+      -0.2
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "STILL THERE",
+     "at": [
+      "@bright",
+      0,
+      -0.1
+     ],
+     "acc": [
+      "STILL"
+     ],
+     "col": "wreck",
+     "y": 480,
+     "until": [
+      "@names",
+      0,
+      -0.12
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "STILL NAMED",
+     "at": [
+      "@names",
+      0,
+      0
+     ],
+     "acc": [
+      "NAMED"
+     ],
+     "col": "wreck",
+     "y": 480
+    },
+    {
+     "type": "firmwareLine",
+     "x": 540,
+     "y": 890,
+     "w": 900,
+     "lines": [
+      "brightness  -> RTINGS",
+      "white bal.  -> RTINGS"
+     ],
+     "typeAt": [
+      "@bright",
+      0,
+      0
+     ],
+     "cps": 34,
+     "hl": [
+      "RTINGS"
+     ],
+     "hiliteAt": [
+      "@names",
+      0,
+      0
+     ],
+     "title": "still referenced"
+    },
+    {
+     "type": "pill",
+     "text": "PER RTINGS",
+     "x": 540,
+     "y": 1120,
+     "w": 330,
+     "h": 64,
+     "px": 36,
+     "fill": "ink",
+     "col": "mari",
+     "at": [
+      "@bright",
+      0,
+      0.3
+     ]
+    },
+    {
+     "type": "product",
+     "img": "C",
+     "x": 540,
+     "y": 1540,
+     "w": 600
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1800,
+     "s": 0.62,
+     "n": 3,
+     "r": 60,
+     "gap": 165,
+     "labels": [
+      "1",
+      "2",
+      "!"
+     ],
+     "last": "!",
+     "at": -1,
+     "fills": [
+      -2,
+      -1,
+      [
+       "@catch",
+       0,
+       0.2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "transition": "objectMorph",
+   "bg": "sky",
+   "layers": [
+    {
+     "type": "headline",
+     "text": "OUR SCORE",
+     "at": 0.05
+    },
+    {
+     "type": "gauge",
+     "x": 540,
+     "y": 900,
+     "s": 1.1,
+     "value": 61,
+     "max": 100,
+     "mark": 55,
+     "at": [
+      "@sixty",
+      0,
+      -0.2
+     ]
+    },
+    {
+     "type": "number",
+     "value": 61,
+     "unit": "/100",
+     "at": [
+      "@sixty",
+      0,
+      -0.1
+     ],
+     "y": 1300
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "from": [
+    "it's",
+    0
+   ],
+   "xfade": true,
+   "transition": "xfade",
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "wordmark",
+     "y": 700,
+     "score": 61,
+     "scoreAt": 0.1,
+     "snapAt": [
+      "@spec6",
+      0,
+      -0.05
+     ],
+     "px": 125
+    },
+    {
+     "type": "headline",
+     "text": "SPEC",
+     "at": [
+      "@spec6",
+      0,
+      0
+     ],
+     "acc": [
+      "SPEC"
+     ]
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 1560,
+     "w": 620
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "from": "buy",
+   "xfade": true,
+   "transition": "matchCut",
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "headline",
+     "text": "UPDATES ON",
+     "at": 0.05,
+     "acc": [
+      "ON"
+     ]
+    },
+    {
+     "type": "toggle",
+     "x": 540,
+     "y": 720,
+     "s": 1.6,
+     "flipAt": [
+      "@updates",
+      0,
+      0
+     ],
+     "label": "AUTO-UPDATE",
+     "words": [
+      "OFF",
+      "ON"
+     ]
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 1560,
+     "w": 620
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "transition": "zoomThrough",
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "headline",
+     "text": "BE HONEST",
+     "at": 0.05,
+     "until": [
+      "@would",
+      0,
+      -0.12
+     ],
+     "acc": [
+      "HONEST"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "TRUST REVIEWS?",
+     "at": [
+      "@would",
+      0,
+      -0.05
+     ],
+     "acc": [
+      "TRUST"
+     ]
+    },
+    {
+     "type": "reviewCard",
+     "x": 540,
+     "y": 800,
+     "s": 1.3,
+     "stars": 5,
+     "at": 0.1,
+     "tickAt": 0.4,
+     "doubtAt": [
+      "@trust",
+      0,
+      0
+     ]
+    },
+    {
+     "type": "product",
+     "img": "A",
+     "x": 540,
+     "y": 1580,
+     "w": 600
+    }
+   ]
+  },
+  {
+   "endcard": true,
+   "bg": "sky",
+   "layers": [
+    {
+     "type": "wordmark",
+     "y": 900,
+     "score": 61,
+     "snapAt": 0.7
+    }
+   ]
+  }
+ ]
+}
