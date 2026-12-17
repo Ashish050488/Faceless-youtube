@@ -2261,5 +2261,29 @@
     "posted_at": "~10:28 AM IST",
     "status": "published",
     "images": "Physical Intelligence logo, press kit via Wikimedia Commons CC BY 4.0"
+  },
+  {
+    "date": "2026-12-17",
+    "slot": "13:43",
+    "posted_at": "~1:46 PM IST",
+    "type": "single",
+    "category": "creative software (AI controls)",
+    "topic": "Adobe adds 'Enable generative AI features' off switch in Photoshop 28.1 + Lightroom; Illustrator/InDesign in January, Premiere/After Effects in spring; after photographer/NYT pushback",
+    "company": "Adobe",
+    "status": "published",
+    "permalink": "https://www.instagram.com/p/DhCubi4Fpz9/",
+    "postId": "ac44b246-745d-405b-901a-4338761b4340",
+    "platformPostId": "18123604810770739",
+    "sources": [
+      "Adobe blog",
+      "TechCrunch",
+      "Engadget"
+    ],
+    "images": "Adobe blog screenshot of the setting (official)",
+    "test_vars": {
+      "hook": "one checkbox turns off AI",
+      "image": "official product screenshot",
+      "cta": "would you turn it off?"
+    }
   }
 ]
