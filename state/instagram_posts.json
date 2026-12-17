@@ -2227,5 +2227,37 @@
       "image": "product render"
     },
     "notes": "'Most expensive Moto ever' claim skipped (single source)."
+  },
+  {
+    "date": "2026-12-17",
+    "slot": "10:17",
+    "time_posted": "~10:28 AM IST",
+    "type": "carousel",
+    "slides": 7,
+    "category": "robotics / AI funding",
+    "topic": "Physical Intelligence raises $1.5B (Avenir, Lux) at $20.6B valuation (vs ~$5.6B Nov 2025); π1 robot-brain model demos; no paying customers named",
+    "company": "Physical Intelligence",
+    "post_id": "DhCXywEFjSU",
+    "link": "https://www.instagram.com/p/DhCXywEFjSU/",
+    "vidiq_post_id": "ad44ced7-1c7a-4210-80cc-4882b84295b0",
+    "sources": [
+      "SiliconANGLE",
+      "Unite.AI",
+      "Dealroom",
+      "Wikipedia (founding, 2025 valuation)"
+    ],
+    "image": "Physical Intelligence logo, press kit via Wikimedia Commons CC BY 4.0",
+    "dropped_single_source": [
+      "$11.5B early-2026 valuation (Wikipedia says $11B talks)",
+      "task horizon 6m53s vs 39s (conflicts with 30-min claim)",
+      "8B parameters (unclear meaning)",
+      "Skild AI comparison"
+    ],
+    "test_vars": {
+      "hook": "valuation shock + 'doesn't even sell robots'",
+      "image": "logo",
+      "verdict": "WRECK (for now)",
+      "cta": "genius or bubble + send to friend scared of robots"
+    }
   }
 ]
