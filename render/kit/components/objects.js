@@ -109,7 +109,7 @@ function reviewCard(ctx, lt, t0, tickAt, { stars = 0, doubtAt = null, label = ''
     stroked(ctx, () => { ctx.moveTo(44, 110); ctx.lineTo(64, 132); ctx.lineTo(98, 88); }, 90, prog(lt, tickAt, tickAt + DRAW), { lw: 12, col: C.ink }); }
   if (doubt) { const e = K.spr(lt - doubtAt - 0.2, 15, 0.45), wob = 0.12 * Math.sin((lt - doubtAt) * 5); ctx.save(); ctx.translate(70, 110); ctx.rotate(wob); ctx.scale(e, e);
     ctx.beginPath(); ctx.arc(0, 0, 58, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = C.wreck; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke();
-    font(ctx, 78, 'logo'); ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('?', 2, 4); ctx.restore();
+    font(ctx, 78, 'logo'); ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('?', 2, 4); ctx.restore();
     K.burst(ctx, lt, doubtAt + 0.2, { n: 9, r0: 40, r1: 120, size: 8, col: C.wreck, seed: 5 }); }
   ctx.restore();
   if (label && lt >= t0 + 0.3) { const e = K.spr(lt - t0 - 0.3, 16, 0.55); font(ctx, 44, 'head'); const tw = ctx.measureText(label).width + 56;
