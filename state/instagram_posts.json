@@ -2345,5 +2345,31 @@
       "verdict": "WRECK",
       "cta": "should apps be fined + send to 'one more video' friend"
     }
+  },
+  {
+    "date": "2026-12-18",
+    "slot": "13:43",
+    "posted_at": "~1:54 PM IST",
+    "type": "single",
+    "category": "fintech / legal",
+    "topic": "Block (Cash App) to pay $964M in DOJ Bank Secrecy Act DPA (Nov 2019–Mar 2023); 269,431 accounts on 2,305 SSNs in 2020; $200M credit for prior penalties",
+    "company": "Block / Cash App",
+    "status": "published",
+    "permalink": "https://www.instagram.com/p/DhFT3W7FRH6/",
+    "postId": "8eab2be4-1839-4b3b-bcf1-26c8bc564899",
+    "platformPostId": "17970013329239069",
+    "sources": [
+      "CoinDesk",
+      "PYMNTS",
+      "Decrypt",
+      "Implicator"
+    ],
+    "images": "Cash App logo via Wikimedia Commons",
+    "notes": "DOJ release unreadable; dropped single-source: 250k alert backlog, $80M/$40M prior penalties, official quotes. Earlier draft 43a2e0e2 unused (had single-source fact).",
+    "test_vars": {
+      "hook": "$964M + SSN stat",
+      "image": "logo",
+      "cta": "do you trust payment apps"
+    }
   }
 ]
