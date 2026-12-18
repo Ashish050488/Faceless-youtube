@@ -1032,5 +1032,18 @@
   "comment_id": "UgyvjnDGB5ndzN1IUX54AaABAg",
   "reel_requested": true,
   "seconds": 54.4
+ },
+ {
+  "slug": "sow051-3-speakers-under-2000",
+  "format": "short",
+  "slot": "day",
+  "for_date": "2026-12-18",
+  "scripted_at": "2026-12-18T06:10Z",
+  "status": "scripted",
+  "title": "3 Speakers Under ₹2,000 — The CHEAPEST One Wins 🔊",
+  "category": "3 audio / desk picks",
+  "subniche": "audio / portable speakers",
+  "price": "₹1,499 / ₹1,699 / ₹899 (Portronics + boAt stores, 18 Dec 2026)",
+  "verdict": "SPEC 70"
  }
 ]

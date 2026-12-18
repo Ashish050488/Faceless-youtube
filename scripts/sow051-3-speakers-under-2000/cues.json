@@ -1,0 +1,165 @@
+{
+ "id": "sow051-3-speakers-under-2000",
+ "format": "short",
+ "export": "PRODUCTION_SPEC §6 (1080×1920, ≤ 20 MB)",
+ "rules": "PRODUCTION_SPEC §1/§3/§9 + §10 Motion v2 + safe space; flat LIGHT backgrounds; Portronics + boAt store images (credit 'Images: Portronics, boAt'); crop away baked-in marketing text, show our own 1–3 words; a detailed 2-D object in every shot; every price on screen when said with small caption '<brand> store, 18 Dec'; progress pips 1/2/3 from the open loop on; each item gets its SPEC/WRECK stamp the moment its verdict is said; watermark below content; logo end card; audio LOCKED. Length 40–50 s target, HARD CAP 58 s. Never show MRP or a discount %. No sound-quality / bass claims on screen.",
+ "category": "3 audio / desk picks",
+ "subniche": "audio / portable speakers",
+ "numbers_shown": [
+  "₹2,000",
+  "₹1,499",
+  "5 W",
+  "BT 6.0 (small)",
+  "6 h (small)",
+  "₹1,699",
+  "16 W",
+  "8 h",
+  "12 h @60%",
+  "₹899",
+  "12 W",
+  "BT 6.0",
+  "IPX4",
+  "70/100",
+  "₹1,000"
+ ],
+ "official_clips": "none (store stills only)",
+ "palette_for_this_video": "paper main; sky for feature beats; blush for WRECK stamp and THE CATCH; mint for SPEC",
+ "assets": "assets_sources.md (A1–A7 boAt Stone 350 Plus, B1–B7 Portronics Talk Seven, C1–C7 boAt Stone Nyx)",
+ "new_objects": "Check render/kit/OBJECTS.md first; add if missing: wattMeter (semicircle gauge 0–16 W, needle + ghost needle), magnet (U-magnet with field lines, snapTo), phoneOutline (if missing). Reuse: speakerCube, earWaves, rankBadge, progressPips, priceTag, battery, crossMark, questionStamp, stamp (SPEC/WRECK), scoreTable.",
+ "thumbnail": {
+  "words": "12 WATTS · ₹899",
+  "number": "₹899",
+  "emotion_object": "WRECK stamp tilted on the small Talk Seven (B1) at a lower corner",
+  "image": "A1 boAt Stone 350 Plus BIG, centred directly under the words (≥ 55 % of frame width); B1 Talk Seven and C1 Stone Nyx small at the lower corners — no empty band anywhere",
+  "note": "complements the title (title says the cheapest wins; poster shows what it gives for the money)"
+ },
+ "scenes": [
+  {
+   "anchor": "Three speakers under two thousand rupees.",
+   "bg": "paper",
+   "image": "A1 (Stone 350 Plus) cut out BIG centre 60% width; B1 (Talk Seven) and C1 (Stone Nyx) smaller left/right behind it",
+   "object": "priceTag '< ₹2,000' slams top; three speakerCube-style earWaves pulse behind",
+   "text": "UNDER ₹2,000",
+   "sfx": "pop x3",
+   "n": 1,
+   "note": "frame 0 = 9:16 poster held 6–8 frames (PRODUCTION_SPEC §9 seamless thumbnail→video); last frame loops back to it"
+  },
+  {
+   "anchor": "Spec… or wreck? One's a wreck. The cheapest one wins.",
+   "bg": "paper",
+   "image": "B1, C1 slide off; A1 hidden behind questionStamp in slot 3",
+   "object": "SPEC/WRECK stamps flicker over the slots; progressPips ○○○ appear top (stay all video); tiny crown icon hovers over slot 3",
+   "text": "SPEC OR WRECK?",
+   "sfx": "whoosh",
+   "n": 2
+  },
+  {
+   "anchor": "Number one sticks to your phone, with a magnet!",
+   "bg": "sky",
+   "image": "B7 (magnetic hold on phone) cut out 75% centred, slow push-in; crop baked-in text",
+   "object": "rankBadge '1'; magnet (NEW if missing: U-magnet with field lines) snaps the speaker onto a phoneOutline",
+   "text": "MAGNETIC",
+   "sfx": "clack-snap",
+   "n": 3
+  },
+  {
+   "anchor": "Portronics Talk Seven, fourteen ninety-nine. Phone stand, too.",
+   "bg": "sky",
+   "image": "B3 (mobile stand shot) cut out 60% right",
+   "object": "name pill 'Portronics Talk Seven'; priceTag '₹1,499'; caption 'Portronics store, 18 Dec'; phoneOutline tilts upright on a stand line; small chips 'BT 6.0', '6 h'",
+   "text": "₹1,499 · STAND",
+   "sfx": "cash ding",
+   "n": 4
+  },
+  {
+   "anchor": "But just five watts? It's a wreck.",
+   "bg": "blush",
+   "image": "B1 cut out 45% left",
+   "object": "wattMeter (NEW if missing: gauge 0–16 W) needle stops at 5 W; ghost needle at 12 W labelled '₹899 pick'; WRECK stamp slams on item 1; pip 1 fills",
+   "text": "5 W",
+   "sfx": "stamp low",
+   "n": 5
+  },
+  {
+   "anchor": "Number two. Boat Stone Nix, sixteen ninety-nine.",
+   "bg": "sky",
+   "image": "C1 cut out 75% centred",
+   "object": "rankBadge '2'; name pill 'boAt Stone Nyx'; priceTag '₹1,699'; caption 'boAt store, 18 Dec'",
+   "text": "₹1,699",
+   "sfx": "whoosh + ding",
+   "n": 6
+  },
+  {
+   "anchor": "Sixteen watts! Boat says eight hours… and twelve. It's a spec.",
+   "bg": "sky→mint",
+   "image": "C1 cut out 45% right",
+   "object": "wattMeter swings to 16 W (max of the three), earWaves big; then two battery objects side by side: '8 h' (boAt title/FAQ) and '12 h*' with asterisk pill '@60% · RGB off' (boAt spec table); questionStamp between; then SPEC stamp on item 2; pip 2 fills",
+   "text": "16 W · 8 H OR 12 H?",
+   "sfx": "tick-tick + stamp",
+   "n": 7
+  },
+  {
+   "anchor": "Follow for one honest verdict a day.",
+   "bg": "paper",
+   "image": "none (logo k mark small)",
+   "object": "follow pill with bell, pips 1–2 filled, 3 pulsing",
+   "text": "FOLLOW",
+   "sfx": "tick",
+   "n": 8
+  },
+  {
+   "anchor": "Number three. Boat Stone three-fifty Plus.",
+   "bg": "sky",
+   "image": "A1 (2000 px hero) cut out 80% centred, questionStamp from slot 3 bursts away",
+   "object": "rankBadge '3'; name pill 'boAt Stone 350 Plus'; crown icon lands",
+   "text": "THE WINNER?",
+   "sfx": "reveal whoosh",
+   "n": 9
+  },
+  {
+   "anchor": "Twelve watts, Bluetooth six… eight ninety-nine!",
+   "bg": "sky",
+   "image": "A3 cut out 60% left",
+   "object": "wattMeter to 12 W; chip 'BT 6.0'; priceTag '₹899' slams biggest of the video; caption 'boAt store, 18 Dec'; small chip '8 h'",
+   "text": "12 W · ₹899",
+   "sfx": "cash ding big",
+   "n": 10
+  },
+  {
+   "anchor": "Here's the catch. It's splash-proof, not waterproof.",
+   "bg": "blush",
+   "image": "A1 cut out 45% right",
+   "object": "water drops bounce off (OK tick) then a pool waterline rises with crossMark; pill 'IPX4 · no dunking'",
+   "text": "SPLASH ONLY",
+   "sfx": "splash + buzz",
+   "n": 11
+  },
+  {
+   "anchor": "By our score? Seventy out of a hundred. It's a spec.",
+   "bg": "mint",
+   "image": "A1 cut out 50% left",
+   "object": "scoreTable counts up to 70/100; SPEC stamp; pip 3 fills; k snaps upright",
+   "text": "SPEC SCORE 70",
+   "sfx": "stamp + chime",
+   "n": 12
+  },
+  {
+   "anchor": "Loud music under a thousand? It's for you.",
+   "bg": "mint",
+   "image": "A1 centre 55%",
+   "object": "priceTag '< ₹1,000' small; earWaves gentle",
+   "text": "UNDER ₹1,000",
+   "sfx": "soft",
+   "n": 13
+  },
+  {
+   "anchor": "Send this to your loudest friend.",
+   "bg": "paper",
+   "image": "all three small in a row B1 C1 A1 with their stamps (WRECK / SPEC / SPEC 70)",
+   "object": "share arrow; phoneOutline with tiny weak earWaves vs speaker with big earWaves; then loop back to the frame-0 poster",
+   "text": "SEND THIS 👇",
+   "sfx": "whoosh to loop",
+   "n": 14
+  }
+ ]
+}
