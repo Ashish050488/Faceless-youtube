@@ -134,7 +134,7 @@ function ruler(ctx, lt, t0, w, n, { unit = 'cm', vertical = false, mark = null, 
       K.pill2(ctx, -tw / 2, -th / 2, tw, th, C.ink, { lt, t0: markAt }); font(ctx, 64, 'head'); ctx.fillStyle = C.mari; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(label, 0, 3); ctx.restore(); } }
   ctx.restore();
 }
-function gauge(ctx, lt, t0, frac, markFrac, col, { steps = 0, stepEvery = 0.32 } = {}) { // v3 (sow042): `steps` n = needle clicks through n numbered stops (one per `stepEvery` s, spring each), stop numbers light ember when reached, burst per click
+function gauge(ctx, lt, t0, frac, markFrac, col, { steps = 0, stepEvery = 0.32, ghost = null, ghostLabel = '', ghostAt = null, max = 0, unit = '', ends = false } = {}) { // v4 (sow051): `ghost` frac = dashed ember ghost needle + pill (`ghostLabel`) springs in at `ghostAt`; `unit` + `max` = live readout bubble under the hub that rolls up in 0.35 s (counter rule) while the needle springs ("16 W"); `ends` = 0 / max labels at the dial ends // v3 (sow042): `steps` n = needle clicks through n numbered stops (one per `stepEvery` s, spring each), stop numbers light ember when reached, burst per click
   // semicircle dial r 200, 21 ticks; v2: bezel ring, glass glint, needle springs past and settles on `frac` (exact after 1 s), counterweight + needle shadow
   ctx.save(); if (!enter_(ctx, lt, t0)) { ctx.restore(); return; }
   const r = 200, a0 = Math.PI, A = a => a0 + Math.PI * a, face = () => { ctx.beginPath(); ctx.arc(0, 0, r, Math.PI, 2 * Math.PI); ctx.lineTo(r, 24); ctx.lineTo(-r, 24); ctx.closePath(); };
@@ -152,6 +152,15 @@ function gauge(ctx, lt, t0, frac, markFrac, col, { steps = 0, stepEvery = 0.32 }
   ctx.beginPath(); ctx.arc(-nx * 34, -ny * 34, 12, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = C.ink; ctx.fill(); // counterweight
   ctx.beginPath(); ctx.arc(0, 0, 22, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = C.ink; ctx.fill(); ctx.beginPath(); ctx.arc(0, 0, 9, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = C.mari; ctx.fill();
   ctx.beginPath(); ctx.arc(0, 0, r - 8, Math.PI * 1.12, Math.PI * 1.42); ctx.lineWidth = 14; ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineCap = 'round'; ctx.stroke(); // glass glint
+  if (ghost !== null && lt >= (ghostAt ?? t0 + 1)) { const gt = ghostAt ?? t0 + 1, ge = K.spr(lt - gt, 14, 0.55), ga = A(ghost), gx = Math.cos(ga), gy = Math.sin(ga); // ghost needle (rival value) + pill at its tip
+    ctx.save(); ctx.globalAlpha *= clamp(ge * 1.5); ctx.setLineDash([16, 12]); ctx.lineDashOffset = -lt * 24; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(gx * (r - 50) * clamp(ge), gy * (r - 50) * clamp(ge)); ctx.lineWidth = 10; ctx.strokeStyle = C.ember; ctx.lineCap = 'round'; ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(gx * (r + 30), gy * (r + 30), 14 * ge, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = C.ember; ctx.fill();
+    if (ghostLabel) { font(ctx, 44, 'head'); const tw = ctx.measureText(ghostLabel).width + 48, px = gx * (r + 30), py = gy * (r + 30) - 62; ctx.save(); ctx.translate(px, py + (1 - ge) * 16); K.pill2(ctx, -tw / 2, -34, tw, 68, C.ember, { lt, t0: gt }); font(ctx, 44, 'head'); ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(ghostLabel, 0, 3); ctx.restore(); }
+    ctx.restore(); }
+  if (ends && max) { font(ctx, 40, 'head'); ctx.fillStyle = '#5E5750'; ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillText('0', -r + 4, 40); ctx.fillText(String(max), r - 4, 40); }
+  if (unit && max) { const v = K.CHECK || st >= 0.35 ? Math.round(frac * max) : Math.round(easeOut(clamp(st / 0.35)) * frac * max), sq = st > 0 && st < 1.2 ? 1 + 0.06 * Math.exp(-st * 5) * Math.sin(st * 30) : 1; // live readout under the hub
+    ctx.save(); ctx.translate(0, 96); ctx.scale(sq, 1 / sq); font(ctx, 72, 'head'); const t = `${v} ${unit}`, tw = Math.max(200, ctx.measureText(t).width + 56); rr(ctx, -tw / 2, -50, tw, 100, 50); ctx.fillStyle = C.ink; ctx.fill();
+    ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(t, 0, 4); ctx.restore(); }
   if (steps) for (let k = 1; k <= steps; k++) { const a = A(k / steps), on = k <= kNow && st > 0, sx = Math.cos(a) * (r + 62), sy = Math.sin(a) * (r + 62), pk = on ? 1 + 0.25 * Math.exp(-(st - (k - 1) * stepEvery) * 9) : 1; // numbered stop pads outside the bezel
     ctx.save(); ctx.translate(sx, sy); ctx.scale(pk, pk); ctx.beginPath(); ctx.arc(0, 0, 36, 0, 2 * Math.PI - 1e-4); ctx.fillStyle = on ? C.mari : C.paper; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke();
     font(ctx, 46, 'head'); ctx.fillStyle = on ? C.ink : '#5E5750'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(k), 0, 3); ctx.restore();

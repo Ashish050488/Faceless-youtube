@@ -1,0 +1,1060 @@
+{
+ "slug": "sow051-3-speakers-under-2000",
+ "plan": "plan.json",
+ "thumb": {
+  "img": "A1",
+  "bg": "paper",
+  "tilt": -5,
+  "a": {
+   "words": "12 WATTS",
+   "num": "₹899",
+   "emotion": "q"
+  },
+  "b": {
+   "words": "5 WATTS?",
+   "num": "₹1,499",
+   "emotion": "x",
+   "img": "B1"
+  }
+ },
+ "scenes": [
+  {
+   "line": 0,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "poster",
+     "overlap": true
+    },
+    {
+     "type": "product",
+     "img": "A1",
+     "x": 540,
+     "y": 820,
+     "w": 500,
+     "seed": 0.3,
+     "push": true
+    },
+    {
+     "type": "product",
+     "img": "B1",
+     "x": 210,
+     "y": 1480,
+     "w": 210,
+     "seed": 0.6,
+     "show": [
+      "@three0",
+      0,
+      0.1
+     ]
+    },
+    {
+     "type": "product",
+     "img": "C1",
+     "x": 860,
+     "y": 1500,
+     "w": 260,
+     "seed": 0.4,
+     "show": [
+      "@three0",
+      0,
+      0.25
+     ]
+    },
+    {
+     "type": "priceTag",
+     "x": 540,
+     "y": 1560,
+     "text": "₹2,000",
+     "at": "@rupees",
+     "s": 0.75
+    },
+    {
+     "type": "headline",
+     "text": "UNDER ₹2,000",
+     "at": 0.05,
+     "until": [
+      "@spec0",
+      0,
+      -0.2
+     ],
+     "acc": [
+      "₹2,000"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 0,
+   "from": "spec",
+   "xfade": true,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 560,
+     "n": 3,
+     "last": "?",
+     "at": 0.05,
+     "fills": []
+    },
+    {
+     "type": "product",
+     "img": "B1",
+     "x": 200,
+     "y": 1000,
+     "w": 220,
+     "seed": 0.6
+    },
+    {
+     "type": "product",
+     "img": "C1",
+     "x": 540,
+     "y": 1000,
+     "w": 300,
+     "seed": 0.4
+    },
+    {
+     "type": "questionStamp",
+     "x": 850,
+     "y": 1000,
+     "s": 0.62,
+     "at": "@one0"
+    },
+    {
+     "type": "headline",
+     "text": "SPEC OR WRECK?",
+     "at": 0.05,
+     "until": [
+      "@cheapest",
+      0,
+      -0.2
+     ],
+     "acc": [
+      "WRECK?"
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "CHEAPEST WINS",
+     "at": "@cheapest",
+     "col": "ember"
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "fullbleed",
+     "img": "B7p",
+     "fit": "width",
+     "anchor": "top",
+     "dy": 420,
+     "push": 0.025,
+     "keep": [
+      0.12,
+      0.1,
+      0.48,
+      0.95
+     ]
+    },
+    {
+     "type": "rankBadge",
+     "n": 1,
+     "x": 540,
+     "y": 300,
+     "r": 90,
+     "at": 0.05,
+     "hide": [
+      "@magnet",
+      0,
+      -0.15
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "MAGNETIC",
+     "at": "@magnet",
+     "col": "ember"
+    },
+    {
+     "type": "magSnap",
+     "x": 540,
+     "y": 1520,
+     "h": 440,
+     "kind": "speaker",
+     "col": "#F07A2E",
+     "at": 0.1,
+     "snapAt": [
+      "@magnet",
+      0,
+      0.1
+     ]
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "from": "portronics",
+   "xfade": true,
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "B1",
+     "x": 540,
+     "y": 820,
+     "w": 330,
+     "seed": 0.6,
+     "push": true
+    },
+    {
+     "type": "number",
+     "value": 1499,
+     "prefix": "₹",
+     "comma": true,
+     "x": 540,
+     "y": 330,
+     "px": 158,
+     "at": "@p1499",
+     "col": "ember"
+    },
+    {
+     "type": "label",
+     "text": "PORTRONICS TALK SEVEN",
+     "x": 540,
+     "y": 1250,
+     "px": 54,
+     "col": "ink",
+     "at": 0.1
+    },
+    {
+     "type": "priceTag",
+     "x": 540,
+     "y": 1480,
+     "text": "₹1,499",
+     "at": [
+      "@p1499",
+      0,
+      0.2
+     ],
+     "s": 0.7
+    },
+    {
+     "type": "label",
+     "text": "PORTRONICS STORE · 18 DEC",
+     "x": 540,
+     "y": 1840,
+     "px": 40,
+     "col": "ink",
+     "at": [
+      "@p1499",
+      0,
+      0.3
+     ]
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "from": [
+    "phone",
+    1
+   ],
+   "xfade": true,
+   "bg": "lav",
+   "real": true,
+   "layers": [
+    {
+     "type": "fullbleed",
+     "img": "B3p",
+     "fit": "width",
+     "anchor": "top",
+     "dy": 430,
+     "push": 0.025,
+     "keep": [
+      0.5,
+      0.3,
+      0.85,
+      0.95
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "PHONE STAND",
+     "at": 0.05
+    },
+    {
+     "type": "battery",
+     "x": 330,
+     "y": 1560,
+     "scale": 0.55,
+     "segs": 6,
+     "max": 6,
+     "at": 0.25,
+     "label": "6 H",
+     "dots": false
+    },
+    {
+     "type": "label",
+     "text": "BT 6.0",
+     "x": 760,
+     "y": 1560,
+     "px": 72,
+     "col": "ember",
+     "at": 0.4
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "from": "but",
+   "bg": "blush",
+   "real": true,
+   "layers": [
+    {
+     "type": "gauge",
+     "x": 540,
+     "y": 760,
+     "s": 1.1,
+     "value": 5,
+     "max": 16,
+     "unit": "W",
+     "ghost": 12,
+     "ghostLabel": "₹899 PICK",
+     "ghostAt": [
+      "@five",
+      0,
+      0.6
+     ],
+     "at": [
+      "@five",
+      0,
+      -0.1
+     ]
+    },
+    {
+     "type": "product",
+     "img": "B1",
+     "x": 540,
+     "y": 1150,
+     "w": 170,
+     "seed": 0.6
+    },
+    {
+     "type": "stamp",
+     "text": "WRECK",
+     "y": 1560,
+     "px": 110,
+     "at": [
+      "@wreck1",
+      0,
+      -0.05
+     ]
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1810,
+     "n": 3,
+     "last": "?",
+     "at": 0.05,
+     "fills": [
+      [
+       "@wreck1",
+       0,
+       0.1
+      ]
+     ],
+     "s": 0.7
+    },
+    {
+     "type": "headline",
+     "text": "JUST 5 W?",
+     "at": 0.05,
+     "col": "wreck"
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "transition": "whipVertical",
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "C1",
+     "x": 540,
+     "y": 830,
+     "w": 480,
+     "seed": 0.4,
+     "push": true
+    },
+    {
+     "type": "rankBadge",
+     "n": 2,
+     "x": 540,
+     "y": 320,
+     "r": 90,
+     "at": 0.05,
+     "hide": [
+      "@p1699",
+      0,
+      -0.15
+     ]
+    },
+    {
+     "type": "number",
+     "value": 1699,
+     "prefix": "₹",
+     "comma": true,
+     "x": 540,
+     "y": 330,
+     "px": 158,
+     "at": "@p1699",
+     "col": "ember"
+    },
+    {
+     "type": "label",
+     "text": "BOAT STONE NYX",
+     "x": 540,
+     "y": 1300,
+     "px": 58,
+     "col": "ink",
+     "at": "@nyx"
+    },
+    {
+     "type": "priceTag",
+     "x": 540,
+     "y": 1480,
+     "text": "₹1,699",
+     "at": [
+      "@p1699",
+      0,
+      0.2
+     ],
+     "s": 0.7
+    },
+    {
+     "type": "label",
+     "text": "BOAT STORE · 18 DEC",
+     "x": 540,
+     "y": 1840,
+     "px": 40,
+     "col": "ink",
+     "at": [
+      "@p1699",
+      0,
+      0.3
+     ]
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": [
+    "sixteen",
+    1
+   ],
+   "bg": "cool",
+   "real": true,
+   "layers": [
+    {
+     "type": "fullbleed",
+     "img": "C3p",
+     "fit": "width",
+     "anchor": "bottom",
+     "push": 0.025,
+     "keep": [
+      0.3,
+      0.25,
+      0.85,
+      0.92
+     ]
+    },
+    {
+     "type": "gauge",
+     "x": 540,
+     "y": 700,
+     "s": 1.15,
+     "value": 16,
+     "max": 16,
+     "unit": "W",
+     "at": 0.05
+    },
+    {
+     "type": "headline",
+     "text": "16 WATTS",
+     "at": 0.05,
+     "acc": [
+      "16"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "from": [
+    "boat",
+    1
+   ],
+   "xfade": true,
+   "bg": "lav",
+   "real": true,
+   "layers": [
+    {
+     "type": "battery",
+     "x": 290,
+     "y": 680,
+     "scale": 0.6,
+     "segs": 4,
+     "max": 6,
+     "at": "@eight2",
+     "label": "8 H",
+     "dots": false
+    },
+    {
+     "type": "battery",
+     "x": 790,
+     "y": 680,
+     "scale": 0.6,
+     "segs": 6,
+     "max": 6,
+     "at": "@twelve2",
+     "label": "12 H",
+     "dots": false
+    },
+    {
+     "type": "label",
+     "text": "@ 60% · RGB OFF",
+     "x": 790,
+     "y": 960,
+     "px": 40,
+     "col": "ink",
+     "at": [
+      "@twelve2",
+      0,
+      0.3
+     ]
+    },
+    {
+     "type": "product",
+     "img": "C1",
+     "x": 540,
+     "y": 1140,
+     "w": 180,
+     "seed": 0.4
+    },
+    {
+     "type": "stamp",
+     "text": "SPEC",
+     "y": 1550,
+     "px": 96,
+     "col": "ember",
+     "at": [
+      "@spec2",
+      0,
+      -0.05
+     ]
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1810,
+     "n": 3,
+     "last": "?",
+     "at": 0.05,
+     "fills": [
+      0.05,
+      [
+       "@spec2",
+       0,
+       0.1
+      ]
+     ],
+     "s": 0.7
+    },
+    {
+     "type": "headline",
+     "text": "8 OR 12 HOURS?",
+     "at": 0.05,
+     "until": [
+      "@spec2",
+      0,
+      -0.2
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "IT'S A SPEC",
+     "at": [
+      "@spec2",
+      0,
+      0
+     ],
+     "col": "ember"
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "bg": "paper",
+   "layers": [
+    {
+     "type": "wordmark",
+     "y": 760,
+     "px": 120,
+     "snapAt": 0.6
+    },
+    {
+     "type": "pill",
+     "text": "1 VERDICT A DAY",
+     "x": 540,
+     "y": 1100,
+     "w": 720,
+     "h": 100,
+     "at": "@verdict"
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1500,
+     "n": 3,
+     "last": "?",
+     "at": 0.05,
+     "fills": [
+      0.05,
+      0.1
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "FOLLOW",
+     "at": 0.05
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "transition": "maskWipe",
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "A1",
+     "x": 540,
+     "y": 830,
+     "w": 460,
+     "seed": 0.3,
+     "push": true
+    },
+    {
+     "type": "rankBadge",
+     "n": 3,
+     "x": 540,
+     "y": 1540,
+     "r": 90,
+     "at": 0.05
+    },
+    {
+     "type": "label",
+     "text": "BOAT STONE 350 PLUS",
+     "x": 540,
+     "y": 1195,
+     "px": 54,
+     "col": "ink",
+     "at": [
+      "@plus",
+      0,
+      -0.3
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "THE WINNER?",
+     "at": 0.05
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "from": "twelve",
+   "xfade": true,
+   "bg": "sky",
+   "real": true,
+   "layers": [
+    {
+     "type": "gauge",
+     "x": 540,
+     "y": 720,
+     "s": 1.0,
+     "value": 12,
+     "max": 16,
+     "unit": "W",
+     "at": 0.05
+    },
+    {
+     "type": "label",
+     "text": "BLUETOOTH 6.0",
+     "x": 540,
+     "y": 960,
+     "px": 54,
+     "col": "ink",
+     "at": "@bt6"
+    },
+    {
+     "type": "product",
+     "img": "A1",
+     "x": 320,
+     "y": 1400,
+     "w": 320,
+     "seed": 0.3
+    },
+    {
+     "type": "priceTag",
+     "x": 760,
+     "y": 1590,
+     "text": "₹899",
+     "at": "@p899",
+     "s": 0.8
+    },
+    {
+     "type": "label",
+     "text": "BOAT STORE · 18 DEC",
+     "x": 320,
+     "y": 1700,
+     "px": 36,
+     "col": "ink",
+     "at": [
+      "@p899",
+      0,
+      0.3
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "12 W",
+     "at": 0.05,
+     "until": [
+      "@p899",
+      0,
+      -0.2
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "₹899!",
+     "at": "@p899",
+     "col": "ember"
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "bg": "blush",
+   "real": true,
+   "shake": [
+    "@catch",
+    0,
+    -0.2
+   ],
+   "layers": [
+    {
+     "type": "stamp",
+     "text": "THE CATCH",
+     "y": 420,
+     "px": 96,
+     "at": [
+      "@catch",
+      0,
+      -0.2
+     ],
+     "hide": [
+      "@splash",
+      0,
+      -0.1
+     ]
+    },
+    {
+     "type": "splashTest",
+     "x": 540,
+     "y": 900,
+     "s": 1.0,
+     "at": 0.05,
+     "okAt": [
+      "@splash",
+      0,
+      0.1
+     ],
+     "dunkAt": "@not5",
+     "label": "IPX4"
+    },
+    {
+     "type": "product",
+     "img": "A1",
+     "x": 540,
+     "y": 1660,
+     "w": 230,
+     "seed": 0.3
+    },
+    {
+     "type": "headline",
+     "text": "SPLASH-PROOF",
+     "at": "@splash",
+     "until": [
+      "@not5",
+      0,
+      -0.2
+     ],
+     "y": 380
+    },
+    {
+     "type": "headline",
+     "text": "NOT WATERPROOF",
+     "at": "@not5",
+     "col": "wreck",
+     "y": 380
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "xfade": true,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "scoreTable",
+     "x": 540,
+     "y": 480,
+     "w": 940,
+     "total": "70/100",
+     "totalAt": "@seventy",
+     "rows": [
+      {
+       "label": "PRICE",
+       "score": 25,
+       "max": 25,
+       "at": 0.2
+      },
+      {
+       "label": "CLAIM",
+       "score": 12,
+       "max": 20,
+       "at": 0.35
+      },
+      {
+       "label": "NEW",
+       "score": 8,
+       "max": 15,
+       "at": 0.5
+      },
+      {
+       "label": "LASTS",
+       "score": 7,
+       "max": 15,
+       "at": 0.65
+      },
+      {
+       "label": "CATCH",
+       "score": 8,
+       "max": 15,
+       "at": 0.8
+      },
+      {
+       "label": "BUY",
+       "score": 10,
+       "max": 10,
+       "at": 0.95
+      }
+     ]
+    },
+    {
+     "type": "product",
+     "img": "A1",
+     "x": 540,
+     "y": 1620,
+     "w": 260,
+     "seed": 0.3
+    },
+    {
+     "type": "headline",
+     "text": "OUR SCORE",
+     "at": 0.05
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "from": "it's",
+   "xfade": true,
+   "bg": "mint",
+   "real": true,
+   "layers": [
+    {
+     "type": "wordmark",
+     "y": 560,
+     "score": 70,
+     "scoreAt": 0.1,
+     "snapAt": [
+      "@spec6",
+      0,
+      -0.05
+     ],
+     "px": 125
+    },
+    {
+     "type": "pill",
+     "text": "LOUD, UNDER ₹1,000",
+     "x": 540,
+     "y": 1090,
+     "w": 800,
+     "h": 96,
+     "at": "@loud"
+    },
+    {
+     "type": "progressPips",
+     "x": 540,
+     "y": 1300,
+     "n": 3,
+     "last": "?",
+     "at": 0.05,
+     "fills": [
+      0.05,
+      0.05,
+      [
+       "@spec6",
+       0,
+       0.1
+      ]
+     ]
+    },
+    {
+     "type": "product",
+     "img": "A1",
+     "x": 540,
+     "y": 1640,
+     "w": 240,
+     "seed": 0.3
+    },
+    {
+     "type": "headline",
+     "text": "SPEC",
+     "at": "@spec6",
+     "until": [
+      "@foryou",
+      0,
+      -0.2
+     ],
+     "col": "ember",
+     "y": 260
+    },
+    {
+     "type": "headline",
+     "text": "FOR YOU",
+     "at": "@foryou",
+     "y": 260
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "xfade": true,
+   "bg": "paper",
+   "real": true,
+   "layers": [
+    {
+     "type": "product",
+     "img": "B1",
+     "x": 200,
+     "y": 780,
+     "w": 190,
+     "seed": 0.6
+    },
+    {
+     "type": "product",
+     "img": "C1",
+     "x": 540,
+     "y": 780,
+     "w": 260,
+     "seed": 0.4
+    },
+    {
+     "type": "product",
+     "img": "A1",
+     "x": 870,
+     "y": 780,
+     "w": 260,
+     "seed": 0.3
+    },
+    {
+     "type": "label",
+     "text": "WRECK",
+     "x": 200,
+     "y": 1060,
+     "px": 64,
+     "col": "wreck",
+     "at": 0.2
+    },
+    {
+     "type": "label",
+     "text": "SPEC",
+     "x": 540,
+     "y": 1060,
+     "px": 64,
+     "col": "ember",
+     "at": 0.3
+    },
+    {
+     "type": "label",
+     "text": "70/100",
+     "x": 870,
+     "y": 1060,
+     "px": 64,
+     "col": "ember",
+     "at": 0.4
+    },
+    {
+     "type": "speechBubble",
+     "x": 540,
+     "y": 1420,
+     "w": 680,
+     "h": 160,
+     "text": "LOUDEST FRIEND?",
+     "at": [
+      "@loudest",
+      0,
+      -0.1
+     ]
+    },
+    {
+     "type": "headline",
+     "text": "SEND THIS",
+     "at": 0.05,
+     "col": "ember"
+    }
+   ]
+  },
+  {
+   "endcard": true,
+   "bg": "paper",
+   "layers": [
+    {
+     "type": "wordmark",
+     "y": 900,
+     "score": 70,
+     "snapAt": 0.7
+    }
+   ]
+  }
+ ]
+}

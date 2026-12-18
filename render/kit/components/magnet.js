@@ -12,11 +12,12 @@ const txt = (ctx, t, x, y, px, col) => { font(ctx, px, 'head'); ctx.fillStyle = 
 const easeInQ = t => { t = clamp(t); return t * t * t; };
 
 // accessory around (0,0), width aw: ssd = arched slab with LED + USB-C stub; wallet = leather card sleeve; battery = pack with LEDs
-function accessory(ctx, kind, aw, lt, lit) {
+function accessory(ctx, kind, aw, lt, lit, col = null) { // v2 (sow051): kind 'speaker' = mini magnetic speaker (pill body in `col`, two mesh grilles, side buttons, strap loop, LED)
   const ah = aw * 1.12; ctx.save(); ctx.lineJoin = 'round'; ctx.lineWidth = 7; ctx.strokeStyle = C.ink;
-  const path = () => { ctx.beginPath(); if (kind === 'ssd') { const r = aw / 2; ctx.moveTo(-r, ah / 2 - 18); ctx.lineTo(-r, -ah / 2 + r); ctx.arc(0, -ah / 2 + r, r, Math.PI, 0); ctx.lineTo(r, ah / 2 - 18); ctx.quadraticCurveTo(r, ah / 2, r - 18, ah / 2); ctx.lineTo(-r + 18, ah / 2); ctx.quadraticCurveTo(-r, ah / 2, -r, ah / 2 - 18); ctx.closePath(); } else rr(ctx, -aw / 2, -ah / 2, aw, ah, kind === 'wallet' ? 26 : 34); };
+  const path = () => { ctx.beginPath(); if (kind === 'ssd') { const r = aw / 2; ctx.moveTo(-r, ah / 2 - 18); ctx.lineTo(-r, -ah / 2 + r); ctx.arc(0, -ah / 2 + r, r, Math.PI, 0); ctx.lineTo(r, ah / 2 - 18); ctx.quadraticCurveTo(r, ah / 2, r - 18, ah / 2); ctx.lineTo(-r + 18, ah / 2); ctx.quadraticCurveTo(-r, ah / 2, -r, ah / 2 - 18); ctx.closePath(); } else rr(ctx, -aw / 2, -ah / 2, aw, ah, kind === 'wallet' ? 26 : kind === 'speaker' ? aw * 0.42 : 34); };
   ctx.save(); ctx.translate(10, 14); path(); ctx.fillStyle = 'rgba(21,19,18,0.18)'; ctx.fill(); ctx.restore(); // drop shadow
-  path(); ctx.fillStyle = kind === 'wallet' ? '#B5643A' : kind === 'battery' ? '#F4F2EE' : METAL; ctx.fill();
+  path(); if (kind === 'speaker') { ctx.save(); ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-aw * 0.16, -ah / 2 + 6); ctx.bezierCurveTo(-aw * 0.2, -ah / 2 - aw * 0.42, aw * 0.2, -ah / 2 - aw * 0.42, aw * 0.16, -ah / 2 + 6); ctx.lineWidth = 16; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.lineWidth = 7; ctx.strokeStyle = '#4A4440'; ctx.stroke(); ctx.restore(); } // strap loop
+  path(); ctx.fillStyle = kind === 'speaker' ? (col || '#F07A2E') : kind === 'wallet' ? '#B5643A' : kind === 'battery' ? '#F4F2EE' : METAL; ctx.fill();
   K.hilite(ctx, path, -aw / 2, -ah / 2, aw, ah, { top: 0.42, a: 0.32, shade: 0.12 });
   if (kind === 'ssd') { // brushed lines, status LED, USB-C stub at the bottom
     ctx.save(); path(); ctx.clip(); ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 2; for (let i = -6; i <= 6; i++) { ctx.beginPath(); ctx.moveTo(i * aw / 12, -ah); ctx.lineTo(i * aw / 12 + aw * 0.25, ah); ctx.stroke(); } ctx.restore();
@@ -24,6 +25,13 @@ function accessory(ctx, kind, aw, lt, lit) {
     if (lit) { ctx.save(); ctx.globalAlpha = 0.35 + 0.25 * Math.sin(lt * 6); ctx.beginPath(); ctx.arc(-aw * 0.28, ah * 0.36, 20, 0, Math.PI * 2 - 1e-4); ctx.fillStyle = '#93C5FD'; ctx.fill(); ctx.restore(); }
     rr(ctx, -34, ah / 2 - 6, 68, 26, 10); ctx.fillStyle = METAL_D; ctx.fill(); ctx.lineWidth = 5; ctx.stroke(); rr(ctx, -20, ah / 2 + 2, 40, 9, 4); ctx.fillStyle = C.ink; ctx.fill();
     ctx.globalAlpha *= 0.55; txt(ctx, 'SSD', 0, -ah * 0.02, aw * 0.16, '#6B7178'); ctx.globalAlpha = 1;
+  } else if (kind === 'speaker') { // two round mesh grilles (dot mesh + ring), side buttons, status LED
+    for (const gy of [-ah * 0.2, ah * 0.2]) { const gr = aw * 0.3; ctx.save(); ctx.beginPath(); ctx.arc(0, gy, gr, 0, Math.PI * 2 - 1e-4); ctx.fillStyle = 'rgba(21,19,18,0.18)'; ctx.fill(); ctx.clip();
+      ctx.fillStyle = 'rgba(21,19,18,0.45)'; for (let yy = -gr; yy <= gr; yy += 11) for (let xx = -gr + ((yy / 11) & 1) * 5.5; xx <= gr; xx += 11) { ctx.beginPath(); ctx.arc(xx, gy + yy, 2.6, 0, Math.PI * 2 - 1e-4); ctx.fill(); } ctx.restore();
+      const pulse = lit ? 1 + 0.035 * Math.max(0, Math.sin(lt * 14)) : 1; ctx.beginPath(); ctx.arc(0, gy, gr * pulse, 0, Math.PI * 2 - 1e-4); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke(); }
+    for (let i = 0; i < 3; i++) { rr(ctx, -aw / 2 - 9, -ah * 0.18 + i * ah * 0.13, 12, ah * 0.09, 5); ctx.fillStyle = '#4A4440'; ctx.fill(); }
+    ctx.beginPath(); ctx.arc(aw * 0.3, -ah * 0.42, 7, 0, Math.PI * 2 - 1e-4); ctx.fillStyle = lit ? '#22C55E' : '#8E949B'; ctx.fill();
+    if (lit) { ctx.save(); ctx.globalAlpha = 0.3 + 0.25 * Math.sin(lt * 6); ctx.beginPath(); ctx.arc(aw * 0.3, -ah * 0.42, 16, 0, Math.PI * 2 - 1e-4); ctx.fillStyle = '#86EFAC'; ctx.fill(); ctx.restore(); }
   } else if (kind === 'wallet') { ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 3; ctx.setLineDash([10, 9]); rr(ctx, -aw / 2 + 14, -ah / 2 + 14, aw - 28, ah - 28, 16); ctx.stroke(); ctx.setLineDash([]);
     rr(ctx, -aw / 2 + 24, -ah / 2 + 40, aw - 48, ah * 0.3, 10); ctx.fillStyle = '#F4F2EE'; ctx.fill(); ctx.strokeStyle = C.ink; ctx.lineWidth = 5; ctx.stroke();
   } else { for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.arc(-aw * 0.24 + i * aw * 0.16, ah * 0.32, 9, 0, Math.PI * 2 - 1e-4); ctx.fillStyle = i < 3 || lit ? '#22C55E' : '#D6D3D1'; ctx.fill(); } const k = aw / 260; ctx.save(); ctx.translate(0, -ah * 0.06); ctx.scale(k, k); ctx.beginPath(); ctx.moveTo(10, -60); ctx.lineTo(-30, 8); ctx.lineTo(-2, 8); ctx.lineTo(-10, 60); ctx.lineTo(30, -8); ctx.lineTo(2, -8); ctx.closePath(); ctx.fillStyle = C.mari; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.restore(); }
@@ -51,7 +59,7 @@ function field(ctx, dx, r, a, lt) {
 }
 
 // magSnap: phone back h tall (w ≈ 0.49 h) at (0,0); accessory flies in from +x (side = 1) or −x and snaps at snapAt.
-function magSnap(ctx, lt, t0, { h = 620, kind = 'ssd', snapAt = null, fail = false, caseAt = null, tickAt = null, side = 1, label = '' } = {}) {
+function magSnap(ctx, lt, t0, { h = 620, kind = 'ssd', col = null, snapAt = null, fail = false, caseAt = null, tickAt = null, side = 1, label = '' } = {}) {
   if (lt < t0) return; const w = h * 0.49, r = w * 0.31, cy = h * 0.05, ts = snapAt ?? t0 + 0.55, aw = r * 2.05;
   const caseE = caseAt != null ? K.spr(lt - caseAt, 13, 0.62) : 0, ts2 = caseAt != null ? caseAt + 0.6 : null, onRing = !fail || caseE > 0.6;
   ctx.save(); ctx.lineJoin = 'round';
@@ -85,7 +93,7 @@ function magSnap(ctx, lt, t0, { h = 620, kind = 'ssd', snapAt = null, fail = fal
     // short cable from the drive's USB-C stub to the phone's bottom port once it is attached
     const att = !fail ? (lt >= ts ? clamp((lt - ts) / 0.3) : 0) : (ts2 != null && lt >= ts2 ? clamp((lt - ts2) / 0.3) : 0);
     if (kind === 'ssd' && att > 0) { const ah = aw * 1.12, y0 = cy + ah / 2 + 18; ctx.save(); ctx.globalAlpha *= att; ctx.lineCap = 'round'; ctx.lineWidth = 16; ctx.strokeStyle = C.ink; ctx.beginPath(); ctx.moveTo(0, y0); ctx.bezierCurveTo(w * 0.3, y0 + 20, w * 0.25, h / 2 + 40, 0, h / 2 + 4); ctx.stroke(); ctx.lineWidth = 8; ctx.strokeStyle = '#F2F0EC'; ctx.stroke(); ctx.restore(); }
-    ctx.save(); ctx.globalAlpha *= alpha; ctx.translate(ax, ay); ctx.rotate(rot + (1 - clamp((lt - (ts - 0.5)) / 0.5)) * side * 0.18); ctx.scale(1 + sq, 1 - sq); accessory(ctx, kind, aw, lt, lit); ctx.restore(); }
+    ctx.save(); ctx.globalAlpha *= alpha; ctx.translate(ax, ay); ctx.rotate(rot + (1 - clamp((lt - (ts - 0.5)) / 0.5)) * side * 0.18); ctx.scale(1 + sq, 1 - sq); accessory(ctx, kind, aw, lt, lit, col); ctx.restore(); }
   const tb = fail ? ts2 : ts; if (tb != null && lt >= tb) { ctx.save(); ctx.translate(0, cy); K.burst(ctx, lt, tb, { n: 12, r0: r * 1.1, r1: r * 2.0, size: 11, col: C.mari, seed: 4 }); ctx.restore(); }
   if (fail && lt >= ts + 0.15 && (ts2 == null || lt < ts2)) { ctx.save(); ctx.translate(0, h * 0.5); K.burst(ctx, lt, ts + 0.55, { n: 8, r0: 30, r1: 120, size: 8, col: GREY, seed: 7 }); ctx.restore(); }
   // green tick badge

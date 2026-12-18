@@ -116,5 +116,51 @@ function reviewCard(ctx, lt, t0, tickAt, { stars = 0, doubtAt = null, label = ''
     ctx.save(); ctx.translate(0, 230 + (1 - e) * 16); ctx.globalAlpha *= clamp(e * 1.6); K.pill2(ctx, -tw / 2, -34, tw, 68, C.ink, { lt, t0 }); font(ctx, 44, 'head'); ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(label, 0, 3); ctx.restore(); }
 }
 function slash(ctx, lt, at, len) { if (lt < at) return; stroked(ctx, () => { ctx.moveTo(-len / 2, len * 0.18); ctx.lineTo(len / 2, -len * 0.18); }, len * 1.1, prog(lt, at, at + DRAW), { lw: 14, col: C.wreck }); }
-Object.assign(K, { sun, priceTag, calipers, scale, waterDrop, waves , reviewCard, slash });
+
+// splashTest (sow051): IPX rating explainer, (0,0) = speaker centre, size `s` (speaker ~420×240 at s 1, whole object ~640×760).
+// Generic capsule speaker lying down (dark fabric, glowing ring, end caps). From `at`: drops rain down and BOUNCE off the body
+// (spray specks), green tick badge at `okAt`; at `dunkAt` a tank waterline rises past the speaker (wavy surface, bubbles,
+// ring flickers and dies), wreck crossMark slams at dunkAt + 0.6. `label` = ink pill under the tank (e.g. "IPX4").
+function splashTest(ctx, lt, t0, { s = 1, okAt = null, dunkAt = null, label = '' } = {}) {
+  if (lt < t0) return; const e = K.spr(lt - t0, 14, 0.6), tw = 600, th = 640, floor = th * 0.42, bw = 420, bh = 230, by = floor - bh / 2 - 14;
+  ctx.save(); ctx.scale(s, s); ctx.globalAlpha *= clamp((lt - t0) / 0.15); ctx.translate(0, lerp(40, 0, e)); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  const lvl = dunkAt != null ? easeInOut(prog(lt, dunkAt, dunkAt + 0.7)) : 0, wy = lerp(floor + 10, by - bh / 2 - 90, lvl), dead = dunkAt != null ? clamp((lt - dunkAt - 0.45) / 0.3) : 0;
+  // tank outline (glass): back wall
+  rr(ctx, -tw / 2, -th / 2 + 40, tw, th - 40, 28); ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fill();
+  // speaker body
+  const body = () => rr(ctx, -bw / 2, by - bh / 2, bw, bh, bh / 2);
+  ctx.save(); ctx.translate(10, 16); body(); ctx.fillStyle = 'rgba(21,19,18,0.18)'; ctx.fill(); ctx.restore();
+  body(); ctx.fillStyle = '#26282C'; ctx.fill(); ctx.save(); body(); ctx.clip(); ctx.fillStyle = 'rgba(255,255,255,0.07)'; for (let y = by - bh / 2; y < by + bh / 2; y += 9) for (let x = -bw / 2 + ((y / 9) & 1) * 4.5; x < bw / 2; x += 9) ctx.fillRect(x, y, 3, 3); ctx.restore();
+  K.hilite(ctx, body, -bw / 2, by - bh / 2, bw, bh, { top: 0.35, a: 0.22, shade: 0.15 });
+  const flick = dead > 0 && dead < 1 ? (Math.sin(lt * 70) > 0 ? 1 : 0.2) : 1, glow = (1 - dead) * flick, rw = bw * 0.62, rh2 = bh * 0.52;
+  const ringP = () => rr(ctx, -rw / 2, by - rh2 / 2, rw, rh2, rh2 / 2);
+  if (glow > 0.05) { ctx.save(); ctx.globalAlpha *= glow * (0.45 + 0.15 * Math.sin(lt * 4)); ringP(); ctx.lineWidth = 34; ctx.strokeStyle = '#7DD3FC'; ctx.stroke(); ctx.restore(); }
+  ringP(); ctx.lineWidth = 14; ctx.strokeStyle = glow > 0.05 ? `rgba(186,230,253,${0.3 + 0.7 * glow})` : '#55595F'; ctx.stroke();
+  for (const sx of [-1, 1]) { rr(ctx, sx * bw / 2 - (sx > 0 ? 26 : 0), by - bh * 0.36, 26, bh * 0.72, 12); ctx.fillStyle = '#4B4F55'; ctx.fill(); } // end caps
+  body(); ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke();
+  K.sheen(ctx, body, -bw / 2, by - bh / 2, bw, bh, lt, { every: 3.1, a: 0.3 });
+  // rain: drops fall onto the top and bounce off sideways with specks (before the dunk)
+  const rainEnd = dunkAt != null ? dunkAt : 1e9;
+  if (lt < rainEnd + 0.3) for (let i = 0; i < 7; i++) { const per = 0.62, ph = ((lt - t0 - 0.15 + i * per / 7) % per + per) % per, born = lt - ph; if (born < t0 + 0.1 || born > rainEnd) continue;
+    const x0 = -bw * 0.38 + (i * 0.137 % 1) * bw * 0.76, top = -th / 2 + 60, hitY = by - bh / 2 - 4 + (Math.abs(x0) > bw * 0.3 ? 30 : 0), tf = 0.38;
+    if (ph < tf) { const y = lerp(top, hitY, (ph / tf) ** 2); ctx.save(); ctx.translate(x0, y); ctx.beginPath(); ctx.moveTo(0, -24); ctx.bezierCurveTo(14, -4, 15, 10, 0, 14); ctx.bezierCurveTo(-15, 10, -14, -4, 0, -24); ctx.fillStyle = '#7CC4E8'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.restore(); }
+    else { const u = (ph - tf) / (per - tf); for (const d of [-1, 1]) { const x = x0 + d * (20 + 90 * u), y = hitY - 60 * u + 140 * u * u; ctx.save(); ctx.globalAlpha *= clamp(1 - u * 1.2); ctx.beginPath(); ctx.arc(x, y, 7 - 3 * u, 0, Math.PI * 2 - 1e-4); ctx.fillStyle = '#7CC4E8'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.restore(); } } }
+  // water rising in the tank (front, translucent), wavy surface + bubbles
+  if (lvl > 0) { ctx.save(); rr(ctx, -tw / 2, -th / 2 + 40, tw, th - 40, 28); ctx.clip(); ctx.beginPath(); ctx.moveTo(-tw / 2, th / 2);
+    for (let x = -tw / 2; x <= tw / 2; x += 10) ctx.lineTo(x, wy + 9 * Math.sin(x / 34 + lt * 6) * (0.4 + 0.6 * lvl)); ctx.lineTo(tw / 2, th / 2); ctx.closePath(); ctx.fillStyle = 'rgba(91,170,230,0.42)'; ctx.fill();
+    ctx.beginPath(); for (let x = -tw / 2; x <= tw / 2; x += 10) { const y = wy + 9 * Math.sin(x / 34 + lt * 6) * (0.4 + 0.6 * lvl); x === -tw / 2 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } ctx.lineWidth = 6; ctx.strokeStyle = '#3A8FB7'; ctx.stroke();
+    for (let i = 0; i < 8; i++) { const bt = ((lt * 0.9 + i * 0.29) % 1), bx = -bw * 0.4 + (i * 0.23 % 1) * bw * 0.8 + 8 * Math.sin(lt * 5 + i), byy = lerp(by, wy + 14, bt); if (byy < wy + 10) continue; ctx.beginPath(); ctx.arc(bx, byy, 6 + 4 * (i % 3), 0, Math.PI * 2 - 1e-4); ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.stroke(); }
+    ctx.restore(); }
+  // tank glass front: outline + floor + glints
+  rr(ctx, -tw / 2, -th / 2 + 40, tw, th - 40, 28); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-tw / 2 + 30, -th / 2 + 90); ctx.lineTo(-tw / 2 + 30, -th / 2 + 250); ctx.lineWidth = 10; ctx.strokeStyle = 'rgba(255,255,255,0.75)'; ctx.stroke();
+  // OK tick badge (splash survives) → hides when dunked
+  if (okAt != null && lt >= okAt) { const k = K.spr(lt - okAt, 16, 0.5) * (1 - clamp(lvl * 2)); if (k > 0.01) { ctx.save(); ctx.translate(tw / 2 - 30, -th / 2 + 70); ctx.scale(k, k); ctx.beginPath(); ctx.arc(0, 0, 58, 0, Math.PI * 2 - 1e-4); ctx.fillStyle = '#22C55E'; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-26, 2); ctx.lineTo(-7, 22); ctx.lineTo(28, -20); ctx.lineWidth = 13; ctx.strokeStyle = '#FFFFFF'; ctx.stroke(); ctx.restore(); } }
+  if (dunkAt != null && lt >= dunkAt + 0.6) { ctx.save(); ctx.translate(0, by); ctx.scale(0.8, 0.8); K.crossMark(ctx, lt, dunkAt + 0.6); ctx.restore(); }
+  if (label) { const a = K.spr(lt - t0 - 0.2, 14, 0.6); font(ctx, 52, 'head'); const pw = ctx.measureText(label).width + 60; ctx.save(); ctx.translate(0, th / 2 + 60 + (1 - a) * 16); ctx.globalAlpha *= clamp(a * 1.6); K.pill2(ctx, -pw / 2, -40, pw, 80, C.ink, { lt, t0 }); font(ctx, 52, 'head'); ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(label, 0, 3); ctx.restore(); }
+  ctx.restore();
+}
+
+Object.assign(K, { sun, priceTag, calipers, scale, waterDrop, waves , reviewCard, slash, splashTest });
 };
