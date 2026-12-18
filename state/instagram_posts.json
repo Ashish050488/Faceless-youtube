@@ -2371,5 +2371,21 @@
       "image": "logo",
       "cta": "do you trust payment apps"
     }
+  },
+  {
+    "date": "2026-12-18",
+    "slot": "reel",
+    "posted_at": "~6:45 PM IST",
+    "type": "reel_crosspost",
+    "category": "audio (budget speakers, India)",
+    "topic": "3 Bluetooth speakers under ₹2,000: Portronics Talk Seven WRECK, boAt Stone Nyx SPEC, boAt Stone 350 Plus ₹899 SPEC 70/100",
+    "company": "Portronics / boAt",
+    "youtube_id": "4FH2os_Ztqg",
+    "youtube_url": "https://youtube.com/shorts/4FH2os_Ztqg",
+    "status": "published",
+    "permalink": "https://www.instagram.com/reel/DhF1VKZuqI8/",
+    "postId": "e9a8be1a-bbbd-4202-b4f2-9625e4c9f561",
+    "platformPostId": "18135161578894068",
+    "notes": "Reel fallback route (video_upload + draft isAiGenerated=true)"
   }
 ]
