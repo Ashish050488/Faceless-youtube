@@ -1039,18 +1039,20 @@
   "slot": "day",
   "for_date": "2026-12-18",
   "scripted_at": "2026-12-18T05:20Z",
-  "status": "scheduled",
+  "status": "live",
   "title": "3 Speakers Under ₹2,000 — The CHEAPEST One Wins 🔊",
   "category": "3 audio / desk picks",
   "subniche": "audio / portable speakers",
   "price": "₹1,499 / ₹1,699 / ₹899 (Portronics + boAt stores, 18 Dec 2026)",
   "verdict": "SPEC 70",
   "id": "4FH2os_Ztqg",
-  "privacy": "private",
+  "privacy": "public",
   "uploaded_at": "2026-12-18T05:45Z",
   "size_mb": 17.2,
   "publish_at": "2026-12-18T13:00:00Z",
   "seconds": 57.5,
-  "comment_posted": false
+  "comment_posted": true,
+  "comment_id": "UgyrPzXld4qN8EEOFAN4AaABAg",
+  "reel_requested": true
  }
 ]
