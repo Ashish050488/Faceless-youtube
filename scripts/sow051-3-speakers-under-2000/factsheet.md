@@ -2,7 +2,7 @@
 
 Category: Fri "3 audio / desk picks" (CATEGORIES.md). Sub-niche: audio / portable speakers (last Fri sow044 = desk/WFH; sow036 =
 audio/TWS earbuds two weeks ago). Price cap ₹2,000 (rotation ₹500 → ₹1,000 → ₹2,000; sow044 was ₹1,000). Researched 2026-12-18
-~05:20–06:00 UTC. Brands: Portronics, boAt (own stores, also on Amazon/Flipkart/retail). Prices = live store prices read from the
+~05:18–05:20 UTC. Brands: Portronics, boAt (own stores, also on Amazon/Flipkart/retail). Prices = live store prices read from the
 brands' own Shopify product data (products.json, variant available = true) + product pages, 18 Dec 2026. No product repeated
 (sow044 boAt item = Stone 120; sow036 = Airdopes 311 Pro, Noise buds; sow030 Portronics = AA cell, Recoil, Loca). Never "I bought/tried".
 Dropped: Portronics Sono Ultra (store says "Sale Coming Soon", no 2nd source); Portronics Sono (store 7 h vs Smartprix 4 h — conflict);
