@@ -2317,5 +2317,33 @@
     "postId": "f9040387-8d4f-4b55-8249-39c5043a9ffa",
     "platformPostId": "18477913696139996",
     "notes": "Posted via vidiq_video_upload (YouTube import) + draft_create isAiGenerated=true"
+  },
+  {
+    "date": "2026-12-18",
+    "slot": "10:17",
+    "posted_at": "~10:25 AM IST",
+    "type": "carousel",
+    "slides": 7,
+    "category": "social apps / EU regulation",
+    "topic": "EU fines TikTok €1.91B under DSA for addictive design (infinite scroll, autoplay, personalised feeds); largest DSA fine; action plan by end of May 2027; TikTok to appeal",
+    "company": "TikTok",
+    "status": "published",
+    "permalink": "https://www.instagram.com/p/DhE8Vj8jXnD/",
+    "postId": "1585c96d-60d2-4c3e-8f74-cf60cc5b76a4",
+    "platformPostId": "17966860806259380",
+    "sources": [
+      "European Commission (digital-strategy)",
+      "Euronews",
+      "Engadget",
+      "TikTok Newsroom"
+    ],
+    "images": "TikTok logo via Wikimedia Commons",
+    "notes": "Dropped single-source: $2B conversion, Virkkunen 'slot machine' quote, Art.34/35 split, 3-month payment deadline",
+    "test_vars": {
+      "hook": "fined for being too addictive",
+      "image": "logo",
+      "verdict": "WRECK",
+      "cta": "should apps be fined + send to 'one more video' friend"
+    }
   }
 ]
